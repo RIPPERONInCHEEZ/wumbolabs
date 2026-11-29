@@ -1,5 +1,5 @@
 +++
-title = "WELP v1.0 - Evaluation Methodology"
+title = "WELP - Evaluation Methodology"
 description = "Eight modular evaluation sections, original evidence, independent validation, and configuration-specific findings."
 template = "methodology.html"
 
@@ -8,7 +8,9 @@ back_label = "Back to Home"
 back_url = "/"
 +++
 
-WELP v1.0 is the completed, released WumboLabs model-evaluation framework. The source, fixtures, tests, CLI instructions and scientific specification live in [WumboLabs/welp](https://github.com/WumboLabs/welp), with the release pinned at [v1.0.0](https://github.com/WumboLabs/welp/tree/v1.0.0).
+WELP is the WumboLabs model-evaluation framework. The [v1.2.0 source release](https://github.com/WumboLabs/welp/tree/v1.2.0) includes the source, fixtures, tests, CLI instructions and scientific specification. [v1.0.0](https://github.com/WumboLabs/welp/tree/v1.0.0) remains the original scientifically accepted release.
+
+The v1.2.0 source adds prospective `coding-advanced/2` and `practical-context/3` methods. Admission depends on the deployment's actual native interfaces, not its model family. This does not imply universal runtime compatibility. The framework release does not change historical scores or methodology identities.
 
 ## Eight independent sections
 
@@ -49,4 +51,4 @@ There is no universal overall score, no averaged Model/Agentic verdict and no cr
 
 ## Historical boundary
 
-Earlier WELP revisions and other testing workflows remain historical evidence under their original methods. Release of v1.0 does not rescore, invalidate, or imply retesting those results. Compare only within the evidence's stated artifact, methodology and deployment limits.
+Earlier WELP revisions and other testing workflows remain historical evidence under their original methods. A new source release does not rescore, invalidate, or imply retesting those results. Compare only within the evidence's stated artifact, methodology and deployment limits.
