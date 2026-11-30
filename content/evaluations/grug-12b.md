@@ -17,47 +17,67 @@ catalog_profile_recommended = true
 profile_count = 1
 event_count = 2
 latest_evidence_date = 2026-07-04
+opening_condition = "RTX 5070 · llama.cpp"
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-kai-os · 1 tested configuration · 2 evidence events · newest evidence 2026-07-04.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### Honesty smoke + provenance refresh
 
-- **Recommended configuration:** llama.cpp Q4_K_M (current): [event result](#grug-lmx-speed-2026-07-04).
-- **Latest evidence:** 2026-07-04: [event result](#grug-lmx-speed-2026-07-04)
-- **2026-07-04** · llama.cpp · RTX 5070: classification BENCHMARK_ONLY (LMX local speed). [Event result](#grug-lmx-speed-2026-07-04)
-- **2026-07-04** · llama.cpp · RTX 5070: classification SPECIALIZED_TEST / UNSCORED_SMOKE. [Event result](#grug-honesty-smoke-2026-07-04)
+Honesty smoke (2026-07-04) and provenance-refresh re-run (2026-07-24) for the Grug practical record.
 
-<a id="testing-history"></a>
+<p class="evaluation-card-source"><a href="#grug-honesty-smoke-2026-07-04">2026-07-04 event</a></p>
 
-## Event results
+</article>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</div>
 
-<a id="grug-lmx-speed-2026-07-04"></a>
-
-### 2026-07-04: LMX speed run
-
-**Benchmark Only: LMX local speed** · config llama.cpp · RTX 5070 · maturity: BENCHMARK_ONLY · status: BENCHMARK_ONLY (LMX local speed)
-
-Configuration: llama.cpp Q4_K_M.
-
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/grug-12b/events/grug-lmx-speed-2026-07-04/REPORT.md)
+- **Registry-recommended configuration:** [llama.cpp Q4_K_M](#grug-lmx-speed-2026-07-04) · 2026-07-04 · RTX 5070 · llama.cpp.
 
 
-LMX local speed evidence: 69.24 tok/s out (llama.cpp Q4_K_M).
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-This event is a bounded public-safe summary derived from retained WumboLabs evidence.
-It is not a WELP characterization, a universal model ranking, or a production-readiness
-proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="grug-lmx-speed-2026-07-04">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-07-04">2026-07-04</time>
+<h3><a href="#grug-lmx-speed-2026-07-04">LMX speed run</a></h3>
+<p class="evaluation-condition">RTX 5070 · llama.cpp</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>LMX local speed evidence: 69.24 tok/s out (llama.cpp Q4_K_M).</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/grug-12b/events/grug-lmx-speed-2026-07-04/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 ###### Identity and scope
 
@@ -66,22 +86,55 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 - Evidence scope: performance
 - Hardware: WumboJetsII (RTX 5070 12GB)
 
-<a id="grug-honesty-smoke-2026-07-04"></a>
-
-### 2026-07-04: Honesty smoke + provenance refresh
-
-**Specialized Test: honesty/provenance** · config llama.cpp · RTX 5070 · maturity: SPECIALIZED_TEST · status: SPECIALIZED_TEST / UNSCORED_SMOKE
-
-Configuration: llama.cpp Q4_K_M.
-
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/grug-12b/events/grug-honesty-smoke-2026-07-04/REPORT.md)
-
-
-Honesty smoke (2026-07-04) and provenance-refresh re-run (2026-07-24) for the Grug practical record.
+LMX local speed evidence: 69.24 tok/s out (llama.cpp Q4_K_M).
 
 This event is a bounded public-safe summary derived from retained WumboLabs evidence.
 It is not a WELP characterization, a universal model ranking, or a production-readiness
 proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-07-04: LMX speed run
+
+**Benchmark Only: LMX local speed**
+
+Configuration: llama.cpp Q4_K_M · `grug-12b-llamacpp-q4km`.
+
+- Evidence maturity: BENCHMARK_ONLY
+- Recorded status: BENCHMARK_ONLY (LMX local speed)
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="grug-honesty-smoke-2026-07-04">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-07-04">2026-07-04</time>
+<h3><a href="#grug-honesty-smoke-2026-07-04">Honesty smoke + provenance refresh</a></h3>
+<p class="evaluation-condition">RTX 5070 · llama.cpp</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Honesty smoke (2026-07-04) and provenance-refresh re-run (2026-07-24) for the Grug practical record.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/grug-12b/events/grug-honesty-smoke-2026-07-04/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 ###### Identity and scope
 
@@ -90,25 +143,52 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 - Evidence scope: specialized
 - Hardware: WumboJetsII (RTX 5070 12GB)
 
+Honesty smoke (2026-07-04) and provenance-refresh re-run (2026-07-24) for the Grug practical record.
+
+This event is a bounded public-safe summary derived from retained WumboLabs evidence.
+It is not a WELP characterization, a universal model ranking, or a production-readiness
+proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-07-04: Honesty smoke + provenance refresh
+
+**Specialized Test: honesty/provenance**
+
+Configuration: llama.cpp Q4_K_M · `grug-12b-llamacpp-q4km`.
+
+- Evidence maturity: SPECIALIZED_TEST
+- Recorded status: SPECIALIZED_TEST / UNSCORED_SMOKE
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| llama.cpp · RTX 5070 | kai-os/Grug-12B-GGUF Q4_K_M | llama.cpp | RTX 5070 | not recorded | 2 (2026-07-04, 2026-07-04) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: llama.cpp · RTX 5070</summary>
+<summary>llama.cpp Q4_K_M · Recommended<small>kai-os/Grug-12B-GGUF Q4_K_M · llama.cpp · RTX 5070 · 2 events</small></summary>
 
 - Full profile name: llama.cpp Q4_K_M.
 - Profile identity: `grug-12b-llamacpp-q4km`.
-- Status: current canonical/recommended tested surface.
+- Status: current.
 - Artifact (as recorded): kai-os/Grug-12B-GGUF Q4_K_M
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/grug-12b/profiles/grug-12b-llamacpp-q4km/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/grug-12b/profiles/grug-12b-llamacpp-q4km/profile.json)
 
 Events on this configuration:
 
@@ -117,22 +197,15 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-07-04 | [LMX speed run](#grug-lmx-speed-2026-07-04) | llama.cpp · RTX 5070 | BENCHMARK_ONLY (LMX local speed) |
-| 2026-07-04 | [Honesty smoke + provenance refresh](#grug-honesty-smoke-2026-07-04) | llama.cpp · RTX 5070 | SPECIALIZED_TEST / UNSCORED_SMOKE |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/grug-12b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/grug-12b)
 
 ### Legacy provenance
 

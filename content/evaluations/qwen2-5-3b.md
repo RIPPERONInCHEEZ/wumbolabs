@@ -19,45 +19,66 @@ event_count = 2
 latest_evidence_date = 2026-07-15
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-Alibaba (Qwen team) · 2 tested configurations · 2 evidence events · newest evidence 2026-07-15.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+Each finding belongs to its named configuration and date.
 
-## Findings
+<div class="evaluation-findings">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+<article class="evaluation-finding">
 
-- **Recommended configuration:** vLLM BF16 (cross-runtime lane) (current): [event result](#qwen25-3b-vllm-fingerprint-smoke-2026-07-15).
-- **Latest evidence:** 2026-07-15: [event result](#qwen25-3b-vllm-fingerprint-smoke-2026-07-15)
-- **2026-07-15** · vLLM · RTX 5070: classification SPECIALIZED_TEST / RUNTIME_FINGERPRINT. [Event result](#qwen25-3b-vllm-fingerprint-smoke-2026-07-15)
-- **2026-07-15** · llama.cpp · RTX 5070: classification BENCHMARK_ONLY / CROSS_RUNTIME_METHODOLOGY_LANE. [Event result](#qwen25-3b-cross-runtime-2026-07-15)
+### Cross-runtime comparison: llama.cpp F16 vs vLLM BF16
 
-<a id="testing-history"></a>
+Cross-runtime llama.cpp F16 vs vLLM BF16 agent-backend comparison incl. failed-command-recovery probe; methodology-lane benchmark.
 
-## Event results
+<p class="evaluation-card-source"><a href="#qwen25-3b-cross-runtime-2026-07-15">2026-07-15 event</a> · RTX 5070 · llama.cpp</p>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</article>
 
-<a id="qwen25-3b-vllm-fingerprint-smoke-2026-07-15"></a>
+</div>
 
-### 2026-07-15: vLLM fingerprint live smoke
-
-**Specialized Test: runtime fingerprint** · config vLLM · RTX 5070 · maturity: SPECIALIZED_TEST · status: SPECIALIZED_TEST / RUNTIME_FINGERPRINT
-
-Configuration: vLLM BF16 (cross-runtime lane).
-
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen2.5-3b/events/qwen25-3b-vllm-fingerprint-smoke-2026-07-15/REPORT.md)
+- **Registry-recommended configuration:** [vLLM BF16 (cross-runtime lane)](#qwen25-3b-vllm-fingerprint-smoke-2026-07-15) · 2026-07-15 · RTX 5070 · vLLM.
 
 
-vLLM runtime-fingerprint smoke using Qwen2.5-3B as payload.
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-This event is a bounded public-safe summary derived from retained WumboLabs evidence.
-It is not a WELP characterization, a universal model ranking, or a production-readiness
-proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="qwen25-3b-vllm-fingerprint-smoke-2026-07-15">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-07-15">2026-07-15</time>
+<h3><a href="#qwen25-3b-vllm-fingerprint-smoke-2026-07-15">vLLM fingerprint live smoke</a></h3>
+<p class="evaluation-condition">RTX 5070 · vLLM</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>vLLM runtime-fingerprint smoke using Qwen2.5-3B as payload.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen2.5-3b/events/qwen25-3b-vllm-fingerprint-smoke-2026-07-15/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 ###### Identity and scope
 
@@ -66,22 +87,55 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 - Evidence scope: specialized
 - Hardware: WumboJetsII (RTX 5070 12GB)
 
-<a id="qwen25-3b-cross-runtime-2026-07-15"></a>
-
-### 2026-07-15: Cross-runtime comparison: llama.cpp F16 vs vLLM BF16
-
-**Benchmark Only: cross-runtime methodology lane** · config llama.cpp · RTX 5070 · maturity: BENCHMARK_ONLY · status: BENCHMARK_ONLY / CROSS_RUNTIME_METHODOLOGY_LANE
-
-Configuration: llama.cpp F16 (comparison reference).
-
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen2.5-3b/events/qwen25-3b-cross-runtime-2026-07-15/REPORT.md)
-
-
-LLMGauge cross-runtime methodology study with model-specific results: Qwen2.5-3B Instruct as F16 llama.cpp vs BF16 vLLM agent-backend comparison incl. failed-command-recovery probes. Primary subject is cross-runtime methodology; the Qwen2.5-3B results are retained as its benchmark-only evidence. Archaeology separately cites a full Qwen2.5-3B quant-lab record set (F16/Q8_0/Q6_K/Q5_K_M/Q4_K_M/IQ4_XS) from the Arch era.
+vLLM runtime-fingerprint smoke using Qwen2.5-3B as payload.
 
 This event is a bounded public-safe summary derived from retained WumboLabs evidence.
 It is not a WELP characterization, a universal model ranking, or a production-readiness
 proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-07-15: vLLM fingerprint live smoke
+
+**Specialized Test: runtime fingerprint**
+
+Configuration: vLLM BF16 (cross-runtime lane) · `qwen2.5-3b-vllm-bf16`.
+
+- Evidence maturity: SPECIALIZED_TEST
+- Recorded status: SPECIALIZED_TEST / RUNTIME_FINGERPRINT
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="qwen25-3b-cross-runtime-2026-07-15">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-07-15">2026-07-15</time>
+<h3><a href="#qwen25-3b-cross-runtime-2026-07-15">Cross-runtime comparison: llama.cpp F16 vs vLLM BF16</a></h3>
+<p class="evaluation-condition">RTX 5070 · llama.cpp</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Cross-runtime llama.cpp F16 vs vLLM BF16 agent-backend comparison incl. failed-command-recovery probe; methodology-lane benchmark.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen2.5-3b/events/qwen25-3b-cross-runtime-2026-07-15/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 ###### Identity and scope
 
@@ -90,26 +144,52 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 - Evidence scope: performance, agent-backend
 - Hardware: WumboJetsII (RTX 5070 12GB)
 
+LLMGauge cross-runtime methodology study with model-specific results: Qwen2.5-3B Instruct as F16 llama.cpp vs BF16 vLLM agent-backend comparison incl. failed-command-recovery probes. Primary subject is cross-runtime methodology; the Qwen2.5-3B results are retained as its benchmark-only evidence. Archaeology separately cites a full Qwen2.5-3B quant-lab record set (F16/Q8_0/Q6_K/Q5_K_M/Q4_K_M/IQ4_XS) from the Arch era.
+
+This event is a bounded public-safe summary derived from retained WumboLabs evidence.
+It is not a WELP characterization, a universal model ranking, or a production-readiness
+proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-07-15: Cross-runtime comparison: llama.cpp F16 vs vLLM BF16
+
+**Benchmark Only: cross-runtime methodology lane**
+
+Configuration: llama.cpp F16 (comparison reference) · `qwen2.5-3b-llamacpp-f16`.
+
+- Evidence maturity: BENCHMARK_ONLY
+- Recorded status: BENCHMARK_ONLY / CROSS_RUNTIME_METHODOLOGY_LANE
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| llama.cpp · RTX 5070 | Qwen2.5-3B-Instruct F16 GGUF (6,178,317,312-byte fingerprint) | llama.cpp | RTX 5070 | not recorded | 1 (2026-07-15) |
-| vLLM · RTX 5070 | Qwen/Qwen2.5-3B-Instruct BF16 | vLLM | RTX 5070 | not recorded | 1 (2026-07-15) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: llama.cpp · RTX 5070</summary>
+<summary>llama.cpp F16 (comparison reference)<small>Qwen2.5-3B-Instruct F16 GGUF (6,178,317,312-byte fingerprint) · llama.cpp · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: llama.cpp F16 (comparison reference).
 - Profile identity: `qwen2.5-3b-llamacpp-f16`.
-- Status: current tested surface; not the recommended profile.
+- Status: current.
 - Artifact (as recorded): Qwen2.5-3B-Instruct F16 GGUF (6,178,317,312-byte fingerprint)
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen2.5-3b/profiles/qwen2.5-3b-llamacpp-f16/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen2.5-3b/profiles/qwen2.5-3b-llamacpp-f16/profile.json)
 
 Events on this configuration:
 
@@ -118,14 +198,14 @@ Events on this configuration:
 </details>
 
 <details class="lab-findings-configs">
-<summary>Configuration details: vLLM · RTX 5070</summary>
+<summary>vLLM BF16 (cross-runtime lane) · Recommended<small>Qwen/Qwen2.5-3B-Instruct BF16 · vLLM · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: vLLM BF16 (cross-runtime lane).
 - Profile identity: `qwen2.5-3b-vllm-bf16`.
-- Status: current canonical/recommended tested surface.
+- Status: current.
 - Artifact (as recorded): Qwen/Qwen2.5-3B-Instruct BF16
 - Runtime (as recorded): vLLM.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen2.5-3b/profiles/qwen2.5-3b-vllm-bf16/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen2.5-3b/profiles/qwen2.5-3b-vllm-bf16/profile.json)
 
 Events on this configuration:
 
@@ -133,22 +213,15 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-07-15 | [vLLM fingerprint live smoke](#qwen25-3b-vllm-fingerprint-smoke-2026-07-15) | vLLM · RTX 5070 | SPECIALIZED_TEST / RUNTIME_FINGERPRINT |
-| 2026-07-15 | [Cross-runtime comparison: llama.cpp F16 vs vLLM BF16](#qwen25-3b-cross-runtime-2026-07-15) | llama.cpp · RTX 5070 | BENCHMARK_ONLY / CROSS_RUNTIME_METHODOLOGY_LANE |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen2.5-3b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen2.5-3b)
 
 ### Legacy provenance
 

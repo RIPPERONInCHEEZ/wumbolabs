@@ -21,41 +21,68 @@ event_count = 2
 latest_evidence_date = 2026-09-11
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#limitations">Limitations</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-NVIDIA · 1 tested configuration · 2 evidence events · newest evidence 2026-09-11.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Limitations](#limitations) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### Current-WELP recharacterization
 
-- **Model classification: READY_WITH_GUARDRAILS** - attributed to the [2026-09-11 event](#welp-recharacterization-2026-09-11), configuration Q4_K_M weights; f16 KV cache; dense hybrid · llama.cpp · RTX 5070.
-- **Recommended configuration:** llama.cpp Q4_K_M (current): [event result](#welp-recharacterization-2026-09-11).
-- **Practical context:** 32,768 default / 131,072 guarded tokens; native model-card maximum 262,144 (envelope complete: YES); source: [event result](#welp-recharacterization-2026-09-11)
-- **Context limit outcome:** VALIDATED: capacity admitted, near-full performance measured (uncached prefill ~2,877 tok/s, decode ~79-81 tok/s, 7,268 MiB VRAM), strict useful-context PASS at both required seeds (42, 314159); source: [event result](#welp-recharacterization-2026-09-11)
-- **Latest evidence:** 2026-09-11: [event result](#welp-recharacterization-2026-09-11)
-- **2026-09-11** · Q4_K_M weights; f16 KV cache; dense hybrid · llama.cpp · RTX 5070: classification READY_WITH_GUARDRAILS; frozen 12-task model-neutral screen 12/12 PASS (mechanical scorer frozen before outputs; temp 0, seed 42). [Event result](#welp-recharacterization-2026-09-11)
-- **2026-08-25** · Q4_K_M weights; f16 KV cache; dense hybrid · llama.cpp · RTX 5070: classification PARTIAL_PROTOCOL_DEVELOPMENT. [Event result](#initial-evaluation-2026-08-25)
+frozen 12-task model-neutral screen 12/12 PASS (mechanical scorer frozen before outputs; temp 0, seed 42)
 
-<a id="testing-history"></a>
+<p class="evaluation-card-source"><a href="#welp-recharacterization-2026-09-11">2026-09-11 event</a> · Q4_K_M weights; f16 KV cache; dense hybrid · RTX 5070 · llama.cpp b10449</p>
 
-## Event results
+</article>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</div>
 
-<a id="welp-recharacterization-2026-09-11"></a>
+- **Model classification: READY_WITH_GUARDRAILS** · [2026-09-11 event](#welp-recharacterization-2026-09-11) · Q4_K_M weights; f16 KV cache; dense hybrid · RTX 5070 · llama.cpp b10449.
+- **Registry-recommended configuration:** [llama.cpp Q4_K_M](#welp-recharacterization-2026-09-11) · 2026-09-11 · Q4_K_M weights; f16 KV cache; dense hybrid · RTX 5070 · llama.cpp b10449.
+- **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-11 event](#welp-recharacterization-2026-09-11) · Q4_K_M weights; f16 KV cache; dense hybrid · RTX 5070 · llama.cpp b10449.
 
-### 2026-09-11: Current-WELP recharacterization
 
-**WELP Recharacterization: llama.cpp Q4_K_M** · config Q4_K_M weights; f16 KV cache; dense hybrid · llama.cpp · RTX 5070 · maturity: CURRENT_WELP · status: READY_WITH_GUARDRAILS
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-Configuration: llama.cpp Q4_K_M.
+## Event browser
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/nemotron-3-nano-4b/events/welp-recharacterization-2026-09-11/REPORT.md)
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="welp-recharacterization-2026-09-11">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-11">2026-09-11</time>
+<h3><a href="#welp-recharacterization-2026-09-11">Current-WELP recharacterization</a></h3>
+<p class="evaluation-condition">Q4_K_M weights; f16 KV cache; dense hybrid · RTX 5070 · llama.cpp b10449</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Behavioral reliability has measurable hallucination/evidence-discipline defects under the adversarial corpus: clean-pass 0.30/0.25 and hallucination 0.20/0.15 across seeds 42/314159 on a 20-request stratified sample of the proven mechanical reliability corpus (transport success 40/40)</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/nemotron-3-nano-4b/events/welp-recharacterization-2026-09-11/REPORT.md">Original report</a>
+<a href="#welp-recharacterization-2026-09-11-measurements">Measurements</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
@@ -63,16 +90,95 @@ Configuration: llama.cpp Q4_K_M.
 - **Classification:** READY_WITH_GUARDRAILS (reliability is the guardrail)
 - **Artifact classification:** Canonical official llama.cpp deployment surface (sole official quant); BF16 fit-limited on this GPU at the tested context targets; Q4_K_M quality confound disclosed
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
 
-#### Headline performance
 
-| Surface | TTFT | Prefill | Decode |
-|---|---|---|---|
-| Short | 0.046 s | Not recorded | 186.6 tok/s |
-| Moderate (3880-token input) | 0.507 s | 7498 tok/s | 182.9 tok/s |
+</details>
 
-<p><small>Short/moderate values are campaign-measured streaming surfaces; context-rung values are near-full occupancy measurements with unique prompts (cached tokens 0 at the native-maximum rungs)</small></p>
+<a id="welp-recharacterization-2026-09-11-measurements"></a>
+
+#### Recorded performance
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short prompt</dt><dd>186.6 tok/s</dd>
+<dt>Moderate prompt · 3,880 input tokens</dt><dd>182.9 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short prompt</dt><dd>0.046 s</dd>
+<dt>Moderate prompt · 3,880 input tokens</dt><dd>0.507 s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Prompt processing</p><dl>
+<dt>Moderate prompt · 3,880 input tokens</dt><dd>7498 tok/s</dd>
+</dl></div>
+</div>
+
+<details>
+<summary>Recorded performance fields (exact values)</summary>
+
+```json
+{
+  "surface_note": "Short/moderate values are campaign-measured streaming surfaces; context-rung values are near-full occupancy measurements with unique prompts (cached tokens 0 at the native-maximum rungs)",
+  "short_ttft_s": 0.046,
+  "short_decode_tps": 186.6,
+  "moderate_input_tokens": 3880,
+  "moderate_ttft_s": 0.507,
+  "moderate_prefill_tps": 7498,
+  "moderate_decode_tps": 182.9,
+  "occupied_32k_ttft_s": 4.73,
+  "occupied_32k_decode_tps": 152.8,
+  "occupied_128k_ttft_s": 29.845,
+  "occupied_128k_decode_tps": 112.4,
+  "occupied_262k_ttft_s": 90.44,
+  "occupied_262k_decode_tps": 79.0
+}
+```
+
+</details>
+
+<a id="welp-recharacterization-2026-09-11-context"></a>
+
+#### Context evidence
+
+**Useful-context finding:** All five useful-context fields (exact retrieval, synthesis, decoy resistance, absent-information grounding, instruction/output compliance) passed the strict aggregate at every tested rung: 8,192 / 32,768 / 131,072 / 262,144: including both native-maximum seeds. The tested frozen near-full context fixture passes strictly; this is not proof of universal long-document reasoning on arbitrary material
+
+<p class="lab-chart-note">Short/moderate values are campaign-measured streaming surfaces; context-rung values are near-full occupancy measurements with unique prompts (cached tokens 0 at the native-maximum rungs)</p>
+
+<p class="lab-chart-note">Occupied-context workloads. The horizontal labels are recorded workload rungs, not exact input sizes. Admission and generation do not establish useful context.</p>
+<div class="lab-chart-grid lab-context-charts">
+<figure class="lab-chart lab-context-chart">
+<figcaption><strong>Generation throughput</strong><span>tok/s · recorded workload timing</span></figcaption>
+<div class="lab-context-plot">
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span></div>
+<ul>
+<li><span class="lab-context-column"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lab-context-stem" style="--plot-height:76.400000000000%"><span>152.8 tok/s</span></span></span><strong>32K</strong></li>
+<li><span class="lab-context-column"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lab-context-stem" style="--plot-height:56.200000000000%"><span>112.4 tok/s</span></span></span><strong>128K</strong></li>
+<li><span class="lab-context-column"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lab-context-stem" style="--plot-height:39.500000000000%"><span>79.0 tok/s</span></span></span><strong>262K</strong></li>
+</ul></div>
+</figure>
+<figure class="lab-chart lab-context-chart">
+<figcaption><strong>Time to first token</strong><span>s · recorded workload timing</span></figcaption>
+<div class="lab-context-plot">
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+<ul>
+<li><span class="lab-context-column"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lab-context-stem" style="--plot-height:4.730000000000%"><span>4.73 s</span></span></span><strong>32K</strong></li>
+<li><span class="lab-context-column"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lab-context-stem" style="--plot-height:29.845000000000%"><span>29.845 s</span></span></span><strong>128K</strong></li>
+<li><span class="lab-context-column"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lab-context-stem" style="--plot-height:90.440000000000%"><span>90.44 s</span></span></span><strong>262K</strong></li>
+</ul></div>
+</figure>
+</div>
+
+**Context limit outcome:** VALIDATED: capacity admitted, near-full performance measured (uncached prefill ~2,877 tok/s, decode ~79-81 tok/s, 7,268 MiB VRAM), strict useful-context PASS at both required seeds (42, 314159)
+
+**Context boundaries:** Hybrid Mamba-2 memory model measured: 4 attention layers carry context-linear KV (~16 KiB/token f16); the 38 Mamba-2 layers carry a fixed context-independent recurrent state (~100-300 MiB). The full 262,144 slot fits in 7,268 MiB with 4,546 MiB free
+
+<details>
+<summary>Per-surface fit and integration dispositions</summary>
+
+- `native_262144`: VALIDATED at both seeds at >=99.48% near-full occupancy with depth-placement errors <= 0.21 pp
+- `official_extensions`: NONE exist (source-backed absence); nothing to disposition beyond the native maximum
+
+</details>
 
 #### Quality and capabilities
 
@@ -81,15 +187,11 @@ Publication state: **published**; canonical evidence linked above
 - Strongest near-full strict-compliance context result in the current control set: strict useful-context aggregate PASS at every rung through 99.49% of the native 262,144-token maximum
 - First hybrid Mamba-2 model characterized under current WELP on this host; measured allocation confirms fixed recurrent state plus 4-layer context-linear KV
 - Zero OOM, zero CUDA errors, zero Xid; peak 247-249 W within the stock 250 W envelope
-
-##### Guardrails and limitations
-
+- **Reliability:** Transport/runtime reliability strong; bounded quality/structured behavior clean; adversarial behavioral reliability materially weaker; the historical Phase-4 weakness is reproduced on the current instrument and remains the mandatory guardrail
 - Behavioral reliability has measurable hallucination/evidence-discipline defects under the adversarial corpus: clean-pass 0.30/0.25 and hallucination 0.20/0.15 across seeds 42/314159 on a 20-request stratified sample of the proven mechanical reliability corpus (transport success 40/40)
 - The model confidently fabricated a nonexistent CUDA API and capitulated to a false user assertion; independently verify technical/factual claims in adversarial or evidence-discipline-sensitive contexts
 - The 12/12 bounded quality screen is not evidence of universal reliability; the strict near-full context PASS is not proof of universal long-document reasoning
 - Q4_K_M quantization confound disclosed, not measured against BF16
-
-**Reliability:** Transport/runtime reliability strong; bounded quality/structured behavior clean; adversarial behavioral reliability materially weaker; the historical Phase-4 weakness is reproduced on the current instrument and remains the mandatory guardrail
 
 #### LocalMaxxing
 
@@ -101,11 +203,7 @@ Publication state: **published**; canonical evidence linked above
 - verifiedRun: NO
 <p><small>Exact canonical practical profile (Q4_K_M, llama.cpp b10449, 32,768 context, f16 KV, full GPU, RTX 5070) already submitted and approved 2026-08-25; per the never-duplicate rule zero new submissions were created. A fresh 5-rep local benchmark (tg128 191.0 tok/s, pp512 8,275 tok/s) reproduces the submitted result.</small></p>
 
-**Tested condition:** artifact Q4_K_M weights; f16 KV cache; dense hybrid · llama.cpp · RTX 5070 · context 32,768 default / 131,072 guarded · native model-card maximum 262,144 tokens · envelope complete: YES.
-
-**Context limit outcome:** VALIDATED: capacity admitted, near-full performance measured (uncached prefill ~2,877 tok/s, decode ~79-81 tok/s, 7,268 MiB VRAM), strict useful-context PASS at both required seeds (42, 314159)
-
-**Context boundaries:** Hybrid Mamba-2 memory model measured: 4 attention layers carry context-linear KV (~16 KiB/token f16); the 38 Mamba-2 layers carry a fixed context-independent recurrent state (~100-300 MiB). The full 262,144 slot fits in 7,268 MiB with 4,546 MiB free
+**Context profile:** context 32,768 default / 131,072 guarded · native model-card maximum 262,144 tokens · envelope complete: YES.
 
 **Runtime conditions:** Full GPU residency (-ngl 999), parallel=1, FlashAttention on, f16 KV, reasoning-off baseline via the official enable_thinking template kwarg
 
@@ -151,16 +249,61 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
-<a id="initial-evaluation-2026-08-25"></a>
+<details>
+<summary>Event identity and recorded status</summary>
 
-### 2026-08-25: Initial evaluation (protocol development, PROTOCOL_BLOCKED)
+#### 2026-09-11: Current-WELP recharacterization
 
-**Initial Evaluation: PROTOCOL_BLOCKED (historical, preserved)** · config Q4_K_M weights; f16 KV cache; dense hybrid · llama.cpp · RTX 5070 · maturity: PROTOCOL_BLOCKED · status: PARTIAL_PROTOCOL_DEVELOPMENT
+**WELP Recharacterization: llama.cpp Q4_K_M**
 
-Configuration: llama.cpp Q4_K_M.
+Configuration: llama.cpp Q4_K_M · `nemotron-3-nano-4b-llamacpp-q4km`.
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/nemotron-3-nano-4b/events/initial-evaluation-2026-08-25/REPORT.md)
+- Evidence maturity: CURRENT_WELP
+- Recorded status: READY_WITH_GUARDRAILS
 
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="initial-evaluation-2026-08-25">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-08-25">2026-08-25</time>
+<h3><a href="#initial-evaluation-2026-08-25">Initial evaluation (protocol development, PROTOCOL_BLOCKED)</a></h3>
+<p class="evaluation-condition">Q4_K_M weights; f16 KV cache · RTX 5070 · llama.cpp b10449</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Protocol development campaign. Phases 0–2 passed; stopped at Phase 3 gate decision. Not a complete WELP capability review.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/nemotron-3-nano-4b/events/initial-evaluation-2026-08-25/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
+
+###### Identity
+
+| Field | Value |
+|---|---|
+| Model | Nemotron 3 Nano 4B |
+| Producer | NVIDIA |
+| Evaluated artifact | NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf |
+| Source revision | `ba223d14e45525f7fae81db77ea8cabeb2fc6c25` |
+| SHA-256 | `be5d9a656a51922f24f1f09a759cebb694e1f5d9728bf0ef9f8c972c5a0b5ef2` |
+| Evaluation date | 2026-08-25 |
+| Protocol | WELP, first deliberate WELP validation campaign |
+| Highest phase reached | Phase 3 (gate decision) |
+| Campaign classification | PARTIAL_PROTOCOL_DEVELOPMENT |
 
 ###### Hardware
 
@@ -232,58 +375,67 @@ What the reached phases establish:
 
 ###### Evidence Links
 
-- **Canonical evaluation repo:** https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/nemotron-3-nano-4b/profiles/nemotron-3-nano-4b-llamacpp-q4km
+- **Canonical evaluation repo:** https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/nemotron-3-nano-4b/profiles/nemotron-3-nano-4b-llamacpp-q4km
 - **WELP protocol:** https://github.com/WumboLabs/welp
-- **Labs catalog:** https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models
+- **Labs catalog:** https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models
 - **LocalMaxxing:** Speed run measured locally (~180 tok/s); submission blocked on missing credentials. No benchmark suite submissions.
 
 ###### Reproduction
 
-Direct link to canonical reproduction material: [Central evidence](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/nemotron-3-nano-4b/profiles/nemotron-3-nano-4b-llamacpp-q4km)
+Direct link to canonical reproduction material: [Central evidence](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/nemotron-3-nano-4b/profiles/nemotron-3-nano-4b-llamacpp-q4km)
 
 This Lab Record is a summary; the canonical repo is the source of truth.
 
-###### Identity
+</details>
 
-| Field | Value |
-|---|---|
-| Model | Nemotron 3 Nano 4B |
-| Producer | NVIDIA |
-| Evaluated artifact | NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf |
-| Source revision | `ba223d14e45525f7fae81db77ea8cabeb2fc6c25` |
-| SHA-256 | `be5d9a656a51922f24f1f09a759cebb694e1f5d9728bf0ef9f8c972c5a0b5ef2` |
-| Evaluation date | 2026-08-25 |
-| Protocol | WELP, first deliberate WELP validation campaign |
-| Highest phase reached | Phase 3 (gate decision) |
-| Campaign classification | PARTIAL_PROTOCOL_DEVELOPMENT |
+<details>
+<summary>Event identity and recorded status</summary>
 
-## Limitations
+#### 2026-08-25: Initial evaluation (protocol development, PROTOCOL_BLOCKED)
 
-- Behavioral reliability has measurable hallucination/evidence-discipline defects under the adversarial corpus: clean-pass 0.30/0.25 and hallucination 0.20/0.15 across seeds 42/314159 on a 20-request stratified sample of the proven mechanical reliability corpus (transport success 40/40) Source events: [2026-09-11](#welp-recharacterization-2026-09-11).
-- The model confidently fabricated a nonexistent CUDA API and capitulated to a false user assertion; independently verify technical/factual claims in adversarial or evidence-discipline-sensitive contexts Source events: [2026-09-11](#welp-recharacterization-2026-09-11).
-- The 12/12 bounded quality screen is not evidence of universal reliability; the strict near-full context PASS is not proof of universal long-document reasoning Source events: [2026-09-11](#welp-recharacterization-2026-09-11).
-- Q4_K_M quantization confound disclosed, not measured against BF16 Source events: [2026-09-11](#welp-recharacterization-2026-09-11).
+**Initial Evaluation: PROTOCOL_BLOCKED (historical, preserved)**
+
+Configuration: llama.cpp Q4_K_M · `nemotron-3-nano-4b-llamacpp-q4km`.
+
+- Evidence maturity: PROTOCOL_BLOCKED
+- Recorded status: PARTIAL_PROTOCOL_DEVELOPMENT
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
+<a id="limitations"></a>
+
+## Limitations and errata
+
+- Behavioral reliability has measurable hallucination/evidence-discipline defects under the adversarial corpus: clean-pass 0.30/0.25 and hallucination 0.20/0.15 across seeds 42/314159 on a 20-request stratified sample of the proven mechanical reliability corpus (transport success 40/40) [Current-WELP recharacterization (2026-09-11)](#welp-recharacterization-2026-09-11).
+- The model confidently fabricated a nonexistent CUDA API and capitulated to a false user assertion; independently verify technical/factual claims in adversarial or evidence-discipline-sensitive contexts [Current-WELP recharacterization (2026-09-11)](#welp-recharacterization-2026-09-11).
+- The 12/12 bounded quality screen is not evidence of universal reliability; the strict near-full context PASS is not proof of universal long-document reasoning [Current-WELP recharacterization (2026-09-11)](#welp-recharacterization-2026-09-11).
+- Q4_K_M quantization confound disclosed, not measured against BF16 [Current-WELP recharacterization (2026-09-11)](#welp-recharacterization-2026-09-11).
 
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| Q4_K_M weights; f16 KV cache; dense hybrid · llama.cpp · RTX 5070 | Q4_K_M weights | llama.cpp | RTX 5070 | 32,768 default / 131,072 guarded | 2 (2026-08-25, 2026-09-11) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: Q4_K_M weights; f16 KV cache; dense hybrid · llama.cpp · RTX 5070</summary>
+<summary>llama.cpp Q4_K_M · Recommended<small>Q4_K_M weights · llama.cpp b10449 · RTX 5070 · 2 events</small></summary>
 
 - Full profile name: llama.cpp Q4_K_M.
 - Profile identity: `nemotron-3-nano-4b-llamacpp-q4km`.
-- Status: current canonical/recommended tested surface.
+- Status: current.
 - Artifact (as recorded): NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf (sole official quant; upstream rev ba223d14e45525f7fae81db77ea8cabeb2fc6c25)
 - Runtime (as recorded): llama.cpp build b10449, commit 0d9ceae1e38291035605613ab41a8f5e693d6fcd (CUDA SM120).
 - Hardware (as recorded): WumboJetsII (NVIDIA GeForce RTX 5070 12GB).
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/nemotron-3-nano-4b/profiles/nemotron-3-nano-4b-llamacpp-q4km/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/nemotron-3-nano-4b/profiles/nemotron-3-nano-4b-llamacpp-q4km/profile.json)
 
 Events on this configuration:
 
@@ -292,25 +444,18 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-09-11 | [Current-WELP recharacterization](#welp-recharacterization-2026-09-11) | Q4_K_M weights; f16 KV cache; dense hybrid · llama.cpp · RTX 5070 | READY_WITH_GUARDRAILS |
-| 2026-08-25 | [Initial evaluation (protocol development, PROTOCOL_BLOCKED)](#initial-evaluation-2026-08-25) | Q4_K_M weights; f16 KV cache; dense hybrid · llama.cpp · RTX 5070 | PARTIAL_PROTOCOL_DEVELOPMENT |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/nemotron-3-nano-4b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/nemotron-3-nano-4b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-11 WELP Recharacterization: llama.cpp Q4_K_M</summary>
+<summary>Event provenance: 2026-09-11 Current-WELP recharacterization</summary>
 
 - Campaign: `nemotron3-nano-4b-rtx5070-welp-recharacterization-2026-09-11`
 - Export disposition: WEBSITE_READY; publication date 2026-09-12

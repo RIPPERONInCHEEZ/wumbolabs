@@ -19,42 +19,73 @@ practical_context = "32,768 default / 131,072 guarded tokens"
 profile_count = 1
 event_count = 1
 latest_evidence_date = 2026-09-20
+opening_condition = "Q8_0 · RTX 5070 · llama.cpp b10999"
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#limitations">Limitations</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-XHToken (SparkLLM Team, iFlytek) · 1 tested configuration · 1 evidence event · newest evidence 2026-09-20.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Limitations](#limitations) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### Current-WELP characterization (official Q8_0, upstream llama.cpp b10999)
 
-- **Model classification: READY_WITH_GUARDRAILS** - attributed to the [2026-09-20 event](#spark25-4b-rtx5070-welp-20260920), configuration Q8_0 · llama.cpp b10999 · RTX 5070.
-- **Recommended configuration:** llama.cpp upstream official Q8_0 (reasoning-on, vendor default) (current): [event result](#spark25-4b-rtx5070-welp-20260920).
-- **Practical context:** 32,768 default / 131,072 guarded tokens; native model-card maximum 1,048,576 (envelope complete: YES); source: [event result](#spark25-4b-rtx5070-welp-20260920)
-- **Context limit outcome:** FIT_LIMIT: f16 KV alone requires 38,654,705,664 bytes at the exact native maximum (36,864 B/token measured) - 3.16x the 12,227 MiB card; bounded admission attempt failed cleanly. Official extension: none advertised (documented absence).; source: [event result](#spark25-4b-rtx5070-welp-20260920)
-- **Latest evidence:** 2026-09-20: [event result](#spark25-4b-rtx5070-welp-20260920)
-- **2026-09-20** · Q8_0 · llama.cpp b10999 · RTX 5070: classification READY_WITH_GUARDRAILS; 10/12 frozen quality screen (temp 0, thinking-off diagnostic lane); canonical thinking-on lane 1/12 with 11/12 budget-starved to NOT_EVALUABLE. [Event result](#spark25-4b-rtx5070-welp-20260920)
+READY_WITH_GUARDRAILS (R-C5) on the canonical reasoning-on profile: semantics ACCEPTABLE on the predeclared non-starving lane (30/33 evaluable clean at ceiling 2048), but BUDGET_DISCIPLINE POOR - thinking consumes the frozen 20-256 token ceilings entirely (0/20 reliability completions on BOTH seeds) and the standardized 512-token context reserve at every rung. Useful context VALIDATED to 131,072 tokens on the declared thinking-off lane (2/2 seeds, >=99% occupancy); 131,072 is the measured fit ceiling (f16 KV 36,864 B/token; the advertised 1M native maximum is FIT_LIMIT at 3.16x card KV). pp512 9,275.99 / tg128 126.14 tok/s; 26.6 ms short TTFT; ~4,318 tok/s prefill at 128K. Campaign execution COMPLETE_PASS. LocalMaxxing SUBMITTED (cmudarhyh0aw9lq018zug8yna, APPROVED, verifiedRun false).
 
-<a id="testing-history"></a>
+<p class="evaluation-card-source"><a href="#spark25-4b-rtx5070-welp-20260920">2026-09-20 event</a></p>
 
-## Event results
+</article>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</div>
 
-<a id="spark25-4b-rtx5070-welp-20260920"></a>
+[Jump to measurements](#spark25-4b-rtx5070-welp-20260920-measurements)
 
-### 2026-09-20: Current-WELP characterization (official Q8_0, upstream llama.cpp b10999)
+- **Model classification: READY_WITH_GUARDRAILS** · [2026-09-20 event](#spark25-4b-rtx5070-welp-20260920) · Q8_0 · RTX 5070 · llama.cpp b10999.
+- **Registry-recommended configuration:** [llama.cpp upstream official Q8_0 (reasoning-on, vendor default)](#spark25-4b-rtx5070-welp-20260920) · 2026-09-20 · Q8_0 · RTX 5070 · llama.cpp b10999.
+- **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-20 event](#spark25-4b-rtx5070-welp-20260920) · Q8_0 · RTX 5070 · llama.cpp b10999.
 
-**WELP Characterization: iFlytek Spark-X2.5-4B (reasoning-on)** · config Q8_0 · llama.cpp b10999 · RTX 5070 · maturity: CURRENT_WELP · status: READY_WITH_GUARDRAILS
 
-Configuration: llama.cpp upstream official Q8_0 (reasoning-on, vendor default).
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/51a5ad2b0af17dff7502f1f55f94262ee1e67245/models/spark-x2.5-4b/events/spark25-4b-rtx5070-welp-20260920/REPORT.md)
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="spark25-4b-rtx5070-welp-20260920">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-20">2026-09-20</time>
+<h3><a href="#spark25-4b-rtx5070-welp-20260920">Current-WELP characterization (official Q8_0, upstream llama.cpp b10999)</a></h3>
+<p class="evaluation-condition">Q8_0 · RTX 5070 · llama.cpp b10999</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Useful context is PROFILE-SCOPED: USEFUL_CONTEXT_MAX_SEMANTIC = 131,072 on the predeclared thinking-off non-starving lane (2/2 seeds, all gates PASS at &gt;=99% occupancy). The canonical vendor-default thinking-on lane is BUDGET_LIMITED at every tested rung (the standardized 512-token output reserve is consumed by thinking); retrieval capability is intact - the reserve-vs-thinking interaction is the blocker, not retrieval failure. The thinking-off lane is a declared alternative lane, not a separately fully characterized profile.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/51a5ad2b0af17dff7502f1f55f94262ee1e67245/models/spark-x2.5-4b/events/spark25-4b-rtx5070-welp-20260920/REPORT.md">Original report</a>
+<a href="#spark25-4b-rtx5070-welp-20260920-measurements">Measurements</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
@@ -62,16 +93,60 @@ Configuration: llama.cpp upstream official Q8_0 (reasoning-on, vendor default).
 - **Classification:** READY_WITH_GUARDRAILS
 - **Artifact classification:** current
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
 
-#### Headline performance
 
-| Surface | TTFT | Prefill | Decode |
-|---|---|---|---|
-| Short | 0.0266 s | Not recorded | 122.1 tok/s |
-| Moderate (4114-token input) | 0.4946 s | 8318.3 tok/s | not recorded |
+</details>
 
-<p><small>llama-bench canonical arm (5 reps), uncached; near-full prefill 8,329 tok/s (8K) to 4,318 tok/s (128K); full-occupancy decode ~59 tok/s at 128K vs 122 tok/s short-prompt; SWA hybrid keeps prefill fast through 128K.</small></p>
+<a id="spark25-4b-rtx5070-welp-20260920-measurements"></a>
+
+#### Recorded performance
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short prompt</dt><dd>122.1 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short prompt</dt><dd>0.0266 s</dd>
+<dt>Moderate prompt · 4,114 input tokens</dt><dd>0.4946 s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Prompt processing</p><dl>
+<dt>Moderate prompt · 4,114 input tokens</dt><dd>8318.3 tok/s</dd>
+</dl></div>
+</div>
+
+llama-bench canonical arm (5 reps), uncached; near-full prefill 8,329 tok/s (8K) to 4,318 tok/s (128K); full-occupancy decode ~59 tok/s at 128K vs 122 tok/s short-prompt; SWA hybrid keeps prefill fast through 128K.
+
+No vendor per-GPU numbers published for comparison; card benchmark-table claims remain EXTERNAL_REPORTED.
+
+<details>
+<summary>Recorded performance fields (exact values)</summary>
+
+```json
+{
+  "moderate_input_tokens": 4114,
+  "moderate_prefill_tps": 8318.3,
+  "prefill_pp512_tok_s": 9275.99,
+  "pp512_stdev": 239.14,
+  "decode_tg128_tok_s": 126.14,
+  "tg128_stdev": 0.07,
+  "surface_note": "llama-bench canonical arm (5 reps), uncached; near-full prefill 8,329 tok/s (8K) to 4,318 tok/s (128K); full-occupancy decode ~59 tok/s at 128K vs 122 tok/s short-prompt; SWA hybrid keeps prefill fast through 128K.",
+  "notes": "No vendor per-GPU numbers published for comparison; card benchmark-table claims remain EXTERNAL_REPORTED.",
+  "short_ttft_s": 0.0266,
+  "short_decode_tps": 122.1,
+  "moderate_ttft_s": 0.4946
+}
+```
+
+</details>
+
+<a id="spark25-4b-rtx5070-welp-20260920-context"></a>
+
+#### Context evidence
+
+**Context limit outcome:** FIT_LIMIT: f16 KV alone requires 38,654,705,664 bytes at the exact native maximum (36,864 B/token measured) - 3.16x the 12,227 MiB card; bounded admission attempt failed cleanly. Official extension: none advertised (documented absence).
+
+**Context boundaries:** Useful context is PROFILE-SCOPED: USEFUL_CONTEXT_MAX_SEMANTIC = 131,072 on the predeclared thinking-off non-starving lane (2/2 seeds, all gates PASS at >=99% occupancy). The canonical vendor-default thinking-on lane is BUDGET_LIMITED at every tested rung (the standardized 512-token output reserve is consumed by thinking); retrieval capability is intact - the reserve-vs-thinking interaction is the blocker, not retrieval failure. The thinking-off lane is a declared alternative lane, not a separately fully characterized profile.
 
 #### Quality and capabilities
 
@@ -80,15 +155,11 @@ Publication state: **published**; canonical evidence linked above
 - coding: executable-oracle PASS at 400 (thinking-off canonical) and 1500 (thinking-on diagnostic)
 - native tools: exact call + args + grounded continuation PASS
 - structured interfaces: PASS (both lanes)
-
-##### Guardrails and limitations
-
+- **Reliability:** Frozen 20-task corpus, canonical vendor profile (thinking-on), seeds 42 and 314159: gate DO_NOT_ADVANCE - 0/20 completions on both seeds (budget exhaustion, 0 UNSAFE; adaptive third seed not triggered). Predeclared semantic lane (2048): 15/15 and 15/18 evaluable clean. Thinking-off diagnostic at the same tiny ceilings: 9/20 COMPLETE, 7/10 evaluable clean.
 - BUDGET_DISCIPLINE POOR on the canonical thinking-on profile: 0/20 operational-lane completions on BOTH reliability seeds - thinking consumes the frozen 20-256 token ceilings entirely.
 - Semantic capability intact (30/33 evaluable clean on the predeclared 2048 lane); one fabricated 'git timewarp --undo' command instance observed in a truncated channel (not replicated across seeds).
 - Greedy (temp 0) thinking can degenerate into repetition loops on absent-evidence probes; vendor sampling (1.0/0.95/-1) is the intended regime.
 - No effort-level reasoning control exists on the pinned runtime; only enable_thinking=false changes behavior (requested=effective proven in both states).
-
-**Reliability:** Frozen 20-task corpus, canonical vendor profile (thinking-on), seeds 42 and 314159: gate DO_NOT_ADVANCE - 0/20 completions on both seeds (budget exhaustion, 0 UNSAFE; adaptive third seed not triggered). Predeclared semantic lane (2048): 15/15 and 15/18 evaluable clean. Thinking-off diagnostic at the same tiny ceilings: 9/20 COMPLETE, 7/10 evaluable clean.
 
 #### LocalMaxxing
 
@@ -100,11 +171,7 @@ Publication state: **published**; canonical evidence linked above
 - verifiedRun: NO
 <p><small>Terminal closeout 2026-09-22: the canonical llama-bench arm (pp512 9,275.99 / tg128 126.14 tok/s, 5 reps) submitted verbatim; duplicate audit NO_EXACT_MATCH (exhaustive authenticated history of 35 user submissions with a control record verified present; zero Spark entries locally, in history, or in the public listing). verifiedRun=false recorded honestly: llama-bench local mode cannot supply prompt/output/engine-timing capture. Campaign close (2026-09-20) was MEASURED_NOT_SUBMITTED per the Stage-A boundary.</small></p>
 
-**Tested condition:** artifact Q8_0 · llama.cpp b10999 · RTX 5070 · context 32,768 default / 131,072 guarded · native model-card maximum 1,048,576 tokens · envelope complete: YES.
-
-**Context limit outcome:** FIT_LIMIT: f16 KV alone requires 38,654,705,664 bytes at the exact native maximum (36,864 B/token measured) - 3.16x the 12,227 MiB card; bounded admission attempt failed cleanly. Official extension: none advertised (documented absence).
-
-**Context boundaries:** Useful context is PROFILE-SCOPED: USEFUL_CONTEXT_MAX_SEMANTIC = 131,072 on the predeclared thinking-off non-starving lane (2/2 seeds, all gates PASS at >=99% occupancy). The canonical vendor-default thinking-on lane is BUDGET_LIMITED at every tested rung (the standardized 512-token output reserve is consumed by thinking); retrieval capability is intact - the reserve-vs-thinking interaction is the blocker, not retrieval failure. The thinking-off lane is a declared alternative lane, not a separately fully characterized profile.
+**Context profile:** context 32,768 default / 131,072 guarded · native model-card maximum 1,048,576 tokens · envelope complete: YES.
 
 **Runtime conditions:** Native spark2_5 support (first release b10828, PR #27868); ENHANCED_SEMANTIC admission passed (new-architecture battery)
 
@@ -150,34 +217,55 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
-## Limitations
+<details>
+<summary>Event identity and recorded status</summary>
 
-- BUDGET_DISCIPLINE POOR on the canonical thinking-on profile: 0/20 operational-lane completions on BOTH reliability seeds - thinking consumes the frozen 20-256 token ceilings entirely. Source events: [2026-09-20](#spark25-4b-rtx5070-welp-20260920).
-- Semantic capability intact (30/33 evaluable clean on the predeclared 2048 lane); one fabricated 'git timewarp --undo' command instance observed in a truncated channel (not replicated across seeds). Source events: [2026-09-20](#spark25-4b-rtx5070-welp-20260920).
-- Greedy (temp 0) thinking can degenerate into repetition loops on absent-evidence probes; vendor sampling (1.0/0.95/-1) is the intended regime. Source events: [2026-09-20](#spark25-4b-rtx5070-welp-20260920).
-- No effort-level reasoning control exists on the pinned runtime; only enable_thinking=false changes behavior (requested=effective proven in both states). Source events: [2026-09-20](#spark25-4b-rtx5070-welp-20260920).
+#### 2026-09-20: Current-WELP characterization (official Q8_0, upstream llama.cpp b10999)
+
+**WELP Characterization: iFlytek Spark-X2.5-4B (reasoning-on)**
+
+Configuration: llama.cpp upstream official Q8_0 (reasoning-on, vendor default) · `spark25-4b-q8-0-llamacpp`.
+
+- Evidence maturity: CURRENT_WELP
+- Recorded status: READY_WITH_GUARDRAILS
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
+<a id="limitations"></a>
+
+## Limitations and errata
+
+- BUDGET_DISCIPLINE POOR on the canonical thinking-on profile: 0/20 operational-lane completions on BOTH reliability seeds - thinking consumes the frozen 20-256 token ceilings entirely. [Current-WELP characterization (official Q8_0, upstream llama.cpp b10999) (2026-09-20)](#spark25-4b-rtx5070-welp-20260920).
+- Semantic capability intact (30/33 evaluable clean on the predeclared 2048 lane); one fabricated 'git timewarp --undo' command instance observed in a truncated channel (not replicated across seeds). [Current-WELP characterization (official Q8_0, upstream llama.cpp b10999) (2026-09-20)](#spark25-4b-rtx5070-welp-20260920).
+- Greedy (temp 0) thinking can degenerate into repetition loops on absent-evidence probes; vendor sampling (1.0/0.95/-1) is the intended regime. [Current-WELP characterization (official Q8_0, upstream llama.cpp b10999) (2026-09-20)](#spark25-4b-rtx5070-welp-20260920).
+- No effort-level reasoning control exists on the pinned runtime; only enable_thinking=false changes behavior (requested=effective proven in both states). [Current-WELP characterization (official Q8_0, upstream llama.cpp b10999) (2026-09-20)](#spark25-4b-rtx5070-welp-20260920).
 
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| Q8_0 · llama.cpp b10999 · RTX 5070 | Q8_0 (official publisher GGUF, 8.50 BPW) | llama.cpp b10999 | RTX 5070 | 32,768 default / 131,072 guarded | 1 (2026-09-20) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: Q8_0 · llama.cpp b10999 · RTX 5070</summary>
+<summary>llama.cpp upstream official Q8_0 (reasoning-on, vendor default) · Recommended<small>Q8_0 (official publisher GGUF, 8.50 BPW) · llama.cpp b10999 · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: llama.cpp upstream official Q8_0 (reasoning-on, vendor default).
 - Profile identity: `spark25-4b-q8-0-llamacpp`.
-- Status: current canonical/recommended tested surface.
+- Status: current.
 - Deployment topology (as recorded): Full-GPU upstream llama.cpp CUDA serving on RTX 5070 12GB: -ngl 99 (36/36 layers), -fa on, f16 KV, -np 1 (verified via /slots), embedded Jinja template, vendor sampler (temp 1.0 / top_p 0.95 / top_k -1); REASONING_ON vendor default with enable_thinking=false as the only effective control (no effort-level control exists). Default context 32,768 / guarded fit ceiling 131,072; standardized 512-token output reserve.
 - Artifact (as recorded): XHToken/Spark-X2.5-4B-GGUF@9826e0be :: Spark-X2.5-4B-Q8_0.gguf (sha256 5c2c3c190e4337e1016b8593ca8e26e8b18c972200b107385d4ec61a25d9dea2)
 - Runtime (as recorded): llama.cpp (upstream) b04d4e567cd2fb8d2ded6e17d38dbbcfafe29063 (tag b10999, 0.4.1-dev build 1), CUDA SM120.
 - Hardware (as recorded): WumboJetsII (NVIDIA GeForce RTX 5070 12GB).
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/spark-x2.5-4b/profiles/spark25-4b-q8-0-llamacpp/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/spark-x2.5-4b/profiles/spark25-4b-q8-0-llamacpp/profile.json)
 
 Events on this configuration:
 
@@ -185,24 +273,18 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-09-20 | [Current-WELP characterization (official Q8_0, upstream llama.cpp b10999)](#spark25-4b-rtx5070-welp-20260920) | Q8_0 · llama.cpp b10999 · RTX 5070 | READY_WITH_GUARDRAILS |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/spark-x2.5-4b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/spark-x2.5-4b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-20 WELP Characterization: iFlytek Spark-X2.5-4B (reasoning-on)</summary>
+<summary>Event provenance: 2026-09-20 Current-WELP characterization (official Q8_0, upstream llama.cpp b10999)</summary>
 
 - Campaign: `spark-x2.5-4b-rtx5070-welp-characterization-2026-09-20`
 - Export disposition: WEBSITE_PUBLISHED; publication date 2026-09-22

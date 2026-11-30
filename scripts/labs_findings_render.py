@@ -1,55 +1,24 @@
 #!/usr/bin/env python3
-"""labs_findings_render.py — findings-first Evaluation page renderer (website only).
+"""Render the model-page reading view without changing its scientific records.
 
-Renders every canonical model Evaluation page (one per model_id) from the same
-frozen registry entries and canonical exports ``sync_labs.render_model_page``
-already consumes. It changes presentation only:
-
-  - reading order per event: outcome, independent section results and measured
-    performance come first; a compact tested-condition attribution line stays
-    visible; hashes, full identity, runtime and context metadata collapse into
-    native ``<details>`` blocks that keep correct Markdown rendering (blank
-    lines around the body); empty sections are omitted;
-  - exactly one full-report link per event. Findings bullets and the
-    recommendation point at the event anchor, never at a second copy of the
-    canonical report URL; a hand-authored narrative body keeps its authored
-    text, except that a Markdown link repeating that event's canonical report
-    URL verbatim is reduced to its link text (all facts and other links stay);
-  - hand-authored narrative bodies keep their authored Markdown verbatim apart
-    from two mechanical, text-preserving transforms: every heading is demoted
-    three levels (clamped at H6) so the body nests under its event H3 — heading
-    text is unchanged, so Zola's generated inbound heading IDs keep resolving —
-    and the known purely technical identity/deployment section is moved after
-    the findings content, still fully visible. Narrative events are never
-    labeled WELP;
-  - the page overview stays minimal (producer, configuration/event counts,
-    newest evidence date, section navigation); classification remains
-    event-attributed: the frontmatter keeps the scientific classification
-    value and the ``findings_first`` validator marker, and the header renders
-    only the latest evidence date;
-  - profile identities collapse to short labels derived mechanically from each
-    profile's own fields — its own export when it has events with one, its own
-    registry metadata otherwise (never another profile's export); collisions
-    are resolved by appending deployment-topology segments from the registry;
-    exact identities stay in the configuration details;
-  - optional metrics are never fabricated: missing values render as "not
-    recorded"/"Not recorded"; the ``/ 100 normalized`` denominator is printed
-    only for a recorded score under a recorded helicopterbench methodology;
-    Counter check-count derivations are the only zero-defaulted values.
-
-Every rendered value is either verbatim source text or a mechanical derivation
-(counts, min/max ranges, sums, identifiers). No scores, summaries or runtime
-preferences are invented, and no registry/source/evidence data is modified.
+The event browser retains original fragment IDs and a visible immutable report
+link. Exact event, profile, task and narrative evidence stays in native details.
+Scored counts, recorded inventory, measurements and context are kept separate.
 """
 from __future__ import annotations
 
 import json
 import re
 from collections import Counter
+from html import escape
 from typing import Any
 
+from labs_charts import (
+    capability_chart, chart_text, context_charts, measurement, occupied_timings, repeat_charts,
+)
+
 _RUNTIME_TAG_RE = re.compile(r"tag ([A-Za-z0-9][A-Za-z0-9._+-]*)")
-_RUNTIME_BUILD_RE = re.compile(r"^(b[0-9]+)")
+_RUNTIME_BUILD_RE = re.compile(r"\b(b[0-9]+)\b")
 # Neutral hardware shortening: one mechanical rule set for every vendor string.
 # Prefer a parenthesised GPU segment over the machine name, cut recorded lane
 # suffixes, strip vendor prefixes and standalone memory sizes.
@@ -65,18 +34,6 @@ _GPU_MEMORY_RE = re.compile(r"\s+\d+\s*GB\b", re.IGNORECASE)
 _COUNT_HIGHLIGHT_RE = re.compile(r"^[A-Za-z0-9-]+: [0-9]+ recorded identit(y|ies)$")
 _NARRATIVE_HEADING_RE = re.compile(r"^(#{1,6})(\s+\S.*?)(\s+#+\s*)?$")
 _NARRATIVE_FENCE_PREFIXES = ("```", "~~~")
-# Known purely technical narrative headings whose section may move after the
-# findings content; heading text itself is never rewritten.
-_NARRATIVE_IDENTITY_HEADINGS = {"identity", "identity and scope",
-                                "identity and deployment"}
-
-_STATUS_LINES = {
-    "current": "current tested surface; not the recommended profile",
-    "current-alternate": "validated alternate tested surface",
-    "historical": "historical tested surface; retained evidence, not the recommended profile",
-    "superseded": "superseded by a materially different accepted profile",
-    "specialized": "specialized tested surface",
-}
 
 
 # ---------------------------------------------------------------------------
@@ -85,7 +42,9 @@ _STATUS_LINES = {
 
 def _precision_short(precision: Any) -> str:
     """``Q6_K (official publisher GGUF)`` -> ``Q6_K``; verbatim when no suffix."""
-    if isinstance(precision, str) and precision:
+    if isinstance(precision, str) and precision.strip().casefold() not in {
+        "", "unknown", "not recorded", "not available", "n/a"
+    }:
         return precision.split(" (", 1)[0].strip() or precision
     return ""
 
@@ -126,7 +85,7 @@ def _runtime_short(engine: Any, version: Any) -> str:
     """``llama.cpp (upstream)`` + ``... (tag b10999, ...)`` -> ``llama.cpp b10999``."""
     eng = ((engine or "").replace(" (upstream)", "").strip()) if isinstance(engine, str) else ""
     if isinstance(version, str) and version:
-        m = _RUNTIME_TAG_RE.search(version) or _RUNTIME_BUILD_RE.match(version)
+        m = _RUNTIME_TAG_RE.search(version) or _RUNTIME_BUILD_RE.search(version)
         if m:
             return f"{eng} {m.group(1)}".strip()
     return eng
@@ -371,65 +330,353 @@ def coverage_lines(coverage: dict[str, Any]) -> list[str]:
     return lines
 
 
-def section_lines(section: dict[str, Any]) -> list[str]:
+def scored_coverage(section: dict[str, Any]) -> tuple[int, int, int, int] | None:
+    """Return pass, fail, scored and measured-but-unscored from coverage only."""
+    categories = ((section.get("coverage") or {}).get("categories") or {}).values()
+    rows = [tuple(c.get(key) for key in ("pass", "fail", "scored", "measured"))
+            for c in categories]
+    if not rows or any(
+        not all(type(n) is int and n >= 0 for n in row)
+        or row[0] + row[1] != row[2] or row[2] > row[3] for row in rows
+    ):
+        return None
+    passed, failed, scored, measured = map(sum, zip(*rows))
+    return (passed, failed, scored, measured - scored) if scored else None
+
+
+def unit_outcomes(units: list[dict[str, Any]]) -> Counter[str]:
+    return Counter(unit.get("outcome") or "Not recorded" for unit in units)
+
+
+def outcome_order(counts: Counter[str]) -> list[str]:
+    return sorted(counts, key=lambda k: (k not in ("PASS", "FAIL"), k != "PASS", k))
+
+
+def outcome_text(counts: Counter[str]) -> str:
+    return ", ".join(f"{counts[key]} {key}" for key in outcome_order(counts))
+
+
+def outcome_panel(counts: Counter[str], denominator: str) -> list[str]:
+    """One proportional bar with a textual legend and an explicit denominator."""
+    keys = outcome_order(counts)
+    tones = {"PASS": "pass", "FAIL": "fail"}
+    labels = "".join(
+        f'<li class="is-{tones.get(key, "other")}"><strong>{counts[key]}</strong> {escape(key)}</li>'
+        for key in keys
+    )
+    segments = "".join(
+        f'<span class="is-{tones.get(key, "other")}" style="flex-grow:{counts[key]}"></span>'
+        for key in keys if counts[key]
+    )
+    return [
+        '<div class="evaluation-outcomes">',
+        f'<p class="evaluation-denominator">{escape(denominator)}</p>',
+        f'<ul class="evaluation-outcome-labels">{labels}</ul>',
+        f'<div class="evaluation-count-bar" aria-hidden="true">{segments}</div>',
+        '</div>', "",
+    ]
+
+
+def outside_scored(section: dict[str, Any], units, unscored: int) -> str:
+    if not unscored:
+        return ""
+    category = section["coverage"]["categories"].get("performance") or {}
+    performance = category.get("measured", 0) if category.get("scored") == 0 else 0
+    excluded = unit_outcomes([u for u in units if u.get("scoring") == "NOT_SCOREABLE"])
+    # Only name the split if both independently recorded facets reconcile.
+    if len(units) == scored_coverage(section)[2] + unscored and performance + sum(excluded.values()) == unscored:
+        parts = ([f"{performance} performance workload{'s' if performance != 1 else ''}"] if performance else [])
+        if excluded:
+            parts.append(outcome_text(excluded))
+        return " and ".join(parts) + " outside the scored denominator."
+    return f"{unscored} measured but not scored in the coverage record."
+
+
+def section_category_chart(section, title, source=""):
+    units = section.get("units") or []
+    coverage = scored_coverage(section)
+    if not coverage or coverage[2] + coverage[3] != len(units):
+        return []
+    passed, failed, scored, unscored = coverage
+    return capability_chart(
+        section["coverage"]["categories"], title,
+        f"{scored} scored capability checks · {passed} PASS · {failed} FAIL",
+        outside_scored(section, units, unscored), source,
+    )
+
+
+def count_lines(section: dict[str, Any], units: list[dict[str, Any]]) -> list[str]:
+    counts = unit_outcomes(units)
+    coverage = scored_coverage(section)
+    if coverage:
+        passed, failed, scored, unscored = coverage
+        lines = outcome_panel(Counter(PASS=passed, FAIL=failed), f"{scored} scored capability checks")
+        if note := outside_scored(section, units, unscored):
+            lines.extend([note, ""])
+        if len(units) != scored or counts != Counter(PASS=passed, FAIL=failed):
+            lines.extend([f"Full inventory: {len(units)} recorded · {outcome_text(counts)}.", ""])
+        return lines
+    known = {"SCORED_PASS", "SCORED_FAIL", "NOT_SCOREABLE"}
+    scored = sum(u.get("scoring") in {"SCORED_PASS", "SCORED_FAIL"} for u in units)
+    lines = outcome_panel(counts, f"{len(units)} recorded units")
+    if all(u.get("scoring") in known for u in units) and scored and scored != len(units):
+        lines.extend([f"{scored} scored; {len(units) - scored} outside the scored denominator.", ""])
+    return lines
+
+
+def measured_range(values, unit: str) -> str:
+    lo, hi = min(values), max(values)
+    # Enough significant digits for a reading view; exact values stay in JSON.
+    ends = f"{lo:,.4g}" if lo == hi else f"{lo:,.4g}–{hi:,.4g}"
+    return f"{ends} {unit}"
+
+
+def metric_views(metrics: list[tuple[str, list[tuple[str, str]]]]) -> list[str]:
+    if not any(rows for _, rows in metrics):
+        return []
+    lines = ['<div class="evaluation-metrics">']
+    for title, rows in metrics:
+        if not rows:
+            continue
+        lines.extend([f'<div><p class="evaluation-metric-title">{title}</p><dl>'])
+        for case, value in rows:
+            lines.append(f"<dt>{escape(case)}</dt><dd>{escape(value)}</dd>")
+        lines.append("</dl></div>")
+    return [*lines, "</div>", ""]
+
+
+def observed_performance(section: dict[str, Any]) -> list[str]:
+    groups: dict[tuple, list] = {}
+    for index, obs in enumerate(section.get("performance_observations") or []):
+        t = obs.get("timings") or {}
+        usage = t.get("usage") or {}
+        prompt = usage.get("prompt_tokens")
+        prompt = prompt if type(prompt) is int and prompt >= 0 else None
+        cache = (t.get("cache_state") or {}).get("cache_n")
+        usage_cache = (usage.get("prompt_tokens_details") or {}).get("cached_tokens")
+        if (type(cache) is not int or cache < 0 or (prompt is not None and cache > prompt)
+                or (usage_cache is not None and usage_cache != cache)):
+            cache = None
+        native = t.get("native_timings") or {}
+        rates = t.get("tokens_per_second") or {}
+        rate = rates.get("generation")
+        method = ("Native timing" if measurement(rate) and rate == native.get("predicted_per_second")
+                  else "Recorded timing")
+        # Report prefill only when the native interval accounts for the input.
+        prefill = native.get("prompt_per_second")
+        processed = native.get("prompt_n")
+        if (prompt is None or cache is None or type(processed) is not int
+                or processed <= 0 or processed + cache != prompt):
+            prefill = None
+        workload, streaming = obs.get("unit_id"), t.get("streaming")
+        known = bool(workload) and prompt is not None and cache is not None and type(streaming) is bool
+        groups.setdefault((workload, prompt, cache, streaming, method, t.get("usage_source"),
+                           None if known else index), []).append((rate, t.get("ttft_seconds"), prefill))
+    rows = []
+    for (workload, prompt, cache, streaming, method, _, sample), samples in groups.items():
+        name = {"perf-short": "Short workload", "perf-substantial": "Substantial workload"}.get(
+            workload, workload or "Unnamed workload")
+        if prompt is not None:
+            name += f" · {prompt:,} input tokens"
+        if sample is not None:
+            name += f" · observation {sample + 1}"
+        conditions = (
+            "No prompt reuse recorded" if cache == 0 else (
+                "Cache reuse not established" if cache is None else f"{cache:,} reused tokens"),
+            "Streaming" if streaming is True else (
+                "Non-streaming" if streaming is False else "Streaming not recorded"),
+            f"{len(samples)} recorded {'repeat' if len(samples) == 1 else 'repeats'}",
+        )
+        metrics = []
+        for column, (title, unit, timing) in enumerate((
+            ("Generation throughput", "tok/s", method), ("Time to first token", "s", "Recorded TTFT"),
+            ("Prompt processing", "tok/s", "Native uncached interval" if cache else "Native prefill"),
+        )):
+            values = [s[column] for s in samples if measurement(s[column])]
+            if values:
+                metrics.append((title, unit, timing, values))
+        if metrics:
+            rows.append((name, conditions, metrics))
+    if not rows:
+        return []
+    shared = tuple(i for i, condition in enumerate(rows[0][1])
+                   if all(other[i] == condition for _, other, _ in rows))
+    caption = " · ".join(rows[0][1][i] for i in shared)
+    caption = (caption + ". " if caption else "") + "Spans are observed minima and maxima, not uncertainty intervals."
+    return repeat_charts([
+        (name, " · ".join(c for i, c in enumerate(conditions) if i not in shared), metrics)
+        for name, conditions, metrics in rows
+    ], caption)
+
+
+def summarized_performance(section: dict[str, Any]) -> list[str]:
+    generation, latency, prefill = [], [], []
+    for name, row in ((section.get("performance_summary") or {}).get("workloads") or {}).items():
+        aggregate = row.get("aggregation") or {}
+        conditions = row.get("measurement_conditions") or {}
+        cache = conditions.get("cache_condition")
+        prompt = aggregate.get("usage.prompt_tokens") or {}
+        parts = [name]
+        if measurement(prompt.get("min")) and measurement(prompt.get("max")):
+            parts.append(measured_range((prompt["min"], prompt["max"]), "input tokens"))
+        parts.append(cache or "cache condition not recorded")
+        for key, rows, unit, source in (
+            ("native_tokens_per_second.generation", generation, "tok/s", "native timing"),
+            ("observed_wall_clock.generation_per_second", generation, "tok/s", "wall-clock"),
+            ("ttft_seconds", latency, "s", "recorded TTFT"),
+        ):
+            metric = aggregate.get(key) or {}
+            if measurement(metric.get("min")) and measurement(metric.get("max")):
+                n = metric.get("samples")
+                case = " · ".join([*parts, source, f"{n} samples"] if type(n) is int
+                                  else [*parts, source])
+                rows.append((case, measured_range((metric["min"], metric["max"]), unit)))
+        for key, source in (("native_tokens_per_second.prompt_by_scope", "native timing"),
+                            ("observed_wall_clock.prompt_per_second_by_scope", "wall-clock")):
+            for scope, metric in (aggregate.get(key) or {}).items():
+                if measurement(metric.get("min")) and measurement(metric.get("max")):
+                    case = " · ".join([*parts, source, scope.replace("_", " ")])
+                    prefill.append((case, measured_range((metric["min"], metric["max"]), "tok/s")))
+    return metric_views([("Generation throughput", generation), ("Time to first token", latency),
+                         ("Prompt processing", prefill)])
+
+
+def legacy_performance(perf: dict[str, Any], plotted: set[str]) -> list[str]:
+    moderate = perf.get("moderate_input_tokens")
+    workloads = [
+        ("Short prompt", "short_decode_tps", "short_ttft_s"),
+        (f"Moderate prompt · {moderate:,} input tokens" if type(moderate) is int
+         else "Moderate prompt", "moderate_decode_tps", "moderate_ttft_s"),
+    ]
+    generation, latency, prefill = [], [], []
+    for rung, values in occupied_timings(perf):
+        label = f"{rung}K occupied-context workload"
+        if "decode_tps" in values and "decode_tps" not in plotted:
+            generation.append((label, f"{values['decode_tps']} tok/s"))
+        if "ttft_s" in values and "ttft_s" not in plotted:
+            latency.append((label, f"{values['ttft_s']} s"))
+    for label, rate, ttft in workloads:
+        if measurement(perf.get(rate)):
+            generation.append((label, f"{perf[rate]} tok/s"))
+        if measurement(perf.get(ttft)):
+            latency.append((label, f"{perf[ttft]} s"))
+    if measurement(perf.get("moderate_prefill_tps")):
+        prefill.append((workloads[1][0], f"{perf['moderate_prefill_tps']} tok/s"))
+    lines = metric_views([("Generation throughput", generation), ("Time to first token", latency),
+                          ("Prompt processing", prefill)])
+    for key in ("surface_note", "notes"):
+        if perf.get(key) and not (key == "surface_note" and plotted):
+            lines.extend([str(perf[key]), ""])
+    lines.extend(details_block("Recorded performance fields (exact values)",
+                               ["```json", json.dumps(perf, ensure_ascii=False, indent=2), "```"]))
+    return ["#### Recorded performance", "", *lines, ""]
+
+
+def admission_facts(ctx):
+    admitted = ctx.get("highest_measured_admitted") or {}
+    return [(f"Highest measured/admitted rung{suffix}", admitted[key])
+            for key, suffix in (("tokens", ""), ("primary_f16_tokens", " · primary f16"))
+            if type(admitted.get(key)) is int]
+
+
+def context_lines(ctx: dict[str, Any], charts: list[str]) -> list[str]:
+    tiles = []
+    if type(ctx.get("configured_capacity_tokens")) is int:
+        tiles.append(("Configured capacity", ctx["configured_capacity_tokens"],
+                      "Configuration only; not measured useful context."))
+    tiles.extend((label, value, "Admission is not itself a useful-context pass.")
+                 for label, value in admission_facts(ctx))
+    facts = []
+    if ctx.get("useful_context_finding"):
+        facts.append(f"**Useful-context finding:** {ctx['useful_context_finding']}")
+    admitted = ctx.get("highest_measured_admitted") or {}
+    if admitted.get("note"):
+        facts.append(f"**Measured boundary and untested limits:** {admitted['note']}")
+    measured = [line for fact in facts for line in (fact, "")] + charts
+    facts = []
+    for key, title in (("native_maximum_disposition", "Context limit outcome"),
+                       ("headline_performance", "Recorded context performance"),
+                       ("notes", "Context boundaries")):
+        if ctx.get(key):
+            facts.append(f"**{title}:** {ctx[key]}")
+    if isinstance(ctx.get("tested_surfaces"), list):
+        facts.extend(f"- {surface}" for surface in ctx["tested_surfaces"])
+    if not tiles and not facts and not measured:
+        return []
+    lines = ["#### Context evidence", ""]
+    if tiles:
+        lines.append('<div class="evaluation-context-values">')
+        for title, value, note in tiles:
+            lines.append(f'<div><span>{escape(title)}</span><strong>{value:,} tokens</strong>'
+                         f'<small>{escape(note)}</small></div>')
+        lines.extend(['</div>', ''])
+    lines.extend(measured)
+    for fact in facts:
+        lines.extend([fact, ""])
+    if ctx.get("exact_max_dispositions"):
+        lines.extend(details_block("Per-surface fit and integration dispositions", [
+            f"- `{key}`: {value}" for key, value in ctx["exact_max_dispositions"].items()
+        ]))
+        lines.append("")
+    return lines
+
+
+def section_lines(section: dict[str, Any], measurement_anchor: str = "", opening_chart=None) -> list[str]:
     """Derived, source-faithful summary of one WELP section (bullet facts,
     tables separated by blank lines so Markdown renders them standalone)."""
     lines: list[str] = []
     units = section.get("units") or []
-    if units:
-        counts = Counter(u.get("outcome") or "UNSPECIFIED" for u in units)
-        ordered = [k for k in ("PASS", "FAIL") if k in counts] + \
-            sorted(k for k in counts if k not in ("PASS", "FAIL"))
-        summary = ", ".join(f"{counts[k]} {k}" for k in ordered)
-        lines.append(f"- Units: {len(units)} recorded ({summary}). Per-unit outcomes are "
-                     "retained in the section provenance below.")
-        negative_units = [u for u in units if u.get("outcome") != "PASS"
-                          or u.get("reason")]
-        if negative_units:
-            lines.extend(["", "| Unit | Outcome | Completion / execution | Limits | Reason |",
-                          "|---|---|---|---|---|"])
-            for unit in negative_units:
-                limits = unit.get("limits")
-                if isinstance(limits, dict):
-                    limits = "; ".join(f"{k}: {v}" for k, v in limits.items())
-                lines.append(
-                    f"| {fmt_or(unit.get('unit_id'))} | {fmt_or(unit.get('outcome'))} "
-                    f"| {fmt_or(unit.get('completion'))} / {fmt_or(unit.get('execution'))} "
-                    f"| {fmt_or(limits)} | {fmt_or(unit.get('reason'))} |")
-            lines.append("")
+    if units and section.get("section") != "runtime-performance":
+        lines.extend(count_lines(section, units))
+    elif units:
+        lines.extend([f"**Workload execution: {len(units)} recorded · "
+                      f"{outcome_text(unit_outcomes(units))}.** Not capability scores.", ""])
+    annotated = [u for u in units if u.get("outcome") != "PASS" or u.get("reason") or u.get("exclusion_reason")]
+    if annotated:
+        summary = Counter((u.get("outcome") or "Not recorded",
+                           u.get("reason") or u.get("exclusion_reason")) for u in annotated)
+        reason_counts = "; ".join(f"{n} {outcome}" + (f" ({reason})" if reason else "")
+                                  for (outcome, reason), n in sorted(summary.items(), key=lambda x: str(x[0])))
+        lines.extend([f"**Negative or limited outcomes:** {reason_counts}.", ""])
+        rows = []
+        for unit in annotated:
+            limits = unit.get("limits")
+            if isinstance(limits, dict):
+                limits = "; ".join(f"{k}: {v}" for k, v in limits.items())
+            facts = [unit.get(k) for k in ("outcome", "completion", "execution", "scoring")]
+            facts.extend((unit.get("reason") or unit.get("exclusion_reason"), str(limits) if limits is not None else None))
+            rows.append(f"- `{fmt_or(unit.get('unit_id'))}` · " + " · ".join(filter(None, facts)))
+        lines.extend([*details_block("Task identities, reasons and limits", rows), ""])
+    coverage = section.get("coverage")
+    if coverage:
+        lines.extend(["**Capability breakdown**", ""])
+        if section is opening_chart:
+            lines.extend(["[View the category chart in the opening findings](#capability-chart).", ""])
+        else:
+            lines.extend(section_category_chart(section, "Scored outcomes by category"))
+        lines.extend(coverage_lines(coverage))
     advancement = (section.get("advancement") or {}).get("decision")
     if advancement:
-        lines.append(f"- Advancement: {advancement}.")
-    if section.get("coverage"):
-        lines.extend(coverage_lines(section["coverage"]))
+        lines.extend([*details_block("Recorded progression decision", [f"Advancement: {advancement}."]), ""])
     memory = section.get("memory") or {}
     if memory:
         vram = memory.get("sampled_vram_used_max_bytes")
-        if isinstance(vram, int):
-            lines.append(f"- Memory sample (boundary samples are not true peaks): VRAM used "
-                         f"max {vram:,} bytes (~{vram / 2**30:.2f} GiB); host available min: "
-                         f"{fmt_or(memory.get('sampled_host_available_min_bytes'), 'UNKNOWN')}.")
-    observations = section.get("performance_observations") or []
-    if observations:
-        by_unit: dict[str, list[dict[str, Any]]] = {}
-        for obs in observations:
-            by_unit.setdefault(str(obs.get("unit_id")), []).append(obs)
-        parts = []
-        for unit_id, samples in sorted(by_unit.items()):
-            rates = [s.get("timings", {}).get("tokens_per_second", {}).get("generation")
-                     for s in samples]
-            rates = [r for r in rates if isinstance(r, (int, float))]
-            prompt = next((s.get("timings", {}).get("usage", {}).get("prompt_tokens")
-                           for s in samples), None)
-            piece = f"{unit_id}: {len(samples)} samples"
-            if isinstance(prompt, int):
-                piece += f" ({prompt:,}-token prompts)"
-            if rates:
-                piece += f": generation {_num(min(rates))}-{_num(max(rates))} tok/s"
-            parts.append(piece + ".")
-        if parts:
-            lines.append("- Timed samples: " + " ".join(parts) + " Full per-sample timings "
-                         "are retained in the section provenance below.")
+        host = memory.get("sampled_host_available_min_bytes")
+        bounds = []
+        if type(vram) is int and vram >= 0:
+            bounds.append(f"maximum sampled VRAM used: **{vram / 2**30:.2f} GiB** ({vram:,} bytes)")
+        if type(host) is int and host >= 0:
+            bounds.append(f"minimum sampled host memory available: **{host / 2**30:.2f} GiB** ({host:,} bytes)")
+        if bounds:
+            lines.extend(["**Resource boundary samples** (not peak utilization): " + "; ".join(bounds) + ".", ""])
+    timings = observed_performance(section) or summarized_performance(section)
+    if measurement_anchor:
+        lines.extend(["", f'<a id="{measurement_anchor}"></a>'])
+    if timings:
+        lines.extend(["", "**Measured performance** (this deployment only).", "", *timings])
+    elif section.get("performance_observations"):
+        lines.extend(["", "Generation and TTFT measurements are unavailable for these "
+                      "observations. See the original timings in the section evidence.", ""])
     score = section.get("objective_benchmark")
     if score:
         if lines and lines[-1] != "":
@@ -491,50 +738,6 @@ def _dedupe_report_links(body: list[str], ev_url: str) -> list[str]:
     return [pattern.sub(r"\1", line) for line in body]
 
 
-def _narrative_restructure(body: list[str]) -> tuple[list[str], list[str]]:
-    """Split one narrative body into ``(main, identity)``.
-
-    ``identity`` is the known purely technical identity/deployment section —
-    its heading plus the contiguous list/table block under it (a following
-    loose paragraph stays where the author put it, so results and framing
-    prose keep their reading position). Moving a section never rewrites its
-    heading text, so Zola's generated inbound heading IDs keep resolving.
-    """
-    start = end = None
-    fence = False
-    for i, line in enumerate(body):
-        fence = _in_fence(line, fence)
-        if line.lstrip().startswith(_NARRATIVE_FENCE_PREFIXES) or fence:
-            continue
-        m = _NARRATIVE_HEADING_RE.match(line)
-        if not m:
-            continue
-        text = re.sub(r"\s+", " ", m.group(2).strip()).casefold()
-        if text not in _NARRATIVE_IDENTITY_HEADINGS:
-            continue
-        start = i
-        end = start + 1
-        while end < len(body):
-            nxt = body[end]
-            if _NARRATIVE_HEADING_RE.match(nxt):
-                break
-            stripped = nxt.strip()
-            if stripped and not stripped.startswith(("-", "|")) \
-                    and not re.match(r"^\d+\.\s", stripped):
-                break  # loose prose belongs where the author put it
-            end += 1
-        while end > start and not body[end - 1].strip():
-            end -= 1
-        break
-    if start is None:
-        return body, []
-    identity = body[start:end]
-    main = body[:start] + body[end:]
-    while main and not main[-1].strip():
-        main.pop()
-    return main, identity
-
-
 def _demote_headings(lines: list[str]) -> list[str]:
     """Shift every Markdown heading three levels deeper, clamped at H6, so a
     narrative body nests under its event H3 without ever exceeding H6.
@@ -561,135 +764,323 @@ def _demote_headings(lines: list[str]) -> list[str]:
 # per-event rendering
 # ---------------------------------------------------------------------------
 
-def findings_bullet(entry: dict[str, Any], export: dict[str, Any] | None,
-                    label: str) -> str:
-    """One concise, source-grounded finding line for the Findings section.
-
-    Labels stay short (date + config label); exact identities, full titles and
-    complete values live in the event result the line links to.
-    """
-    head = f"- **{entry['event_date']}** · {label}"
-    bits: list[str] = []
-    if entry.get("welp_status"):
-        bits.append(f"classification {entry['welp_status']}")
-    if export:
-        quality = export.get("quality") or {}
-        if quality.get("constrained_result"):
-            bits.append(str(quality["constrained_result"]))
-        for section in export.get("welp_sections") or []:
-            score = section.get("objective_benchmark")
-            if score:
-                summary = objective_summary(score)
-                counts = summary["counts"]
-                bit = f"objective {section['section']} {_objective_headline(score)}"
-                if summary["mechanical_points"] is not None \
-                        and summary["mechanical_max"] is not None:
-                    bit += (f", {summary['mechanical_points']}/"
-                            f"{summary['mechanical_max']} mechanical")
-                if counts:
-                    bit += ("; checks " + " / ".join(f"{counts[k]} {k}"
-                                                     for k in ("PASS", "FAIL", "UNEVALUABLE")
-                                                     if counts[k]))
-                bits.append(bit)
-            units = section.get("units") or []
-            if units and not score:
-                counts = Counter(u.get("outcome") or "UNSPECIFIED" for u in units)
-                ordered = [k for k in ("PASS", "FAIL") if k in counts] + \
-                    sorted(k for k in counts if k not in ("PASS", "FAIL"))
-                adv = (section.get("advancement") or {}).get("decision")
-                bits.append(f"{section['section']} {len(units)} units: "
-                            + ", ".join(f"{counts[k]} {k}" for k in ordered)
-                            + (f" ({adv})" if adv else ""))
-            coverage = section.get("coverage") or {}
-            failures = [f"{name.replace('_', ' ')} {fmt_or(c.get('pass'))} pass / "
-                        f"{fmt_or(c.get('fail'))} fail"
-                        for name, c in (coverage.get("categories") or {}).items()
-                        if c.get("fail")]
-            if failures:
-                bits.append("coverage failures retained: " + "; ".join(failures))
-    body = ("; ".join(str(b).rstrip(".") for b in bits) + ".") if bits \
-        else "recorded outcome; details in the event result."
-    return f"{head}: {body} [Event result](#{entry['event_id']})"
+def profile_condition(export, profile_id):
+    return next((c for c in export.get("profile_conditions") or []
+                 if c.get("profile_id") == profile_id), {})
 
 
-def _event_header(entry: dict[str, Any], label: str, full_profile_name: str,
-                  fmt) -> list[str]:
-    """Anchor, heading, compact condition-attribution header and the single
-    full-report link block shared by generated and narrative events."""
-    lines: list[str] = [f'<a id="{entry["event_id"]}"></a>', ""]
-    lines.append(f'### {entry["event_date"]}: {fmt(entry.get("event_title"))}')
-    lines.append("")
-    meta = [f'**{fmt(entry.get("event_kicker"))}**', f"config {label}"]
-    if entry.get("evidence_maturity"):
-        meta.append(f'maturity: {entry["evidence_maturity"]}')
-    if entry.get("welp_status"):
-        meta.append(f'status: {entry["welp_status"]}')
-    lines.append(" · ".join(meta))
-    lines.append("")
-    recorded = entry.get("welp") if isinstance(entry.get("welp"), dict) else {}
-    snapshot = recorded.get("snapshot")
-    if isinstance(snapshot, str) and snapshot.strip():
-        provenance = f"Methodology snapshot: `{snapshot.strip()}`"
-        welp_commit = recorded.get("welp_commit")
-        if isinstance(welp_commit, str) and re.fullmatch(r"[0-9a-f]{40}", welp_commit):
-            provenance += f" · WELP commit `{welp_commit}`"
-        lines.extend([provenance, ""])
-    lines.append(f"Configuration: {full_profile_name}.")
-    lines.append("")
+def event_conditions(entry, export, profile, fallback):
+    """Summarize only this event and its own registry profile."""
+    artifact = export.get("artifact") or {}
+    hardware = export.get("hardware") or {}
+    runtime = export.get("runtime") or {}
+    condition = profile_condition(export, entry["profile_id"])
+    condition_runtime = condition.get("runtime") or {}
+    rt = _runtime_short(*_runtime_values(runtime or condition_runtime, profile))
+    backend = runtime.get("backend") or condition_runtime.get("backend")
+    if backend and rt and backend.casefold() not in rt.casefold():
+        rt = f"{rt} ({backend})"
+    reasoning = (condition.get("reasoning") or {}).get("arm")
+    reasoning_text = {"ON": "Reasoning on", "OFF": "Reasoning off",
+                      "NOT_CONFIGURABLE": "Reasoning not configurable"}.get(
+                          reasoning, f"Reasoning {reasoning}" if reasoning else "")
+    if not reasoning and re.search(r"\bnon-thinking\b", runtime.get("notes") or "", re.I):
+        reasoning_text = "Non-thinking (recorded)"
+    return " · ".join(filter(None, (
+        _precision_short(artifact.get("precision")) or _precision_short(profile.get("artifact_precision")),
+        _gpu_short(hardware.get("gpu") or profile.get("hardware_scope") or entry.get("hardware")),
+        rt, reasoning_text,
+    ))) or fallback
 
-    ev_url = (entry.get("canonical_evidence") or {}).get("url", "")
-    linked = False
-    if ev_url:
-        lines.append(f"[Full report (REPORT.md)]({ev_url})")
-        linked = True
-    report_page = entry.get("report_page")
-    if report_page:
-        report_url = f"/{report_page[:-3]}/" if report_page.endswith(".md") else report_page
-        report_title = entry.get("report_title") or "Long-form campaign report"
-        lines.extend(["", f"[Long-form report: {report_title}]({report_url})"])
-        linked = True
-    related = entry.get("related_profile_ids") or []
-    if related:
-        urls = entry.get("profile_metadata_urls") or {}
-        rendered = [f"[{p}]({urls[p]})" if urls.get(p) else f"`{p}`" for p in related]
-        lines.extend(["", "Related tested profiles: " + ", ".join(rendered)])
-        linked = True
-    if linked:
-        lines.append("")
+
+_SECTION_TITLES = {
+    "baseline": "Model/Core", "coding": "Advanced Coding", "advanced-reasoning": "Advanced reasoning",
+    "advanced-tool-use": "Advanced tool use", "advanced-long-context": "Advanced long context",
+    "agentic": "Agent workflows", "agentic-readiness": "Agent readiness",
+    "runtime-performance": "Runtime performance", "helicopterbench": "HelicopterBench",
+}
+
+
+def section_title(section, entry):
+    name = section.get("section") or "Evaluation"
+    if name == "coding" and "corrective" in (entry.get("event_title") or "").casefold():
+        return "Corrective Advanced Coding"
+    return _SECTION_TITLES.get(name, name.replace("-", " ").capitalize())
+
+
+def event_title(entry, export):
+    sections = export.get("welp_sections") or []
+    if sections:
+        return " + ".join(dict.fromkeys(section_title(s, entry) for s in sections))
+    return entry.get("event_title") or entry["event_id"]
+
+
+def failure_categories(section):
+    categories = (section.get("coverage") or {}).get("categories") or {}
+    return [(name.replace("_", " ").capitalize(), c["fail"]) for name, c in categories.items()
+            if type(c.get("fail")) is int and c["fail"] > 0]
+
+
+def unit_limits(section):
+    reasons = Counter((u.get("reason") or u.get("exclusion_reason")) for u in section.get("units", [])
+                      if u.get("outcome") != "PASS")
+    text = [f"{n} {reason}" for reason, n in reasons.items() if reason]
+    # These are readable benchmark task names, not categories inferred from IDs.
+    if section.get("section") == "agentic":
+        failed = [u["unit_id"].capitalize() for u in section.get("units", [])
+                  if u.get("outcome") == "FAIL" and u.get("unit_id") in {"research", "repository", "system"}]
+        if failed:
+            text.append(" and ".join(failed) + ": FAIL")
+    return "; ".join(text)
+
+
+def measurements_present(export):
+    return bool(export.get("performance") or any(
+        s.get("performance_observations") or (s.get("performance_summary") or {}).get("workloads")
+        for s in export.get("welp_sections", [])))
+
+
+def deployment_limit(narrative):
+    prefix = "- **Deployment limitation:** "
+    return next((line.removeprefix(prefix) for line in narrative or [] if line.startswith(prefix)), "")
+
+
+def short_context(export):
+    ctx = export.get("context") or {}
+    if ctx.get("useful_context_finding"):
+        guards = (export.get("quality") or {}).get("key_guardrails") or []
+        return guards[0] if guards else ctx["useful_context_finding"]
+    return ctx.get("notes") or ""
+
+
+def result_card(entry, title, condition, body, target=None):
+    eid = entry["event_id"]
+    date = entry["event_date"]
+    return ['<article class="evaluation-finding">', "", f"### {title}", "",
+            *body, f'<p class="evaluation-card-source"><a href="#{target or eid}">{date} event</a>'
+            + (f' · {escape(condition)}' if condition else '') + '</p>', "", '</article>', ""]
+
+
+def finding_cards(entry, export, condition):
+    lines = []
+    for section in export.get("welp_sections") or []:
+        if section.get("section") == "runtime-performance":
+            continue
+        units = section.get("units") or []
+        coverage = scored_coverage(section)
+        title = section_title(section, entry)
+        version = (section.get("methodology") or "").partition("/")[2]
+        if version:
+            title += f" /{version}"
+        if (score := section.get("objective_benchmark")):
+            body = [f"**{_objective_headline(score)}**", ""]
+        elif coverage and units:
+            passed, failed, scored, unscored = coverage
+            body = outcome_panel(Counter(PASS=passed, FAIL=failed), f"{scored} scored capability checks")
+            if note := outside_scored(section, units, unscored):
+                body.extend([note, ""])
+        elif units:
+            body = outcome_panel(unit_outcomes(units), f"{len(units)} recorded units")
+        else:
+            continue
+        if limits := unit_limits(section):
+            body.extend([limits + ".", ""])
+        lines.extend(result_card(entry, title, condition, body))
+    if not lines and not admission_facts(export.get("context") or {}):
+        summary = (entry.get("headline") or (export.get("quality") or {}).get("constrained_result"))
+        if not summary and measurements_present(export):
+            summary = "Deployment measurements, not capability scores."
+        if summary:
+            lines.extend(result_card(entry, event_title(entry, export), condition, [summary, ""]))
     return lines
 
 
-def event_section_lines(entry: dict[str, Any], export: dict[str, Any] | None,
-                        label: str, full_profile_name: str,
-                        fmt, narrative_body: list[str] | None = None) -> list[str]:
-    """Full event result section: results first, then a compact tested-condition
-    attribution line, then collapsed identity/runtime/config metadata.
+def event_result_brief(entry, export, context_summary):
+    lines = []
+    for section in export.get("welp_sections") or []:
+        title = section_title(section, entry)
+        units = section.get("units") or []
+        coverage = scored_coverage(section)
+        if (score := section.get("objective_benchmark")):
+            text = _objective_headline(score)
+        elif section.get("section") == "runtime-performance":
+            text = f"{len(units)} recorded workloads; deployment measurements only"
+        elif coverage:
+            passed, failed, scored, unscored = coverage
+            text = f"{passed} PASS · {failed} FAIL · {scored} scored"
+            if note := outside_scored(section, units, unscored):
+                text += f". {note}"
+        elif units:
+            text = outcome_text(unit_outcomes(units)) + f" · {len(units)} recorded"
+        else:
+            continue
+        lines.append(f"<li><strong>{escape(title)}:</strong> {escape(text)}</li>")
+        if limits := unit_limits(section):
+            lines.append(f'<li class="evaluation-brief-note">{escape(limits)}.</li>')
+        if (section.get("advancement") or {}).get("decision") == "EXPLORATORY":
+            lines.append('<li class="evaluation-brief-note">Exploratory result.</li>')
+        if failures := failure_categories(section):
+            notes = " · ".join(f"{name} {n} FAIL" for name, n in failures)
+            lines.append(f'<li class="evaluation-brief-note">{escape(notes)}</li>')
+    if not lines:
+        summary = (short_context(export) or entry.get("headline") or
+                   (export.get("quality") or {}).get("constrained_result"))
+        if summary:
+            lines.append(f"<li>{escape(summary)}</li>")
+    if context_summary:
+        lines.append(f'<li class="evaluation-brief-note">{escape(context_summary)}</li>')
+    return lines
 
-    ``fmt`` is sync_labs.fmt (the shared "not recorded" vocabulary). Raw JSON
-    and lengthy provenance render collapsed; scores, failures and limitations
-    stay visible. Exactly one full-report link per event.
 
-    Hand-authored narrative records (``narrative_body``) keep their authored
-    Markdown verbatim under the structured header, apart from the mechanical
-    heading demotion and identity-section move described in the module
-    docstring. No WELP framing is appended to narrative events.
-    """
-    lines = _event_header(entry, label, full_profile_name, fmt)
+def section_results(export, entry, fmt, opening_chart):
+    sections = export.get("welp_sections") or []
+    if not sections:
+        return []
+    lines = ["#### Section results", ""]
+    next_measurement = f'{entry["event_id"]}-measurements' if not export.get("performance") else ""
+    for section in sections:
+        lines.extend([f"##### {fmt(section.get('section'))} ({fmt(section.get('methodology'))})", ""])
+        pid = section.get("profile_id")
+        if pid and pid != entry["profile_id"]:
+            lines.extend([f"Tested profile: `{pid}`.", ""])
+        anchor = next_measurement if (section.get("performance_observations") or
+                                      section.get("performance_summary")) else ""
+        lines.extend([*section_lines(section, anchor, opening_chart), ""])
+        if anchor:
+            next_measurement = ""
+    for deferred in export.get("excluded_sections") or []:
+        lines.extend([f"**Outside accepted scope: {fmt(deferred.get('section'))}** "
+                      f"({fmt(deferred.get('methodology'))}). {fmt(deferred.get('reason'))}", ""])
+    return lines
 
+
+def gameplay_lines(export):
+    media = export.get("gameplay_media")
+    if media:
+        return [
+            "#### Independently captured gameplay", "",
+            "Actual independently executed gameplay from the evaluated generated artifact.",
+            "Supplementary evidence only; objective scoring remains authoritative.", "",
+            f'<video controls preload="metadata" width="{int(media["width"])}" '
+            f'height="{int(media["height"])}">',
+            f'<source src="{media["url"]}" type="video/mp4">',
+            f'<a href="{media["url"]}">Download the captured H.264 MP4</a>',
+            "</video>", "",
+            f'Video SHA-256: `{media["sha256"]}`. Methodology: `{media["methodology"]}`.',
+            "Historical /1 scores and videos retain their separate attribution.", "",
+        ]
+    if export.get("gameplay_unavailable_reason"):
+        return ["#### Gameplay footage", "", export["gameplay_unavailable_reason"], ""]
+    return []
+
+
+def review_scope_lines(export):
+    acceptance = export.get("scientific_acceptance") or {}
+    basis = acceptance.get("basis")
+    if basis:
+        return [f"**Scientific review scope ({acceptance['decision']}):** {basis}", ""]
+    return []
+
+
+def _event_header(entry, export, label, context_summary, narrative):
+    """The visible directory card and immutable report link for an event."""
+    eid, date = entry["event_id"], entry["event_date"]
+    lines = [f'<article class="evaluation-event" id="{eid}">',
+             '<div class="evaluation-event-summary">',
+             '<div class="evaluation-event-identity">',
+             f'<time datetime="{date}">{date}</time>',
+             f'<h3><a href="#{eid}">{escape(event_title(entry, export))}</a></h3>',
+             f'<p class="evaluation-condition">{escape(label)}</p>', '</div>']
+    brief = event_result_brief(entry, export, context_summary)
+    notes = []
+    if limit := deployment_limit(narrative):
+        notes.append(f'<p><strong>Deployment limit:</strong> {escape(limit)}</p>')
+    if narrative:
+        review = False
+        for line in narrative:
+            if line.startswith("## "):
+                review = line.casefold().startswith("## blinded-review reconciliation:")
+            if review and line.startswith("- ") and not re.search(r"\b[a-f0-9]{40,64}\b", line):
+                notes.append(f'<p class="evaluation-brief-note">{escape(line[2:])}</p>')
+    for section in export.get("welp_sections") or []:
+        for unit, erratum in (section.get("scoring_errata") or {}).items():
+            recorded = erratum.get("original_outcome")
+            checked = erratum.get("source_oracle_outcome")
+            notes.append(f'<p><strong>Scoring erratum:</strong> {escape(unit)} · '
+                         f'Recorded {escape(str(recorded))}; source check {escape(str(checked))}. '
+                         'Original totals unchanged.</p>')
+    if brief or notes:
+        lines.append('<div class="evaluation-event-brief">')
+        if brief:
+            lines.extend(['<ul>', *brief, '</ul>'])
+        lines.extend([*notes, '</div>'])
+    links = []
+    if ev_url := (entry.get("canonical_evidence") or {}).get("url"):
+        links.append(f'<a href="{escape(ev_url)}">Original report</a>')
+    if report_page := entry.get("report_page"):
+        report_url = f"/{report_page[:-3]}/" if report_page.endswith(".md") else report_page
+        links.append(f'<a href="{escape(report_url)}">Long-form report</a>')
+    if measurements_present(export):
+        links.append(f'<a href="#{eid}-measurements">Measurements</a>')
+    urls = entry.get("profile_metadata_urls") or {}
+    for pid in entry.get("related_profile_ids") or []:
+        if urls.get(pid):
+            links.append(f'<a href="{escape(urls[pid])}">Related profile: {escape(pid)}</a>')
+        else:
+            links.append(f'<span>Related profile: {escape(pid)}</span>')
+    if links:
+        lines.extend(['<div class="evaluation-event-links">', *links, '</div>'])
+    return [*lines, '</div>', ""]
+
+
+def event_metadata(entry, full_profile_name, fmt):
+    body = [f'#### {entry["event_date"]}: {fmt(entry.get("event_title"))}', "",
+            f'**{fmt(entry.get("event_kicker"))}**', "",
+            f'Configuration: {full_profile_name} · `{entry["profile_id"]}`.', ""]
+    for key, label in (("evidence_maturity", "Evidence maturity"), ("welp_status", "Recorded status")):
+        if entry.get(key):
+            body.append(f"- {label}: {entry[key]}")
+    recorded = entry.get("welp") or {}
+    if isinstance(recorded, dict) and recorded.get("snapshot"):
+        body.append(f"- Methodology snapshot: `{recorded['snapshot'].strip()}`")
+        if recorded.get("welp_commit"):
+            body.append(f"- WELP commit: `{recorded['welp_commit']}`")
+    if entry.get("report_title"):
+        body.append(f'- Long-form report title: {entry["report_title"]}')
+    return details_block("Event identity and recorded status", body)
+
+
+def event_section_lines(entry, export, label, full_profile_name, fmt, narrative_body=None,
+                        context_summary="", opening_chart=None):
+    export = export or {}
+    header = _event_header(entry, export, label, context_summary, narrative_body)
+    body = event_results(entry, export, narrative_body, fmt, opening_chart)
+    body.extend([*event_metadata(entry, full_profile_name, fmt), ""])
+    return [*header, *details_block("Results and evidence", body, css_class="evaluation-event-data"),
+            "", '</article>', ""]
+
+
+def event_results(entry, export, narrative_body, fmt, opening_chart):
+    """Render an event without replacing its authored or structured evidence."""
+    lines: list[str] = []
+    measurement_id = entry["event_id"] + "-measurements"
+    perf = export.get("performance") or {}
+    ctx = export.get("context") or {}
+    context_graphs, plotted = context_charts(perf)
+    if context_graphs and perf.get("surface_note"):
+        context_graphs[:0] = [f'<p class="lab-chart-note">{chart_text(perf["surface_note"])}</p>', ""]
     if narrative_body is not None:
         ev_url = (entry.get("canonical_evidence") or {}).get("url", "")
-        main_body, identity_body = _narrative_restructure(
-            _dedupe_report_links(narrative_body, ev_url))
-        lines.extend(_demote_headings(main_body))
-        if identity_body:
-            lines.append("")
-            lines.extend(_demote_headings(identity_body))
-        lines.append("")
-        if export:
-            provenance = json_provenance_details(export)
-            if provenance:
-                lines.extend(provenance)
-                lines.append("")
+        narrative = _demote_headings(_dedupe_report_links(narrative_body, ev_url))
+        lines.extend(section_results(export, entry, fmt, opening_chart))
+        if perf:
+            lines.extend([f'<a id="{measurement_id}"></a>', "", *legacy_performance(perf, plotted)])
+        if context := context_lines(ctx, context_graphs):
+            lines.extend([f'<a id="{entry["event_id"]}-context"></a>', "", *context])
+        lines.extend(gameplay_lines(export))
+        lines.extend([*details_block("Original narrative and provenance", narrative), ""])
+        if provenance := json_provenance_details(export):
+            lines.extend([*provenance, ""])
         return lines
 
     model = export.get("model") or {}
@@ -697,14 +1088,10 @@ def event_section_lines(entry: dict[str, Any], export: dict[str, Any] | None,
     runtime = export.get("runtime") or {}
     hardware = export.get("hardware") or {}
     welp = export.get("welp") or {}
-    ctx = export.get("context") or {}
     quality = export.get("quality") or {}
     lmx = export.get("localmaxxing") or {}
-    perf = export.get("performance") or {}
     pending = (export.get("canonical_evidence") or {}).get("state") == "PENDING_HUMAN_GATE"
     date = entry.get("record_date") or export.get("publication_date") or ""
-    condition = next((c for c in (export.get("profile_conditions") or [])
-                      if c.get("profile_id") == entry["profile_id"]), None)
 
     if pending:
         proposed = (export.get("canonical_evidence") or {}).get("proposed_repo")
@@ -718,71 +1105,35 @@ def event_section_lines(entry: dict[str, Any], export: dict[str, Any] | None,
             "",
         ])
 
-    # ---- results first ----
-    lines.extend([
-        "#### WELP outcome", "",
-        f'- **Outcome:** {fmt(welp.get("outcome"))}',
-        f'- **Classification:** {fmt(welp.get("classification"))}',
-    ])
-    if welp.get("artifact_classification"):
-        lines.append(f'- **Artifact classification:** {welp["artifact_classification"]}')
-    if welp.get("snapshot"):
-        lines.append(f'- **Methodology snapshot:** {welp["snapshot"]}')
-    if welp.get("contract"):
-        lines.append(f'- **Classification contract:** {welp["contract"]}')
-    lines.append("")
-    lines.append("Publication state: **%s**; %s" % (
-        "evidence pending human gate" if pending else "published",
-        "canonical public evidence is not yet published; this record shows an explicit "
-        "pending state" if pending else "canonical evidence linked above",
-    ))
-    lines.append("")
+    verdict = ["#### WELP outcome", "",
+               f'- **Outcome:** {fmt(welp.get("outcome"))}',
+               f'- **Classification:** {fmt(welp.get("classification"))}']
+    for key, label in (("artifact_classification", "Artifact classification"),
+                       ("snapshot", "Methodology snapshot"), ("contract", "Classification contract")):
+        if welp.get(key):
+            verdict.append(f"- **{label}:** {welp[key]}")
+    verdict.extend(["", f"Publication state: {'evidence pending human gate' if pending else 'published'}.",
+                    "", *review_scope_lines(export)])
+    lines.extend([*details_block("Recorded verdict and review scope", verdict), ""])
 
-    sections = export.get("welp_sections") or []
-    if sections:
-        lines.extend(["#### Section results", "",
-                      "Each section retains its own profile, methodology, outcomes and "
-                      "manifest. Performance observations are not model-quality scores; "
-                      "null/UNKNOWN metrics remain unavailable.", ""])
-        for section in sections:
-            lines.append(f"##### {fmt(section.get('section'))} ({fmt(section.get('methodology'))})")
-            lines.append("")
-            lines.extend(section_lines(section))
-            lines.append("")
-
+    lines.extend(section_results(export, entry, fmt, opening_chart))
     if perf:
-        lines.extend(["#### Headline performance", "",
-                      "| Surface | TTFT | Prefill | Decode |", "|---|---|---|---|"])
-        short_ttft = perf.get("short_ttft_s")
-        short_dec = perf.get("short_decode_tps")
-        mod = perf.get("moderate_input_tokens")
-        lines.append("| Short | %s | Not recorded | %s |" % (
-            f"{short_ttft:g} s" if isinstance(short_ttft, (int, float)) else "not recorded",
-            f"{short_dec:g} tok/s" if isinstance(short_dec, (int, float)) else "not recorded"))
-        mod_ttft = perf.get("moderate_ttft_s")
-        mod_pre = perf.get("moderate_prefill_tps")
-        mod_dec = perf.get("moderate_decode_tps")
-        lines.append("| Moderate (%s-token input) | %s | %s | %s |" % (
-            fmt(mod, "unspecified"),
-            f"{mod_ttft:g} s" if isinstance(mod_ttft, (int, float)) else "not recorded",
-            f"{mod_pre:g} tok/s" if isinstance(mod_pre, (int, float)) else "not recorded",
-            f"{mod_dec:g} tok/s" if isinstance(mod_dec, (int, float)) else "not recorded"))
-        if perf.get("surface_note"):
-            lines.extend(["", f"<p><small>{perf['surface_note']}</small></p>"])
-        lines.append("")
+        lines.extend([f'<a id="{measurement_id}"></a>', "", *legacy_performance(perf, plotted)])
+    if context := context_lines(ctx, context_graphs):
+        lines.extend([f'<a id="{entry["event_id"]}-context"></a>', "", *context])
 
-    lines.extend([
-        "#### Quality and capabilities", "",
-        f'- **Constrained result:** {fmt(quality.get("constrained_result"))}',
-    ])
-    for cap in quality.get("capability_highlights") or []:
-        if _COUNT_HIGHLIGHT_RE.match(str(cap)):
-            continue  # section counts; superseded by the derived section results
-        lines.append(f"- {cap}")
-    lines.extend(["", "##### Guardrails and limitations", ""])
+    highlights = [cap for cap in quality.get("capability_highlights") or []
+                  if not _COUNT_HIGHLIGHT_RE.match(str(cap))]
+    if highlights or quality.get("reliability_summary") or not export.get("welp_sections"):
+        lines.extend(["#### Quality and capabilities", ""])
+    if quality.get("constrained_result"):
+        lines.append(f'- **Constrained result:** {quality["constrained_result"]}')
+    lines.extend(f"- {cap}" for cap in highlights)
+    if quality.get("reliability_summary"):
+        lines.append(f'- **Reliability:** {quality["reliability_summary"]}')
     for guard in quality.get("key_guardrails") or []:
         lines.append(f"- {guard}")
-    lines.extend(["", f'**Reliability:** {fmt(quality.get("reliability_summary"))}', ""])
+    lines.append("")
 
     if lmx:
         lines.extend(["#### LocalMaxxing", "",
@@ -799,35 +1150,10 @@ def event_section_lines(entry: dict[str, Any], export: dict[str, Any] | None,
             lines.append(f"<p><small>{lmx['note']}</small></p>")
         lines.append("")
 
-    media = export.get("gameplay_media")
-    if media:
-        lines.extend([
-            "#### Independently captured gameplay", "",
-            "Actual independently executed gameplay from the evaluated generated artifact.",
-            "Supplementary evidence only; objective scoring remains authoritative.", "",
-            f'<video controls preload="metadata" width="{int(media["width"])}" '
-            f'height="{int(media["height"])}">',
-            f'<source src="{media["url"]}" type="video/mp4">',
-            f'<a href="{media["url"]}">Download the captured H.264 MP4</a>',
-            "</video>", "",
-            f'Video SHA-256: `{media["sha256"]}`. Methodology: `{media["methodology"]}`.',
-            "Historical /1 scores and videos retain their separate attribution.", "",
-        ])
-    elif export.get("gameplay_unavailable_reason"):
-        lines.extend(["#### Gameplay footage", "",
-                      export["gameplay_unavailable_reason"], ""])
+    lines.extend(gameplay_lines(export))
 
-    # ---- compact condition attribution ----
+    # Keep practical and model-card boundaries distinct from measurements.
     attribution: list[str] = []
-    precision = _precision_short(artifact.get("precision"))
-    if precision:
-        attribution.append(f"artifact {precision}")
-    rt_short = _runtime_short(*_runtime_values(runtime))
-    if rt_short:
-        attribution.append(rt_short)
-    gpu_short = _gpu_short(hardware.get("gpu"))
-    if gpu_short:
-        attribution.append(gpu_short)
     if isinstance(ctx.get("practical_default_tokens"), int):
         piece = f"context {ctx['practical_default_tokens']:,} default"
         if isinstance(ctx.get("guarded_tokens"), int):
@@ -840,18 +1166,12 @@ def event_section_lines(entry: dict[str, Any], export: dict[str, Any] | None,
         attribution.append(f"native model-card maximum {ctx['native_maximum_tokens']:,} tokens")
     if isinstance(ctx.get("envelope_complete"), bool):
         attribution.append(f"envelope complete: {fmt(ctx['envelope_complete'])}")
-    if condition:
-        reasoning = condition.get("reasoning") or {}
-        if reasoning.get("arm"):
-            attribution.append(f"reasoning {reasoning['arm']}")
-        if isinstance(condition.get("context_capacity"), int):
-            attribution.append(f"capacity {condition['context_capacity']:,} tokens")
+    condition = profile_condition(export, entry["profile_id"])
+    if not ctx.get("configured_capacity_tokens") and type(condition.get("context_capacity")) is int:
+        attribution.append(f"configured capacity {condition['context_capacity']:,} tokens")
     if attribution:
-        lines.extend(["**Tested condition:** " + " · ".join(attribution) + ".", ""])
-    if ctx.get("native_maximum_disposition"):
-        lines.extend([f"**Context limit outcome:** {ctx['native_maximum_disposition']}", ""])
-    for title, record in (("Context boundaries", ctx), ("Runtime conditions", runtime),
-                          ("Hardware conditions", hardware)):
+        lines.extend(["**Context profile:** " + " · ".join(attribution) + ".", ""])
+    for title, record in (("Runtime conditions", runtime), ("Hardware conditions", hardware)):
         if record.get("notes"):
             lines.extend([f"**{title}:** {record['notes']}", ""])
     provenance = json_provenance_details(export)
@@ -955,11 +1275,41 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
     recommended_id = (model.get("current_state") or {}).get("recommended_profile_id")
     catalog_profile = next((pid for pid in (recommended_id, *published_profiles)
                             if pid in published_profiles and artifacts[pid]), None)
+    conditions = {
+        e["event_id"]: event_conditions(e, exports.get(e["slug"]) or {},
+                                        profiles.get(e["profile_id"], {}),
+                                        labels.get(e["profile_id"], e["profile_id"]))
+        for e in entries
+    }
+    by_id = {e["event_id"]: e for e in entries}
+    state = model.get("current_state") or {}
+    core = by_id.get(state.get("capabilities"))
+    primary = core or by_id.get(state.get("practical-use")) or cls_event
+    contrast = by_id.get(state.get("agent-backend")) or by_id.get(state.get("specialized"))
+    selected = {e["event_id"]: e for e in (primary, contrast) if e}
+    measured_context = next((e for e in entries_sorted if admission_facts(
+        (exports.get(e["slug"]) or {}).get("context") or {})), None)
+    narratives = {e["event_id"]: event_body(e, exports).rstrip().splitlines()
+                  for e in entries if e.get("authoring") != "generated"}
+    single_context = (model.get("context_summary") or "") if len(entries) == 1 and ctx_event else ""
+    # Omit registry digests that serialize field names instead of a short finding.
+    if len(single_context) > 280 or "practical_default_tokens:" in single_context:
+        single_context = ""
+    single_limit = deployment_limit(narratives.get(entries[0]["event_id"])) if len(entries) == 1 else ""
+    if not selected:
+        finding = next((e for e in entries_sorted
+                        if set(e.get("evidence_scope") or ()) - {"performance", "serving-profile"}),
+                       latest)
+        selected[finding["event_id"]] = finding
     guard_sources: dict[str, list[dict[str, Any]]] = {}
+    errata = []
     for entry in entries_sorted:
-        quality = (exports.get(entry["slug"]) or {}).get("quality") or {}
-        for guard in quality.get("key_guardrails") or []:
+        export = exports.get(entry["slug"]) or {}
+        for guard in (export.get("quality") or {}).get("key_guardrails") or []:
             guard_sources.setdefault(guard, []).append(entry)
+        for section in export.get("welp_sections") or []:
+            for unit, erratum in (section.get("scoring_errata") or {}).items():
+                errata.append((entry, section, unit, erratum))
 
     desc = ("Published evaluation evidence and testing history. Results remain "
             "attributed to their original configurations and methods.")
@@ -972,7 +1322,7 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
                   'findings_first = true'])
     if cls_event:
         lines.append(f'classification = "{fmt(cls_event.get("welp_status"))}"')
-    if rec_event:
+    if rec_event and recommended_id:
         lines.append(f'recommended_profile_id = "{rec_event["profile_id"]}"')
         lines.append(f'recommended_profile_name = "{fmt(rec_event.get("profile_name"))}"')
     if catalog_profile:
@@ -990,153 +1340,146 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
             lines.append(f'practical_context = "{practical} tokens"')
     lines.extend([f"profile_count = {len(profile_ids)}",
                   f"event_count = {len(entries)}",
-                  f'latest_evidence_date = {latest["event_date"]}',
-                  "+++", ""])
+                  f'latest_evidence_date = {latest["event_date"]}'])
+    opening_condition = len(profile_ids) == 1 and len(set(conditions.values())) == 1
+    if opening_condition:
+        lines.append("opening_condition = " + json.dumps(conditions[latest["event_id"]], ensure_ascii=False))
+    lines.extend(["+++", ""])
 
     # ---- overview ----
     lines.extend([
-        "## Overview", "",
-        f"{fmt_or(model.get('vendor'), 'producer not recorded')} · "
-        f"{len(profile_ids)} tested configuration{'s' if len(profile_ids) != 1 else ''} · "
-        f"{len(entries)} evidence event{'s' if len(entries) != 1 else ''} · "
-        f'newest evidence {latest["event_date"]}.',
-        "",
-        "Contents: [Findings](#current-state) · [Event results](#testing-history) · "
-        + ("[Limitations](#limitations) · " if guard_sources else "")
-        + "[Tested configurations](#tested-profiles) · "
-        "[Chronology](#chronology) · [Technical provenance](#canonical-evidence)",
-        "",
+        '<nav class="evaluation-jumps" aria-label="On this evaluation page">',
+        '<a href="#current-state">At a glance</a>',
+        '<a href="#testing-history">Events</a>',
+        *(['<a href="#limitations">Limitations</a>'] if guard_sources or errata else []),
+        '<a href="#tested-profiles">Configurations</a>',
+        '<a href="#canonical-evidence">Evidence</a>',
+        '</nav>', "",
     ])
 
     # ---- findings ----
-    lines.extend(['<a id="current-state"></a>', "", "## Findings", "",
-                  "Each finding is attributed to the event and tested configuration "
-                  "that measured it; exact values, failures and limitations are in the "
-                  "[event results](#testing-history). A historical event's recorded "
-                  "status describes that event's own sections at its date and is not a "
-                  "verdict on newer sections.", ""])
+    lines.extend(['<a id="current-state"></a><a id="findings"></a>', "", "## At a glance", ""])
+    if len(profile_ids) > 1:
+        lines.extend(["Each finding belongs to its named configuration and date.", ""])
+    cards = []
+    for eid, entry in selected.items():
+        cards.extend(finding_cards(entry, exports.get(entry["slug"]) or {},
+                                   "" if opening_condition else conditions[eid]))
+    if single_context:
+        capacity = ((ctx_export or {}).get("context") or {}).get("configured_capacity_tokens")
+        body = [f"**{capacity:,} tokens configured**", ""] if type(capacity) is int else []
+        cards.extend(result_card(ctx_event, "Context", "", [*body, single_context, ""]))
+    elif measured_context:
+        eid = measured_context["event_id"]
+        export = exports[measured_context["slug"]]
+        (label, value), *_ = admission_facts(export["context"])
+        cards.extend(result_card(measured_context, "Context admission", conditions[eid],
+                                 [f"**{value:,} tokens** · {label.lower()}.", "",
+                                  short_context(export), ""], f"{eid}-context"))
+    if cards:
+        lines.extend(['<div class="evaluation-findings">', "", *cards, '</div>', ""])
+    if single_limit:
+        lines.extend([f"**Deployment limit:** {single_limit}", ""])
+    if len(entries) == 1 and measurements_present(exports.get(latest["slug"]) or {}):
+        lines.extend([f'[Jump to measurements](#{latest["event_id"]}-measurements)', ""])
     if cls_event:
-        label = labels.get(cls_event["profile_id"], cls_event["profile_id"])
         lines.append(f'- **Model classification: {fmt(cls_event.get("welp_status"))}** '
-                     f"- attributed to the [{cls_event['event_date']} event]"
-                     f"(#{cls_event['event_id']}), configuration {label}.")
-    if rec_event:
-        lines.append(f'- **Recommended configuration:** {fmt(rec_event.get("profile_name"))} '
-                     f"({rec_event.get('profile_status')}) "
-                     f"— [event result](#{rec_event['event_id']}).")
+                     f"· [{cls_event['event_date']} event](#{cls_event['event_id']}) · "
+                     f"{conditions[cls_event['event_id']]}.")
+    if rec_event and recommended_id:
+        lines.append(f'- **Registry-recommended configuration:** '
+                     f'[{fmt(rec_event.get("profile_name"))}](#{rec_event["event_id"]}) · '
+                     f'{rec_event["event_date"]} · {conditions[rec_event["event_id"]]}.')
     if ctx_export and isinstance(ctx_export.get("context"), dict) \
             and isinstance(ctx_export["context"].get("practical_default_tokens"), int):
         c = ctx_export["context"]
         practical = f"{c['practical_default_tokens']:,} default"
         if isinstance(c.get("guarded_tokens"), int):
             practical += f" / {c['guarded_tokens']:,} guarded"
-        extra = ""
-        if isinstance(c.get("native_maximum_tokens"), int):
-            extra = f"; native model-card maximum {c['native_maximum_tokens']:,}"
-            if c.get("envelope_complete") is not None:
-                extra += f" (envelope complete: {fmt(c['envelope_complete'])})"
-        lines.append(f'- **Practical context:** {practical} tokens{extra}; '
-                     f"source: [event result](#{ctx_event['event_id']})")
-        if c.get("native_maximum_disposition"):
-            lines.append(f'- **Context limit outcome:** {c["native_maximum_disposition"]}; '
-                         f"source: [event result](#{ctx_event['event_id']})")
-    lines.append(f'- **Latest evidence:** {latest["event_date"]} — '
-                 f'[event result](#{latest["event_id"]})')
-    for entry in entries_sorted:
-        lines.append(findings_bullet(entry, exports.get(entry.get("slug") or ""),
-                                     labels.get(entry["profile_id"],
-                                                entry["profile_id"])))
+        lines.append(f'- **Practical context:** {practical} tokens · '
+                     f"[{ctx_event['event_date']} event](#{ctx_event['event_id']}) · "
+                     f"{conditions[ctx_event['event_id']]}.")
     lines.append("")
+    lines.append("")
+    opening_chart = None
+    for entry in selected.values():
+        export = exports.get(entry["slug"]) or {}
+        for section in export.get("welp_sections") or []:
+            if section.get("profile_id", entry["profile_id"]) != entry["profile_id"]:
+                continue
+            title = f"{section_title(section, entry)}: scored outcomes by category"
+            source = f'{entry["event_date"]} · {conditions[entry["event_id"]]}'
+            if chart := section_category_chart(section, title, source):
+                lines.extend(['<a id="capability-chart"></a>', "", *chart])
+                opening_chart = section
+                break
+        if opening_chart is not None:
+            break
 
-    # ---- full event results ----
-    lines.extend(['<a id="testing-history"></a>', "", "## Event results", "",
-                  "Newest first. Each event is one independent testing/publication "
-                  "event with its full report linked once at the top of its section; "
-                  "scores, failures and limitations stay visible and raw "
-                  "section-provenance JSON stays collapsed.", ""])
-    for entry in entries_sorted:
-        export = exports.get(entry.get("slug") or "")
-        narrative = entry.get("authoring") != "generated"
-        narrative_body = (event_body(entry, exports).rstrip().splitlines()
-                          if narrative else None)
+
+    # One directory; the historical section fragments still land here.
+    lines.extend(['<a id="testing-history"></a><a id="event-results"></a>'
+                  '<a id="chronology"></a><a id="event-history"></a>', "", "## Event browser", "",
+                  "Open an event to inspect its results, or follow its original report.", "",
+                  '<div class="evaluation-events">', ""])
+    result_order = ([core] + [e for e in entries_sorted if e != core]) if core else entries_sorted
+    for entry in result_order:
+        eid = entry["event_id"]
         lines.extend(event_section_lines(
-            entry, export,
-            labels.get(entry["profile_id"], entry["profile_id"]),
+            entry, exports.get(entry["slug"]), conditions[eid],
             fmt(profile_names.get(entry["profile_id"]), default=entry["profile_id"]),
-            fmt, narrative_body=narrative_body))
+            fmt, narrative_body=narratives.get(eid),
+            context_summary=single_context if entry == ctx_event else "",
+            opening_chart=opening_chart))
+    lines.extend(['</div>', ""])
 
     # ---- source-attributed limitations; no empty boilerplate section ----
-    if guard_sources:
-        lines.extend(["## Limitations", ""])
+    if guard_sources or errata:
+        lines.extend(['<a id="limitations"></a>', "", "## Limitations and errata", ""])
+        for entry, section, unit, erratum in errata:
+            title = entry.get("event_title") or entry["event_id"]
+            lines.append(
+                f"- **Scoring erratum: `{unit}` ({section['methodology']}).** "
+                f"Recorded outcome: **{fmt(erratum.get('original_outcome'))}**; "
+                f"pinned source check: **{fmt(erratum.get('source_oracle_outcome'))}**. "
+                f"Original outcomes and totals are unchanged. "
+                f"[{title} ({entry['event_date']})](#{entry['event_id']}).")
         for guard, sources in guard_sources.items():
-            links = ", ".join(f'[{e["event_date"]}](#{e["event_id"]})' for e in sources)
-            lines.append(f"- {guard} Source events: {links}.")
+            if len(sources) == 1:
+                source = sources[0]
+                title = source.get("event_title") or source["event_id"]
+                lines.append(f"- {guard} [{title} ({source['event_date']})](#{source['event_id']}).")
+            else:
+                lines.append(f"- {guard} ({len(sources)} events)")
+        shared_guards = [(guard, sources) for guard, sources in guard_sources.items()
+                         if len(sources) > 1]
+        if shared_guards:
+            links = []
+            for guard, sources in shared_guards:
+                links.extend([f"**{guard}**", "",
+                              *(f"- {anchor_link(source)}" for source in sources), ""])
+            lines.extend(["", *details_block("Sources for recurring guardrails", links)])
         lines.append("")
 
     # ---- compact tested configurations ----
     lines.extend(['<a id="tested-profiles"></a>', "", "## Tested configurations", "",
-                  "Exact profile identities, sampling conditions and provenance are in "
-                  "each configuration's details below.", "",
-                  "| Configuration | Artifact / precision | Runtime | Hardware | "
-                  "Context / reasoning | Events |",
-                  "|---|---|---|---|---|---|"])
-    for pid in profile_ids:
-        pevents = profile_entries[pid]
-        registry_profile = (profiles or {}).get(pid) or {}
-        export = next((exports.get(e.get("slug") or "") for e in pevents
-                       if e["profile_id"] == pid and exports.get(e.get("slug") or "")),
-                      None)
-        artifact = (export or {}).get("artifact") or {}
-        runtime = (export or {}).get("runtime") or {}
-        hardware = (export or {}).get("hardware") or {}
-        ctx = (export or {}).get("context") or {}
-        condition = next((c for c in ((export or {}).get("profile_conditions") or [])
-                          if c.get("profile_id") == pid), None)
-        artifact_cell = (artifacts.get(pid) or "Artifact not recorded").replace("|", r"\|")
-        runtime_cell = (_runtime_short(*_runtime_values(runtime, registry_profile))
-                        or "not recorded")
-        hardware_cell = (_gpu_short(hardware.get("gpu"))
-                         or _gpu_short(registry_profile.get("hardware_scope"))
-                         or "not recorded")
-        context_bits: list[str] = []
-        if isinstance(ctx.get("practical_default_tokens"), int):
-            piece = f"{ctx['practical_default_tokens']:,} default"
-            if isinstance(ctx.get("guarded_tokens"), int):
-                piece += f" / {ctx['guarded_tokens']:,} guarded"
-            context_bits.append(piece)
-        if isinstance(ctx.get("useful_context_max_tokens"), int):
-            context_bits.append(f"useful max {ctx['useful_context_max_tokens']:,}")
-        reasoning = (condition or {}).get("reasoning") or {}
-        if reasoning.get("arm"):
-            context_bits.append(f"reasoning {reasoning['arm']}")
-        if isinstance((condition or {}).get("context_capacity"), int):
-            context_bits.append(f"capacity {condition['context_capacity']:,}")
-        dates = ", ".join(e["event_date"] for e in sorted(pevents,
-                                                          key=lambda e: e["event_date"]))
-        lines.append(f"| {labels.get(pid, pid)} | {artifact_cell} | {runtime_cell} "
-                     f"| {hardware_cell} | {' · '.join(context_bits) or 'not recorded'} "
-                     f"| {len(pevents)} ({dates}) |")
-    lines.append("")
+                  "Expand a configuration for exact identity, sampling and source events.", "",
+                  '<div class="evaluation-configurations">', ""])
     for pid in profile_ids:
         pevents = profile_entries[pid]
         first = pevents[0]
         registry_profile = (profiles or {}).get(pid) or {}
         own = [e for e in pevents if e["profile_id"] == pid]
         status_source = own[0] if own else first
-        status = status_source.get("profile_status") or "current"
-        export = next((exports.get(e.get("slug") or "") for e in pevents
-                       if e["profile_id"] == pid and exports.get(e.get("slug") or "")),
-                      None)
-        status_line = "current canonical/recommended tested surface" \
-            if status == "current" and rec_event and pid == rec_event["profile_id"] \
-            else _STATUS_LINES.get(status, status)
+        status = registry_profile.get("status") or status_source.get("profile_status")
+        export = next((exports[e["slug"]] for e in own if e["slug"] in exports), {})
         full_name = (registry_profile.get("profile_display_name")
                      or (own[0].get("profile_name") if own else None)
                      or first.get("profile_name") or pid)
         body: list[str] = [
             f"- Full profile name: {fmt(full_name)}.",
             f"- Profile identity: `{pid}`.",
-            f"- Status: {status_line}.",
+            *([f"- Status: {status}."] if status else []),
         ]
         if registry_profile.get("deployment_topology"):
             body.append(f"- Deployment topology (as recorded): "
@@ -1159,12 +1502,7 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
             machine = hardware.get("machine")
             body.append(f"- Hardware (as recorded): "
                         f"{f'{machine} ({gpu})' if machine else gpu}.")
-        # Sampling/reasoning conditions come only from a condition record that
-        # names this profile_id — never from another profile's attribution.
-        condition = next((c for e in pevents
-                          for c in ((exports.get(e.get("slug") or "") or {})
-                                    .get("profile_conditions") or [])
-                          if c.get("profile_id") == pid), None)
+        condition = profile_condition(export, pid)
         if condition:
             sampling = condition.get("sampling") or {}
             if sampling:
@@ -1182,27 +1520,32 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
         body.extend(["", "Events on this configuration:", ""])
         for e in pevents:
             body.append(f"- {anchor_link(e)}; status: {fmt(e.get('welp_status'))}")
-        lines.extend(details_block(f"Configuration details: {labels.get(pid, pid)}",
-                                   body, css_class="lab-findings-configs"))
+        context = export.get("context") or {}
+        capacity = condition.get("context_capacity", context.get("configured_capacity_tokens"))
+        reasoning = (condition.get("reasoning") or {}).get("arm")
+        backend = runtime.get("backend")
+        rt_label = _runtime_short(rt_engine, rt_version)
+        if backend and rt_label and backend.casefold() not in rt_label.casefold():
+            rt_label += f" ({backend})"
+        summary = " · ".join(filter(None, (
+            artifacts.get(pid) or "Artifact not recorded", rt_label,
+            _gpu_short(hardware.get("gpu") or registry_profile.get("hardware_scope")),
+            f"{capacity:,}-token configured capacity" if type(capacity) is int else "",
+            f"reasoning {reasoning}" if reasoning else "",
+            f"{len(pevents)} event{'s' if len(pevents) != 1 else ''}",
+        )))
+        recommended = " · Recommended" if pid == recommended_id else ""
+        lines.extend(details_block(
+            f'{escape(full_name)}{recommended}<small>{escape(summary)}</small>',
+            body, css_class="lab-findings-configs"))
         lines.append("")
 
-    # ---- compact chronology ----
-    lines.extend(["## Chronology", "",
-                  "Compact index; full results are in [Event results](#testing-history).",
-                  "",
-                  '| Date | Event | Configuration | Status |',
-                  "|---|---|---|---|"])
-    for entry in entries_sorted:
-        lines.append(f'| {entry["event_date"]} '
-                     f'| [{fmt(entry.get("event_title"))}](#{entry["event_id"]}) '
-                     f"| {labels.get(entry['profile_id'], entry['profile_id'])} "
-                     f"| {fmt(entry.get('welp_status'))} |")
-    lines.append("")
+    lines.extend(['</div>', ""])
 
     # ---- collapsible technical provenance ----
-    lines.extend(['<a id="canonical-evidence"></a>', "", "## Technical provenance", "",
-                  "Publication, acceptance and source-pin provenance for each event, "
-                  "collapsed; the scientific content above never depends on it.", ""])
+    lines.extend(['<a id="canonical-evidence"></a><a id="technical-provenance"></a>', "",
+                  "## Technical evidence", "",
+                  "Acceptance records, source pins and provenance for the results above.", ""])
     tree_urls = sorted({e.get("model_evidence_url") for e in entries_sorted
                         if e.get("model_evidence_url")})
     for tree in tree_urls:
@@ -1278,7 +1621,7 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
         if body:
             lines.extend(details_block(
                 f"Event provenance: {entry['event_date']} "
-                f"{fmt(entry.get('event_kicker'))}",
+                f"{escape(event_title(entry, export))}",
                 body, css_class="lab-findings-provenance"))
             lines.append("")
 

@@ -2,26 +2,24 @@
 
 {% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
 
+{% block head %}<script src="{{ get_url(path='/js/evaluation-fragments.js') }}" defer></script>{% endblock head %}
+
 {% block content %}
 <section class="container page-record evaluation-model">
-  <div class="console-record-bar" aria-label="Record context">
-    <span><span class="operator-signal" aria-hidden="true"></span> WUMBOLABS / EVALUATIONS</span>
-    <span>CANONICAL MODEL EVALUATION</span>
-  </div>
-  <p class="console-record-path">
-    <span class="operator-prompt" aria-hidden="true">wl@lab:~$</span>
-    <span>/evaluations/{{ page.extra.model_id }}</span>
-  </p>
   <nav class="page-back" aria-label="Parent section">
-    <a href="{{ get_url(path='/evaluations/') }}">← All models</a>
+    <a href="{{ get_url(path='/evaluations/') }}">← All evaluations</a>
   </nav>
 
-  <header class="page-record-header">
+  <header class="page-record-header" id="overview">
+    <p class="evaluation-kicker">Model evaluation</p>
     <h1>{{ page.title }}</h1>
-    <p class="page-record-description">{{ page.description }}</p>
-    <p class="page-record-date">
-      {% if page.extra.latest_evidence_date %}latest evidence {{ page.extra.latest_evidence_date }}{% endif %}
-    </p>
+    <ul class="evaluation-meta">
+      <li>{{ page.extra.vendor }}</li>
+      <li>{{ page.extra.profile_count }} tested configuration{% if page.extra.profile_count != 1 %}s{% endif %}</li>
+      <li>{{ page.extra.event_count }} event{% if page.extra.event_count != 1 %}s{% endif %}</li>
+      {% if page.extra.latest_evidence_date %}<li>Latest evidence <time datetime="{{ page.extra.latest_evidence_date }}">{{ page.extra.latest_evidence_date }}</time></li>{% endif %}
+    </ul>
+    {% if page.extra.opening_condition %}<p class="evaluation-header-condition">{{ page.extra.opening_condition }}</p>{% endif %}
   </header>
 
   <div class="page-record-content">

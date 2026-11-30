@@ -18,41 +18,82 @@ catalog_profile_recommended = true
 profile_count = 1
 event_count = 1
 latest_evidence_date = 2026-08-25
+opening_condition = "IQ1_M · RTX 5070 · llama.cpp"
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-Apodex (Qwen3.5-35B-A3B MoE base) · 1 tested configuration · 1 evidence event · newest evidence 2026-08-25.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### Initial evaluation (bounded early stop)
 
-- **Model classification: BOUNDED_EARLY_STOP / PHASE_3_DO_NOT_ADVANCE** - attributed to the [2026-08-25 event](#initial-evaluation-2026-08-25-apodex), configuration IQ1_M · llama.cpp · RTX 5070.
-- **Recommended configuration:** llama.cpp IQ1_M (community conversion) (current): [event result](#initial-evaluation-2026-08-25-apodex).
-- **Latest evidence:** 2026-08-25: [event result](#initial-evaluation-2026-08-25-apodex)
-- **2026-08-25** · IQ1_M · llama.cpp · RTX 5070: classification BOUNDED_EARLY_STOP / PHASE_3_DO_NOT_ADVANCE. [Event result](#initial-evaluation-2026-08-25-apodex)
+Early stop at Phase 3 gate. Model failed the applicable advancement gate; later phases were not run. Bounded result only.
 
-<a id="testing-history"></a>
+<p class="evaluation-card-source"><a href="#initial-evaluation-2026-08-25-apodex">2026-08-25 event</a></p>
 
-## Event results
+</article>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</div>
 
-<a id="initial-evaluation-2026-08-25-apodex"></a>
+- **Model classification: BOUNDED_EARLY_STOP / PHASE_3_DO_NOT_ADVANCE** · [2026-08-25 event](#initial-evaluation-2026-08-25-apodex) · IQ1_M · RTX 5070 · llama.cpp.
+- **Registry-recommended configuration:** [llama.cpp IQ1_M (community conversion)](#initial-evaluation-2026-08-25-apodex) · 2026-08-25 · IQ1_M · RTX 5070 · llama.cpp.
 
-### 2026-08-25: Initial evaluation (bounded early stop)
 
-**Initial Evaluation: Early Stop** · config IQ1_M · llama.cpp · RTX 5070 · maturity: EARLY_STOP · status: BOUNDED_EARLY_STOP / PHASE_3_DO_NOT_ADVANCE
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-Configuration: llama.cpp IQ1_M (community conversion).
+## Event browser
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/apodex-1.1-mini/events/initial-evaluation-2026-08-25-apodex/REPORT.md)
+Open an event to inspect its results, or follow its original report.
 
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="initial-evaluation-2026-08-25-apodex">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-08-25">2026-08-25</time>
+<h3><a href="#initial-evaluation-2026-08-25-apodex">Initial evaluation (bounded early stop)</a></h3>
+<p class="evaluation-condition">IQ1_M · RTX 5070 · llama.cpp</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Early stop at Phase 3 gate. Model failed the applicable advancement gate; later phases were not run. Bounded result only.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/apodex-1.1-mini/events/initial-evaluation-2026-08-25-apodex/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
+
+###### Identity
+
+| Field | Value |
+|---|---|
+| Model | Apodex 1.1 mini |
+| Producer | Apodex; base: Qwen/Qwen3.5-35B-A3B; ~36B total / A3B active MoE |
+| Evaluated artifact | Community conversion `abenzerps/Apodex-1.1-mini-GGUF` @ `59afa57852525f79a9634d5f80dd639cceee572c` (not official) |
+| File | Apodex-1.1-mini-IQ1_M.gguf |
+| SHA-256 | `1e84d8adf7837e96fb18712882a8a114becc7e53554372e2f612c5e0c6276cd4` |
+| Evaluation date | 2026-08-25 |
+| Protocol | WELP end-to-end (frozen snapshot `welp-next-snapshot-2026-08-25-end-to-end`) |
+| Highest phase reached | Phase 3 (gate decision) |
+| Campaign classification | BOUNDED_EARLY_STOP / PHASE_3_DO_NOT_ADVANCE |
 
 ###### Hardware
 
@@ -122,50 +163,57 @@ Decision identical across seeds => stable FAIL. Bounded failure review: ~19 genu
 
 ###### Evidence Links
 
-- **Canonical evaluation repo:** https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/apodex-1.1-mini/profiles/apodex-1.1-mini-llamacpp-iq1m
+- **Canonical evaluation repo:** https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/apodex-1.1-mini/profiles/apodex-1.1-mini-llamacpp-iq1m
 - **WELP protocol:** https://github.com/WumboLabs/welp
-- **Labs catalog:** https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models
+- **Labs catalog:** https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models
 - **LocalMaxxing:** Speed result SUBMITTED/APPROVED (ID `cmt9ijytg00xali017f46xk25`, 182.31 tok/s p512/n128). Benchmark suites NOT_SUBMITTED due to early WELP stop.
 
 ###### Reproduction
 
-Direct link to canonical reproduction material: [Central evidence](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/apodex-1.1-mini/profiles/apodex-1.1-mini-llamacpp-iq1m)
+Direct link to canonical reproduction material: [Central evidence](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/apodex-1.1-mini/profiles/apodex-1.1-mini-llamacpp-iq1m)
 
 This Lab Record is a summary; the canonical repo is the source of truth.
 
-###### Identity
+</details>
 
-| Field | Value |
-|---|---|
-| Model | Apodex 1.1 mini |
-| Producer | Apodex; base: Qwen/Qwen3.5-35B-A3B; ~36B total / A3B active MoE |
-| Evaluated artifact | Community conversion `abenzerps/Apodex-1.1-mini-GGUF` @ `59afa57852525f79a9634d5f80dd639cceee572c` (not official) |
-| File | Apodex-1.1-mini-IQ1_M.gguf |
-| SHA-256 | `1e84d8adf7837e96fb18712882a8a114becc7e53554372e2f612c5e0c6276cd4` |
-| Evaluation date | 2026-08-25 |
-| Protocol | WELP end-to-end (frozen snapshot `welp-next-snapshot-2026-08-25-end-to-end`) |
-| Highest phase reached | Phase 3 (gate decision) |
-| Campaign classification | BOUNDED_EARLY_STOP / PHASE_3_DO_NOT_ADVANCE |
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-08-25: Initial evaluation (bounded early stop)
+
+**Initial Evaluation: Early Stop**
+
+Configuration: llama.cpp IQ1_M (community conversion) · `apodex-1.1-mini-llamacpp-iq1m`.
+
+- Evidence maturity: EARLY_STOP
+- Recorded status: BOUNDED_EARLY_STOP / PHASE_3_DO_NOT_ADVANCE
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
 
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| IQ1_M · llama.cpp · RTX 5070 | IQ1_M | llama.cpp | RTX 5070 | not recorded | 1 (2026-08-25) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: IQ1_M · llama.cpp · RTX 5070</summary>
+<summary>llama.cpp IQ1_M (community conversion) · Recommended<small>IQ1_M · llama.cpp · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: llama.cpp IQ1_M (community conversion).
 - Profile identity: `apodex-1.1-mini-llamacpp-iq1m`.
-- Status: current canonical/recommended tested surface.
+- Status: current.
 - Artifact (as recorded): Apodex-1.1-mini-IQ1_M.gguf (community conversion abenzerps/Apodex-1.1-mini-GGUF @ 59afa57852525f79a9634d5f80dd639cceee572c)
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/apodex-1.1-mini/profiles/apodex-1.1-mini-llamacpp-iq1m/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/apodex-1.1-mini/profiles/apodex-1.1-mini-llamacpp-iq1m/profile.json)
 
 Events on this configuration:
 
@@ -173,21 +221,15 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-08-25 | [Initial evaluation (bounded early stop)](#initial-evaluation-2026-08-25-apodex) | IQ1_M · llama.cpp · RTX 5070 | BOUNDED_EARLY_STOP / PHASE_3_DO_NOT_ADVANCE |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/apodex-1.1-mini)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/apodex-1.1-mini)
 
 ### Legacy provenance
 

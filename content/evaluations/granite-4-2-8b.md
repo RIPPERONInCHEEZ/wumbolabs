@@ -18,58 +18,81 @@ catalog_profile_recommended = true
 profile_count = 1
 event_count = 1
 latest_evidence_date = 2026-09-24
+opening_condition = "Q4_K_M official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999"
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-IBM (ibm-granite) · 1 tested configuration · 1 evidence event · newest evidence 2026-09-24.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### First published evaluation via linked completion of the methodology-repair predecessor (official Q4_K_M, upstream llama.cpp b10999)
 
-- **Model classification: NOT_READY** - attributed to the [2026-09-24 event](#granite-42-8b-rtx5070-welp-context-completion-20260924), configuration llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070.
-- **Recommended configuration:** llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K) (current): [event result](#granite-42-8b-rtx5070-welp-context-completion-20260924).
-- **Latest evidence:** 2026-09-24: [event result](#granite-42-8b-rtx5070-welp-context-completion-20260924)
-- **2026-09-24** · llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070: classification NOT_READY. [Event result](#granite-42-8b-rtx5070-welp-context-completion-20260924)
+NOT_READY (R-C3) with campaign execution COMPLETE_PASS: the first WELP stabilization-cohort campaign to complete cleanly. The predecessor stopped on a frozen-methodology defect: an execution-valid Controlled Context cell exhausted its full 8,192-token reserve inside reasoning and emitted no visible answer, which the frozen vocabulary could not represent. The repaired methodology represents it as a measured budget-limited cell (semantic NOT_EVALUABLE, never a semantic failure); raw evidence reused byte-identically, no inference rerun. Coverage COMPLETE 8/8; practical rung 32,768 VALIDATED both lanes; useful context 32,768 both lanes; dimensions ACCEPTABLE/GOOD/VALIDATED/CLEAN with a replicated semantic-lane fabrication guardrail (R7 FAIL, DO_NOT_ADVANCE). LocalMaxxing SUBMITTED (new record). Isolated blinded agent adjudications, not independent human review.
 
-<a id="testing-history"></a>
+<p class="evaluation-card-source"><a href="#granite-42-8b-rtx5070-welp-context-completion-20260924">2026-09-24 event</a></p>
 
-## Event results
+</article>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</div>
 
-<a id="granite-42-8b-rtx5070-welp-context-completion-20260924"></a>
+- **Model classification: NOT_READY** · [2026-09-24 event](#granite-42-8b-rtx5070-welp-context-completion-20260924) · Q4_K_M official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
+- **Registry-recommended configuration:** [llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K)](#granite-42-8b-rtx5070-welp-context-completion-20260924) · 2026-09-24 · Q4_K_M official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
 
-### 2026-09-24: First published evaluation via linked completion of the methodology-repair predecessor (official Q4_K_M, upstream llama.cpp b10999)
 
-**WELP Initial Evaluation: IBM Granite 4.2 8B (reasoning-on)** · config llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 · maturity: CURRENT_WELP · status: NOT_READY
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-Methodology snapshot: `welp-next-snapshot-2026-09-24-context-outcome-repair` · WELP commit `ead28bde1ea9bce20cec6b3930125016068a8bbc`
+## Event browser
 
-Configuration: llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K).
+Open an event to inspect its results, or follow its original report.
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/adcfa178b6dd9b52eede2c433ffc691dbcd26941/models/granite-4.2-8b/events/granite-42-8b-rtx5070-welp-context-completion-20260924/REPORT.md)
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="granite-42-8b-rtx5070-welp-context-completion-20260924">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-24">2026-09-24</time>
+<h3><a href="#granite-42-8b-rtx5070-welp-context-completion-20260924">First published evaluation via linked completion of the methodology-repair predecessor (official Q4_K_M, upstream llama.cpp b10999)</a></h3>
+<p class="evaluation-condition">Q4_K_M official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>NOT_READY (R-C3) with campaign execution COMPLETE_PASS: the first WELP stabilization-cohort campaign to complete cleanly. The predecessor stopped on a frozen-methodology defect: an execution-valid Controlled Context cell exhausted its full 8,192-token reserve inside reasoning and emitted no visible answer, which the frozen vocabulary could not represent. The repaired methodology represents it as a measured budget-limited cell (semantic NOT_EVALUABLE, never a semantic failure); raw evidence reused byte-identically, no inference rerun. Coverage COMPLETE 8/8; practical rung 32,768 VALIDATED both lanes; useful context 32,768 both lanes; dimensions ACCEPTABLE/GOOD/VALIDATED/CLEAN with a replicated semantic-lane fabrication guardrail (R7 FAIL, DO_NOT_ADVANCE). LocalMaxxing SUBMITTED (new record). Isolated blinded agent adjudications, not independent human review.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/adcfa178b6dd9b52eede2c433ffc691dbcd26941/models/granite-4.2-8b/events/granite-42-8b-rtx5070-welp-context-completion-20260924/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
+
+
+</details>
 
 #### Quality and capabilities
 
-- **Constrained result:** not recorded
-
-##### Guardrails and limitations
-
-
-**Reliability:** not recorded
 
 #### LocalMaxxing
 
@@ -77,8 +100,6 @@ Publication state: **published**; canonical evidence linked above
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>SUBMITTED/NEW, service record cmug9qe0i0d5wlq01lep45uua (APPROVED, verifiedRun false)</small></p>
-
-**Tested condition:** llama.cpp b10999 · RTX 5070.
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -118,27 +139,48 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-09-24: First published evaluation via linked completion of the methodology-repair predecessor (official Q4_K_M, upstream llama.cpp b10999)
+
+**WELP Initial Evaluation: IBM Granite 4.2 8B (reasoning-on)**
+
+Configuration: llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K) · `granite-4.2-8b-q4-k-m-llamacpp-b10999-rtx5070-deployment`.
+
+- Evidence maturity: CURRENT_WELP
+- Recorded status: NOT_READY
+- Methodology snapshot: `welp-next-snapshot-2026-09-24-context-outcome-repair`
+- WELP commit: `ead28bde1ea9bce20cec6b3930125016068a8bbc`
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | Q4_K_M official publisher GGUF | llama.cpp b10999 | RTX 5070 | not recorded | 1 (2026-09-24) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070</summary>
+<summary>llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K) · Recommended<small>Q4_K_M official publisher GGUF · llama.cpp b10999 · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K).
 - Profile identity: `granite-4.2-8b-q4-k-m-llamacpp-b10999-rtx5070-deployment`.
-- Status: current canonical/recommended tested surface.
+- Status: current.
 - Deployment topology (as recorded): Full-GPU upstream llama.cpp CUDA serving on RTX 5070 12GB: -ngl 99 (40/40 layers), -fa on, f16 KV, -np 1, embedded GGUF Jinja template, DEPLOYMENT sampler (temp 0.2 / top_k 80 / top_p 1.0 / repeat_penalty 1.05); effective reasoning ON (built-in thinking; OFF control proven effective but not the campaign profile). Default context 32,768 / native exact 131,072; uncached scientific arms via --cache-ram 0 --no-cache-prompt --slot-prompt-similarity 0 with cache_prompt:false (proven by repeated-prompt probe). Publisher sampler (temp 1.0 / top_p 0.95) measured as a matched comparison, never pooled.
 - Artifact (as recorded): ibm-granite/granite-4.2-8b-GGUF@93f3f6a8 :: granite-4.2-8b-Q4_K_M.gguf (sha256 16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311)
 - Runtime (as recorded): llama.cpp b10999.
 - Hardware (as recorded): NVIDIA GeForce RTX 5070 12 GB.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/granite-4.2-8b/profiles/granite-4.2-8b-q4-k-m-llamacpp-b10999-rtx5070-deployment/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/granite-4.2-8b/profiles/granite-4.2-8b-q4-k-m-llamacpp-b10999-rtx5070-deployment/profile.json)
 
 Events on this configuration:
 
@@ -146,24 +188,18 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-09-24 | [First published evaluation via linked completion of the methodology-repair predecessor (official Q4_K_M, upstream llama.cpp b10999)](#granite-42-8b-rtx5070-welp-context-completion-20260924) | llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | NOT_READY |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/granite-4.2-8b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/granite-4.2-8b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-24 WELP Initial Evaluation: IBM Granite 4.2 8B (reasoning-on)</summary>
+<summary>Event provenance: 2026-09-24 First published evaluation via linked completion of the methodology-repair predecessor (official Q4_K_M, upstream llama.cpp b10999)</summary>
 
 - Campaign: `granite-4.2-8b-rtx5070-welp-context-outcome-completion-2026-09-24`
 - Export disposition: WEBSITE_PUBLISHED; publication date 2026-09-24

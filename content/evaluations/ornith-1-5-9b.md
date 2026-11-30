@@ -18,69 +18,82 @@ catalog_profile_recommended = true
 profile_count = 1
 event_count = 2
 latest_evidence_date = 2026-09-02
+opening_condition = "Q4_K_M · RTX 5070 · llama.cpp"
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-ornith-ai · 1 tested configuration · 2 evidence events · newest evidence 2026-09-02.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### Initial evaluation (full-lifecycle WELP campaign)
 
-- **Model classification: COMPLETE / FINAL_WELP_READINESS_NOT_READY** - attributed to the [2026-08-27 event](#initial-evaluation-2026-08-27), configuration Q4_K_M · llama.cpp · RTX 5070.
-- **Recommended configuration:** llama.cpp Q4_K_M (current): [event result](#ornith-9b-wumboserver-admission-2026-09-02).
-- **Latest evidence:** 2026-09-02: [event result](#ornith-9b-wumboserver-admission-2026-09-02)
-- **2026-09-02** · Q4_K_M · llama.cpp · RTX 5070: classification BENCHMARK_ONLY / HARDWARE_LANE (not a WumboJetsII result). [Event result](#ornith-9b-wumboserver-admission-2026-09-02)
-- **2026-08-27** · Q4_K_M · llama.cpp · RTX 5070: classification COMPLETE / FINAL_WELP_READINESS_NOT_READY. [Event result](#initial-evaluation-2026-08-27)
+Full WELP campaign completed. Phase 3 practical viability ADVANCE (0.922); Phase 4 reliability gate FAIL (DO_NOT_ADVANCE) closes all deployment roles: FINAL WELP READINESS: NOT_READY. Later-phase evidence is characterization only.
 
-<a id="testing-history"></a>
+<p class="evaluation-card-source"><a href="#initial-evaluation-2026-08-27">2026-08-27 event</a></p>
 
-## Event results
+</article>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</div>
 
-<a id="ornith-9b-wumboserver-admission-2026-09-02"></a>
-
-### 2026-09-02: WumboServer RTX 2060S admission benchmark
-
-**Benchmark Only: WumboServer hardware lane** · config Q4_K_M · llama.cpp · RTX 5070 · maturity: BENCHMARK_ONLY · status: BENCHMARK_ONLY / HARDWARE_LANE (not a WumboJetsII result)
-
-Configuration: llama.cpp Q4_K_M.
-
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/ornith-1.5-9b/events/ornith-9b-wumboserver-admission-2026-09-02/REPORT.md)
+- **Model classification: COMPLETE / FINAL_WELP_READINESS_NOT_READY** · [2026-08-27 event](#initial-evaluation-2026-08-27) · Q4_K_M · RTX 5070 · llama.cpp.
+- **Registry-recommended configuration:** [llama.cpp Q4_K_M](#ornith-9b-wumboserver-admission-2026-09-02) · 2026-09-02 · Q4_K_M · RTX 5070 · llama.cpp.
 
 
-Ornith 1.5 9B Q4_K_M admission benchmark on WumboServer RTX 2060S (hardware-lane fit evidence; complements the canonical WumboJetsII WELP campaign).
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-This event is a bounded public-safe summary derived from retained WumboLabs evidence.
-It is not a WELP characterization, a universal model ranking, or a production-readiness
-proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
-###### Lane boundary
+## Event browser
 
-Measured on the WumboServer RTX 2060 SUPER hardware lane. It complements the canonical WumboJetsII RTX 5070 WELP campaign on this model. The two hardware lanes must not be compared numerically.
+Open an event to inspect its results, or follow its original report.
 
-###### Identity and scope
+<div class="evaluation-events">
 
-- Profile: `ornith-1.5-9b-llamacpp-q4km`: llama.cpp Q4_K_M
-- Evidence maturity: **BENCHMARK_ONLY**
-- Evidence scope: performance
-- Hardware: WumboServer (RTX 2060 SUPER 8GB)
+<article class="evaluation-event" id="initial-evaluation-2026-08-27">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-08-27">2026-08-27</time>
+<h3><a href="#initial-evaluation-2026-08-27">Initial evaluation (full-lifecycle WELP campaign)</a></h3>
+<p class="evaluation-condition">Q4_K_M · RTX 5070 · llama.cpp</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Full WELP campaign completed. Phase 3 practical viability ADVANCE (0.922); Phase 4 reliability gate FAIL (DO_NOT_ADVANCE) closes all deployment roles: FINAL WELP READINESS: NOT_READY. Later-phase evidence is characterization only.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/ornith-1.5-9b/events/initial-evaluation-2026-08-27/REPORT.md">Original report</a>
+</div>
+</div>
 
-<a id="initial-evaluation-2026-08-27"></a>
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
 
-### 2026-08-27: Initial evaluation (full-lifecycle WELP campaign)
+<details>
+<summary>Original narrative and provenance</summary>
 
-**Initial Evaluation: Full Campaign (NOT_READY)** · config Q4_K_M · llama.cpp · RTX 5070 · maturity: FULL_EVALUATION · status: COMPLETE / FINAL_WELP_READINESS_NOT_READY
+###### Identity
 
-Configuration: llama.cpp Q4_K_M.
-
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/ornith-1.5-9b/events/initial-evaluation-2026-08-27/REPORT.md)
-
+| Field | Value |
+|---|---|
+| Model | Ornith 1.5 9B |
+| Producer | ornith-ai/Ornith-1.5-9B |
+| Source revision | `489cb97981b8654bcfcf30ce1f94ed1b62e07b53` |
+| Evaluated artifact | Ornith-1.5-9B-Q4_K_M.gguf |
+| SHA-256 | `70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6` |
+| Evaluation date | 2026-08-27 |
+| Protocol | WELP end-to-end (campaign `ornith-1.5-9b-welp-2026-08-27`) |
+| Phases completed | Intake → Admission → Performance → Practical Viability → Reliability → Capability Modules → Context → Variance → Optimization → Soak → Final Classification |
+| Campaign classification | COMPLETED_FULL_PROTOCOL_CHARACTERIZATION |
 
 ###### Hardware
 
@@ -182,50 +195,117 @@ MTP speculative decoding (`--spec-type draft-mtp`): +9.9% throughput but output 
 
 ###### Evidence Links
 
-- **Canonical evaluation repo:** https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/ornith-1.5-9b/profiles/ornith-1.5-9b-llamacpp-q4km
+- **Canonical evaluation repo:** https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/ornith-1.5-9b/profiles/ornith-1.5-9b-llamacpp-q4km
 - **WELP protocol:** https://github.com/WumboLabs/welp
-- **Labs catalog:** https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models
+- **Labs catalog:** https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models
 - **LocalMaxxing:** Speed result submitted and APPROVED (ID `cmtc6sopl0007o601d7hqrj1z`; decode 102.04 tok/s, prefill 4,046.67 tok/s, Q4_K_M, llama.cpp b10449, RTX 5070 12 GB). Model page: https://www.localmaxxing.com/en/models/ornith-ai/Ornith-1.5-9B
 
 ###### Reproduction
 
-Direct link to canonical reproduction material: [Central evidence](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/ornith-1.5-9b/profiles/ornith-1.5-9b-llamacpp-q4km)
+Direct link to canonical reproduction material: [Central evidence](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/ornith-1.5-9b/profiles/ornith-1.5-9b-llamacpp-q4km)
 
 This Lab Record is a summary; the canonical repo is the source of truth.
 
-###### Identity
+</details>
 
-| Field | Value |
-|---|---|
-| Model | Ornith 1.5 9B |
-| Producer | ornith-ai/Ornith-1.5-9B |
-| Source revision | `489cb97981b8654bcfcf30ce1f94ed1b62e07b53` |
-| Evaluated artifact | Ornith-1.5-9B-Q4_K_M.gguf |
-| SHA-256 | `70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6` |
-| Evaluation date | 2026-08-27 |
-| Protocol | WELP end-to-end (campaign `ornith-1.5-9b-welp-2026-08-27`) |
-| Phases completed | Intake → Admission → Performance → Practical Viability → Reliability → Capability Modules → Context → Variance → Optimization → Soak → Final Classification |
-| Campaign classification | COMPLETED_FULL_PROTOCOL_CHARACTERIZATION |
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-08-27: Initial evaluation (full-lifecycle WELP campaign)
+
+**Initial Evaluation: Full Campaign (NOT_READY)**
+
+Configuration: llama.cpp Q4_K_M · `ornith-1.5-9b-llamacpp-q4km`.
+
+- Evidence maturity: FULL_EVALUATION
+- Recorded status: COMPLETE / FINAL_WELP_READINESS_NOT_READY
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="ornith-9b-wumboserver-admission-2026-09-02">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-02">2026-09-02</time>
+<h3><a href="#ornith-9b-wumboserver-admission-2026-09-02">WumboServer RTX 2060S admission benchmark</a></h3>
+<p class="evaluation-condition">Q4_K_M · RTX 5070 · llama.cpp</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Ornith 1.5 9B Q4_K_M admission benchmark on WumboServer RTX 2060 SUPER (hardware-lane fit evidence).</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/ornith-1.5-9b/events/ornith-9b-wumboserver-admission-2026-09-02/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
+
+###### Identity and scope
+
+- Profile: `ornith-1.5-9b-llamacpp-q4km`: llama.cpp Q4_K_M
+- Evidence maturity: **BENCHMARK_ONLY**
+- Evidence scope: performance
+- Hardware: WumboServer (RTX 2060 SUPER 8GB)
+
+Ornith 1.5 9B Q4_K_M admission benchmark on WumboServer RTX 2060S (hardware-lane fit evidence; complements the canonical WumboJetsII WELP campaign).
+
+This event is a bounded public-safe summary derived from retained WumboLabs evidence.
+It is not a WELP characterization, a universal model ranking, or a production-readiness
+proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+###### Lane boundary
+
+Measured on the WumboServer RTX 2060 SUPER hardware lane. It complements the canonical WumboJetsII RTX 5070 WELP campaign on this model. The two hardware lanes must not be compared numerically.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-09-02: WumboServer RTX 2060S admission benchmark
+
+**Benchmark Only: WumboServer hardware lane**
+
+Configuration: llama.cpp Q4_K_M · `ornith-1.5-9b-llamacpp-q4km`.
+
+- Evidence maturity: BENCHMARK_ONLY
+- Recorded status: BENCHMARK_ONLY / HARDWARE_LANE (not a WumboJetsII result)
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
 
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| Q4_K_M · llama.cpp · RTX 5070 | Q4_K_M | llama.cpp | RTX 5070 | not recorded | 2 (2026-08-27, 2026-09-02) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: Q4_K_M · llama.cpp · RTX 5070</summary>
+<summary>llama.cpp Q4_K_M · Recommended<small>Q4_K_M · llama.cpp · RTX 5070 · 2 events</small></summary>
 
 - Full profile name: llama.cpp Q4_K_M.
 - Profile identity: `ornith-1.5-9b-llamacpp-q4km`.
-- Status: current canonical/recommended tested surface.
+- Status: current.
 - Artifact (as recorded): Ornith-1.5-9B-Q4_K_M.gguf (source rev 489cb97981b8654bcfcf30ce1f94ed1b62e07b53)
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/ornith-1.5-9b/profiles/ornith-1.5-9b-llamacpp-q4km/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/ornith-1.5-9b/profiles/ornith-1.5-9b-llamacpp-q4km/profile.json)
 
 Events on this configuration:
 
@@ -234,22 +314,15 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-09-02 | [WumboServer RTX 2060S admission benchmark](#ornith-9b-wumboserver-admission-2026-09-02) | Q4_K_M · llama.cpp · RTX 5070 | BENCHMARK_ONLY / HARDWARE_LANE (not a WumboJetsII result) |
-| 2026-08-27 | [Initial evaluation (full-lifecycle WELP campaign)](#initial-evaluation-2026-08-27) | Q4_K_M · llama.cpp · RTX 5070 | COMPLETE / FINAL_WELP_READINESS_NOT_READY |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/ornith-1.5-9b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/ornith-1.5-9b)
 
 ### Legacy provenance
 

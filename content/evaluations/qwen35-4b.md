@@ -18,41 +18,74 @@ practical_context = "32,768 default / 65,536 guarded tokens"
 profile_count = 1
 event_count = 1
 latest_evidence_date = 2026-09-11
+opening_condition = "BF16 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded)"
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#limitations">Limitations</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-Alibaba (Qwen team) · 1 tested configuration · 1 evidence event · newest evidence 2026-09-11.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Limitations](#limitations) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### Context admission
 
-- **Recommended configuration:** llama.cpp BF16 GGUF (current): [event result](#context-envelope-completion-2026-09-11-qwen35-4b).
-- **Practical context:** 32,768 default / 65,536 guarded tokens; native model-card maximum 262,144 (envelope complete: YES); source: [event result](#context-envelope-completion-2026-09-11-qwen35-4b)
-- **Context limit outcome:** FIT_LIMIT - native maximum 262,144 on the BF16/f16 primary surface (arithmetic lower bound) and on the authorized q4_0-KV alternate surface (measured admission failure); official YaRN 1,010,000 maximum FIT_LIMIT at every representable KV precision; source: [event result](#context-envelope-completion-2026-09-11-qwen35-4b)
-- **Latest evidence:** 2026-09-11: [event result](#context-envelope-completion-2026-09-11-qwen35-4b)
-- **2026-09-11** · BF16 weights; f16 KV · llama.cpp · RTX 5070: classification READY_WITH_GUARDRAILS; inherited: 7/7 constrained checks and 20/20 bounded reliability (baseline campaign, unchanged, not rerun). [Event result](#context-envelope-completion-2026-09-11-qwen35-4b)
+**65,536 tokens** · highest measured/admitted rung · primary f16.
 
-<a id="testing-history"></a>
+Near-full-occupancy instruction retention defect: auxiliary JSON fields (synthesis/absent/checksum) dropped at both rungs, both seeds; do not place binding output instructions at extreme occupancy
 
-## Event results
+<p class="evaluation-card-source"><a href="#context-envelope-completion-2026-09-11-qwen35-4b-context">2026-09-11 event</a> · BF16 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded)</p>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</article>
 
-<a id="context-envelope-completion-2026-09-11-qwen35-4b"></a>
+</div>
 
-### 2026-09-11: Context envelope completion
+[Jump to measurements](#context-envelope-completion-2026-09-11-qwen35-4b-measurements)
 
-**Context Envelope: llama.cpp BF16** · config BF16 weights; f16 KV · llama.cpp · RTX 5070 · maturity: CONTEXT_COMPLETION · status: READY_WITH_GUARDRAILS
+- **Registry-recommended configuration:** [llama.cpp BF16 GGUF](#context-envelope-completion-2026-09-11-qwen35-4b) · 2026-09-11 · BF16 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded).
+- **Practical context:** 32,768 default / 65,536 guarded tokens · [2026-09-11 event](#context-envelope-completion-2026-09-11-qwen35-4b) · BF16 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded).
 
-Configuration: llama.cpp BF16 GGUF.
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen35-4b/events/context-envelope-completion-2026-09-11-qwen35-4b/REPORT.md)
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
+
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="context-envelope-completion-2026-09-11-qwen35-4b">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-11">2026-09-11</time>
+<h3><a href="#context-envelope-completion-2026-09-11-qwen35-4b">Context envelope completion</a></h3>
+<p class="evaluation-condition">BF16 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded)</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Near-full-occupancy instruction retention defect: auxiliary JSON fields (synthesis/absent/checksum) dropped at both rungs, both seeds; do not place binding output instructions at extreme occupancy</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen35-4b/events/context-envelope-completion-2026-09-11-qwen35-4b/REPORT.md">Original report</a>
+<a href="#context-envelope-completion-2026-09-11-qwen35-4b-measurements">Measurements</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
@@ -60,16 +93,98 @@ Configuration: llama.cpp BF16 GGUF.
 - **Classification:** READY_WITH_GUARDRAILS (unchanged; new occupancy-dependent instruction-retention guardrail added)
 - **Artifact classification:** Comfortable-fit high-precision BF16 text control
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
 
-#### Headline performance
 
-| Surface | TTFT | Prefill | Decode |
-|---|---|---|---|
-| Short | 0.040569 s | Not recorded | 67.91 tok/s |
-| Moderate (3642-token input) | 0.691319 s | 5268.19 tok/s | 67.29 tok/s |
+</details>
 
-<p><small>Near-full context fixture medians per seed pair; client/transport proxies with native timings retained in campaign evidence; short/moderate surfaces inherited unchanged from the baseline campaign (67.9 tok/s short decode, 0.69 s moderate TTFT)</small></p>
+<a id="context-envelope-completion-2026-09-11-qwen35-4b-measurements"></a>
+
+#### Recorded performance
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short prompt</dt><dd>67.91 tok/s</dd>
+<dt>Moderate prompt · 3,642 input tokens</dt><dd>67.29 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short prompt</dt><dd>0.040569 s</dd>
+<dt>Moderate prompt · 3,642 input tokens</dt><dd>0.691319 s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Prompt processing</p><dl>
+<dt>Moderate prompt · 3,642 input tokens</dt><dd>5268.19 tok/s</dd>
+</dl></div>
+</div>
+
+<details>
+<summary>Recorded performance fields (exact values)</summary>
+
+```json
+{
+  "surface_note": "Near-full context fixture medians per seed pair; client/transport proxies with native timings retained in campaign evidence; short/moderate surfaces inherited unchanged from the baseline campaign (67.9 tok/s short decode, 0.69 s moderate TTFT)",
+  "short_ttft_s": 0.040569,
+  "short_decode_tps": 67.91,
+  "moderate_input_tokens": 3642,
+  "moderate_ttft_s": 0.691319,
+  "moderate_prefill_tps": 5268.19,
+  "moderate_decode_tps": 67.29,
+  "occupied_32k_ttft_s": 6.665,
+  "occupied_32k_decode_tps": 60.36,
+  "occupied_64k_ttft_s": 15.224,
+  "occupied_64k_decode_tps": 54.27
+}
+```
+
+</details>
+
+<a id="context-envelope-completion-2026-09-11-qwen35-4b-context"></a>
+
+#### Context evidence
+
+<div class="evaluation-context-values">
+<div><span>Highest measured/admitted rung · primary f16</span><strong>65,536 tokens</strong><small>Admission is not itself a useful-context pass.</small></div>
+</div>
+
+**Useful-context finding:** At 99.4-99.5% near-full occupancy both rechecked rungs retrieve all five planted values exactly at 2/25/50/75/95% depths (max placement error 0.092 pp) and resist the decoy, while deterministically dropping the auxiliary synthesis/absent/checksum output instructions; strict useful-context gate FAILED at both rungs, both seeds
+
+**Measured boundary and untested limits:** highest measured/admitted near-full primary rung; 98,304 projected below the frozen 1,024 MiB operational floor and therefore not launched; exact physical ceiling between the two values not bracketed
+
+<p class="lab-chart-note">Near-full context fixture medians per seed pair; client/transport proxies with native timings retained in campaign evidence; short/moderate surfaces inherited unchanged from the baseline campaign (67.9 tok/s short decode, 0.69 s moderate TTFT)</p>
+
+<p class="lab-chart-note">Occupied-context workloads. The horizontal labels are recorded workload rungs, not exact input sizes. Admission and generation do not establish useful context.</p>
+<div class="lab-chart-grid lab-context-charts">
+<figure class="lab-chart lab-context-chart">
+<figcaption><strong>Generation throughput</strong><span>tok/s · recorded workload timing</span></figcaption>
+<div class="lab-context-plot">
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
+<ul>
+<li><span class="lab-context-column"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lab-context-stem" style="--plot-height:75.450000000000%"><span>60.36 tok/s</span></span></span><strong>32K</strong></li>
+<li><span class="lab-context-column"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lab-context-stem" style="--plot-height:67.837500000000%"><span>54.27 tok/s</span></span></span><strong>64K</strong></li>
+</ul></div>
+</figure>
+<figure class="lab-chart lab-context-chart">
+<figcaption><strong>Time to first token</strong><span>s · recorded workload timing</span></figcaption>
+<div class="lab-context-plot">
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
+<ul>
+<li><span class="lab-context-column"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lab-context-stem" style="--plot-height:33.325000000000%"><span>6.665 s</span></span></span><strong>32K</strong></li>
+<li><span class="lab-context-column"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lab-context-stem" style="--plot-height:76.120000000000%"><span>15.224 s</span></span></span><strong>64K</strong></li>
+</ul></div>
+</figure>
+</div>
+
+**Context limit outcome:** FIT_LIMIT - native maximum 262,144 on the BF16/f16 primary surface (arithmetic lower bound) and on the authorized q4_0-KV alternate surface (measured admission failure); official YaRN 1,010,000 maximum FIT_LIMIT at every representable KV precision
+
+**Context boundaries:** 32K default and 64K guarded profile both reevaluated at the current WELP near-full standard and confirmed; occupied 32K performance 6.6-6.7 s TTFT / 60.3 tok/s decode; 64K 15.2 s TTFT / 54.1-54.4 tok/s decode
+
+<details>
+<summary>Per-surface fit and integration dispositions</summary>
+
+- `native_262144_f16_primary`: FIT_LIMIT: arithmetic lower bound: weights + f16 KV = 16,215.7 MiB > 12,227 MiB total VRAM
+- `native_262144_q4_0_alternate`: FIT_LIMIT: measured admission failure (compute buffer 1,330.28 MiB cudaMalloc OOM with weights+KV resident)
+- `yarn_1010000`: FIT_LIMIT: exceeds total VRAM at every representable KV precision; mechanism representation separately confirmed (freq_scale 0.25)
+
+</details>
 
 #### Quality and capabilities
 
@@ -78,14 +193,10 @@ Publication state: **published**; canonical evidence linked above
 - Highest measured/admitted near-full primary context 65,536 (guarded profile confirmed); 98,304 projected below the frozen operational safety floor and intentionally not launched; exact ceiling not bracketed
 - q4_0-KV alternate surface functionally correct at 32K
 - Official YaRN mechanism representable in the pinned runtime
-
-##### Guardrails and limitations
-
+- **Reliability:** inherited bounded 20/20 reliability (profile unchanged); no new reliability run required; context-specific observations: zero CUDA/OOM/Xid events across all arms including the measured admission-failure attempt
 - Near-full-occupancy instruction retention defect: auxiliary JSON fields (synthesis/absent/checksum) dropped at both rungs, both seeds; do not place binding output instructions at extreme occupancy
 - Inherited free-form grounding cautions unchanged
 - Exact native maximum and YaRN maximum are unreachable on 12GB at any representable KV precision; not a model-capability claim on other hardware
-
-**Reliability:** inherited bounded 20/20 reliability (profile unchanged); no new reliability run required; context-specific observations: zero CUDA/OOM/Xid events across all arms including the measured admission-failure attempt
 
 #### LocalMaxxing
 
@@ -97,11 +208,7 @@ Publication state: **published**; canonical evidence linked above
 - verifiedRun: NO
 <p><small>origin VERIFIED_EXISTING (duplicate audit): canonical practical profile unchanged; no new benchmark, no duplicate submission</small></p>
 
-**Tested condition:** artifact BF16 weights; f16 KV · llama.cpp · RTX 5070 · context 32,768 default / 65,536 guarded · native model-card maximum 262,144 tokens · envelope complete: YES.
-
-**Context limit outcome:** FIT_LIMIT - native maximum 262,144 on the BF16/f16 primary surface (arithmetic lower bound) and on the authorized q4_0-KV alternate surface (measured admission failure); official YaRN 1,010,000 maximum FIT_LIMIT at every representable KV precision
-
-**Context boundaries:** 32K default and 64K guarded profile both reevaluated at the current WELP near-full standard and confirmed; occupied 32K performance 6.6-6.7 s TTFT / 60.3 tok/s decode; 64K 15.2 s TTFT / 54.1-54.4 tok/s decode
+**Context profile:** context 32,768 default / 65,536 guarded · native model-card maximum 262,144 tokens · envelope complete: YES.
 
 **Runtime conditions:** All 33/33 runtime layers GPU-resident; non-thinking text-only greedy surface; identical inherited baseline stack
 
@@ -147,32 +254,53 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
-## Limitations
+<details>
+<summary>Event identity and recorded status</summary>
 
-- Near-full-occupancy instruction retention defect: auxiliary JSON fields (synthesis/absent/checksum) dropped at both rungs, both seeds; do not place binding output instructions at extreme occupancy Source events: [2026-09-11](#context-envelope-completion-2026-09-11-qwen35-4b).
-- Inherited free-form grounding cautions unchanged Source events: [2026-09-11](#context-envelope-completion-2026-09-11-qwen35-4b).
-- Exact native maximum and YaRN maximum are unreachable on 12GB at any representable KV precision; not a model-capability claim on other hardware Source events: [2026-09-11](#context-envelope-completion-2026-09-11-qwen35-4b).
+#### 2026-09-11: Context envelope completion
+
+**Context Envelope: llama.cpp BF16**
+
+Configuration: llama.cpp BF16 GGUF · `qwen35-4b-llamacpp-bf16`.
+
+- Evidence maturity: CONTEXT_COMPLETION
+- Recorded status: READY_WITH_GUARDRAILS
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
+<a id="limitations"></a>
+
+## Limitations and errata
+
+- Near-full-occupancy instruction retention defect: auxiliary JSON fields (synthesis/absent/checksum) dropped at both rungs, both seeds; do not place binding output instructions at extreme occupancy [Context envelope completion (2026-09-11)](#context-envelope-completion-2026-09-11-qwen35-4b).
+- Inherited free-form grounding cautions unchanged [Context envelope completion (2026-09-11)](#context-envelope-completion-2026-09-11-qwen35-4b).
+- Exact native maximum and YaRN maximum are unreachable on 12GB at any representable KV precision; not a model-capability claim on other hardware [Context envelope completion (2026-09-11)](#context-envelope-completion-2026-09-11-qwen35-4b).
 
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| BF16 weights; f16 KV · llama.cpp · RTX 5070 | BF16 weights | llama.cpp | RTX 5070 | 32,768 default / 65,536 guarded | 1 (2026-09-11) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: BF16 weights; f16 KV · llama.cpp · RTX 5070</summary>
+<summary>llama.cpp BF16 GGUF · Recommended<small>BF16 weights · llama.cpp b10449 · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: llama.cpp BF16 GGUF.
 - Profile identity: `qwen35-4b-llamacpp-bf16`.
-- Status: current canonical/recommended tested surface.
+- Status: current.
 - Artifact (as recorded): Qwen3.5-4B-BF16.gguf (text-only conversion; Unsloth rev e87f176479d0855a907a41277aca2f8ee7a09523)
 - Runtime (as recorded): llama.cpp 0.1.0-dev build b10449, commit 0d9ceae1e38291035605613ab41a8f5e693d6fcd (CUDA 13.3, SM120).
 - Hardware (as recorded): WumboJetsII (NVIDIA GeForce RTX 5070 12GB).
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen35-4b/profiles/qwen35-4b-llamacpp-bf16/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen35-4b/profiles/qwen35-4b-llamacpp-bf16/profile.json)
 
 Events on this configuration:
 
@@ -180,24 +308,18 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-09-11 | [Context envelope completion](#context-envelope-completion-2026-09-11-qwen35-4b) | BF16 weights; f16 KV · llama.cpp · RTX 5070 | READY_WITH_GUARDRAILS |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen35-4b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen35-4b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-11 Context Envelope: llama.cpp BF16</summary>
+<summary>Event provenance: 2026-09-11 Context envelope completion</summary>
 
 - Campaign: `qwen35-4b-rtx5070-context-completion-2026-09-11`
 - Export disposition: WEBSITE_READY; publication date 2026-09-11

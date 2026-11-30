@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.22 - Scientific visualizations for model evaluations
+
+- Chart accepted capability counts, measured generation and latency, and recorded occupied-context timings on model evaluation pages.
+- Keep results tied to their tested configuration, with explicit denominators, visible limitations, and expandable exact evidence.
+- Make event histories easier to browse without changing the searchable catalog or evidence links.
+
 ## v0.21 - Homepage cleanup and links directory
 
 - Remove the homepage research-hardware panel; keep hardware and runtime evidence in its evaluation and report context.

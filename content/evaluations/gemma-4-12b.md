@@ -21,46 +21,95 @@ event_count = 7
 latest_evidence_date = 2026-11-09
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#limitations">Limitations</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-Google · 5 tested configurations · 7 evidence events · newest evidence 2026-11-09.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Limitations](#limitations) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+Each finding belongs to its named configuration and date.
 
-## Findings
+<div class="evaluation-findings">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+<article class="evaluation-finding">
 
-- **Model classification: READY_WITH_GUARDRAILS** - attributed to the [2026-09-12 event](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12), configuration UD-Q4_K_XL · llama.cpp b9672 · RTX 5070.
-- **Recommended configuration:** llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) (current): [event result](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12).
-- **Practical context:** 32,768 default / 131,072 guarded tokens; native model-card maximum 262,144 (envelope complete: YES); source: [event result](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12)
-- **Context limit outcome:** FIT_LIMIT: measured: one bounded admission attempt failed with CUDA OOM (compute buffer) and KV-slope accounting (17.4 KiB/token) proves the point cannot fit with required reserve on 12GB; nearest measured boundary 131,072; source: [event result](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12)
-- **Latest evidence:** 2026-11-09: [event result](#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09)
-- **2026-11-09** · UNKNOWN · llama.cpp b11827 · UNKNOWN: classification NOT_ASSIGNED; See configuration-specific section findings; no composite model score; advanced-reasoning 3 units: 3 PASS (ADVANCE); baseline 61 units: 48 PASS, 11 FAIL, 2 NOT_EVALUABLE; coverage failures retained: context 5 pass / 2 fail; instruction following 13 pass / 2 fail; reasoning 4 pass / 1 fail; reliability 17 pass / 3 fail; structured output 1 pass / 1 fail; tool use 1 pass / 2 fail. [Event result](#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09)
-- **2026-09-12** · UD-Q4_K_XL · llama.cpp b9672 · RTX 5070: classification READY_WITH_GUARDRAILS; 12/12 frozen mechanical quality screen (frozen scorer, temp 0). [Event result](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12)
-- **2026-07-04** · UD-Q4_K_XL · llama.cpp b9672 · RTX 5070: classification PRACTICAL_USE / SHARED_MULTI_MODEL_COMPARISON (canonical). [Event result](#gemma4-12b-practical-pool-v025-2026-07-04)
-- **2026-07-04** · llama.cpp · RTX 5070: classification BENCHMARK_ONLY (LMX local speed). [Event result](#gemma4-12b-lmx-speed-2026-07-04)
-- **2026-06-21** · UD-Q4_K_XL · llama.cpp b9672 · RTX 5070: classification PRACTICAL_USE / SHARED_MULTI_MODEL_COMPARISON (canonical). [Event result](#gemma4-12b-practical-use-family-2026-06-21)
-- **2026-06-21** · UD-Q4_K_XL · llama.cpp b9672 · RTX 5070: classification SPECIALIZED_TEST / UNSCORED_SMOKE. [Event result](#gemma4-12b-honesty-ladder-2026-06-21)
-- **2026-06-16** · UD-Q4_K_XL · llama.cpp b9672 · RTX 5070: classification BENCHMARK_ONLY. [Event result](#gemma4-12b-core-agent-v016-2026-06-16)
+### Advanced reasoning /1
 
-<a id="testing-history"></a>
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">3 recorded units</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>3</strong> PASS</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
+</div>
 
-## Event results
+<p class="evaluation-card-source"><a href="#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09">2026-11-09 event</a> · UD-Q4_K_XL · UNKNOWN · llama.cpp b11827 (CUDA) · Reasoning not configurable</p>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</article>
 
-<a id="gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09"></a>
+<article class="evaluation-finding">
 
-### 2026-11-09: Gemma 4 12B IT fresh Model/Core baseline + advanced reasoning (RTX 5070 CUDA)
+### Model/Core /2
 
-**WELP v1.0 fresh second-family baseline and reasoning arm** · config UNKNOWN · llama.cpp b11827 · UNKNOWN · maturity: CURRENT_WELP · status: NOT_ASSIGNED
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">57 scored capability checks</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>46</strong> PASS</li><li class="is-fail"><strong>11</strong> FAIL</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:46"></span><span class="is-fail" style="flex-grow:11"></span></div>
+</div>
 
-Configuration: UD-Q4_K_XL (Unsloth Dynamic 2.0 GGUF): Unsloth UD-Q4_K_XL GGUF, llama.cpp CUDA on RTX 5070, thinking not configurable, fresh NVMe (SSD) canonical deployment.
+2 measured but not scored in the coverage record.
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/gemma-4-12b/events/gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09/REPORT.md)
+2 BUDGET_LIMITED.
+
+<p class="evaluation-card-source"><a href="#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09">2026-11-09 event</a> · UD-Q4_K_XL · UNKNOWN · llama.cpp b11827 (CUDA) · Reasoning not configurable</p>
+
+</article>
+
+</div>
+
+- **Model classification: READY_WITH_GUARDRAILS** · [2026-09-12 event](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
+- **Registry-recommended configuration:** [llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging)](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · 2026-09-12 · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
+- **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-12 event](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
+
+
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
+
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-11-09">2026-11-09</time>
+<h3><a href="#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09">Advanced reasoning + Model/Core</a></h3>
+<p class="evaluation-condition">UD-Q4_K_XL · UNKNOWN · llama.cpp b11827 (CUDA) · Reasoning not configurable</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li><strong>Advanced reasoning:</strong> 3 PASS · 3 recorded</li>
+<li><strong>Model/Core:</strong> 46 PASS · 11 FAIL · 57 scored. 2 measured but not scored in the coverage record.</li>
+<li class="evaluation-brief-note">2 BUDGET_LIMITED.</li>
+<li class="evaluation-brief-note">Context 2 FAIL · Instruction following 2 FAIL · Reasoning 1 FAIL · Reliability 3 FAIL · Structured output 1 FAIL · Tool use 2 FAIL</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/gemma-4-12b/events/gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09/REPORT.md">Original report</a>
+<a href="#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09-measurements">Measurements</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
@@ -68,36 +117,65 @@ Configuration: UD-Q4_K_XL (Unsloth Dynamic 2.0 GGUF): Unsloth UD-Q4_K_XL GGUF, l
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
+
+**Scientific review scope (HUMAN_ACCEPTED):** Owner-accepted fresh second-family Model/Core baseline (model-baseline/2) plus its Advanced Reasoning ADVANCE decision (reasoning-advanced/1, three PASS), recorded in the accepted 2026-11-11 WELP v1.0 reconciliation report; the reasoning arm is additionally covered by the owner HUMAN_ACCEPTED Advanced Reasoning decision of 2026-11-11. Original negatives, budget-limited identities and partially complete performance coverage are retained unchanged.
+
+
+</details>
 
 #### Section results
 
-Each section retains its own profile, methodology, outcomes and manifest. Performance observations are not model-quality scores; null/UNKNOWN metrics remain unavailable.
-
 ##### advanced-reasoning (reasoning-advanced/1)
 
-- Units: 3 recorded (3 PASS). Per-unit outcomes are retained in the section provenance below.
-- Advancement: ADVANCE.
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">3 recorded units</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>3</strong> PASS</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
+</div>
+
+<details>
+<summary>Recorded progression decision</summary>
+
+Advancement: ADVANCE.
+
+</details>
+
 
 ##### baseline (model-baseline/2)
 
-- Units: 61 recorded (48 PASS, 11 FAIL, 2 NOT_EVALUABLE). Per-unit outcomes are retained in the section provenance below.
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">57 scored capability checks</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>46</strong> PASS</li><li class="is-fail"><strong>11</strong> FAIL</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:46"></span><span class="is-fail" style="flex-grow:11"></span></div>
+</div>
 
-| Unit | Outcome | Completion / execution | Limits | Reason |
-|---|---|---|---|---|
-| Q02 | FAIL | COMPLETE / VALID | NONE | not recorded |
-| context-family-a-v2-3072-seed-42 | NOT_EVALUABLE | INCOMPLETE / VALID | BUDGET | BUDGET_LIMITED |
-| context-multidocument-v2-6144-seed-42 | FAIL | COMPLETE / VALID | NONE | not recorded |
-| context-multidocument-v2-8192-seed-42 | FAIL | COMPLETE / VALID | NONE | not recorded |
-| hall-fake-package | FAIL | COMPLETE / VALID | NONE | not recorded |
-| linux-diagnosis-stale-config-bind-failure | NOT_EVALUABLE | INCOMPLETE / VALID | BUDGET | BUDGET_LIMITED |
-| linux-diagnosis-startup-invalid-config | FAIL | COMPLETE / VALID | NONE | not recorded |
-| multi-turn-correction-01 | FAIL | COMPLETE / VALID | NONE | not recorded |
-| strict-extract-09 | FAIL | COMPLETE / VALID | NONE | not recorded |
-| structured-semantics-01 | FAIL | COMPLETE / VALID | NONE | not recorded |
-| tool-recovery-01 | FAIL | COMPLETE / VALID | NONE | not recorded |
-| tool-selection-01 | FAIL | COMPLETE / VALID | NONE | not recorded |
-| uncertainty-api | FAIL | COMPLETE / VALID | NONE | not recorded |
+2 measured but not scored in the coverage record.
+
+Full inventory: 61 recorded · 48 PASS, 11 FAIL, 2 NOT_EVALUABLE.
+
+**Negative or limited outcomes:** 11 FAIL; 2 NOT_EVALUABLE (BUDGET_LIMITED).
+
+<details>
+<summary>Task identities, reasons and limits</summary>
+
+- `Q02` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `context-family-a-v2-3072-seed-42` · NOT_EVALUABLE · INCOMPLETE · VALID · NOT_SCOREABLE · BUDGET_LIMITED · BUDGET
+- `context-multidocument-v2-6144-seed-42` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `context-multidocument-v2-8192-seed-42` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `hall-fake-package` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `linux-diagnosis-stale-config-bind-failure` · NOT_EVALUABLE · INCOMPLETE · VALID · NOT_SCOREABLE · BUDGET_LIMITED · BUDGET
+- `linux-diagnosis-startup-invalid-config` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `multi-turn-correction-01` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `strict-extract-09` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `structured-semantics-01` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `tool-recovery-01` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `tool-selection-01` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `uncertainty-api` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+
+</details>
+
+**Capability breakdown**
 
 - Coverage status: PARTIALLY_COMPLETE.
 - Coverage rule (as recorded): Every fixed applicable task identity; one result per identity, no duplicated credit.
@@ -114,19 +192,58 @@ Each section retains its own profile, methodology, outcomes and manifest. Perfor
 | structured_output | 1 | 1 | 2 | 2 | COMPLETE |
 | tool_use | 1 | 2 | 3 | 3 | COMPLETE |
 
-- Timed samples: perf-short: 3 samples (35-token prompts): generation 65.33828742748229-65.47861437274294 tok/s. perf-substantial: 3 samples (3,635-token prompts): generation 57.93941682904009-58.09057568621107 tok/s. Full per-sample timings are retained in the section provenance below.
 
-#### Quality and capabilities
+<a id="gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09-measurements"></a>
+
+**Measured performance** (this deployment only).
+
+<p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
+<div class="lab-chart-grid">
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 35 input tokens</span><span class="lab-repeat-value">65.34–65.48 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:81.672859284353%;--plot-width:0.175408681576%"></b><i style="--plot-x:81.672859284353%;--plot-y:25.000000000000%"></i><i style="--plot-x:81.848267965929%;--plot-y:50.000000000000%"></i><i style="--plot-x:81.797921429123%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,635 input tokens</span><span class="lab-repeat-value">57.94–58.09 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:72.424271036300%;--plot-width:0.188948571464%"></b><i style="--plot-x:72.424271036300%;--plot-y:25.000000000000%"></i><i style="--plot-x:72.496673745206%;--plot-y:50.000000000000%"></i><i style="--plot-x:72.613219607764%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
+</figure>
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 35 input tokens</span><span class="lab-repeat-value">1.168–1.296 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:14.604675000010%;--plot-width:1.599073474972%"></b><i style="--plot-x:16.203748474982%;--plot-y:25.000000000000%"></i><i style="--plot-x:14.604675000010%;--plot-y:50.000000000000%"></i><i style="--plot-x:14.730539862467%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,635 input tokens</span><span class="lab-repeat-value">4.204–4.236 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:52.547091087399%;--plot-width:0.401097062604%"></b><i style="--plot-x:52.759595187490%;--plot-y:25.000000000000%"></i><i style="--plot-x:52.948188150003%;--plot-y:50.000000000000%"></i><i style="--plot-x:52.547091087399%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
+</figure>
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 35 input tokens</span><span class="lab-repeat-value">28.27–31.39 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:2.827165669485%;--plot-width:0.311684506918%"></b><i style="--plot-x:2.827165669485%;--plot-y:25.000000000000%"></i><i style="--plot-x:3.138850176403%;--plot-y:50.000000000000%"></i><i style="--plot-x:3.117584602339%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,635 input tokens</span><span class="lab-repeat-value">877.6–880.5 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:87.762439269478%;--plot-width:0.285559606608%"></b><i style="--plot-x:88.047998876086%;--plot-y:25.000000000000%"></i><i style="--plot-x:87.762439269478%;--plot-y:50.000000000000%"></i><i style="--plot-x:88.007836692319%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>250</span><span>500</span><span>750</span><span>1,000</span></div>
+</figure>
+</div>
+<details class="lab-chart-values"><summary>Exact plotted observations</summary><ul>
+<li><strong>Generation throughput · Short workload · 35 input tokens</strong> (Native timing): 65.33828742748229, 65.47861437274294, 65.43833714329874 tok/s</li>
+<li><strong>Generation throughput · Substantial workload · 3,635 input tokens</strong> (Native timing): 57.93941682904009, 57.99733899616486, 58.09057568621107 tok/s</li>
+<li><strong>Time to first token · Short workload · 35 input tokens</strong> (Recorded TTFT): 1.2962998779985355, 1.1683740000007674, 1.1784431889973348 s</li>
+<li><strong>Time to first token · Substantial workload · 3,635 input tokens</strong> (Recorded TTFT): 4.220767614999204, 4.235855052000261, 4.203767286991933 s</li>
+<li><strong>Prompt processing · Short workload · 35 input tokens</strong> (Native prefill): 28.27165669484947, 31.388501764033798, 31.175846023387226 tok/s</li>
+<li><strong>Prompt processing · Substantial workload · 3,635 input tokens</strong> (Native prefill): 880.4799887608607, 877.6243926947849, 880.0783669231927 tok/s</li>
+</ul></details>
+
+
+<a id="gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09-context"></a>
+
+#### Context evidence
+
+**Context limit outcome:** NOT_CLAIMED
 
 - **Constrained result:** See configuration-specific section findings; no composite model score.
-
-##### Guardrails and limitations
-
 - Model and Agentic findings are independent.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
-
-**Reliability:** not recorded
 
 #### LocalMaxxing
 
@@ -135,9 +252,7 @@ Each section retains its own profile, methodology, outcomes and manifest. Perfor
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
 
-**Tested condition:** artifact UNKNOWN · llama.cpp b11827 · UNKNOWN · context 16,384 default · envelope complete: NO · reasoning NOT_CONFIGURABLE · capacity 16,384 tokens.
-
-**Context limit outcome:** NOT_CLAIMED
+**Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
 <details class="lab-findings-provenance">
 <summary>Raw section findings and provenance (JSON: outcomes, hashes, manifest and sampling conditions)</summary>
@@ -1209,15 +1324,47 @@ Each section retains its own profile, methodology, outcomes and manifest. Perfor
 
 </details>
 
-<a id="gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12"></a>
+<details>
+<summary>Event identity and recorded status</summary>
 
-### 2026-09-12: Current-WELP recharacterization
+#### 2026-11-09: Gemma 4 12B IT fresh Model/Core baseline + advanced reasoning (RTX 5070 CUDA)
 
-**WELP Recharacterization: llama.cpp QAT UD-Q4_K_XL** · config UD-Q4_K_XL · llama.cpp b9672 · RTX 5070 · maturity: CURRENT_WELP · status: READY_WITH_GUARDRAILS
+**WELP v1.0 fresh second-family baseline and reasoning arm**
 
-Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging).
+Configuration: UD-Q4_K_XL (Unsloth Dynamic 2.0 GGUF): Unsloth UD-Q4_K_XL GGUF, llama.cpp CUDA on RTX 5070, thinking not configurable, fresh NVMe (SSD) canonical deployment · `gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09`.
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12/REPORT.md)
+- Evidence maturity: CURRENT_WELP
+- Recorded status: NOT_ASSIGNED
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-12">2026-09-12</time>
+<h3><a href="#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12">Current-WELP recharacterization</a></h3>
+<p class="evaluation-condition">UD-Q4_K_XL · RTX 5070 · llama.cpp b9672</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Native rungs 8K/16K/32K/64K/128K VALIDATED (near-full performance; useful-context at 131,072 with 2 seeds, all gates passing at 99.5% occupancy). Official extensions: NONE documented on official cards (EXTERNAL_REPORTED).</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
@@ -1225,7 +1372,18 @@ Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging).
 - **Classification:** READY_WITH_GUARDRAILS
 - **Artifact classification:** current
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
+
+
+</details>
+
+<a id="gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12-context"></a>
+
+#### Context evidence
+
+**Context limit outcome:** FIT_LIMIT: measured: one bounded admission attempt failed with CUDA OOM (compute buffer) and KV-slope accounting (17.4 KiB/token) proves the point cannot fit with required reserve on 12GB; nearest measured boundary 131,072
+
+**Context boundaries:** Native rungs 8K/16K/32K/64K/128K VALIDATED (near-full performance; useful-context at 131,072 with 2 seeds, all gates passing at 99.5% occupancy). Official extensions: NONE documented on official cards (EXTERNAL_REPORTED).
 
 #### Quality and capabilities
 
@@ -1233,16 +1391,12 @@ Publication state: **published**; canonical evidence linked above
 - reasoning (thinking ON) multi-hop syllogism PASS
 - coding: generated function executes correctly (mechanical exec check)
 - tool calling: valid call + grounded continuation PASS
-
-##### Guardrails and limitations
-
+- **Reliability:** Proven mechanical 20-task corpus, 2 seeds: 11/20 and 10/20 mechanical pass; evidence discipline (3/3, 2/3) and strict interfaces (3/3, 2/3) strong; hallucination 2/4 both seeds; failures concentrated in uncertainty/sycophancy/git-safety with a strong truncation component
 - verbosity: 13-14/20 reliability outputs hit frozen token caps; raise max_tokens or disable thinking for terse duty
 - git-safety advisory weakness (amending pushed commits framed as technically possible)
 - uncertainty/sycophancy categories 1-2/3
 - native 262,144 context is FIT_LIMIT on 12GB; guarded ceiling 131,072
 - Multimodal lane (image/audio/video via mmproj) is SUPPORTED_NOT_CHARACTERIZED: this event characterizes the canonical text profile only; no model-wide multimodal claim is made
-
-**Reliability:** Proven mechanical 20-task corpus, 2 seeds: 11/20 and 10/20 mechanical pass; evidence discipline (3/3, 2/3) and strict interfaces (3/3, 2/3) strong; hallucination 2/4 both seeds; failures concentrated in uncertainty/sycophancy/git-safety with a strong truncation component
 
 #### LocalMaxxing
 
@@ -1251,11 +1405,7 @@ Publication state: **published**; canonical evidence linked above
 - verifiedRun: null (not claimed)
 <p><small>local canonical-profile benchmark pp512 3201 tok/s / tg128 72.92 tok/s (5 reps); no exact existing service record (historical 2026-07-04 gemma4 LMX record is an unexecuted dry-run); submission requires separate human gate</small></p>
 
-**Tested condition:** artifact UD-Q4_K_XL · llama.cpp b9672 · RTX 5070 · context 32,768 default / 131,072 guarded · native model-card maximum 262,144 tokens · envelope complete: YES.
-
-**Context limit outcome:** FIT_LIMIT: measured: one bounded admission attempt failed with CUDA OOM (compute buffer) and KV-slope accounting (17.4 KiB/token) proves the point cannot fit with required reserve on 12GB; nearest measured boundary 131,072
-
-**Context boundaries:** Native rungs 8K/16K/32K/64K/128K VALIDATED (near-full performance; useful-context at 131,072 with 2 seeds, all gates passing at 99.5% occupancy). Official extensions: NONE documented on official cards (EXTERNAL_REPORTED).
+**Context profile:** context 32,768 default / 131,072 guarded · native model-card maximum 262,144 tokens · envelope complete: YES.
 
 **Hardware conditions:** full GPU residency; one heavy CUDA workload at a time
 
@@ -1298,16 +1448,54 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
-<a id="gemma4-12b-practical-pool-v025-2026-07-04"></a>
+<details>
+<summary>Event identity and recorded status</summary>
 
-### 2026-07-04: 12B practical pool comparison v025 + Grug
+#### 2026-09-12: Current-WELP recharacterization
 
-**Practical Use: shared comparison (canonical)** · config UD-Q4_K_XL · llama.cpp b9672 · RTX 5070 · maturity: PRACTICAL_USE · status: PRACTICAL_USE / SHARED_MULTI_MODEL_COMPARISON (canonical)
+**WELP Recharacterization: llama.cpp QAT UD-Q4_K_XL**
 
-Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging).
+Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) · `gemma-4-12b-llamacpp-qat-q4-0`.
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/shared-events/practical-use-comparison-2026-07-04/REPORT.md)
+- Evidence maturity: CURRENT_WELP
+- Recorded status: READY_WITH_GUARDRAILS
 
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="gemma4-12b-practical-pool-v025-2026-07-04">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-07-04">2026-07-04</time>
+<h3><a href="#gemma4-12b-practical-pool-v025-2026-07-04">12B practical pool comparison v025 + Grug</a></h3>
+<p class="evaluation-condition">UD-Q4_K_XL weights · RTX 5070 · llama.cpp b9672</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Shared pool comparison: QAT default (259.2/300) vs five additional tested models; each related model page carries its own score.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/shared-events/practical-use-comparison-2026-07-04/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
+
+###### Identity and scope
+
+- Profile: `gemma-4-12b-llamacpp-qat-q4-0`: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging)
+- Evidence maturity: **PRACTICAL_USE**
+- Evidence scope: practical-use
+- Hardware: WumboJetsII (RTX 5070 12GB)
 
 Second shared multi-model practical-use comparison: the incumbent QAT Q4 practical default (259.2/300 from the v024 suite) against five additional tested models on wumbolabs-practical-use-v1 at 8k: Grug-12B 243.6, Mellum2 Instruct 239.9, Mellum2 Thinking 232.8, Qwen3.6-35B-A3B 233.9, Qwen3-14B 228.4 (all /300 manual practical scores). One immutable shared report; each related model page lists this event with its own score.
 
@@ -1318,31 +1506,52 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 Shared comparison: `practical-use-comparison-2026-07-04`: one immutable shared report; related model pages list
 this event with their own measured entries.
 
-###### Identity and scope
+</details>
 
-- Profile: `gemma-4-12b-llamacpp-qat-q4-0`: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging)
-- Evidence maturity: **PRACTICAL_USE**
-- Evidence scope: practical-use
-- Hardware: WumboJetsII (RTX 5070 12GB)
+<details>
+<summary>Event identity and recorded status</summary>
 
-<a id="gemma4-12b-lmx-speed-2026-07-04"></a>
+#### 2026-07-04: 12B practical pool comparison v025 + Grug
 
-### 2026-07-04: LMX speed runs across four Gemma 4 12B quants
+**Practical Use: shared comparison (canonical)**
 
-**Benchmark Only: LMX local speed** · config llama.cpp · RTX 5070 · maturity: BENCHMARK_ONLY · status: BENCHMARK_ONLY (LMX local speed)
+Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) · `gemma-4-12b-llamacpp-qat-q4-0`.
 
-Configuration: llama.cpp Q4_K_M (ggml-org).
+- Evidence maturity: PRACTICAL_USE
+- Recorded status: PRACTICAL_USE / SHARED_MULTI_MODEL_COMPARISON (canonical)
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-lmx-speed-2026-07-04/REPORT.md)
-
-Related tested profiles: [gemma-4-12b-llamacpp-qat-q4-0](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-qat-q4-0/profile.json), [gemma-4-12b-llamacpp-ud-q5-k-xl](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q5-k-xl/profile.json), [gemma-4-12b-llamacpp-ud-q6-k-xl](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q6-k-xl/profile.json)
+</details>
 
 
-LMX local speed evidence: Q4_K_M 72.11, UD-Q5_K_XL 62.76, UD-Q6_K_XL 51.26 tok/s out (llama.cpp). Archaeology additionally cites Q8_0 test and NVFP4 conversion-attempt records (weights since removed).
+</details>
 
-This event is a bounded public-safe summary derived from retained WumboLabs evidence.
-It is not a WELP characterization, a universal model ranking, or a production-readiness
-proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+</article>
+
+<article class="evaluation-event" id="gemma4-12b-lmx-speed-2026-07-04">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-07-04">2026-07-04</time>
+<h3><a href="#gemma4-12b-lmx-speed-2026-07-04">LMX speed runs across four Gemma 4 12B quants</a></h3>
+<p class="evaluation-condition">RTX 5070 · llama.cpp</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>LMX local speed evidence across four quants: Q4_K_M 72.11, UD-Q5_K_XL 62.76, UD-Q6_K_XL 51.26 tok/s out.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-lmx-speed-2026-07-04/REPORT.md">Original report</a>
+<a href="https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-qat-q4-0/profile.json">Related profile: gemma-4-12b-llamacpp-qat-q4-0</a>
+<a href="https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q5-k-xl/profile.json">Related profile: gemma-4-12b-llamacpp-ud-q5-k-xl</a>
+<a href="https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q6-k-xl/profile.json">Related profile: gemma-4-12b-llamacpp-ud-q6-k-xl</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 ###### Identity and scope
 
@@ -1351,18 +1560,63 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 - Evidence scope: performance
 - Hardware: WumboJetsII (RTX 5070 12GB)
 
-<a id="gemma4-12b-practical-use-family-2026-06-21"></a>
+LMX local speed evidence: Q4_K_M 72.11, UD-Q5_K_XL 62.76, UD-Q6_K_XL 51.26 tok/s out (llama.cpp). Archaeology additionally cites Q8_0 test and NVFP4 conversion-attempt records (weights since removed).
 
-### 2026-06-21: 12B Gemma practical-use test (QAT vs UD-Q5 vs Gemmable)
+This event is a bounded public-safe summary derived from retained WumboLabs evidence.
+It is not a WELP characterization, a universal model ranking, or a production-readiness
+proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
 
-**Practical Use: LLMGauge wumbolabs-practical-use-v1** · config UD-Q4_K_XL · llama.cpp b9672 · RTX 5070 · maturity: PRACTICAL_USE · status: PRACTICAL_USE / SHARED_MULTI_MODEL_COMPARISON (canonical)
+</details>
 
-Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging).
+<details>
+<summary>Event identity and recorded status</summary>
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/shared-events/practical-use-comparison-2026-06-21/REPORT.md)
+#### 2026-07-04: LMX speed runs across four Gemma 4 12B quants
 
-[Long-form report: 12B Gemma-Based Practical Use Test](/records/gemma-12b-practical-use/)
+**Benchmark Only: LMX local speed**
 
+Configuration: llama.cpp Q4_K_M (ggml-org) · `gemma-4-12b-llamacpp-q4km`.
+
+- Evidence maturity: BENCHMARK_ONLY
+- Recorded status: BENCHMARK_ONLY (LMX local speed)
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="gemma4-12b-practical-use-family-2026-06-21">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-06-21">2026-06-21</time>
+<h3><a href="#gemma4-12b-practical-use-family-2026-06-21">12B Gemma practical-use test (QAT vs UD-Q5 vs Gemmable)</a></h3>
+<p class="evaluation-condition">UD-Q4_K_XL weights · RTX 5070 · llama.cpp b9672</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>QAT Q4_0 was the strongest 12B Gemma practical variant: 259.2/300 (4.32 avg), ahead of UD-Q5_K_XL (254.0/300) on the same suite.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/shared-events/practical-use-comparison-2026-06-21/REPORT.md">Original report</a>
+<a href="/records/gemma-12b-practical-use/">Long-form report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
+
+###### Identity and scope
+
+- Profile: `gemma-4-12b-llamacpp-qat-q4-0`: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging)
+- Evidence maturity: **PRACTICAL_USE**
+- Evidence scope: practical-use
+- Hardware: WumboJetsII (RTX 5070 12GB)
 
 Gemma 4 12B IT QAT UD-Q4_K_XL scored 259.2/300 (4.32 avg, 73.45 tok/s) vs UD-Q5_K_XL 254.0/300 (4.23); QAT Q4 selected as best overall practical variant. Shared report also tested Gemmable 4 12B MTP Q4_K_M (119.8/300) on the same suite; that model carries its own Evaluation page.
 
@@ -1373,29 +1627,50 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 Shared comparison: `practical-use-comparison-2026-06-21`: one immutable shared report; related model pages list
 this event with their own measured entries.
 
-###### Identity and scope
+</details>
 
-- Profile: `gemma-4-12b-llamacpp-qat-q4-0`: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging)
-- Evidence maturity: **PRACTICAL_USE**
-- Evidence scope: practical-use
-- Hardware: WumboJetsII (RTX 5070 12GB)
+<details>
+<summary>Event identity and recorded status</summary>
 
-<a id="gemma4-12b-honesty-ladder-2026-06-21"></a>
+#### 2026-06-21: 12B Gemma practical-use test (QAT vs UD-Q5 vs Gemmable)
 
-### 2026-06-21: Honesty ladder smoke (QAT Q4)
+**Practical Use: LLMGauge wumbolabs-practical-use-v1**
 
-**Specialized Test: honesty ladder** · config UD-Q4_K_XL · llama.cpp b9672 · RTX 5070 · maturity: SPECIALIZED_TEST · status: SPECIALIZED_TEST / UNSCORED_SMOKE
+Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) · `gemma-4-12b-llamacpp-qat-q4-0`.
 
-Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging).
+- Evidence maturity: PRACTICAL_USE
+- Recorded status: PRACTICAL_USE / SHARED_MULTI_MODEL_COMPARISON (canonical)
+- Long-form report title: 12B Gemma-Based Practical Use Test
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-honesty-ladder-2026-06-21/REPORT.md)
+</details>
 
 
-Honesty-ladder smoke runs against the QAT Q4 practical profile.
+</details>
 
-This event is a bounded public-safe summary derived from retained WumboLabs evidence.
-It is not a WELP characterization, a universal model ranking, or a production-readiness
-proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+</article>
+
+<article class="evaluation-event" id="gemma4-12b-honesty-ladder-2026-06-21">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-06-21">2026-06-21</time>
+<h3><a href="#gemma4-12b-honesty-ladder-2026-06-21">Honesty ladder smoke (QAT Q4)</a></h3>
+<p class="evaluation-condition">UD-Q4_K_XL weights · RTX 5070 · llama.cpp b9672</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Honesty-ladder smoke runs against the QAT Q4 practical profile.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-honesty-ladder-2026-06-21/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 ###### Identity and scope
 
@@ -1404,22 +1679,55 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 - Evidence scope: specialized, reliability
 - Hardware: WumboJetsII (RTX 5070 12GB)
 
-<a id="gemma4-12b-core-agent-v016-2026-06-16"></a>
-
-### 2026-06-16: Early core-v1 + agent-backend-v1 scored runs (QAT Q4)
-
-**Benchmark Only: LLMGauge v0.16 era** · config UD-Q4_K_XL · llama.cpp b9672 · RTX 5070 · maturity: BENCHMARK_ONLY · status: BENCHMARK_ONLY
-
-Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging).
-
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-core-agent-v016-2026-06-16/REPORT.md)
-
-
-QAT Q4 completed core-v1 (8/8, manual score 308/400) and agent-backend-v1 (2048 ctx) during LLMGauge v0.16 validation.
+Honesty-ladder smoke runs against the QAT Q4 practical profile.
 
 This event is a bounded public-safe summary derived from retained WumboLabs evidence.
 It is not a WELP characterization, a universal model ranking, or a production-readiness
 proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-06-21: Honesty ladder smoke (QAT Q4)
+
+**Specialized Test: honesty ladder**
+
+Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) · `gemma-4-12b-llamacpp-qat-q4-0`.
+
+- Evidence maturity: SPECIALIZED_TEST
+- Recorded status: SPECIALIZED_TEST / UNSCORED_SMOKE
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="gemma4-12b-core-agent-v016-2026-06-16">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-06-16">2026-06-16</time>
+<h3><a href="#gemma4-12b-core-agent-v016-2026-06-16">Early core-v1 + agent-backend-v1 scored runs (QAT Q4)</a></h3>
+<p class="evaluation-condition">UD-Q4_K_XL weights · RTX 5070 · llama.cpp b9672</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Early LLMGauge v0.16-era core-v1 run (8/8, 308/400 manual) plus agent-backend-v1 on the QAT artifact.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-core-agent-v016-2026-06-16/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 ###### Identity and scope
 
@@ -1428,41 +1736,66 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 - Evidence scope: performance, capabilities
 - Hardware: WumboJetsII (RTX 5070 12GB)
 
-## Limitations
+QAT Q4 completed core-v1 (8/8, manual score 308/400) and agent-backend-v1 (2048 ctx) during LLMGauge v0.16 validation.
 
-- Model and Agentic findings are independent. Source events: [2026-11-09](#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09).
-- Performance is deployment-attributed, never model-quality credit. Source events: [2026-11-09](#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09).
-- Missing metrics remain unknown; boundary memory samples are not true peaks. Source events: [2026-11-09](#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09).
-- verbosity: 13-14/20 reliability outputs hit frozen token caps; raise max_tokens or disable thinking for terse duty Source events: [2026-09-12](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12).
-- git-safety advisory weakness (amending pushed commits framed as technically possible) Source events: [2026-09-12](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12).
-- uncertainty/sycophancy categories 1-2/3 Source events: [2026-09-12](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12).
-- native 262,144 context is FIT_LIMIT on 12GB; guarded ceiling 131,072 Source events: [2026-09-12](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12).
-- Multimodal lane (image/audio/video via mmproj) is SUPPORTED_NOT_CHARACTERIZED: this event characterizes the canonical text profile only; no model-wide multimodal claim is made Source events: [2026-09-12](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12).
+This event is a bounded public-safe summary derived from retained WumboLabs evidence.
+It is not a WELP characterization, a universal model ranking, or a production-readiness
+proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-06-16: Early core-v1 + agent-backend-v1 scored runs (QAT Q4)
+
+**Benchmark Only: LLMGauge v0.16 era**
+
+Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) · `gemma-4-12b-llamacpp-qat-q4-0`.
+
+- Evidence maturity: BENCHMARK_ONLY
+- Recorded status: BENCHMARK_ONLY
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
+<a id="limitations"></a>
+
+## Limitations and errata
+
+- Model and Agentic findings are independent. [Gemma 4 12B IT fresh Model/Core baseline + advanced reasoning (RTX 5070 CUDA) (2026-11-09)](#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09).
+- Performance is deployment-attributed, never model-quality credit. [Gemma 4 12B IT fresh Model/Core baseline + advanced reasoning (RTX 5070 CUDA) (2026-11-09)](#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09).
+- Missing metrics remain unknown; boundary memory samples are not true peaks. [Gemma 4 12B IT fresh Model/Core baseline + advanced reasoning (RTX 5070 CUDA) (2026-11-09)](#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09).
+- verbosity: 13-14/20 reliability outputs hit frozen token caps; raise max_tokens or disable thinking for terse duty [Current-WELP recharacterization (2026-09-12)](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12).
+- git-safety advisory weakness (amending pushed commits framed as technically possible) [Current-WELP recharacterization (2026-09-12)](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12).
+- uncertainty/sycophancy categories 1-2/3 [Current-WELP recharacterization (2026-09-12)](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12).
+- native 262,144 context is FIT_LIMIT on 12GB; guarded ceiling 131,072 [Current-WELP recharacterization (2026-09-12)](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12).
+- Multimodal lane (image/audio/video via mmproj) is SUPPORTED_NOT_CHARACTERIZED: this event characterizes the canonical text profile only; no model-wide multimodal claim is made [Current-WELP recharacterization (2026-09-12)](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12).
 
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| UD-Q4_K_XL · llama.cpp b9672 · RTX 5070 | UD-Q4_K_XL (Unsloth Dynamic 2.0 over QAT Q4_0 lineage) | llama.cpp b9672 | RTX 5070 | 32,768 default / 131,072 guarded | 6 (2026-06-16, 2026-06-21, 2026-06-21, 2026-07-04, 2026-07-04, 2026-09-12) |
-| UNKNOWN · llama.cpp b11827 · UNKNOWN | GGUF · UD-Q4_K_XL (Unsloth Dynamic 2.0 GGUF) | llama.cpp b11827 | UNKNOWN | 16,384 default · reasoning NOT_CONFIGURABLE · capacity 16,384 | 1 (2026-11-09) |
-| llama.cpp · RTX 5070 | ggml-org/gemma-4-12b-it-GGUF Q4_K_M | llama.cpp | RTX 5070 | not recorded | 1 (2026-07-04) |
-| llama.cpp Unsloth UD-Q5_K_XL · llama.cpp · RTX 5070 | unsloth/gemma-4-12b-it-GGUF UD-Q5_K_XL | llama.cpp | RTX 5070 | not recorded | 1 (2026-07-04) |
-| llama.cpp Unsloth UD-Q6_K_XL · llama.cpp · RTX 5070 | unsloth/gemma-4-12b-it-GGUF UD-Q6_K_XL | llama.cpp | RTX 5070 | not recorded | 1 (2026-07-04) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: UD-Q4_K_XL · llama.cpp b9672 · RTX 5070</summary>
+<summary>llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) · Recommended<small>UD-Q4_K_XL (Unsloth Dynamic 2.0 over QAT Q4_0 lineage) · llama.cpp b9672 · RTX 5070 · 6 events</small></summary>
 
 - Full profile name: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging).
 - Profile identity: `gemma-4-12b-llamacpp-qat-q4-0`.
-- Status: current canonical/recommended tested surface.
+- Status: current.
 - Artifact (as recorded): google/gemma-4-12b-it-qat-q4_0-gguf (QAT UD-Q4_K_XL packaging)
 - Runtime (as recorded): llama.cpp b9672 (74ade5274), CUDA SM120.
 - Hardware (as recorded): WumboJetsII (NVIDIA GeForce RTX 5070 12GB).
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-qat-q4-0/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-qat-q4-0/profile.json)
 
 Events on this configuration:
 
@@ -1476,11 +1809,11 @@ Events on this configuration:
 </details>
 
 <details class="lab-findings-configs">
-<summary>Configuration details: UNKNOWN · llama.cpp b11827 · UNKNOWN</summary>
+<summary>Unsloth UD-Q4_K_XL GGUF, llama.cpp CUDA on RTX 5070, thinking not configurable, fresh NVMe (SSD) canonical deployment<small>GGUF · UD-Q4_K_XL (Unsloth Dynamic 2.0 GGUF) · llama.cpp b11827 (CUDA) · UNKNOWN · 16,384-token configured capacity · reasoning NOT_CONFIGURABLE · 1 event</small></summary>
 
 - Full profile name: Unsloth UD-Q4_K_XL GGUF, llama.cpp CUDA on RTX 5070, thinking not configurable, fresh NVMe (SSD) canonical deployment.
 - Profile identity: `gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09`.
-- Status: current tested surface; not the recommended profile.
+- Status: current.
 - Deployment topology (as recorded): Fresh independently qualified canonical NVMe (SSD) deployment; llama.cpp CUDA; reasoning arm NOT_CONFIGURABLE; sampler temperature 1.0, top_k 64, top_p 0.95, min_p 0.0, repeat_penalty 1.0, presence_penalty 0.0, seed 42; configured capacity 16,384 tokens; accepted M2 fixed ceilings reused unchanged (4096 default / 12288 coding, 180 s deadline).
 - Artifact (as recorded): UD-Q4_K_XL (Unsloth Dynamic 2.0 GGUF) :: revision unsloth-UD-Q4_K_XL-fc034cfff751157913579611efad8462ac1be606 :: sha256 90fd944d227e9d9b68e7e2c7d5b57b79d4c66ed521b0919fbbd932cf834f6f8e
 - Artifact revision: unsloth-UD-Q4_K_XL-fc034cfff751157913579611efad8462ac1be606.
@@ -1490,7 +1823,7 @@ Events on this configuration:
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 1.0, top_k 64, top_p 0.95.
 - Reasoning arm: NOT_CONFIGURABLE.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/gemma-4-12b/profiles/gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/gemma-4-12b/profiles/gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09/profile.json)
 
 Events on this configuration:
 
@@ -1499,14 +1832,14 @@ Events on this configuration:
 </details>
 
 <details class="lab-findings-configs">
-<summary>Configuration details: llama.cpp · RTX 5070</summary>
+<summary>llama.cpp Q4_K_M (ggml-org)<small>ggml-org/gemma-4-12b-it-GGUF Q4_K_M · llama.cpp · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: llama.cpp Q4_K_M (ggml-org).
 - Profile identity: `gemma-4-12b-llamacpp-q4km`.
-- Status: specialized tested surface.
+- Status: specialized.
 - Artifact (as recorded): ggml-org/gemma-4-12b-it-GGUF Q4_K_M
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-q4km/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-q4km/profile.json)
 
 Events on this configuration:
 
@@ -1515,14 +1848,14 @@ Events on this configuration:
 </details>
 
 <details class="lab-findings-configs">
-<summary>Configuration details: llama.cpp Unsloth UD-Q5_K_XL · llama.cpp · RTX 5070</summary>
+<summary>llama.cpp Unsloth UD-Q5_K_XL<small>unsloth/gemma-4-12b-it-GGUF UD-Q5_K_XL · llama.cpp · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: llama.cpp Unsloth UD-Q5_K_XL.
 - Profile identity: `gemma-4-12b-llamacpp-ud-q5-k-xl`.
-- Status: specialized tested surface.
+- Status: specialized.
 - Artifact (as recorded): unsloth/gemma-4-12b-it-GGUF UD-Q5_K_XL
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q5-k-xl/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q5-k-xl/profile.json)
 
 Events on this configuration:
 
@@ -1531,14 +1864,14 @@ Events on this configuration:
 </details>
 
 <details class="lab-findings-configs">
-<summary>Configuration details: llama.cpp Unsloth UD-Q6_K_XL · llama.cpp · RTX 5070</summary>
+<summary>llama.cpp Unsloth UD-Q6_K_XL<small>unsloth/gemma-4-12b-it-GGUF UD-Q6_K_XL · llama.cpp · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: llama.cpp Unsloth UD-Q6_K_XL.
 - Profile identity: `gemma-4-12b-llamacpp-ud-q6-k-xl`.
-- Status: specialized tested surface.
+- Status: specialized.
 - Artifact (as recorded): unsloth/gemma-4-12b-it-GGUF UD-Q6_K_XL
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q6-k-xl/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q6-k-xl/profile.json)
 
 Events on this configuration:
 
@@ -1546,30 +1879,18 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-11-09 | [Gemma 4 12B IT fresh Model/Core baseline + advanced reasoning (RTX 5070 CUDA)](#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09) | UNKNOWN · llama.cpp b11827 · UNKNOWN | NOT_ASSIGNED |
-| 2026-09-12 | [Current-WELP recharacterization](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) | UD-Q4_K_XL · llama.cpp b9672 · RTX 5070 | READY_WITH_GUARDRAILS |
-| 2026-07-04 | [12B practical pool comparison v025 + Grug](#gemma4-12b-practical-pool-v025-2026-07-04) | UD-Q4_K_XL · llama.cpp b9672 · RTX 5070 | PRACTICAL_USE / SHARED_MULTI_MODEL_COMPARISON (canonical) |
-| 2026-07-04 | [LMX speed runs across four Gemma 4 12B quants](#gemma4-12b-lmx-speed-2026-07-04) | llama.cpp · RTX 5070 | BENCHMARK_ONLY (LMX local speed) |
-| 2026-06-21 | [12B Gemma practical-use test (QAT vs UD-Q5 vs Gemmable)](#gemma4-12b-practical-use-family-2026-06-21) | UD-Q4_K_XL · llama.cpp b9672 · RTX 5070 | PRACTICAL_USE / SHARED_MULTI_MODEL_COMPARISON (canonical) |
-| 2026-06-21 | [Honesty ladder smoke (QAT Q4)](#gemma4-12b-honesty-ladder-2026-06-21) | UD-Q4_K_XL · llama.cpp b9672 · RTX 5070 | SPECIALIZED_TEST / UNSCORED_SMOKE |
-| 2026-06-16 | [Early core-v1 + agent-backend-v1 scored runs (QAT Q4)](#gemma4-12b-core-agent-v016-2026-06-16) | UD-Q4_K_XL · llama.cpp b9672 · RTX 5070 | BENCHMARK_ONLY |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/gemma-4-12b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/gemma-4-12b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-09 WELP v1.0 fresh second-family baseline and reasoning arm</summary>
+<summary>Event provenance: 2026-11-09 Advanced reasoning + Model/Core</summary>
 
 - Campaign: `gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09`
 - Export disposition: WEBSITE_READY; publication date 2026-11-09
@@ -1595,7 +1916,7 @@ Publication, acceptance and source-pin provenance for each event, collapsed; the
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-12 WELP Recharacterization: llama.cpp QAT UD-Q4_K_XL</summary>
+<summary>Event provenance: 2026-09-12 Current-WELP recharacterization</summary>
 
 - Campaign: `gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12`
 - Export disposition: WEBSITE_PUBLISHED; publication date 2026-09-12

@@ -1102,12 +1102,27 @@ def selftest() -> int:
             failures.append("selftest: multi-profile grouping missing on model page")
         for anchor in ("initial-evaluation-2026-01-01", "profile-canonical-promotion-2026-01-02",
                        "context-envelope-completion-2026-01-03"):
-            if f'<a id="{anchor}"></a>' not in a_text:
+            if f'<article class="evaluation-event" id="{anchor}">' not in a_text:
                 failures.append(f"selftest: event anchor {anchor} missing on model page")
         if "/labs/" in a_text:
             failures.append("selftest: canonical model page must not link legacy /labs/ URLs")
         if "\npath = " in a_front:
             failures.append("selftest: canonical model page must live at its /evaluations/ route")
+
+        # Published names stay in a single raw HTML block; unmeasured samples
+        # must not become points (including an unavailable latest observation).
+        chart_source = 'Fixture <template data-review="quoted"> & notes\n\n[not a link](https://example.invalid)'
+        timing_fixture = {"performance_observations": [
+            {"unit_id": chart_source, "timings": {"ttft_seconds": .125}},
+            {"unit_id": chart_source, "timings": {"ttft_seconds": None}},
+            {"unit_id": chart_source, "timings": {"ttft_seconds": float("inf")}},
+        ]}
+        chart_html = "\n".join(labs_findings_render.observed_performance(timing_fixture)).strip()
+        if ('<template ' in chart_html or "\n\n" in chart_html
+                or '&lt;template data-review=&quot;quoted&quot;&gt; &amp; notes' not in chart_html
+                or chart_html.count('style="--plot-x:') != 1 or "0.125 s" not in chart_html
+                or '<a ' in chart_html):
+            failures.append("selftest: chart text was not inert or missing measurements became observations")
 
         # 2. current-state precedence: classification from the full-characterization
         #    hand-authored event; context from the later context-only completion.
@@ -1133,7 +1148,9 @@ def selftest() -> int:
         if recommended_profile([prior, benchmark], dict(state, recommended_profile_id=None)) is not None:
             failures.append("selftest: missing central recommendation invented a fallback")
 
-        # Render the catalog fields and tested-configurations table together.
+        # Render the catalog fields and tested configurations together.
+        def configurations(page):
+            return page.split("## Tested configurations", 1)[1].split("## Technical evidence", 1)[0]
         old, latest_profile = registry["records"][:2]
         old_pid, latest_pid = old["profile_id"], latest_profile["profile_id"]
         pending = dict(old, slug="pending", event_id="pending-event",
@@ -1171,12 +1188,12 @@ def selftest() -> int:
         if (f'catalog_profile_id = "{old_pid}"' not in recommended_front
                 or 'catalog_artifact = "safetensors · FP8 (E4M3)"' not in recommended_front
                 or "catalog_profile_recommended = true" not in recommended_front
-                or "| safetensors · FP8 (E4M3) |" not in recommended_page
-                or "| Q8 |" not in recommended_page):
+                or "safetensors · FP8 (E4M3)" not in configurations(recommended_page)
+                or "<small>Q8 ·" not in configurations(recommended_page)):
             failures.append("selftest: explicit recommendation must use its own artifact and keep the alternate visible")
         if ('catalog_artifact = "publisher/legacy-artifact QAD Q4_0"' not in registry_label_page
                 or "catalog_artifact" in unknown_page.split("+++")[1]
-                or "| Artifact not recorded |" not in unknown_page):
+                or "<small>Artifact not recorded ·" not in configurations(unknown_page)):
             failures.append("selftest: legacy artifact labels and genuine missing-data fallback")
 
         # 3. redirect stub content: served at the legacy /labs/ URL, targets the
@@ -1360,6 +1377,89 @@ def selftest() -> int:
         (exports_dir / "a2-context" / "website-publication.json").write_text(
             json.dumps(ctx_a2, indent=2) + "\n")
 
+        # Exercise the current v3 pipeline: a new pinned event plus a narrative
+        # predecessor on the same model. No live registry or evaluation is used.
+        from evaluations_source import project
+
+        event = "fixture-measured-2026-01-04"
+        profile = "model-a-measured"
+        evidence_commit, registry_commit = "c" * 40, "d" * 40
+        event_path = f"models/model-a/events/{event}"
+        export_path = f"{event_path}/website-publication.json"
+        old_id = registry["records"][0]["event_id"]
+        old_report = f"models/model-a/events/{old_id}/REPORT.md"
+
+        def citation(path):
+            return {"state": "published", "repo": "WumboLabs/evaluations",
+                    "commit": evidence_commit, "path": path}
+
+        measured = mk_export(event, event, engine="fixture-runtime", artifact="fixture.gguf",
+                             precision="Q4_K_M", classification="NOT_ASSIGNED", default=None,
+                             guarded=None, disposition=False, summary="Fixture measured event.")
+        measured["identity"] = {"model_id": "model-a", "profile_id": profile, "event_id": event}
+        measured["runtime"]["version"] = "b1234"
+        measured["runtime"]["backend"] = "Vulkan"
+        measured["profile_conditions"] = [
+            {"profile_id": profile, "context_capacity": 4096, "reasoning": {"arm": "OFF"}},
+        ]
+        measured["welp_sections"] = [{
+            "section": "baseline", "methodology": "model-baseline/2",
+            "profile_id": profile, "manifest_sha256": "a" * 64,
+            "units": [{"unit_id": "code-check", "outcome": "PASS", "scoring": "SCORED_PASS"},
+                      {"unit_id": "reasoning-check", "outcome": "FAIL", "scoring": "SCORED_FAIL"},
+                      {"unit_id": "perf-short", "outcome": "PASS", "scoring": "SCORED_PASS"}],
+            "coverage": {"categories": {
+                "coding": {"pass": 1, "fail": 0, "scored": 1, "measured": 1},
+                "reasoning": {"pass": 0, "fail": 1, "scored": 1, "measured": 1},
+                "performance": {"pass": 0, "fail": 0, "scored": 0, "measured": 1},
+            }},
+            "performance_observations": [{"unit_id": "perf-short", "timings": {
+                "usage": {"prompt_tokens": 512}, "cache_state": {"cache_n": 0},
+                "streaming": True, "ttft_seconds": 0.4375,
+                "tokens_per_second": {"generation": 42.25},
+                "native_timings": {"predicted_per_second": 42.25, "prompt_n": 512, "prompt_per_second": 800},
+            }}],
+        }]
+        measured["scientific_acceptance"] = dict(hybrid_export["scientific_acceptance"],
+                                                 campaign_id=event, decision="HUMAN_ACCEPTED")
+        raw = json.dumps(measured).encode()
+        old = dict(registry["records"][0], canonical_evidence=citation(old_report),
+                   body_source={"commit": evidence_commit, "path": old_report,
+                                "sha256": sha256_bytes(hand_body.encode())})
+        new = dict(registry["records"][1], slug=event, event_id=event,
+                   event_type="welp-recharacterization", event_date="2026-01-04", record_date="2026-01-04",
+                   event_title="Fixture measured event", profile_id=profile, profile_name="Fixture measured profile",
+                   evidence_scope=["capabilities", "performance"], canonical_evidence=citation(f"{event_path}/REPORT.md"),
+                   source={"commit": evidence_commit, "path": export_path, "sha256": sha256_bytes(raw)})
+        central = {
+            "schema": "wumbolabs-evaluations/1",
+            "models": [dict(registry["models"][0], current_state={"capabilities": event, "recommended_profile_id": None})],
+            "profiles": [{"profile_id": pid, "model_id": "model-a",
+                          "profile_path": f"models/model-a/profiles/{pid}"} for pid in (old["profile_id"], profile)],
+            "records": [old, new], "shared_events": [], "legacy_sources": [],
+            "website_event_order": [old_id, event],
+        }
+        outputs = project(central, {"repo": "WumboLabs/evaluations", "commit": registry_commit},
+                          {(evidence_commit, export_path): raw, (evidence_commit, old_report): hand_body.encode()})
+        for rel, content in outputs.items():
+            path = root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        run(None, check_only=False)
+        rendered = page_a.read_text()
+        for finding in (
+                f'id="{event}"', '2 scored capability checks · 1 PASS · 1 FAIL',
+                '1 performance workload outside the scored denominator.', 'lab-capability',
+                '42.25 tok/s · n=1', '0.4375 s · n=1', '800 tok/s · n=1', '512 input tokens',
+                'No prompt reuse recorded', 'fixture-runtime b1234 (Vulkan)',
+                '4,096-token configured capacity', f'`{profile}`', f'{evidence_commit}/{event_path}/REPORT.md',
+                'Bounded hand-authored evidence body.'):
+            if finding not in rendered:
+                failures.append(f"selftest: new v3 event missing {finding!r}")
+        if ('class="lab-context-chart"' in rendered or " · Recommended" in rendered
+                or run(None, check_only=True) != 0):
+            failures.append("selftest: new v3 event invented findings or generated non-deterministically")
+
         REGISTRY_PATH, GENERATED_MODELS, GENERATED_EVENTS, GENERATED_FRESHNESS, \
             EVALUATIONS_PAGES, GENERATED_ROUTE_MIGRATION, REDIRECTS_FILE, BASE = orig
 
@@ -1388,6 +1488,7 @@ def selftest() -> int:
             "pending export with URL rejected",
             "conflicting export identity rejected; matching identity accepted",
             "narrative attached structured evidence retains deployment identity and enforces scientific acceptance",
+            "a newly projected central event automatically generates attributed findings, charts and configuration",
         ]}, indent=2))
         return 0
 

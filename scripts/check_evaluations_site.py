@@ -18,9 +18,8 @@ Checks:
   - retired /labs/ routes and event stubs preserve their model-page targets;
   - /records/ remains the Research archive and each technical-record URL;
   - former project URLs remain as unlisted compatibility pages;
-  - model pages share one findings-first structure (Overview, Findings, Event
-    results, Limitations, Tested configurations, Chronology, Technical
-    provenance) with no page-wide classification in the page header;
+  - model pages share one findings-first structure with stable section anchors
+    and no page-wide classification in the page header;
   - every generated event result keeps its recorded WELP outcome,
     classification, constrained result, highlights, guardrails, reliability,
     context/performance notes, section counts/outcomes/coverage/objective
@@ -42,6 +41,7 @@ import re
 from collections import Counter
 from html import escape as html_escape, unescape as html_unescape
 from html.parser import HTMLParser
+from math import isclose, isfinite
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -59,8 +59,9 @@ EVALUATION_EXPORTS = Path("data/generated/evaluations-exports")
 # Shared findings-first structure every model page must expose (Zola slugged
 # heading ids / explicit anchor ids).
 REQUIRED_MODEL_SECTIONS = (
-    "overview", "findings", "event-results", "limitations",
-    "tested-configurations", "chronology", "technical-provenance",
+    "overview", "at-a-glance", "event-browser", "tested-configurations",
+    "technical-evidence", "findings", "chronology", "event-history",
+    "event-results", "technical-provenance",
 )
 CATALOG_COLUMNS = 5
 STATUS_PLACEHOLDER = "evidence in progress"  # retired catalog status placeholder
@@ -145,12 +146,11 @@ def _alnum_len(text: str) -> int:
 class _PageParser(HTMLParser):
     """Collect positioned runs, links, ids and media from one built page.
 
-    Text inside closed <details> blocks (collapsed raw provenance/configuration)
-    is captured for raw checks but marked not visible: consumer-visible results
-    must appear outside those blocks.
+    Treat only the primary event disclosure as open when requested. Secondary
+    technical details stay closed in that view; source parity is checked separately.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, reveal_events: bool) -> None:
         super().__init__(convert_charrefs=True)
         self.raw = ""
         self.line_starts = [0]
@@ -158,7 +158,9 @@ class _PageParser(HTMLParser):
         self.links: list[tuple[int, str, bool]] = []       # offset, href/src, visible
         self.ids: dict[str, int] = {}
         self.videos: list[tuple[int, dict[str, str]]] = []
-        self._detail_depth = 0
+        self._reveal_events = reveal_events
+        self._closed_details: list[bool] = []
+        self._summary_depth = None
         self._pre_depth = 0
 
     def feed_html(self, raw: str) -> None:
@@ -172,7 +174,10 @@ class _PageParser(HTMLParser):
         return self.line_starts[line - 1] + col
 
     def _visible(self) -> bool:
-        return self._detail_depth == 0
+        closed = self._closed_details
+        return not any(closed) or (
+            self._summary_depth == len(closed) and closed[-1] and sum(closed) == 1
+        )
 
     def _separator(self, where: int) -> None:
         if self._pre_depth == 0:
@@ -191,7 +196,10 @@ class _PageParser(HTMLParser):
         if tag == "video":
             self.videos.append((where, attr_map))
         if tag == "details":
-            self._detail_depth += 1
+            event = "evaluation-event-data" in attr_map.get("class", "").split()
+            self._closed_details.append("open" not in attr_map and not (event and self._reveal_events))
+        if tag == "summary":
+            self._summary_depth = len(self._closed_details)
         if tag == "pre":
             self._pre_depth += 1
         if tag in _BLOCK_TAGS:
@@ -199,10 +207,12 @@ class _PageParser(HTMLParser):
 
     def handle_endtag(self, tag):
         where = self._offset()
-        if tag == "details":
-            self._detail_depth = max(0, self._detail_depth - 1)
+        if tag == "details" and self._closed_details:
+            self._closed_details.pop()
         if tag == "pre":
             self._pre_depth = max(0, self._pre_depth - 1)
+        if tag == "summary":
+            self._summary_depth = None
         if tag in _BLOCK_TAGS:
             self._separator(where)
 
@@ -215,8 +225,8 @@ class _PageParser(HTMLParser):
 class PageText:
     """Positioned text view of one built page."""
 
-    def __init__(self, raw: str) -> None:
-        self.parser = _PageParser()
+    def __init__(self, raw: str, *, reveal_events: bool = False) -> None:
+        self.parser = _PageParser(reveal_events)
         self.parser.feed_html(raw)
 
     @property
@@ -311,8 +321,8 @@ def _source_normalized(markdown: str) -> str:
 
 
 def _narrative_gaps(dom: PageText, lo: int, hi: int, body: str) -> list[str]:
-    """Every authored paragraph/table remains readable after reordering."""
-    page_norm = _normalize(dom.visible_text(lo, hi))
+    """Every authored paragraph/table remains readable in the evidence."""
+    page_norm = _normalize(dom.raw_text(lo, hi))
     return [block[:100] for paragraph in re.split(r"\n\s*\n", editorial_presentation(body))
             if (block := _source_normalized(paragraph)) and block not in page_norm]
 
@@ -515,7 +525,7 @@ def main() -> int:
                       f"{model_id}: artifact must link to the tested configurations")
                 detail_path = PUBLIC / "evaluations" / url_slug(model_id) / "index.html"
                 detail = PageText(html(detail_path)) if detail_path.is_file() else PageText("")
-                lo, hi = detail.ids.get("tested-profiles"), detail.ids.get("chronology")
+                lo, hi = detail.ids.get("tested-profiles"), detail.ids.get("canonical-evidence")
                 check(lo is not None and hi is not None and artifact in detail.visible_text(lo, hi),
                       f"{model_id}: artifact missing from tested configurations")
             context = front.get("practical_context") or "Not recorded"
@@ -770,15 +780,26 @@ def main() -> int:
         dom = PageText(html(page))
         entries = records_by_model.get(mid, [])
         raw = dom.raw
+        check_capability_charts(mid, entries, raw)
 
         for section_id in REQUIRED_MODEL_SECTIONS:
-            if section_id == "limitations" and not any(
-                ((export_for(e) or {}).get("quality") or {}).get("key_guardrails")
-                for e in entries
-            ):
-                continue
             check(section_id in dom.ids,
                   f"{mid}: shared model structure missing the {section_id!r} section")
+        headed_sections = ["overview", "at-a-glance", "event-browser"]
+        has_limits = any(
+            ((export_for(e) or {}).get("quality") or {}).get("key_guardrails")
+            or any(s.get("scoring_errata") for s in (export_for(e) or {}).get("welp_sections", []))
+            for e in entries
+        )
+        if has_limits:
+            check("limitations" in dom.ids, f"{mid}: limitations compatibility anchor missing")
+            headed_sections.append("limitations-and-errata")
+        headed_sections.extend(["tested-configurations", "technical-evidence"])
+        offsets = [dom.ids.get(s, -1) for s in headed_sections]
+        check(min(offsets) >= 0 and offsets == sorted(set(offsets)),
+              f"{mid}: model sections are missing or out of order")
+        for name in ("current-state", "testing-history", "tested-profiles", "canonical-evidence"):
+            check(name in dom.ids, f"{mid}: missing compatibility anchor {name}")
 
         # page header stays classification-free; the date line carries evidence
         header_start = raw.find('<header class="page-record-header"')
@@ -828,20 +849,17 @@ def main() -> int:
             check(any(urlsplit(href).fragment == e["event_id"] for _, href, _ in dom.links),
                   f"{mid}: findings/chronology must link event {e['event_id']}")
 
-        # chronology: one compact row per event
-        chron_lo, chron_hi = section_bounds(("chronology",),
-                                            ("canonical-evidence", "technical-provenance"))
-        chron_text = dom.visible_text(chron_lo, chron_hi)
-        for e in entries:
-            check(e["event_date"] in chron_text,
-                  f"{mid}: chronology missing event date {e['event_date']}")
-            title = e.get("event_title") or e["event_id"]
-            check(_normalize(str(title)) in _normalize(chron_text),
-                  f"{mid}: chronology missing event title for {e['event_id']}")
+        results = PageText(raw, reveal_events=True)
+        browser_lo, browser_hi = section_bounds(("event-browser",),
+                                                ("limitations", "tested-profiles"))
+        disclosures = re.findall(r'<details class="evaluation-event-data"([^>]*)>',
+                                 raw[browser_lo:browser_hi])
+        check(len(disclosures) == len(entries) and not any(attrs for attrs in disclosures),
+              f"{mid}: the event browser must expose one closed event disclosure per event")
 
         # tested configurations: every profile listed with its full identity
         conf_lo, conf_hi = section_bounds(("tested-profiles", "tested-configurations"),
-                                          ("chronology",))
+                                          ("canonical-evidence",))
         conf_text = dom.raw_text(conf_lo, conf_hi)
         names = {p["profile_id"]: p.get("profile_display_name")
                  for p in registry.get("profiles", [])}
@@ -861,7 +879,7 @@ def main() -> int:
                         | {e["event_id"] for e in records}
                         | set(REQUIRED_MODEL_SECTIONS)
                         | {"current-state", "testing-history", "tested-profiles",
-                           "chronology", "canonical-evidence"})
+                           "canonical-evidence", "limitations", "limitations-and-errata"})
         boundary_offsets = sorted(off for name, off in dom.ids.items()
                                   if name in boundary_ids)
         for entry in entries:
@@ -876,26 +894,31 @@ def main() -> int:
             label = f"{mid} event {event_id}"
             export = export_for(entry)
             narrative = entry.get("authoring") != "generated"
+            check_timing_charts(label, export or {}, raw[lo:hi])
 
-            # every event keeps its identity header and citation links
-            check(dom.locate(lo, hi, entry.get("event_kicker") or event_id) is not None,
-                  f"{label}: event kicker not visible")
-            if entry.get("evidence_maturity"):
-                check(dom.locate(lo, hi, entry["evidence_maturity"]) is not None,
-                      f"{label}: maturity label not visible")
-            if entry.get("welp_status"):
-                check(dom.locate(lo, hi, entry["welp_status"]) is not None,
-                      f"{label}: recorded status not visible")
-            check(entry["profile_id"] in dom.raw_text(lo, hi),
-                  f"{label}: exact profile identity not available")
+            initial = dom.visible_text(lo, hi)
+            full = dom.raw_text(lo, hi)
+            check(entry["event_date"] in initial and "Results and evidence" in initial,
+                  f"{label}: missing visible event date or evidence control")
+            if export:
+                backend = (export.get("runtime") or {}).get("backend")
+                if isinstance(backend, str) and backend.casefold() in {"cuda", "hip", "vulkan"}:
+                    check(backend.casefold() in initial.casefold(),
+                          f"{label}: recorded GPU backend absent from the event card")
+            check(_normalize(entry.get("event_title") or event_id) in _normalize(full),
+                  f"{label}: original event title unavailable")
+            for key in ("event_kicker", "evidence_maturity", "welp_status", "profile_id"):
+                if entry.get(key):
+                    check(_normalize(entry[key]) in _normalize(full),
+                          f"{label}: recorded {key} unavailable")
             if entry.get("related_profile_ids"):
                 for pid in entry["related_profile_ids"]:
                     check(dom.locate(lo, hi, pid) is not None,
                           f"{label}: related profile {pid!r} not visible")
             recorded_welp = entry.get("welp") if isinstance(entry.get("welp"), dict) else {}
             if isinstance(recorded_welp.get("snapshot"), str) and recorded_welp["snapshot"].strip():
-                check(dom.locate(lo, hi, recorded_welp["snapshot"].strip()) is not None,
-                      f"{label}: recorded methodology snapshot not visible")
+                check(recorded_welp["snapshot"].strip() in full,
+                      f"{label}: recorded methodology snapshot unavailable")
             evidence = entry.get("canonical_evidence") or {}
             ev_url = evidence.get("url")
             if ev_url:
@@ -947,10 +970,11 @@ def main() -> int:
                     check(reason in dom.raw_text(lo, hi),
                           f"{label}: gameplay availability statement missing")
                 if export and export.get("welp_sections"):
-                    check_raw_sections(label, export, dom, lo, hi)
+                    check_section_counts(label, export, results, lo, hi)
+                    check_raw_sections(label, export, results, lo, hi)
                 continue
 
-            check_generated_event(label, entry, export, dom, lo, hi)
+            check_generated_event(label, entry, export, results, lo, hi)
 
     # 9. every local link in built HTML resolves, including #fragment targets
     # (redirect routes resolve through the recorded route mappings)
@@ -1014,6 +1038,107 @@ def main() -> int:
     return 0 if not failures else 1
 
 
+def _chart_panels(raw, kind):
+    return re.findall(rf'<figure class="lab-chart lab-{kind}">(.*?)</figure>', raw, re.S)
+
+
+def _chart_axis(panel):
+    titles = re.findall(r"<figcaption><strong>([^<]+)</strong>", panel)
+    axes = re.findall(r'<div class="lab-plot-ticks"[^>]*>((?:<span>[^<]+</span>){5})</div>', panel)
+    ticks = [float(v.replace(",", "")) for v in re.findall(r"<span>([^<]+)</span>", axes[0])] if axes else []
+    return (titles[0] if titles else ""), ticks
+
+
+def check_capability_charts(model, entries, raw):
+    expected = Counter()
+    for entry in entries:
+        for section in (export_for(entry) or {}).get("welp_sections", []):
+            rows = (section.get("coverage") or {}).get("categories", {})
+            values = [tuple(row.get(k) for k in ("pass", "fail", "scored", "measured"))
+                      for row in rows.values()]
+            if not values or not all(
+                all(type(v) is int and v >= 0 for v in row) and row[0] + row[1] == row[2] <= row[3]
+                for row in values
+            ) or sum(row[3] for row in values) != len(section.get("units") or []):
+                continue
+            data = tuple((key.replace("_", " ").capitalize(), *row[:3], row[3] - row[2])
+                         for key, row in zip(rows, values) if row[2])
+            if len(data) > 1:
+                expected[data] += 1
+    plotted = Counter()
+    for panel in _chart_panels(raw, "capability"):
+        _, ticks = _chart_axis(panel)
+        rows = re.findall(r'<span class="lab-cap-name">([^<]+)</span>.*?viewBox="0 0 (\d+) 10"'
+                          r'.*?class="lab-bar-pass" width="(\d+)" height="10".*?'
+                          r'class="lab-bar-fail" x="(\d+)" width="(\d+)" height="10".*?'
+                          r'<span class="lab-cap-count"><b>(\d+)</b> PASS · <b>(\d+)</b> FAIL · (\d+) scored'
+                          r'(?:<small>(\d+) measured, not scored</small>)?', panel, re.S)
+        for _, scale, p, x, f, pd, fd, scored, _ in rows:
+            check(ticks and ticks[0] == 0 and ticks[-1] == int(scale)
+                  and int(x) == int(p) == int(pd) and int(f) == int(fd)
+                  and int(p) + int(f) == int(scored) <= ticks[-1],
+                  f"{model}: category geometry, axis or labels disagree")
+        plotted[tuple((html_unescape(name), int(p), int(f), int(n), int(other or 0))
+                      for name, _, _, _, _, p, f, n, other in rows)] += 1
+    check(plotted == expected, f"{model}: plotted categories disagree with the source coverage")
+
+
+def check_timing_charts(label, export, raw):
+    def valid(v):
+        return type(v) in (int, float) and 0 <= v <= 1e15 and isfinite(v)
+
+    expected = {"Generation throughput": [], "Time to first token": [], "Prompt processing": []}
+    for section in export.get("welp_sections") or []:
+        for obs in section.get("performance_observations") or []:
+            t = obs.get("timings") or {}
+            native = t.get("native_timings") or {}
+            usage = t.get("usage") or {}
+            actual, cached = usage.get("prompt_tokens"), (t.get("cache_state") or {}).get("cache_n")
+            confirmed = (usage.get("prompt_tokens_details") or {}).get("cached_tokens")
+            processed = native.get("prompt_n")
+            for title, value in (("Generation throughput", (t.get("tokens_per_second") or {}).get("generation")),
+                                 ("Time to first token", t.get("ttft_seconds")),
+                                 ("Prompt processing", native.get("prompt_per_second") if
+                                  type(actual) is int and type(cached) is int and cached >= 0
+                                  and confirmed in (None, cached) and type(processed) is int
+                                  and processed > 0 and actual == cached + processed else None)):
+                if valid(value):
+                    expected[title].append(value)
+    plotted = {title: [] for title in expected}
+    for panel in _chart_panels(raw, "repeat-chart"):
+        title, ticks = _chart_axis(panel)
+        dots = re.findall(r'<i style="--plot-x:([\d.]+)%;--plot-y:([\d.]+)%">', panel)
+        valid_plot = (title in expected and len(ticks) == 5 and ticks[0] == 0 and ticks[-1] > 0
+                      and bool(dots) and all(0 <= float(x) <= 100 and 0 < float(y) < 100 for x, y in dots))
+        check(valid_plot, f"{label}: measurement chart has an invalid axis or observation marker")
+        if valid_plot:
+            plotted[title].extend(float(x) * ticks[-1] / 100 for x, _ in dots)
+    for title, values in expected.items():
+        if values or plotted[title]:
+            check(len(values) == len(plotted[title]) and all(
+                  isclose(a, b, rel_tol=1e-9, abs_tol=1e-9)
+                  for a, b in zip(sorted(values), sorted(plotted[title]))),
+                  f"{label}: {title} chart points do not match its source observations")
+    perf = export.get("performance") or {}
+    context = {}
+    for title, key in (("Generation throughput", "decode_tps"), ("Time to first token", "ttft_s")):
+        pairs = {int(m[1]): v for k, v in perf.items() if valid(v)
+                 and (m := re.fullmatch(rf"occupied_([1-9]\d{{0,5}})k_{key}", k))}
+        if len(pairs) > 1:
+            context[title] = pairs
+    figures = {}
+    for panel in _chart_panels(raw, "context-chart"):
+        title, ticks = _chart_axis(panel)
+        rows = re.findall(r'--plot-height:([\d.]+)%"><span>([\d.,eE+-]+) (?:tok/s|s)</span>'
+                          r'</span></span><strong>(\d+)K</strong>', panel)
+        figures[title] = {int(rung): float(value.replace(",", "")) for _, value, rung in rows}
+        check(ticks and ticks[0] == 0 and bool(rows) and all(
+              0 <= float(y) <= 100 and isclose(float(y) * ticks[-1] / 100, float(value.replace(",", "")),
+                                             rel_tol=1e-9, abs_tol=1e-9) for y, value, _ in rows),
+              f"{label}: occupied-context markers do not match their labels or axis")
+    check(figures == context, f"{label}: occupied-context plots include an unsupported or missing observation")
+
+
 def check_generated_event(label: str, entry: dict, export: dict,
                           dom: PageText, lo: int, hi: int) -> None:
     """One generated event's structured result: recorded values visible, raw
@@ -1036,14 +1161,14 @@ def check_generated_event(label: str, entry: dict, export: dict,
         if off is not None and before_json:
             ordered_offsets.append(off)
         return off
+    detail_text = _normalize("".join(text for off, text, _, in_pre in dom.parser.runs
+                                     if lo <= off < hi and not in_pre))
 
     def available(value, what: str) -> None:
         """Exact secondary identity remains accessible, including in details."""
         if value is None or value == "":
             return
-        text = dom.raw_text(lo, hi)
-        check(_normalize(str(value)) in _normalize(text),
-              f"{label}: recorded {what} not available")
+        check(_normalize(str(value)) in detail_text, f"{label}: recorded {what} not available")
 
     model = export.get("model") or {}
     artifact = export.get("artifact") or {}
@@ -1071,15 +1196,15 @@ def check_generated_event(label: str, entry: dict, export: dict,
     present(hardware.get("notes"), "hardware notes")
 
     # WELP outcome and classification
-    present(welp.get("outcome"), "WELP outcome")
-    present(welp.get("classification"), "WELP classification")
-    present(welp.get("artifact_classification"), "artifact classification")
-    present(welp.get("snapshot"), "methodology snapshot")
-    present(welp.get("contract"), "classification contract")
+    available(welp.get("outcome"), "WELP outcome")
+    available(welp.get("classification"), "WELP classification")
+    available(welp.get("artifact_classification"), "artifact classification")
+    available(welp.get("snapshot"), "methodology snapshot")
+    available(welp.get("contract"), "classification contract")
     recorded_welp = entry.get("welp") if isinstance(entry.get("welp"), dict) else {}
     welp_commit = recorded_welp.get("welp_commit")
     if isinstance(welp_commit, str) and re.fullmatch(r"[0-9a-f]{40}", welp_commit):
-        present(welp_commit, "recorded WELP commit pin")
+        available(welp_commit, "recorded WELP commit pin")
 
     # context profile
     present(ctx.get("practical_default_tokens") and
@@ -1104,7 +1229,7 @@ def check_generated_event(label: str, entry: dict, export: dict,
                           ("moderate_prefill_tps", "moderate prefill rate"),
                           ("moderate_decode_tps", "moderate decode rate")):
         value = perf.get(key)
-        present(value_forms(value) if isinstance(value, float) else value, what_key)
+        present([str(value), fmt_num(value)] if value is not None else None, what_key)
     present(perf.get("surface_note"), "performance surface note")
 
     # quality and capabilities
@@ -1119,35 +1244,32 @@ def check_generated_event(label: str, entry: dict, export: dict,
 
     # section results: units, outcomes, coverage, objective scores, subchecks
     sections = export.get("welp_sections") or []
+    check_section_counts(label, export, dom, lo, hi)
     for section in sections:
         what = str(section.get("section"))
         present(section.get("section"), f"{what} section name")
         present(section.get("methodology"), f"{what} methodology")
         units = section.get("units") or []
         if units:
-            counts = Counter(u.get("outcome") or "UNSPECIFIED" for u in units)
-            present(f"{len(units)} recorded", f"{what} unit count")
-            for outcome, count in sorted(counts.items()):
-                present(f"{count} {outcome}", f"{what} unit outcome counts")
             # negative and unevaluable unit outcomes stay readable with their
             # recorded reasons and budgets, not just in the collapsed JSON
             for unit in units:
                 if (unit.get("outcome") or "UNSPECIFIED") in ("PASS", ""):
                     continue
                 uid = str(unit.get("unit_id"))
-                present(unit.get("unit_id"), f"{what} failed unit identity {uid}")
+                available(unit.get("unit_id"), f"{what} failed unit identity {uid}")
                 present(unit.get("outcome"), f"{what} unit {uid} outcome")
                 present(unit.get("reason"), f"{what} unit {uid} reason")
                 limits = unit.get("limits")
                 if isinstance(limits, dict):
                     for key, bound in limits.items():
-                        present(key, f"{what} unit {uid} limit {key}")
+                        available(key, f"{what} unit {uid} limit {key}")
                         if isinstance(bound, (int, float)) and not isinstance(bound, bool):
-                            present(value_forms(bound), f"{what} unit {uid} budget {key}")
+                            available(bound, f"{what} unit {uid} budget {key}")
                 elif limits not in (None, ""):
-                    present(limits, f"{what} unit {uid} limits")
+                    available(limits, f"{what} unit {uid} limits")
         advancement = (section.get("advancement") or {}).get("decision")
-        present(advancement, f"{what} advancement decision")
+        available(advancement, f"{what} advancement decision")
         coverage = section.get("coverage") or {}
         present(coverage.get("status"), f"{what} coverage status")
         present(coverage.get("rule"), f"{what} coverage rule")
@@ -1164,7 +1286,9 @@ def check_generated_event(label: str, entry: dict, export: dict,
         if isinstance(vram, int):
             present(f"{vram:,}", f"{what} sampled VRAM maximum")
         for obs in section.get("performance_observations") or []:
-            present(obs.get("unit_id"), f"{what} timed sample unit")
+            workload = obs.get("unit_id")
+            present({"perf-short": "Short workload", "perf-substantial": "Substantial workload"}
+                    .get(workload, workload), f"{what} timed sample unit")
         score = section.get("objective_benchmark")
         if score:
             present(value_forms(score["final_score"])
@@ -1237,6 +1361,37 @@ def check_generated_event(label: str, entry: dict, export: dict,
         present("YES" if lmx.get("verified_run") else "NO",
                 "LocalMaxxing verifiedRun", before_json=False)
     present(lmx.get("note"), "LocalMaxxing note", before_json=False)
+
+
+def check_section_counts(label, export, dom, lo, hi):
+    text = dom.visible_text(lo, hi)
+    for section in export.get("welp_sections") or []:
+        units = section.get("units") or []
+        if not units:
+            continue
+        counts = Counter(u.get("outcome") or "Not recorded" for u in units)
+        categories = (section.get("coverage") or {}).get("categories") or {}
+        rows = [[row.get(k) for k in ("pass", "fail", "scored", "measured")]
+                for row in categories.values()]
+        if rows and all(
+            all(type(n) is int and n >= 0 for n in row)
+            and row[0] + row[1] == row[2] <= row[3] for row in rows
+        ) and sum(row[2] for row in rows):
+            passed, failed, scored, measured = map(sum, zip(*rows))
+            check(f"{scored} scored capability checks" in text
+                  and f"{passed} PASS" in text and f"{failed} FAIL" in text,
+                  f"{label}: scored counts do not match the coverage denominator")
+            if scored != measured:
+                check("outside the scored denominator" in text
+                      or f"{measured - scored} measured but not scored" in text,
+                      f"{label}: measured but unscored checks not distinguished")
+            if len(units) == scored and counts == Counter(PASS=passed, FAIL=failed):
+                continue
+        check(f"{len(units)} recorded" in text,
+              f"{label}: {section.get('section')} recorded unit denominator missing")
+        for outcome, count in counts.items():
+            check(f"{count} {outcome}" in text,
+                  f"{label}: {section.get('section')} unit outcome {outcome} count missing")
 
 
 if __name__ == "__main__":

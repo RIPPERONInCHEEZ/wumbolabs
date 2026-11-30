@@ -17,46 +17,78 @@ catalog_profile_recommended = true
 profile_count = 1
 event_count = 1
 latest_evidence_date = 2026-08-18
+opening_condition = "RTX 5070 · vLLM/llama.cpp"
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-empero-ai (Qwen3.8 derivative) · 1 tested configuration · 1 evidence event · newest evidence 2026-08-18.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### LLMGauge vendor-alignment battery (2B bf16)
 
-- **Recommended configuration:** vLLM BF16 vendor-alignment battery (current): [event result](#qwen38-empero-2b-vendor-battery-2026-08-18).
-- **Latest evidence:** 2026-08-18: [event result](#qwen38-empero-2b-vendor-battery-2026-08-18)
-- **2026-08-18** · vLLM/llama.cpp · RTX 5070: classification SPECIALIZED_TEST / VENDOR_ALIGNMENT_BATTERY. [Event result](#qwen38-empero-2b-vendor-battery-2026-08-18)
+LLMGauge vendor-alignment battery (BF16/GGUF): full suites at vendor 8192 plus configured-context default probing up to 262144.
 
-<a id="testing-history"></a>
+<p class="evaluation-card-source"><a href="#qwen38-empero-2b-vendor-battery-2026-08-18">2026-08-18 event</a></p>
 
-## Event results
+</article>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+<article class="evaluation-finding">
 
-<a id="qwen38-empero-2b-vendor-battery-2026-08-18"></a>
+### Context
 
-### 2026-08-18: LLMGauge vendor-alignment battery (2B bf16)
+LLMGauge vendor-alignment battery (BF16/GGUF): full suites at vendor 8192 plus configured-context default probing up to 262144.
 
-**Specialized Test: vendor alignment** · config vLLM/llama.cpp · RTX 5070 · maturity: SPECIALIZED_TEST · status: SPECIALIZED_TEST / VENDOR_ALIGNMENT_BATTERY
+<p class="evaluation-card-source"><a href="#qwen38-empero-2b-vendor-battery-2026-08-18">2026-08-18 event</a></p>
 
-Configuration: vLLM BF16 vendor-alignment battery.
+</article>
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-2b-empero/events/qwen38-empero-2b-vendor-battery-2026-08-18/REPORT.md)
+</div>
+
+- **Registry-recommended configuration:** [vLLM BF16 vendor-alignment battery](#qwen38-empero-2b-vendor-battery-2026-08-18) · 2026-08-18 · RTX 5070 · vLLM/llama.cpp.
 
 
-LLMGauge vendor-alignment qualification battery on empero-ai Qwen3.8-2B (BF16/GGUF): full suites at vendor 8192 plus configured-context default probing up to 262144. Primary subject is LLMGauge vendor alignment; model results retained.
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-This event is a bounded public-safe summary derived from retained WumboLabs evidence.
-It is not a WELP characterization, a universal model ranking, or a production-readiness
-proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="qwen38-empero-2b-vendor-battery-2026-08-18">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-08-18">2026-08-18</time>
+<h3><a href="#qwen38-empero-2b-vendor-battery-2026-08-18">LLMGauge vendor-alignment battery (2B bf16)</a></h3>
+<p class="evaluation-condition">RTX 5070 · vLLM/llama.cpp</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>LLMGauge vendor-alignment battery (BF16/GGUF): full suites at vendor 8192 plus configured-context default probing up to 262144.</li>
+<li class="evaluation-brief-note">LLMGauge vendor-alignment battery (BF16/GGUF): full suites at vendor 8192 plus configured-context default probing up to 262144.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-2b-empero/events/qwen38-empero-2b-vendor-battery-2026-08-18/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 ###### Identity and scope
 
@@ -65,25 +97,52 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 - Evidence scope: specialized, performance, context
 - Hardware: WumboJetsII (RTX 5070 12GB)
 
+LLMGauge vendor-alignment qualification battery on empero-ai Qwen3.8-2B (BF16/GGUF): full suites at vendor 8192 plus configured-context default probing up to 262144. Primary subject is LLMGauge vendor alignment; model results retained.
+
+This event is a bounded public-safe summary derived from retained WumboLabs evidence.
+It is not a WELP characterization, a universal model ranking, or a production-readiness
+proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-08-18: LLMGauge vendor-alignment battery (2B bf16)
+
+**Specialized Test: vendor alignment**
+
+Configuration: vLLM BF16 vendor-alignment battery · `qwen3.8-2b-empero-vllm-bf16`.
+
+- Evidence maturity: SPECIALIZED_TEST
+- Recorded status: SPECIALIZED_TEST / VENDOR_ALIGNMENT_BATTERY
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| vLLM/llama.cpp · RTX 5070 | empero-ai/Qwen3.8-2B-GGUF (+ BF16) | vLLM/llama.cpp | RTX 5070 | not recorded | 1 (2026-08-18) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: vLLM/llama.cpp · RTX 5070</summary>
+<summary>vLLM BF16 vendor-alignment battery · Recommended<small>empero-ai/Qwen3.8-2B-GGUF (+ BF16) · vLLM/llama.cpp · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: vLLM BF16 vendor-alignment battery.
 - Profile identity: `qwen3.8-2b-empero-vllm-bf16`.
-- Status: current canonical/recommended tested surface.
+- Status: current.
 - Artifact (as recorded): empero-ai/Qwen3.8-2B-GGUF (+ BF16)
 - Runtime (as recorded): vLLM/llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen3.8-2b-empero/profiles/qwen3.8-2b-empero-vllm-bf16/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3.8-2b-empero/profiles/qwen3.8-2b-empero-vllm-bf16/profile.json)
 
 Events on this configuration:
 
@@ -91,21 +150,15 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-08-18 | [LLMGauge vendor-alignment battery (2B bf16)](#qwen38-empero-2b-vendor-battery-2026-08-18) | vLLM/llama.cpp · RTX 5070 | SPECIALIZED_TEST / VENDOR_ALIGNMENT_BATTERY |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen3.8-2b-empero)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3.8-2b-empero)
 
 ### Legacy provenance
 

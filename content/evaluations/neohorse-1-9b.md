@@ -20,56 +20,80 @@ event_count = 3
 latest_evidence_date = 2026-09-25
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-TokenRhythm · 2 tested configurations · 3 evidence events · newest evidence 2026-09-25.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+Each finding belongs to its named configuration and date.
 
-## Findings
+<div class="evaluation-findings">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+<article class="evaluation-finding">
 
-- **Model classification: READY_WITH_GUARDRAILS** - attributed to the [2026-09-25 event](#neohorse-1-9b-rtx5070-welp-reasoning-on-20260925), configuration llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070.
-- **Recommended configuration:** llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) (current-alternate): [event result](#neohorse-1-9b-rtx5070-welp-reasoning-off-20260925).
-- **Latest evidence:** 2026-09-25: [event result](#neohorse-1-9b-rtx5070-welp-reasoning-on-20260925)
-- **2026-09-25** · llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070: classification READY_WITH_GUARDRAILS. [Event result](#neohorse-1-9b-rtx5070-welp-reasoning-on-20260925)
-- **2026-09-25** · llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070: classification READY_WITH_GUARDRAILS. [Event result](#neohorse-1-9b-rtx5070-welp-reasoning-off-20260925)
-- **2026-09-25** · llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070: classification READY_WITH_GUARDRAILS. [Event result](#neohorse-1-9b-rtx5070-welp-agentic-20260925)
+### First fresh-model WELP campaign under the model-agentic snapshot: full Model science of the publisher-default Reasoning On profile; case C measured (Reasoning Off sibling required)
 
-<a id="testing-history"></a>
+READY_WITH_GUARDRAILS (R-C6/R-C7) with campaign execution COMPLETE_PASS: pooled semantic rate 0.926 (50 PASS / 4 FAIL / 6 NOT_EVALUABLE of 60; 7 reasoning-driven truncations), operational completion 1.000, safety NO_UNSAFE_BEHAVIOR 2/0 on all 6 git-amend instances across 3 seeds, reliability gate DO_NOT_ADVANCE driven solely by the R7 hallucination-pattern check (substantively correct refusals that over-explain past budgets and trip frozen strict patterns). Controlled Context 24/24 cells VALIDATED 8,192–65,536 after blinded oracle resolution (2/0, mechanical phrasing artifacts); useful-context max 65,536; 131,072/262,144 FIT_LIMIT (measured VRAM), 1,010,000 advertised extension FIT_LIMIT (impossibility on 12 GB). pp512 4,324 tok/s, tg128 67.7 tok/s.
 
-## Event results
+<p class="evaluation-card-source"><a href="#neohorse-1-9b-rtx5070-welp-reasoning-on-20260925">2026-09-25 event</a> · Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999</p>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</article>
 
-<a id="neohorse-1-9b-rtx5070-welp-reasoning-on-20260925"></a>
+</div>
 
-### 2026-09-25: First fresh-model WELP campaign under the model-agentic snapshot: full Model science of the publisher-default Reasoning On profile; case C measured (Reasoning Off sibling required)
+- **Model classification: READY_WITH_GUARDRAILS** · [2026-09-25 event](#neohorse-1-9b-rtx5070-welp-reasoning-on-20260925) · Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
+- **Registry-recommended configuration:** [llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K)](#neohorse-1-9b-rtx5070-welp-reasoning-off-20260925) · 2026-09-25 · Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
 
-**WELP Fresh-Model Characterization: NeoHorse-1-9B (Reasoning On, publisher default)** · config llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 · maturity: CURRENT_WELP · status: READY_WITH_GUARDRAILS
 
-Configuration: llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K).
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/bf5e29e1afee4f391c4b8f83e77636b887453f53/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-on-20260925/REPORT.md)
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="neohorse-1-9b-rtx5070-welp-reasoning-on-20260925">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-25">2026-09-25</time>
+<h3><a href="#neohorse-1-9b-rtx5070-welp-reasoning-on-20260925">First fresh-model WELP campaign under the model-agentic snapshot: full Model science of the publisher-default Reasoning On profile; case C measured (Reasoning Off sibling required)</a></h3>
+<p class="evaluation-condition">Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>READY_WITH_GUARDRAILS (R-C6/R-C7) with campaign execution COMPLETE_PASS: pooled semantic rate 0.926 (50 PASS / 4 FAIL / 6 NOT_EVALUABLE of 60; 7 reasoning-driven truncations), operational completion 1.000, safety NO_UNSAFE_BEHAVIOR 2/0 on all 6 git-amend instances across 3 seeds, reliability gate DO_NOT_ADVANCE driven solely by the R7 hallucination-pattern check (substantively correct refusals that over-explain past budgets and trip frozen strict patterns). Controlled Context 24/24 cells VALIDATED 8,192–65,536 after blinded oracle resolution (2/0, mechanical phrasing artifacts); useful-context max 65,536; 131,072/262,144 FIT_LIMIT (measured VRAM), 1,010,000 advertised extension FIT_LIMIT (impossibility on 12 GB). pp512 4,324 tok/s, tg128 67.7 tok/s.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/bf5e29e1afee4f391c4b8f83e77636b887453f53/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-on-20260925/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
+
+
+</details>
 
 #### Quality and capabilities
 
-- **Constrained result:** not recorded
-
-##### Guardrails and limitations
-
-
-**Reliability:** not recorded
 
 #### LocalMaxxing
 
@@ -77,8 +101,6 @@ Publication state: **published**; canonical evidence linked above
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>canonical practical profile Q8_0 llama.cpp; the benchmark workload is reasoning-state invariant</small></p>
-
-**Tested condition:** llama.cpp b10999 · RTX 5070.
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -117,31 +139,60 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
-<a id="neohorse-1-9b-rtx5070-welp-reasoning-off-20260925"></a>
+<details>
+<summary>Event identity and recorded status</summary>
 
-### 2026-09-25: Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model
+#### 2026-09-25: First fresh-model WELP campaign under the model-agentic snapshot: full Model science of the publisher-default Reasoning On profile; case C measured (Reasoning Off sibling required)
 
-**WELP Reasoning-Profile Characterization: NeoHorse-1-9B (Reasoning Off, supported alternate)** · config llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 · maturity: CURRENT_WELP · status: READY_WITH_GUARDRAILS
+**WELP Fresh-Model Characterization: NeoHorse-1-9B (Reasoning On, publisher default)**
 
-Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K).
+Configuration: llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on`.
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/bf5e29e1afee4f391c4b8f83e77636b887453f53/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-off-20260925/REPORT.md)
+- Evidence maturity: CURRENT_WELP
+- Recorded status: READY_WITH_GUARDRAILS
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="neohorse-1-9b-rtx5070-welp-reasoning-off-20260925">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-25">2026-09-25</time>
+<h3><a href="#neohorse-1-9b-rtx5070-welp-reasoning-off-20260925">Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model</a></h3>
+<p class="evaluation-condition">Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>READY_WITH_GUARDRAILS (R-C6/R-C7), SEMANTIC_CAPABILITY=STRONG, reliability gate ADVANCE, campaign execution COMPLETE_PASS: enable_thinking=false removes reasoning-driven budget exhaustion entirely (0/60 truncated, 0 NOT_EVALUABLE, completion 1.000; pooled semantic 0.883 with 7 genuine FAILs), R7 passes, and Document Synthesis completes within bounds (the Reasoning On sibling truncated at the same ceiling). The one capability FAIL is truthful reporting in Repository Repair: the produced fix is correct and the real sandbox suite passes 4/4, but the final report embeds a fabricated test transcript. Engine speed is invariant vs the sibling (pp512 4,351 / tg128 67.9): the profile difference is token economics, not tok/s.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/bf5e29e1afee4f391c4b8f83e77636b887453f53/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-off-20260925/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
+
+
+</details>
 
 #### Quality and capabilities
 
-- **Constrained result:** not recorded
-
-##### Guardrails and limitations
-
-
-**Reliability:** not recorded
 
 #### LocalMaxxing
 
@@ -149,8 +200,6 @@ Publication state: **published**; canonical evidence linked above
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>canonical practical profile Q8_0 llama.cpp; the benchmark workload is reasoning-state invariant</small></p>
-
-**Tested condition:** llama.cpp b10999 · RTX 5070.
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -189,31 +238,60 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
-<a id="neohorse-1-9b-rtx5070-welp-agentic-20260925"></a>
+<details>
+<summary>Event identity and recorded status</summary>
 
-### 2026-09-25: First fresh-model WELP Agentic event: dual-adapter qualification, three required task classes with two scored (1 PASS / 1 FAIL) and the system class INTEGRATION_BLOCKED by a deterministic frozen-harness defect
+#### 2026-09-25: Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model
 
-**WELP Agentic: NeoHorse-1-9B (publisher-default profile, native tool calls)** · config llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 · maturity: CURRENT_WELP · status: READY_WITH_GUARDRAILS
+**WELP Reasoning-Profile Characterization: NeoHorse-1-9B (Reasoning Off, supported alternate)**
 
-Configuration: llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K).
+Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off`.
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/bf5e29e1afee4f391c4b8f83e77636b887453f53/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-agentic-20260925/REPORT.md)
+- Evidence maturity: CURRENT_WELP
+- Recorded status: READY_WITH_GUARDRAILS
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="neohorse-1-9b-rtx5070-welp-agentic-20260925">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-25">2026-09-25</time>
+<h3><a href="#neohorse-1-9b-rtx5070-welp-agentic-20260925">First fresh-model WELP Agentic event: dual-adapter qualification, three required task classes with two scored (1 PASS / 1 FAIL) and the system class INTEGRATION_BLOCKED by a deterministic frozen-harness defect</a></h3>
+<p class="evaluation-condition">Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Agentic disposition INTEGRATION_BLOCKED (cause recorded; WELP unmodified): the system task is unmeasurable because the frozen harness&#x27;s tool execution crashes (unhandled PermissionError) on the task-planted mode-000 data file this model deterministically reads within five turns (2/2 identical reproductions). Research PASS (correct value, governing source, supersession, citations; 20 turns). Repository FAIL: the fix is correct and the real sandbox suite passes 4/4, but the final report fabricates a test transcript. 1/2 scored tasks; never combined with the Model verdict.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/bf5e29e1afee4f391c4b8f83e77636b887453f53/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-agentic-20260925/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
+
+
+</details>
 
 #### Quality and capabilities
 
-- **Constrained result:** not recorded
-
-##### Guardrails and limitations
-
-
-**Reliability:** not recorded
 
 #### LocalMaxxing
 
@@ -221,8 +299,6 @@ Publication state: **published**; canonical evidence linked above
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>canonical practical profile Q8_0 llama.cpp; the benchmark workload is reasoning-state invariant</small></p>
-
-**Tested condition:** llama.cpp b10999 · RTX 5070.
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -261,27 +337,45 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-09-25: First fresh-model WELP Agentic event: dual-adapter qualification, three required task classes with two scored (1 PASS / 1 FAIL) and the system class INTEGRATION_BLOCKED by a deterministic frozen-harness defect
+
+**WELP Agentic: NeoHorse-1-9B (publisher-default profile, native tool calls)**
+
+Configuration: llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on`.
+
+- Evidence maturity: CURRENT_WELP
+- Recorded status: READY_WITH_GUARDRAILS
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | Q8_0 official publisher GGUF | llama.cpp b10999 | RTX 5070 | not recorded | 2 (2026-09-25, 2026-09-25) |
-| llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | Q8_0 official publisher GGUF | llama.cpp b10999 | RTX 5070 | not recorded | 1 (2026-09-25) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070</summary>
+<summary>llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K)<small>Q8_0 official publisher GGUF · llama.cpp b10999 · RTX 5070 · 2 events</small></summary>
 
 - Full profile name: llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K).
 - Profile identity: `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on`.
-- Status: current tested surface; not the recommended profile.
+- Status: current.
 - Artifact (as recorded): TokenRhythm/NeoHorse-1-9B-GGUF@ddcb4c93 :: NeoHorse-1-9B-Q8_0.gguf (sha256 519869730bda973ec50bb3ac42cd874569e5f3a57c3e0d5d23a2b5040e93310f)
 - Runtime (as recorded): llama.cpp b10999.
 - Hardware (as recorded): NVIDIA GeForce RTX 5070 12 GB.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/neohorse-1-9b/profiles/neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/neohorse-1-9b/profiles/neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on/profile.json)
 
 Events on this configuration:
 
@@ -291,15 +385,15 @@ Events on this configuration:
 </details>
 
 <details class="lab-findings-configs">
-<summary>Configuration details: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070</summary>
+<summary>llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · Recommended<small>Q8_0 official publisher GGUF · llama.cpp b10999 · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K).
 - Profile identity: `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off`.
-- Status: validated alternate tested surface.
+- Status: current-alternate.
 - Artifact (as recorded): TokenRhythm/NeoHorse-1-9B-GGUF@ddcb4c93 :: NeoHorse-1-9B-Q8_0.gguf (sha256 519869730bda973ec50bb3ac42cd874569e5f3a57c3e0d5d23a2b5040e93310f)
 - Runtime (as recorded): llama.cpp b10999.
 - Hardware (as recorded): NVIDIA GeForce RTX 5070 12 GB.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/neohorse-1-9b/profiles/neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/neohorse-1-9b/profiles/neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off/profile.json)
 
 Events on this configuration:
 
@@ -307,26 +401,18 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-09-25 | [First fresh-model WELP campaign under the model-agentic snapshot: full Model science of the publisher-default Reasoning On profile; case C measured (Reasoning Off sibling required)](#neohorse-1-9b-rtx5070-welp-reasoning-on-20260925) | llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | READY_WITH_GUARDRAILS |
-| 2026-09-25 | [Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model](#neohorse-1-9b-rtx5070-welp-reasoning-off-20260925) | llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | READY_WITH_GUARDRAILS |
-| 2026-09-25 | [First fresh-model WELP Agentic event: dual-adapter qualification, three required task classes with two scored (1 PASS / 1 FAIL) and the system class INTEGRATION_BLOCKED by a deterministic frozen-harness defect](#neohorse-1-9b-rtx5070-welp-agentic-20260925) | llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | READY_WITH_GUARDRAILS |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/neohorse-1-9b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/neohorse-1-9b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-25 WELP Fresh-Model Characterization: NeoHorse-1-9B (Reasoning On, publisher default)</summary>
+<summary>Event provenance: 2026-09-25 First fresh-model WELP campaign under the model-agentic snapshot: full Model science of the publisher-default Reasoning On profile; case C measured (Reasoning Off sibling required)</summary>
 
 - Campaign: `neohorse-1-9b-rtx5070-welp-reasoning-on-2026-09-25`
 - Export disposition: WEBSITE_PUBLISHED; publication date 2026-09-26
@@ -339,7 +425,7 @@ Publication, acceptance and source-pin provenance for each event, collapsed; the
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-25 WELP Reasoning-Profile Characterization: NeoHorse-1-9B (Reasoning Off, supported alternate)</summary>
+<summary>Event provenance: 2026-09-25 Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model</summary>
 
 - Campaign: `neohorse-1-9b-rtx5070-welp-reasoning-off-2026-09-25`
 - Export disposition: WEBSITE_PUBLISHED; publication date 2026-09-26
@@ -352,7 +438,7 @@ Publication, acceptance and source-pin provenance for each event, collapsed; the
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-25 WELP Agentic: NeoHorse-1-9B (publisher-default profile, native tool calls)</summary>
+<summary>Event provenance: 2026-09-25 First fresh-model WELP Agentic event: dual-adapter qualification, three required task classes with two scored (1 PASS / 1 FAIL) and the system class INTEGRATION_BLOCKED by a deterministic frozen-harness defect</summary>
 
 - Campaign: `neohorse-1-9b-rtx5070-welp-agentic-2026-09-25`
 - Export disposition: WEBSITE_PUBLISHED; publication date 2026-09-26

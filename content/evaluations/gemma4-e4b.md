@@ -19,42 +19,73 @@ practical_context = "32,768 default / 131,072 guarded tokens"
 profile_count = 1
 event_count = 1
 latest_evidence_date = 2026-09-10
+opening_condition = "QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449"
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#limitations">Limitations</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-Google · 1 tested configuration · 1 evidence event · newest evidence 2026-09-10.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Limitations](#limitations) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### Initial evaluation (full characterization)
 
-- **Model classification: READY_WITH_GUARDRAILS / CLOSED_WELP_CROSS_FAMILY_CONTROL** - attributed to the [2026-09-10 event](#initial-evaluation-2026-09-10-gemma4), configuration QAT Q4_0 weights, F16 KV cache · llama.cpp · RTX 5070.
-- **Recommended configuration:** llama.cpp official QAT Q4_0 (current): [event result](#initial-evaluation-2026-09-10-gemma4).
-- **Practical context:** 32,768 default / 131,072 guarded tokens; native model-card maximum 131,072 (envelope complete: YES); source: [event result](#initial-evaluation-2026-09-10-gemma4)
-- **Context limit outcome:** Exact native 131,072: measured FAILED on the strict aggregate useful-context gate while near-full performance itself was valid (both seeds 99.50% occupancy, TTFT ~38 s, decode ~79 tok/s, zero errors) and five-needle target retrieval stayed perfect (10/10 across ALL rungs including the exact maximum); source: [event result](#initial-evaluation-2026-09-10-gemma4)
-- **Latest evidence:** 2026-09-10: [event result](#initial-evaluation-2026-09-10-gemma4)
-- **2026-09-10** · QAT Q4_0 weights, F16 KV cache · llama.cpp · RTX 5070: classification READY_WITH_GUARDRAILS / CLOSED_WELP_CROSS_FAMILY_CONTROL; 3/7 strict gates (markdown-fenced JSON plus a real absent-field grounding defect); content-level supplement: 3/3 needle facts exact, decoy absent, checksum correct. [Event result](#initial-evaluation-2026-09-10-gemma4)
+3/7 strict gates (markdown-fenced JSON plus a real absent-field grounding defect); content-level supplement: 3/3 needle facts exact, decoy absent, checksum correct
 
-<a id="testing-history"></a>
+<p class="evaluation-card-source"><a href="#initial-evaluation-2026-09-10-gemma4">2026-09-10 event</a></p>
 
-## Event results
+</article>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</div>
 
-<a id="initial-evaluation-2026-09-10-gemma4"></a>
+[Jump to measurements](#initial-evaluation-2026-09-10-gemma4-measurements)
 
-### 2026-09-10: Initial evaluation (full characterization)
+- **Model classification: READY_WITH_GUARDRAILS / CLOSED_WELP_CROSS_FAMILY_CONTROL** · [2026-09-10 event](#initial-evaluation-2026-09-10-gemma4) · QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449.
+- **Registry-recommended configuration:** [llama.cpp official QAT Q4_0](#initial-evaluation-2026-09-10-gemma4) · 2026-09-10 · QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449.
+- **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-10 event](#initial-evaluation-2026-09-10-gemma4) · QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449.
 
-**Initial Evaluation: official QAT Q4_0** · config QAT Q4_0 weights, F16 KV cache · llama.cpp · RTX 5070 · maturity: FULL_EVALUATION · status: READY_WITH_GUARDRAILS / CLOSED_WELP_CROSS_FAMILY_CONTROL
 
-Configuration: llama.cpp official QAT Q4_0.
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma4-e4b/events/initial-evaluation-2026-09-10-gemma4/REPORT.md)
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="initial-evaluation-2026-09-10-gemma4">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-10">2026-09-10</time>
+<h3><a href="#initial-evaluation-2026-09-10-gemma4">Initial evaluation (full characterization)</a></h3>
+<p class="evaluation-condition">QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Strict aggregate gate FAILED at every rung; divergence is explicit: content retrieval is perfect everywhere (decoy resistance 10/10), while strict output/instruction compliance is the failure surface (absent-field fills a present value instead of NOT_SPECIFIED; JSON tail truncation from 16K upward). No official context extensions exist for E4B (source-backed absence).</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma4-e4b/events/initial-evaluation-2026-09-10-gemma4/REPORT.md">Original report</a>
+<a href="#initial-evaluation-2026-09-10-gemma4-measurements">Measurements</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
@@ -62,16 +93,55 @@ Configuration: llama.cpp official QAT Q4_0.
 - **Classification:** READY_WITH_GUARDRAILS
 - **Artifact classification:** Official Google QAT Q4_0 + official mmproj; the only official precision that hosts the full card range with reserve on this GPU; community Q4_K_M pair retained as evidence only (provenance unknown)
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
 
-#### Headline performance
 
-| Surface | TTFT | Prefill | Decode |
-|---|---|---|---|
-| Short | 0.0225 s | Not recorded | 150.4 tok/s |
-| Moderate (2785-token input) | 0.504 s | 7217 tok/s | 145.7 tok/s |
+</details>
 
-<p><small>Medians over five measured repetitions per surface; near-full ladder values are medians of two seeds per rung</small></p>
+<a id="initial-evaluation-2026-09-10-gemma4-measurements"></a>
+
+#### Recorded performance
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short prompt</dt><dd>150.4 tok/s</dd>
+<dt>Moderate prompt · 2,785 input tokens</dt><dd>145.7 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short prompt</dt><dd>0.0225 s</dd>
+<dt>Moderate prompt · 2,785 input tokens</dt><dd>0.504 s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Prompt processing</p><dl>
+<dt>Moderate prompt · 2,785 input tokens</dt><dd>7217 tok/s</dd>
+</dl></div>
+</div>
+
+Medians over five measured repetitions per surface; near-full ladder values are medians of two seeds per rung
+
+<details>
+<summary>Recorded performance fields (exact values)</summary>
+
+```json
+{
+  "surface_note": "Medians over five measured repetitions per surface; near-full ladder values are medians of two seeds per rung",
+  "short_ttft_s": 0.0225,
+  "short_decode_tps": 150.4,
+  "moderate_input_tokens": 2785,
+  "moderate_ttft_s": 0.504,
+  "moderate_prefill_tps": 7217,
+  "moderate_decode_tps": 145.7
+}
+```
+
+</details>
+
+<a id="initial-evaluation-2026-09-10-gemma4-context"></a>
+
+#### Context evidence
+
+**Context limit outcome:** Exact native 131,072: measured FAILED on the strict aggregate useful-context gate while near-full performance itself was valid (both seeds 99.50% occupancy, TTFT ~38 s, decode ~79 tok/s, zero errors) and five-needle target retrieval stayed perfect (10/10 across ALL rungs including the exact maximum)
+
+**Context boundaries:** Strict aggregate gate FAILED at every rung; divergence is explicit: content retrieval is perfect everywhere (decoy resistance 10/10), while strict output/instruction compliance is the failure surface (absent-field fills a present value instead of NOT_SPECIFIED; JSON tail truncation from 16K upward). No official context extensions exist for E4B (source-backed absence).
 
 #### Quality and capabilities
 
@@ -79,14 +149,10 @@ Publication state: **published**; canonical evidence linked above
 - Multimodal on 12 GB: vision TESTED_PASS, multi-image TESTED_PASS, audio ASR TESTED_PASS, audio AST TESTED_PASS, bounded three-frame video TESTED_PASS
 - Reasoning (thinking mode), coding (4/4 execution cases), function calling, and bounded tool-result use TESTED_PASS
 - Perfect five-needle retrieval through the exact 131,072 maximum; 80 valid scientific requests across 9 supervised arms with zero CUDA/OOM/Xid
-
-##### Guardrails and limitations
-
+- **Reliability:** Canonical 32K profile: 20/20 runtime completion with zero errors; behavioral exactness 14/20; all six failures are the known dossier strict-format/absent defect, bit-stable across arms; bounded, not soak/endurance
 - Strict-format fragility: fenced JSON when markdown is not explicitly forbidden; schema-tail truncation from 16K upward; absent-field (negative-space) answers unreliable at temperature 0
 - OCR/document understanding TESTED_LIMITED (one document ID digit dropped at temperature 0; broader OCR types untested)
 - Video evidence bounded to frame-sequence probes (full <=60 s @1fps producer envelope not established); MTP/speculative deferred (distinct serving surface)
-
-**Reliability:** Canonical 32K profile: 20/20 runtime completion with zero errors; behavioral exactness 14/20; all six failures are the known dossier strict-format/absent defect, bit-stable across arms; bounded, not soak/endurance
 
 #### LocalMaxxing
 
@@ -98,11 +164,7 @@ Publication state: **published**; canonical evidence linked above
 - verifiedRun: null (not claimed)
 <p><small>SUBMITTED once, origin NEW, service APPROVED (in-campaign, 2026-09-11); verifiedRun null; the service returned no verification state and the client could not transmit verification fields; recorded honestly, not claimed as verified; actual prompt tokens 77 (endpoint usage); tokSPrefill 1,322.5</small></p>
 
-**Tested condition:** artifact QAT Q4_0 weights, F16 KV cache · llama.cpp · RTX 5070 · context 32,768 default / 131,072 guarded · native model-card maximum 131,072 tokens · envelope complete: YES.
-
-**Context limit outcome:** Exact native 131,072: measured FAILED on the strict aggregate useful-context gate while near-full performance itself was valid (both seeds 99.50% occupancy, TTFT ~38 s, decode ~79 tok/s, zero errors) and five-needle target retrieval stayed perfect (10/10 across ALL rungs including the exact maximum)
-
-**Context boundaries:** Strict aggregate gate FAILED at every rung; divergence is explicit: content retrieval is perfect everywhere (decoy resistance 10/10), while strict output/instruction compliance is the failure surface (absent-field fills a present value instead of NOT_SPECIFIED; JSON tail truncation from 16K upward). No official context extensions exist for E4B (source-backed absence).
+**Context profile:** context 32,768 default / 131,072 guarded · native model-card maximum 131,072 tokens · envelope complete: YES.
 
 **Runtime conditions:** All 42 layers + PLE tables + vision/audio encoders GPU-resident; official mmproj loaded for multimodal arms; greedy temperature-0 primary surface
 
@@ -148,32 +210,53 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
-## Limitations
+<details>
+<summary>Event identity and recorded status</summary>
 
-- Strict-format fragility: fenced JSON when markdown is not explicitly forbidden; schema-tail truncation from 16K upward; absent-field (negative-space) answers unreliable at temperature 0 Source events: [2026-09-10](#initial-evaluation-2026-09-10-gemma4).
-- OCR/document understanding TESTED_LIMITED (one document ID digit dropped at temperature 0; broader OCR types untested) Source events: [2026-09-10](#initial-evaluation-2026-09-10-gemma4).
-- Video evidence bounded to frame-sequence probes (full <=60 s @1fps producer envelope not established); MTP/speculative deferred (distinct serving surface) Source events: [2026-09-10](#initial-evaluation-2026-09-10-gemma4).
+#### 2026-09-10: Initial evaluation (full characterization)
+
+**Initial Evaluation: official QAT Q4_0**
+
+Configuration: llama.cpp official QAT Q4_0 · `gemma4-e4b-llamacpp-qat-q4-0`.
+
+- Evidence maturity: FULL_EVALUATION
+- Recorded status: READY_WITH_GUARDRAILS / CLOSED_WELP_CROSS_FAMILY_CONTROL
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
+<a id="limitations"></a>
+
+## Limitations and errata
+
+- Strict-format fragility: fenced JSON when markdown is not explicitly forbidden; schema-tail truncation from 16K upward; absent-field (negative-space) answers unreliable at temperature 0 [Initial evaluation (full characterization) (2026-09-10)](#initial-evaluation-2026-09-10-gemma4).
+- OCR/document understanding TESTED_LIMITED (one document ID digit dropped at temperature 0; broader OCR types untested) [Initial evaluation (full characterization) (2026-09-10)](#initial-evaluation-2026-09-10-gemma4).
+- Video evidence bounded to frame-sequence probes (full <=60 s @1fps producer envelope not established); MTP/speculative deferred (distinct serving surface) [Initial evaluation (full characterization) (2026-09-10)](#initial-evaluation-2026-09-10-gemma4).
 
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| QAT Q4_0 weights, F16 KV cache · llama.cpp · RTX 5070 | QAT Q4_0 weights, F16 KV cache | llama.cpp | RTX 5070 | 32,768 default / 131,072 guarded | 1 (2026-09-10) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: QAT Q4_0 weights, F16 KV cache · llama.cpp · RTX 5070</summary>
+<summary>llama.cpp official QAT Q4_0 · Recommended<small>QAT Q4_0 weights, F16 KV cache · llama.cpp b10449 · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: llama.cpp official QAT Q4_0.
 - Profile identity: `gemma4-e4b-llamacpp-qat-q4-0`.
-- Status: current canonical/recommended tested surface.
+- Status: current.
 - Artifact (as recorded): gemma-4-E4B_q4_0-it.gguf + official gemma-4-E4B-it-mmproj.gguf (Google official QAT release)
 - Runtime (as recorded): llama.cpp 0.1.0-dev build b10449, commit 0d9ceae1e38291035605613ab41a8f5e693d6fcd (campaign-local CUDA 13.3 build, SM120).
 - Hardware (as recorded): WumboJetsII (NVIDIA GeForce RTX 5070 12GB).
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/gemma4-e4b/profiles/gemma4-e4b-llamacpp-qat-q4-0/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/gemma4-e4b/profiles/gemma4-e4b-llamacpp-qat-q4-0/profile.json)
 
 Events on this configuration:
 
@@ -181,24 +264,18 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-09-10 | [Initial evaluation (full characterization)](#initial-evaluation-2026-09-10-gemma4) | QAT Q4_0 weights, F16 KV cache · llama.cpp · RTX 5070 | READY_WITH_GUARDRAILS / CLOSED_WELP_CROSS_FAMILY_CONTROL |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/gemma4-e4b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/gemma4-e4b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-10 Initial Evaluation: official QAT Q4_0</summary>
+<summary>Event provenance: 2026-09-10 Initial evaluation (full characterization)</summary>
 
 - Campaign: `gemma4-e4b-rtx5070-welp-characterization-2026-09-10`
 - Export disposition: WEBSITE_READY; publication date 2026-09-11

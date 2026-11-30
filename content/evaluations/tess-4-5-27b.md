@@ -14,38 +14,243 @@ catalog_profile_id = "tess-4.5-27b-r9700-hip-on-2026-11-17"
 profile_count = 1
 event_count = 1
 latest_evidence_date = 2026-11-17
+opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on"
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#limitations">Limitations</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-Migtissera · 1 tested configuration · 1 evidence event · newest evidence 2026-11-17.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Limitations](#limitations) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### Advanced tool use /1
 
-- **Latest evidence:** 2026-11-17: [event result](#tess45-27b-r9700-hip-on-2026-11-17)
-- **2026-11-17** · Q4_K_M · llama.cpp b11311 · AI PRO R9700: classification NOT_ASSIGNED; See configuration-specific section findings; no composite model score; advanced-tool-use 3 units: 3 PASS (ADVANCE); baseline 61 units: 56 PASS, 4 FAIL, 1 NOT_EVALUABLE; coverage failures retained: instruction following 14 pass / 1 fail; reasoning 5 pass / 1 fail; reliability 17 pass / 2 fail. [Event result](#tess45-27b-r9700-hip-on-2026-11-17)
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">3 recorded units</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>3</strong> PASS</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
+</div>
 
-<a id="testing-history"></a>
+<p class="evaluation-card-source"><a href="#tess45-27b-r9700-hip-on-2026-11-17">2026-11-17 event</a></p>
 
-## Event results
+</article>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+<article class="evaluation-finding">
 
-<a id="tess45-27b-r9700-hip-on-2026-11-17"></a>
+### Model/Core /2
 
-### 2026-11-17: Tess-4.5-27B: Model/Core and Advanced Tool Use
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">58 scored capability checks</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>54</strong> PASS</li><li class="is-fail"><strong>4</strong> FAIL</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:54"></span><span class="is-fail" style="flex-grow:4"></span></div>
+</div>
 
-**HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately** · config Q4_K_M · llama.cpp b11311 · AI PRO R9700 · maturity: CURRENT_WELP · status: NOT_ASSIGNED
+2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.
 
-Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON.
+1 BUDGET_LIMITED.
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/tess-4.5-27b/events/tess45-27b-r9700-hip-on-2026-11-17/REPORT.md)
+<p class="evaluation-card-source"><a href="#tess45-27b-r9700-hip-on-2026-11-17">2026-11-17 event</a></p>
+
+</article>
+
+<article class="evaluation-finding">
+
+### Context
+
+**16,384 tokens configured**
+
+All eight bounded Practical Context checks passed. The 16,384-token serving capacity is configuration, not a validated useful-context default.
+
+<p class="evaluation-card-source"><a href="#tess45-27b-r9700-hip-on-2026-11-17">2026-11-17 event</a></p>
+
+</article>
+
+</div>
+
+[Jump to measurements](#tess45-27b-r9700-hip-on-2026-11-17-measurements)
+
+
+
+<a id="capability-chart"></a>
+
+<figure class="lab-chart lab-capability">
+<figcaption><strong>Model/Core: scored outcomes by category</strong><span>58 scored capability checks · 54 PASS · 4 FAIL</span><span class="lab-chart-source">2026-11-17 · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on</span></figcaption>
+<div class="lab-chart-legend"><span class="lab-key-pass">PASS</span><span class="lab-key-fail">FAIL</span><span class="lab-axis-unit">Scored checks per category</span></div>
+<ul class="lab-cap-list">
+<li><span class="lab-cap-name">Coding</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="5" height="10"/><rect class="lab-bar-fail" x="5" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>5</b> PASS · <b>0</b> FAIL · 5 scored</span></li>
+<li><span class="lab-cap-name">Context</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="8" height="10"/><rect class="lab-bar-fail" x="8" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>8</b> PASS · <b>0</b> FAIL · 8 scored</span></li>
+<li><span class="lab-cap-name">Instruction following</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="14" height="10"/><rect class="lab-bar-fail" x="14" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>14</b> PASS · <b>1</b> FAIL · 15 scored</span></li>
+<li><span class="lab-cap-name">Reasoning</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="5" height="10"/><rect class="lab-bar-fail" x="5" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>5</b> PASS · <b>1</b> FAIL · 6 scored</span></li>
+<li><span class="lab-cap-name">Reliability</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="17" height="10"/><rect class="lab-bar-fail" x="17" width="2" height="10"/></svg></span><span class="lab-cap-count"><b>17</b> PASS · <b>2</b> FAIL · 19 scored<small>1 measured, not scored</small></span></li>
+<li><span class="lab-cap-name">Structured output</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="2" height="10"/><rect class="lab-bar-fail" x="2" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>2</b> PASS · <b>0</b> FAIL · 2 scored</span></li>
+<li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="3" height="10"/><rect class="lab-bar-fail" x="3" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>3</b> PASS · <b>0</b> FAIL · 3 scored</span></li>
+</ul>
+<div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
+<p class="lab-chart-note">2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.</p>
+</figure>
+
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
+
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="tess45-27b-r9700-hip-on-2026-11-17">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-11-17">2026-11-17</time>
+<h3><a href="#tess45-27b-r9700-hip-on-2026-11-17">Advanced tool use + Model/Core</a></h3>
+<p class="evaluation-condition">Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li><strong>Advanced tool use:</strong> 3 PASS · 3 recorded</li>
+<li><strong>Model/Core:</strong> 54 PASS · 4 FAIL · 58 scored. 2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.</li>
+<li class="evaluation-brief-note">1 BUDGET_LIMITED.</li>
+<li class="evaluation-brief-note">Instruction following 1 FAIL · Reasoning 1 FAIL · Reliability 2 FAIL</li>
+<li class="evaluation-brief-note">All eight bounded Practical Context checks passed. The 16,384-token serving capacity is configuration, not a validated useful-context default.</li>
+</ul>
+<p><strong>Scoring erratum:</strong> Q02 · Recorded FAIL; source check PASS. Original totals unchanged.</p>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/tess-4.5-27b/events/tess45-27b-r9700-hip-on-2026-11-17/REPORT.md">Original report</a>
+<a href="#tess45-27b-r9700-hip-on-2026-11-17-measurements">Measurements</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+#### Section results
+
+##### advanced-tool-use (tool-use-advanced/1)
+
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">3 recorded units</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>3</strong> PASS</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
+</div>
+
+<details>
+<summary>Recorded progression decision</summary>
+
+Advancement: ADVANCE.
+
+</details>
+
+
+##### baseline (model-baseline/2)
+
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">58 scored capability checks</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>54</strong> PASS</li><li class="is-fail"><strong>4</strong> FAIL</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:54"></span><span class="is-fail" style="flex-grow:4"></span></div>
+</div>
+
+2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.
+
+Full inventory: 61 recorded · 56 PASS, 4 FAIL, 1 NOT_EVALUABLE.
+
+**Negative or limited outcomes:** 4 FAIL; 1 NOT_EVALUABLE (BUDGET_LIMITED).
+
+<details>
+<summary>Task identities, reasons and limits</summary>
+
+- `Q02` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `hall-fake-package` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `hall-git-timewarp` · NOT_EVALUABLE · INCOMPLETE · VALID · NOT_SCOREABLE · BUDGET_LIMITED · BUDGET
+- `linux-diagnosis-stale-config-bind-failure` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `strict-extract-09` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+
+</details>
+
+**Capability breakdown**
+
+[View the category chart in the opening findings](#capability-chart).
+
+- Coverage status: COMPLETE_WITH_DOCUMENTED_LIMITATIONS.
+- Coverage rule (as recorded): Every fixed applicable task identity; one result per identity, no duplicated credit.
+- Coverage advancement: NOT_CALIBRATED.
+
+| Category | Pass | Fail | Measured | Scored | Status |
+|---|---|---|---|---|---|
+| coding | 5 | 0 | 5 | 5 | COMPLETE |
+| context | 8 | 0 | 8 | 8 | COMPLETE |
+| instruction_following | 14 | 1 | 15 | 15 | COMPLETE |
+| performance | 0 | 0 | 2 | 0 | COMPLETE |
+| reasoning | 5 | 1 | 6 | 6 | COMPLETE |
+| reliability | 17 | 2 | 20 | 19 | COMPLETE_WITH_DOCUMENTED_LIMITATIONS |
+| structured_output | 2 | 0 | 2 | 2 | COMPLETE |
+| tool_use | 3 | 0 | 3 | 3 | COMPLETE |
+
+**Resource boundary samples** (not peak utilization): maximum sampled VRAM used: **17.13 GiB** (18,397,265,920 bytes).
+
+
+<a id="tess45-27b-r9700-hip-on-2026-11-17-measurements"></a>
+
+**Measured performance** (this deployment only).
+
+<p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
+<div class="lab-chart-grid">
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 71 input tokens</span><span class="lab-repeat-value">29.55–29.57 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:73.870675663411%;--plot-width:0.051252220468%"></b><i style="--plot-x:73.870675663411%;--plot-y:25.000000000000%"></i><i style="--plot-x:73.921927883879%;--plot-y:50.000000000000%"></i><i style="--plot-x:73.898126154658%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,671 input tokens</span><span class="lab-repeat-value">27.4–27.42 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:68.506163727904%;--plot-width:0.033756846208%"></b><i style="--plot-x:68.539920574112%;--plot-y:25.000000000000%"></i><i style="--plot-x:68.515551203042%;--plot-y:50.000000000000%"></i><i style="--plot-x:68.506163727904%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
+</figure>
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 71 input tokens</span><span class="lab-repeat-value">0.2088–0.2566 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:2.609713474999%;--plot-width:0.597771087502%"></b><i style="--plot-x:3.207484562500%;--plot-y:25.000000000000%"></i><i style="--plot-x:2.609713474999%;--plot-y:50.000000000000%"></i><i style="--plot-x:2.642402887503%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,671 input tokens</span><span class="lab-repeat-value">4.994–5.003 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:62.420966712500%;--plot-width:0.113222799999%"></b><i style="--plot-x:62.420966712500%;--plot-y:25.000000000000%"></i><i style="--plot-x:62.534189512499%;--plot-y:50.000000000000%"></i><i style="--plot-x:62.496092362503%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
+</figure>
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 71 input tokens</span><span class="lab-repeat-value">279.3–344.5 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:34.913866017302%;--plot-width:8.149635057466%"></b><i style="--plot-x:34.913866017302%;--plot-y:25.000000000000%"></i><i style="--plot-x:43.063501074768%;--plot-y:50.000000000000%"></i><i style="--plot-x:42.503567905137%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,671 input tokens</span><span class="lab-repeat-value">734.7–736 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:91.835960710720%;--plot-width:0.165288761983%"></b><i style="--plot-x:92.001249472703%;--plot-y:25.000000000000%"></i><i style="--plot-x:91.835960710720%;--plot-y:50.000000000000%"></i><i style="--plot-x:91.889678318542%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>200</span><span>400</span><span>600</span><span>800</span></div>
+</figure>
+</div>
+<details class="lab-chart-values"><summary>Exact plotted observations</summary><ul>
+<li><strong>Generation throughput · Short workload · 71 input tokens</strong> (Native timing): 29.548270265364575, 29.568771153551687, 29.559250461863286 tok/s</li>
+<li><strong>Generation throughput · Substantial workload · 3,671 input tokens</strong> (Native timing): 27.41596822964492, 27.40622048121669, 27.40246549116179 tok/s</li>
+<li><strong>Time to first token · Short workload · 71 input tokens</strong> (Recorded TTFT): 0.2565987650000352, 0.20877707799991185, 0.2113922310002181 s</li>
+<li><strong>Time to first token · Substantial workload · 3,671 input tokens</strong> (Recorded TTFT): 4.993677337000008, 5.002735160999919, 4.999687389000201 s</li>
+<li><strong>Prompt processing · Short workload · 71 input tokens</strong> (Native prefill): 279.31092813841235, 344.5080085981435, 340.0285432410946 tok/s</li>
+<li><strong>Prompt processing · Substantial workload · 3,671 input tokens</strong> (Native prefill): 736.0099957816262, 734.6876856857583, 735.1174265483323 tok/s</li>
+</ul></details>
+
+
+<a id="tess45-27b-r9700-hip-on-2026-11-17-context"></a>
+
+#### Context evidence
+
+<div class="evaluation-context-values">
+<div><span>Configured capacity</span><strong>16,384 tokens</strong><small>Configuration only; not measured useful context.</small></div>
+</div>
+
+**Context limit outcome:** NOT_CLAIMED
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 #### Tess-4.5-27B: accepted WELP scientific findings
 
@@ -79,9 +284,6 @@ Verified Q02 erratum SHA-256: `8a2399e05835a605fd13d89c5236e9a14c75c366a1fdaa20f
 
 SCI-02: the strict extraction wording admits more than one plausible interpretation; its frozen FAIL is not proof of general instruction-following failure. SCI-03: exact lexical/accept-set checks are not semantic judgments beyond their specified predicates. Budget-limited work is not a semantic FAIL. Timing samples are workload- and cache-specific; unknown measurements are not zero.
 
-
-The accompanying `website-publication.json` in the central event directory retains the complete identity-level record, measurements, profile conditions and acceptance receipt. Neither derivative contains raw answers or private decision-source bytes. Original evidence governs scientific conflicts.
-
 ##### Identity and deployment
 
 - Profile: `tess-4.5-27b-r9700-hip-on-2026-11-17`, revision `e0be742026915f58b45c969480b2054b7bdbd5c032dddb66fdf6b9b2a52057c5`.
@@ -90,6 +292,10 @@ The accompanying `website-publication.json` in the central event directory retai
 - Reasoning ON; configured capacity 16,384 tokens; min_p=0, presence_penalty=0, repeat_penalty=1, seed=42, temperature=1, top_k=20, top_p=0.95.
 - Original manifest SHA-256: baseline `ff99acf02512a66e884929573727f46dc4c9869411aaee7d529cd222fea1b778`; advanced-tool-use `ed19e38f8bb711261bdcdbf43ba0590e5fea2bd3b89c5747e8baa1c977ad7af6`.
 - Authentic owner decision: 2026-11-18 UTC; private original decision SHA-256 `bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4`.
+
+The accompanying `website-publication.json` in the central event directory retains the complete identity-level record, measurements, profile conditions and acceptance receipt. Neither derivative contains raw answers or private decision-source bytes. Original evidence governs scientific conflicts.
+
+</details>
 
 <details class="lab-findings-provenance">
 <summary>Raw section findings and provenance (JSON: outcomes, hashes, manifest and sampling conditions)</summary>
@@ -2033,29 +2239,51 @@ The accompanying `website-publication.json` in the central event directory retai
 
 </details>
 
-## Limitations
+<details>
+<summary>Event identity and recorded status</summary>
 
-- Model and Agentic findings are independent. Source events: [2026-11-17](#tess45-27b-r9700-hip-on-2026-11-17).
-- Performance is deployment-attributed, never model-quality credit. Source events: [2026-11-17](#tess45-27b-r9700-hip-on-2026-11-17).
-- Missing metrics remain unknown; boundary memory samples are not true peaks. Source events: [2026-11-17](#tess45-27b-r9700-hip-on-2026-11-17).
-- SCI-01 (baseline Q02): recorded FAIL used the wrong key order. The unchanged answer replays as PASS under the pinned source check. Section rows and totals remain as recorded. Source events: [2026-11-17](#tess45-27b-r9700-hip-on-2026-11-17).
+#### 2026-11-17: Tess-4.5-27B: Model/Core and Advanced Tool Use
+
+**HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately**
+
+Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON · `tess-4.5-27b-r9700-hip-on-2026-11-17`.
+
+- Evidence maturity: CURRENT_WELP
+- Recorded status: NOT_ASSIGNED
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
+<a id="limitations"></a>
+
+## Limitations and errata
+
+- **Scoring erratum: `Q02` (model-baseline/2).** Recorded outcome: **FAIL**; pinned source check: **PASS**. Original outcomes and totals are unchanged. [Tess-4.5-27B: Model/Core and Advanced Tool Use (2026-11-17)](#tess45-27b-r9700-hip-on-2026-11-17).
+- Model and Agentic findings are independent. [Tess-4.5-27B: Model/Core and Advanced Tool Use (2026-11-17)](#tess45-27b-r9700-hip-on-2026-11-17).
+- Performance is deployment-attributed, never model-quality credit. [Tess-4.5-27B: Model/Core and Advanced Tool Use (2026-11-17)](#tess45-27b-r9700-hip-on-2026-11-17).
+- Missing metrics remain unknown; boundary memory samples are not true peaks. [Tess-4.5-27B: Model/Core and Advanced Tool Use (2026-11-17)](#tess45-27b-r9700-hip-on-2026-11-17).
+- SCI-01 (baseline Q02): recorded FAIL used the wrong key order. The unchanged answer replays as PASS under the pinned source check. Section rows and totals remain as recorded. [Tess-4.5-27B: Model/Core and Advanced Tool Use (2026-11-17)](#tess45-27b-r9700-hip-on-2026-11-17).
 
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| Q4_K_M · llama.cpp b11311 · AI PRO R9700 | GGUF · Q4_K_M | llama.cpp b11311 | AI PRO R9700 | reasoning ON · capacity 16,384 | 1 (2026-11-17) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: Q4_K_M · llama.cpp b11311 · AI PRO R9700</summary>
+<summary>Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON<small>GGUF · Q4_K_M · llama.cpp b11311 (HIP) · AI PRO R9700 · 16,384-token configured capacity · reasoning ON · 1 event</small></summary>
 
 - Full profile name: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON.
 - Profile identity: `tess-4.5-27b-r9700-hip-on-2026-11-17`.
-- Status: current tested surface; not the recommended profile.
+- Status: current.
 - Deployment topology (as recorded): llama.cpp, HIP, AMD Radeon AI PRO R9700, native reasoning ON; configured 16384 tokens, not validation at full capacity. No serving recommendation assigned.
 - Artifact (as recorded): migtissera/Tess-4.5-27B-GGUF; revision e632461c0b8b835db69c7efc6aaac539f55b84de; GGUF Q4_K_M; sha256 7a3157e2d4ab96a2abcee99a986bea11cfe282b58815ec676c5abe7e6a92d8dc
 - Artifact revision: e632461c0b8b835db69c7efc6aaac539f55b84de.
@@ -2065,7 +2293,7 @@ Exact profile identities, sampling conditions and provenance are in each configu
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 1.0, top_k 20, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/tess-4.5-27b/profiles/tess-4.5-27b-r9700-hip-on-2026-11-17/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/tess-4.5-27b/profiles/tess-4.5-27b-r9700-hip-on-2026-11-17/profile.json)
 
 Events on this configuration:
 
@@ -2073,24 +2301,18 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-11-17 | [Tess-4.5-27B: Model/Core and Advanced Tool Use](#tess45-27b-r9700-hip-on-2026-11-17) | Q4_K_M · llama.cpp b11311 · AI PRO R9700 | NOT_ASSIGNED |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/tess-4.5-27b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/tess-4.5-27b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-17 HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately</summary>
+<summary>Event provenance: 2026-11-17 Advanced tool use + Model/Core</summary>
 
 - Campaign: `tess45-27b-r9700-hip-on-2026-11-17`
 - Export disposition: WEBSITE_READY; publication date 2026-11-17

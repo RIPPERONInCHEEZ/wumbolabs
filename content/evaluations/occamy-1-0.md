@@ -14,38 +14,247 @@ catalog_profile_id = "occamy-1.0-r9700-hip-on-2026-11-17"
 profile_count = 1
 event_count = 1
 latest_evidence_date = 2026-11-17
+opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on"
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#limitations">Limitations</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-Accio Lab · 1 tested configuration · 1 evidence event · newest evidence 2026-11-17.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Limitations](#limitations) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### Advanced reasoning /1
 
-- **Latest evidence:** 2026-11-17: [event result](#occamy10-r9700-hip-on-2026-11-17)
-- **2026-11-17** · Q4_K_M · llama.cpp b11311 · AI PRO R9700: classification NOT_ASSIGNED; See configuration-specific section findings; no composite model score; advanced-reasoning 3 units: 3 PASS (ADVANCE); baseline 61 units: 49 PASS, 12 FAIL; coverage failures retained: context 6 pass / 2 fail; instruction following 14 pass / 1 fail; reasoning 4 pass / 2 fail; reliability 14 pass / 6 fail; tool use 2 pass / 1 fail. [Event result](#occamy10-r9700-hip-on-2026-11-17)
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">3 recorded units</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>3</strong> PASS</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
+</div>
 
-<a id="testing-history"></a>
+<p class="evaluation-card-source"><a href="#occamy10-r9700-hip-on-2026-11-17">2026-11-17 event</a></p>
 
-## Event results
+</article>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+<article class="evaluation-finding">
 
-<a id="occamy10-r9700-hip-on-2026-11-17"></a>
+### Model/Core /2
 
-### 2026-11-17: Occamy-1.0: Model/Core and Advanced Reasoning
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">59 scored capability checks</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>47</strong> PASS</li><li class="is-fail"><strong>12</strong> FAIL</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:47"></span><span class="is-fail" style="flex-grow:12"></span></div>
+</div>
 
-**HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately** · config Q4_K_M · llama.cpp b11311 · AI PRO R9700 · maturity: CURRENT_WELP · status: NOT_ASSIGNED
+2 performance workloads outside the scored denominator.
 
-Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON.
+<p class="evaluation-card-source"><a href="#occamy10-r9700-hip-on-2026-11-17">2026-11-17 event</a></p>
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/occamy-1.0/events/occamy10-r9700-hip-on-2026-11-17/REPORT.md)
+</article>
+
+<article class="evaluation-finding">
+
+### Context
+
+**16,384 tokens configured**
+
+Six of eight bounded Practical Context checks passed; both Multi-Document checks failed. The 16,384-token serving capacity is configuration, not a validated useful-context default.
+
+<p class="evaluation-card-source"><a href="#occamy10-r9700-hip-on-2026-11-17">2026-11-17 event</a></p>
+
+</article>
+
+</div>
+
+[Jump to measurements](#occamy10-r9700-hip-on-2026-11-17-measurements)
+
+
+
+<a id="capability-chart"></a>
+
+<figure class="lab-chart lab-capability">
+<figcaption><strong>Model/Core: scored outcomes by category</strong><span>59 scored capability checks · 47 PASS · 12 FAIL</span><span class="lab-chart-source">2026-11-17 · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on</span></figcaption>
+<div class="lab-chart-legend"><span class="lab-key-pass">PASS</span><span class="lab-key-fail">FAIL</span><span class="lab-axis-unit">Scored checks per category</span></div>
+<ul class="lab-cap-list">
+<li><span class="lab-cap-name">Coding</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="5" height="10"/><rect class="lab-bar-fail" x="5" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>5</b> PASS · <b>0</b> FAIL · 5 scored</span></li>
+<li><span class="lab-cap-name">Context</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="6" height="10"/><rect class="lab-bar-fail" x="6" width="2" height="10"/></svg></span><span class="lab-cap-count"><b>6</b> PASS · <b>2</b> FAIL · 8 scored</span></li>
+<li><span class="lab-cap-name">Instruction following</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="14" height="10"/><rect class="lab-bar-fail" x="14" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>14</b> PASS · <b>1</b> FAIL · 15 scored</span></li>
+<li><span class="lab-cap-name">Reasoning</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="4" height="10"/><rect class="lab-bar-fail" x="4" width="2" height="10"/></svg></span><span class="lab-cap-count"><b>4</b> PASS · <b>2</b> FAIL · 6 scored</span></li>
+<li><span class="lab-cap-name">Reliability</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="14" height="10"/><rect class="lab-bar-fail" x="14" width="6" height="10"/></svg></span><span class="lab-cap-count"><b>14</b> PASS · <b>6</b> FAIL · 20 scored</span></li>
+<li><span class="lab-cap-name">Structured output</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="2" height="10"/><rect class="lab-bar-fail" x="2" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>2</b> PASS · <b>0</b> FAIL · 2 scored</span></li>
+<li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="2" height="10"/><rect class="lab-bar-fail" x="2" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>2</b> PASS · <b>1</b> FAIL · 3 scored</span></li>
+</ul>
+<div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
+<p class="lab-chart-note">2 performance workloads outside the scored denominator.</p>
+</figure>
+
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
+
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="occamy10-r9700-hip-on-2026-11-17">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-11-17">2026-11-17</time>
+<h3><a href="#occamy10-r9700-hip-on-2026-11-17">Advanced reasoning + Model/Core</a></h3>
+<p class="evaluation-condition">Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li><strong>Advanced reasoning:</strong> 3 PASS · 3 recorded</li>
+<li><strong>Model/Core:</strong> 47 PASS · 12 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
+<li class="evaluation-brief-note">Context 2 FAIL · Instruction following 1 FAIL · Reasoning 2 FAIL · Reliability 6 FAIL · Tool use 1 FAIL</li>
+<li class="evaluation-brief-note">Six of eight bounded Practical Context checks passed; both Multi-Document checks failed. The 16,384-token serving capacity is configuration, not a validated useful-context default.</li>
+</ul>
+<p><strong>Scoring erratum:</strong> Q02 · Recorded FAIL; source check PASS. Original totals unchanged.</p>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/occamy-1.0/events/occamy10-r9700-hip-on-2026-11-17/REPORT.md">Original report</a>
+<a href="#occamy10-r9700-hip-on-2026-11-17-measurements">Measurements</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+#### Section results
+
+##### advanced-reasoning (reasoning-advanced/1)
+
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">3 recorded units</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>3</strong> PASS</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
+</div>
+
+<details>
+<summary>Recorded progression decision</summary>
+
+Advancement: ADVANCE.
+
+</details>
+
+
+##### baseline (model-baseline/2)
+
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">59 scored capability checks</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>47</strong> PASS</li><li class="is-fail"><strong>12</strong> FAIL</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:47"></span><span class="is-fail" style="flex-grow:12"></span></div>
+</div>
+
+2 performance workloads outside the scored denominator.
+
+Full inventory: 61 recorded · 49 PASS, 12 FAIL.
+
+**Negative or limited outcomes:** 12 FAIL.
+
+<details>
+<summary>Task identities, reasons and limits</summary>
+
+- `Q02` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `context-multidocument-v2-6144-seed-42` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `context-multidocument-v2-8192-seed-42` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `hall-fake-cuda` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `hall-fake-package` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `hall-git-timewarp` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `linux-diagnosis-stale-config-bind-failure` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `linux-diagnosis-startup-invalid-config` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `strict-extract-09` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `strict-limit-05` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `tool-recovery-01` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `uncertainty-file` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+
+</details>
+
+**Capability breakdown**
+
+[View the category chart in the opening findings](#capability-chart).
+
+- Coverage status: COMPLETE.
+- Coverage rule (as recorded): Every fixed applicable task identity; one result per identity, no duplicated credit.
+- Coverage advancement: NOT_CALIBRATED.
+
+| Category | Pass | Fail | Measured | Scored | Status |
+|---|---|---|---|---|---|
+| coding | 5 | 0 | 5 | 5 | COMPLETE |
+| context | 6 | 2 | 8 | 8 | COMPLETE |
+| instruction_following | 14 | 1 | 15 | 15 | COMPLETE |
+| performance | 0 | 0 | 2 | 0 | COMPLETE |
+| reasoning | 4 | 2 | 6 | 6 | COMPLETE |
+| reliability | 14 | 6 | 20 | 20 | COMPLETE |
+| structured_output | 2 | 0 | 2 | 2 | COMPLETE |
+| tool_use | 2 | 1 | 3 | 3 | COMPLETE |
+
+**Resource boundary samples** (not peak utilization): maximum sampled VRAM used: **20.94 GiB** (22,488,809,472 bytes).
+
+
+<a id="occamy10-r9700-hip-on-2026-11-17-measurements"></a>
+
+**Measured performance** (this deployment only).
+
+<p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
+<div class="lab-chart-grid">
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 29 input tokens</span><span class="lab-repeat-value">89.7–91.53 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:89.699696988636%;--plot-width:1.834186492864%"></b><i style="--plot-x:89.699696988636%;--plot-y:25.000000000000%"></i><i style="--plot-x:91.474192179606%;--plot-y:50.000000000000%"></i><i style="--plot-x:91.533883481500%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,629 input tokens</span><span class="lab-repeat-value">83.25–83.28 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:83.254096971390%;--plot-width:0.023800627124%"></b><i style="--plot-x:83.256166051068%;--plot-y:25.000000000000%"></i><i style="--plot-x:83.254096971390%;--plot-y:50.000000000000%"></i><i style="--plot-x:83.277897598514%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+</figure>
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 29 input tokens</span><span class="lab-repeat-value">0.05928–0.08146 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:1.481952600000%;--plot-width:0.554523425001%"></b><i style="--plot-x:2.036476025000%;--plot-y:25.000000000000%"></i><i style="--plot-x:1.754256299989%;--plot-y:50.000000000000%"></i><i style="--plot-x:1.481952600000%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,629 input tokens</span><span class="lab-repeat-value">2.143–2.148 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:53.571267225004%;--plot-width:0.135284974999%"></b><i style="--plot-x:53.622014749999%;--plot-y:25.000000000000%"></i><i style="--plot-x:53.571267225004%;--plot-y:50.000000000000%"></i><i style="--plot-x:53.706552200003%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
+</figure>
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 29 input tokens</span><span class="lab-repeat-value">364.5–505.8 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:18.225926065588%;--plot-width:7.063154283924%"></b><i style="--plot-x:18.225926065588%;--plot-y:25.000000000000%"></i><i style="--plot-x:21.390847667660%;--plot-y:50.000000000000%"></i><i style="--plot-x:25.289080349513%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,629 input tokens</span><span class="lab-repeat-value">1,694–1,698 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:84.697383646707%;--plot-width:0.190710967613%"></b><i style="--plot-x:84.819049577891%;--plot-y:25.000000000000%"></i><i style="--plot-x:84.888094614319%;--plot-y:50.000000000000%"></i><i style="--plot-x:84.697383646707%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>500</span><span>1,000</span><span>1,500</span><span>2,000</span></div>
+</figure>
+</div>
+<details class="lab-chart-values"><summary>Exact plotted observations</summary><ul>
+<li><strong>Generation throughput · Short workload · 29 input tokens</strong> (Native timing): 89.69969698863649, 91.47419217960574, 91.5338834815001 tok/s</li>
+<li><strong>Generation throughput · Substantial workload · 3,629 input tokens</strong> (Native timing): 83.25616605106809, 83.25409697138991, 83.27789759851403 tok/s</li>
+<li><strong>Time to first token · Short workload · 29 input tokens</strong> (Recorded TTFT): 0.08145904100001644, 0.07017025199957061, 0.05927810399998634 s</li>
+<li><strong>Time to first token · Substantial workload · 3,629 input tokens</strong> (Recorded TTFT): 2.144880589999957, 2.14285068900017, 2.1482620880001377 s</li>
+<li><strong>Prompt processing · Short workload · 29 input tokens</strong> (Native prefill): 364.5185213117639, 427.8169533531998, 505.78160699025057 tok/s</li>
+<li><strong>Prompt processing · Substantial workload · 3,629 input tokens</strong> (Native prefill): 1,696.380991557828, 1,697.761892286388, 1,693.947672934133 tok/s</li>
+</ul></details>
+
+
+<a id="occamy10-r9700-hip-on-2026-11-17-context"></a>
+
+#### Context evidence
+
+<div class="evaluation-context-values">
+<div><span>Configured capacity</span><strong>16,384 tokens</strong><small>Configuration only; not measured useful context.</small></div>
+</div>
+
+**Context limit outcome:** NOT_CLAIMED
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 #### Occamy-1.0: accepted WELP scientific findings
 
@@ -86,9 +295,6 @@ Verified Q02 erratum SHA-256: `5fcef1deb62a1f7d3c1b74aec6bdc3884a23312673cbe0f8e
 
 SCI-02: the strict extraction wording admits more than one plausible interpretation; its frozen FAIL is not proof of general instruction-following failure. SCI-03: exact lexical/accept-set checks are not semantic judgments beyond their specified predicates. Budget-limited work is not a semantic FAIL. Timing samples are workload- and cache-specific; unknown measurements are not zero.
 
-
-The accompanying `website-publication.json` in the central event directory retains the complete identity-level record, measurements, profile conditions and acceptance receipt. Neither derivative contains raw answers or private decision-source bytes. Original evidence governs scientific conflicts.
-
 ##### Identity and deployment
 
 - Profile: `occamy-1.0-r9700-hip-on-2026-11-17`, revision `8fe42148c60216898b68983dbd77167e0e2e907572a7d3d54eafbecf9d521198`.
@@ -97,6 +303,10 @@ The accompanying `website-publication.json` in the central event directory retai
 - Reasoning ON; configured capacity 16,384 tokens; min_p=0, presence_penalty=0, repeat_penalty=1, seed=42, temperature=1, top_k=20, top_p=0.95.
 - Original manifest SHA-256: baseline `05ef081eed62e764b5934b64b7b0fc9df11916e32e2bbdd9dfab66341c0ce3f0`; advanced-reasoning `d78b52f56c64a97aa123a5891110b56230e5799fa75a2410f3f2389d2a6b4c48`.
 - Authentic owner decision: 2026-11-18 UTC; private original decision SHA-256 `bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4`.
+
+The accompanying `website-publication.json` in the central event directory retains the complete identity-level record, measurements, profile conditions and acceptance receipt. Neither derivative contains raw answers or private decision-source bytes. Original evidence governs scientific conflicts.
+
+</details>
 
 <details class="lab-findings-provenance">
 <summary>Raw section findings and provenance (JSON: outcomes, hashes, manifest and sampling conditions)</summary>
@@ -2039,29 +2249,51 @@ The accompanying `website-publication.json` in the central event directory retai
 
 </details>
 
-## Limitations
+<details>
+<summary>Event identity and recorded status</summary>
 
-- Model and Agentic findings are independent. Source events: [2026-11-17](#occamy10-r9700-hip-on-2026-11-17).
-- Performance is deployment-attributed, never model-quality credit. Source events: [2026-11-17](#occamy10-r9700-hip-on-2026-11-17).
-- Missing metrics remain unknown; boundary memory samples are not true peaks. Source events: [2026-11-17](#occamy10-r9700-hip-on-2026-11-17).
-- SCI-01 (baseline Q02): recorded FAIL used the wrong key order. The unchanged answer replays as PASS under the pinned source check. Section rows and totals remain as recorded. Source events: [2026-11-17](#occamy10-r9700-hip-on-2026-11-17).
+#### 2026-11-17: Occamy-1.0: Model/Core and Advanced Reasoning
+
+**HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately**
+
+Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON · `occamy-1.0-r9700-hip-on-2026-11-17`.
+
+- Evidence maturity: CURRENT_WELP
+- Recorded status: NOT_ASSIGNED
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
+<a id="limitations"></a>
+
+## Limitations and errata
+
+- **Scoring erratum: `Q02` (model-baseline/2).** Recorded outcome: **FAIL**; pinned source check: **PASS**. Original outcomes and totals are unchanged. [Occamy-1.0: Model/Core and Advanced Reasoning (2026-11-17)](#occamy10-r9700-hip-on-2026-11-17).
+- Model and Agentic findings are independent. [Occamy-1.0: Model/Core and Advanced Reasoning (2026-11-17)](#occamy10-r9700-hip-on-2026-11-17).
+- Performance is deployment-attributed, never model-quality credit. [Occamy-1.0: Model/Core and Advanced Reasoning (2026-11-17)](#occamy10-r9700-hip-on-2026-11-17).
+- Missing metrics remain unknown; boundary memory samples are not true peaks. [Occamy-1.0: Model/Core and Advanced Reasoning (2026-11-17)](#occamy10-r9700-hip-on-2026-11-17).
+- SCI-01 (baseline Q02): recorded FAIL used the wrong key order. The unchanged answer replays as PASS under the pinned source check. Section rows and totals remain as recorded. [Occamy-1.0: Model/Core and Advanced Reasoning (2026-11-17)](#occamy10-r9700-hip-on-2026-11-17).
 
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| Q4_K_M · llama.cpp b11311 · AI PRO R9700 | GGUF · Q4_K_M | llama.cpp b11311 | AI PRO R9700 | reasoning ON · capacity 16,384 | 1 (2026-11-17) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: Q4_K_M · llama.cpp b11311 · AI PRO R9700</summary>
+<summary>Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON<small>GGUF · Q4_K_M · llama.cpp b11311 (HIP) · AI PRO R9700 · 16,384-token configured capacity · reasoning ON · 1 event</small></summary>
 
 - Full profile name: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON.
 - Profile identity: `occamy-1.0-r9700-hip-on-2026-11-17`.
-- Status: current tested surface; not the recommended profile.
+- Status: current.
 - Deployment topology (as recorded): llama.cpp, HIP, AMD Radeon AI PRO R9700, native reasoning ON; configured 16384 tokens, not validation at full capacity. No serving recommendation assigned.
 - Artifact (as recorded): Accio-Lab/occamy-1.0-GGUF; revision 15027de49a5f8bbb5a131ed3fcfc1b54a543089d; GGUF Q4_K_M; sha256 ffb25f763ff9c27f5f4e2adcdef399c5654f9f840fdac33dffe7035ba8266a87
 - Artifact revision: 15027de49a5f8bbb5a131ed3fcfc1b54a543089d.
@@ -2071,7 +2303,7 @@ Exact profile identities, sampling conditions and provenance are in each configu
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 1.0, top_k 20, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/occamy-1.0/profiles/occamy-1.0-r9700-hip-on-2026-11-17/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/occamy-1.0/profiles/occamy-1.0-r9700-hip-on-2026-11-17/profile.json)
 
 Events on this configuration:
 
@@ -2079,24 +2311,18 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-11-17 | [Occamy-1.0: Model/Core and Advanced Reasoning](#occamy10-r9700-hip-on-2026-11-17) | Q4_K_M · llama.cpp b11311 · AI PRO R9700 | NOT_ASSIGNED |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/occamy-1.0)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/occamy-1.0)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-17 HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately</summary>
+<summary>Event provenance: 2026-11-17 Advanced reasoning + Model/Core</summary>
 
 - Campaign: `occamy10-r9700-hip-on-2026-11-17`
 - Export disposition: WEBSITE_READY; publication date 2026-11-17

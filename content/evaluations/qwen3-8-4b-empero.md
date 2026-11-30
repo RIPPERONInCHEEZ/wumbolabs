@@ -19,45 +19,66 @@ event_count = 2
 latest_evidence_date = 2026-09-01
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-empero-ai (Qwen3.8 derivative) · 2 tested configurations · 2 evidence events · newest evidence 2026-09-01.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+Each finding belongs to its named configuration and date.
 
-## Findings
+<div class="evaluation-findings">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+<article class="evaluation-finding">
 
-- **Recommended configuration:** llama.cpp Q4_K_M Distill (WumboServer RTX 2060S lane) (specialized): [event result](#qwen38-empero-4b-distill-wumboserver-2026-09-01).
-- **Latest evidence:** 2026-09-01: [event result](#qwen38-empero-4b-distill-wumboserver-2026-09-01)
-- **2026-09-01** · llama.cpp · RTX 2060 SUPER: classification BENCHMARK_ONLY / HARDWARE_LANE (not a WumboJetsII result). [Event result](#qwen38-empero-4b-distill-wumboserver-2026-09-01)
-- **2026-08-18** · llama.cpp/vLLM · RTX 5070: classification SPECIALIZED_TEST / VENDOR_ALIGNMENT_BATTERY. [Event result](#qwen38-empero-4b-vendor-battery-2026-08-18)
+### LLMGauge vendor-alignment battery (4B bf16/q4)
 
-<a id="testing-history"></a>
+LLMGauge vendor-alignment qualification battery on the 4B artifact (BF16 + Q4 lanes).
 
-## Event results
+<p class="evaluation-card-source"><a href="#qwen38-empero-4b-vendor-battery-2026-08-18">2026-08-18 event</a> · RTX 5070 · llama.cpp/vLLM</p>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</article>
 
-<a id="qwen38-empero-4b-distill-wumboserver-2026-09-01"></a>
+</div>
 
-### 2026-09-01: WumboServer RTX 2060S LocalMaxxing 4B Q4_K_M
-
-**Benchmark Only: WumboServer hardware lane** · config llama.cpp · RTX 2060 SUPER · maturity: BENCHMARK_ONLY · status: BENCHMARK_ONLY / HARDWARE_LANE (not a WumboJetsII result)
-
-Configuration: llama.cpp Q4_K_M Distill (WumboServer RTX 2060S lane).
-
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-4b-empero/events/qwen38-empero-4b-distill-wumboserver-2026-09-01/REPORT.md)
+- **Registry-recommended configuration:** [llama.cpp Q4_K_M Distill (WumboServer RTX 2060S lane)](#qwen38-empero-4b-distill-wumboserver-2026-09-01) · 2026-09-01 · RTX 2060 SUPER · llama.cpp.
 
 
-empero-ai/Qwen3.8-4B-Distill-GGUF Q4_K_M on WumboServer RTX 2060S: 97.14 tok/s out, 2145.66 tok/s prefill, 3.0 GB peak VRAM, 172 W. Hardware-lane benchmark; not a WumboJetsII WELP result.
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-This event is a bounded public-safe summary derived from retained WumboLabs evidence.
-It is not a WELP characterization, a universal model ranking, or a production-readiness
-proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="qwen38-empero-4b-distill-wumboserver-2026-09-01">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-01">2026-09-01</time>
+<h3><a href="#qwen38-empero-4b-distill-wumboserver-2026-09-01">WumboServer RTX 2060S LocalMaxxing 4B Q4_K_M</a></h3>
+<p class="evaluation-condition">RTX 2060 SUPER · llama.cpp</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>RTX 2060S lane: 97.14 tok/s out, 2145.66 tok/s prefill, 3.0 GB peak VRAM, 172 W; LocalMaxxing APPROVED from WumboServer.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-4b-empero/events/qwen38-empero-4b-distill-wumboserver-2026-09-01/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 ###### Identity and scope
 
@@ -66,22 +87,55 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 - Evidence scope: performance
 - Hardware: WumboServer (RTX 2060 SUPER 8GB)
 
-<a id="qwen38-empero-4b-vendor-battery-2026-08-18"></a>
-
-### 2026-08-18: LLMGauge vendor-alignment battery (4B bf16/q4)
-
-**Specialized Test: vendor alignment** · config llama.cpp/vLLM · RTX 5070 · maturity: SPECIALIZED_TEST · status: SPECIALIZED_TEST / VENDOR_ALIGNMENT_BATTERY
-
-Configuration: LLMGauge vendor-alignment battery (bf16/q4).
-
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-4b-empero/events/qwen38-empero-4b-vendor-battery-2026-08-18/REPORT.md)
-
-
-LLMGauge vendor-alignment qualification battery on empero-ai Qwen3.8-4B (BF16 + Q4).
+empero-ai/Qwen3.8-4B-Distill-GGUF Q4_K_M on WumboServer RTX 2060S: 97.14 tok/s out, 2145.66 tok/s prefill, 3.0 GB peak VRAM, 172 W. Hardware-lane benchmark; not a WumboJetsII WELP result.
 
 This event is a bounded public-safe summary derived from retained WumboLabs evidence.
 It is not a WELP characterization, a universal model ranking, or a production-readiness
 proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-09-01: WumboServer RTX 2060S LocalMaxxing 4B Q4_K_M
+
+**Benchmark Only: WumboServer hardware lane**
+
+Configuration: llama.cpp Q4_K_M Distill (WumboServer RTX 2060S lane) · `qwen3.8-4b-empero-distill-llamacpp-q4km-wumboserver`.
+
+- Evidence maturity: BENCHMARK_ONLY
+- Recorded status: BENCHMARK_ONLY / HARDWARE_LANE (not a WumboJetsII result)
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="qwen38-empero-4b-vendor-battery-2026-08-18">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-08-18">2026-08-18</time>
+<h3><a href="#qwen38-empero-4b-vendor-battery-2026-08-18">LLMGauge vendor-alignment battery (4B bf16/q4)</a></h3>
+<p class="evaluation-condition">RTX 5070 · llama.cpp/vLLM</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>LLMGauge vendor-alignment qualification battery on the 4B artifact (BF16 + Q4 lanes).</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-4b-empero/events/qwen38-empero-4b-vendor-battery-2026-08-18/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 ###### Identity and scope
 
@@ -90,26 +144,52 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 - Evidence scope: specialized, performance
 - Hardware: WumboJetsII (RTX 5070 12GB)
 
+LLMGauge vendor-alignment qualification battery on empero-ai Qwen3.8-4B (BF16 + Q4).
+
+This event is a bounded public-safe summary derived from retained WumboLabs evidence.
+It is not a WELP characterization, a universal model ranking, or a production-readiness
+proof. Values are attributed to the tested artifact, runtime, hardware, suite, and settings.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-08-18: LLMGauge vendor-alignment battery (4B bf16/q4)
+
+**Specialized Test: vendor alignment**
+
+Configuration: LLMGauge vendor-alignment battery (bf16/q4) · `qwen3.8-4b-empero-vendor-battery`.
+
+- Evidence maturity: SPECIALIZED_TEST
+- Recorded status: SPECIALIZED_TEST / VENDOR_ALIGNMENT_BATTERY
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| llama.cpp/vLLM · RTX 5070 | empero-ai/Qwen3.8-4B-GGUF (BF16 + Q4) | llama.cpp/vLLM | RTX 5070 | not recorded | 1 (2026-08-18) |
-| llama.cpp · RTX 2060 SUPER | empero-ai/Qwen3.8-4B-Distill-GGUF Q4_K_M | llama.cpp | RTX 2060 SUPER | not recorded | 1 (2026-09-01) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: llama.cpp/vLLM · RTX 5070</summary>
+<summary>LLMGauge vendor-alignment battery (bf16/q4)<small>empero-ai/Qwen3.8-4B-GGUF (BF16 + Q4) · llama.cpp/vLLM · RTX 5070 · 1 event</small></summary>
 
 - Full profile name: LLMGauge vendor-alignment battery (bf16/q4).
 - Profile identity: `qwen3.8-4b-empero-vendor-battery`.
-- Status: current tested surface; not the recommended profile.
+- Status: current.
 - Artifact (as recorded): empero-ai/Qwen3.8-4B-GGUF (BF16 + Q4)
 - Runtime (as recorded): llama.cpp/vLLM.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen3.8-4b-empero/profiles/qwen3.8-4b-empero-vendor-battery/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3.8-4b-empero/profiles/qwen3.8-4b-empero-vendor-battery/profile.json)
 
 Events on this configuration:
 
@@ -118,14 +198,14 @@ Events on this configuration:
 </details>
 
 <details class="lab-findings-configs">
-<summary>Configuration details: llama.cpp · RTX 2060 SUPER</summary>
+<summary>llama.cpp Q4_K_M Distill (WumboServer RTX 2060S lane) · Recommended<small>empero-ai/Qwen3.8-4B-Distill-GGUF Q4_K_M · llama.cpp · RTX 2060 SUPER · 1 event</small></summary>
 
 - Full profile name: llama.cpp Q4_K_M Distill (WumboServer RTX 2060S lane).
 - Profile identity: `qwen3.8-4b-empero-distill-llamacpp-q4km-wumboserver`.
-- Status: specialized tested surface.
+- Status: specialized.
 - Artifact (as recorded): empero-ai/Qwen3.8-4B-Distill-GGUF Q4_K_M
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen3.8-4b-empero/profiles/qwen3.8-4b-empero-distill-llamacpp-q4km-wumboserver/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3.8-4b-empero/profiles/qwen3.8-4b-empero-distill-llamacpp-q4km-wumboserver/profile.json)
 
 Events on this configuration:
 
@@ -133,22 +213,15 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-09-01 | [WumboServer RTX 2060S LocalMaxxing 4B Q4_K_M](#qwen38-empero-4b-distill-wumboserver-2026-09-01) | llama.cpp · RTX 2060 SUPER | BENCHMARK_ONLY / HARDWARE_LANE (not a WumboJetsII result) |
-| 2026-08-18 | [LLMGauge vendor-alignment battery (4B bf16/q4)](#qwen38-empero-4b-vendor-battery-2026-08-18) | llama.cpp/vLLM · RTX 5070 | SPECIALIZED_TEST / VENDOR_ALIGNMENT_BATTERY |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen3.8-4b-empero)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3.8-4b-empero)
 
 ### Legacy provenance
 

@@ -20,57 +20,80 @@ event_count = 4
 latest_evidence_date = 2026-09-25
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-inclusionAI (Ant Group) · 2 tested configurations · 4 evidence events · newest evidence 2026-09-25.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+Each finding belongs to its named configuration and date.
 
-## Findings
+<div class="evaluation-findings">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+<article class="evaluation-finding">
 
-- **Model classification: NOT_READY** - attributed to the [2026-09-25 event](#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925), configuration llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070.
-- **Recommended configuration:** llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K) (current): [event result](#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925).
-- **Latest evidence:** 2026-09-25: [event result](#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925)
-- **2026-09-25** · llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070: classification NOT_READY. [Event result](#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925)
-- **2026-09-25** · llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070: classification NOT_READY. [Event result](#ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925)
-- **2026-09-25** · llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070: classification NOT_READY. [Event result](#ling-3-0-tiny-rtx5070-welp-agentic-20260925)
-- **2026-09-24** · llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070: classification NOT_READY. [Event result](#ling-3-0-tiny-rtx5070-welp-characterization-20260924)
+### Reasoning On classification re-derived under the 2026-09-25 reasoning-profiles snapshot from retained hash-bound evidence (no new inference)
 
-<a id="testing-history"></a>
+NOT_READY (R-C3), re-derived (not grandfathered) by harness/bundle.py from the retained, hash-bound Reasoning On evidence of event ling-3-0-tiny-rtx5070-welp-characterization-20260924: SEMANTIC=WEAK (reasoning starvation, 14/40 semantic truncations) / BUDGET=GOOD / CONTEXT=VALIDATED (useful-context max 262144 with measured seed-dependent dips at 128K-192K) / INTEGRATION=CLEAN. Publisher/default profile of reasoning group ling-3-0-tiny-reasoning-profiles; sibling Reasoning Off event characterizes the effective enable_thinking=false deployment. Profile verdicts are never averaged.
 
-## Event results
+<p class="evaluation-card-source"><a href="#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925">2026-09-25 event</a> · Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999</p>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</article>
 
-<a id="ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925"></a>
+</div>
 
-### 2026-09-25: Reasoning On classification re-derived under the 2026-09-25 reasoning-profiles snapshot from retained hash-bound evidence (no new inference)
+- **Model classification: NOT_READY** · [2026-09-25 event](#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925) · Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
+- **Registry-recommended configuration:** [llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K)](#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925) · 2026-09-25 · Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
 
-**WELP Reasoning-Profile Re-derivation: Ling 3.0 Tiny (Reasoning On, publisher default)** · config llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 · maturity: CURRENT_WELP · status: NOT_READY
 
-Configuration: llama.cpp official Q8_0 (reasoning-on, deployment sampler, 32K).
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/a5717d2fecc21184da6dfa20d973fb8e4fbca0e4/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925/REPORT.md)
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-25">2026-09-25</time>
+<h3><a href="#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925">Reasoning On classification re-derived under the 2026-09-25 reasoning-profiles snapshot from retained hash-bound evidence (no new inference)</a></h3>
+<p class="evaluation-condition">Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>NOT_READY (R-C3), re-derived (not grandfathered) by harness/bundle.py from the retained, hash-bound Reasoning On evidence of event ling-3-0-tiny-rtx5070-welp-characterization-20260924: SEMANTIC=WEAK (reasoning starvation, 14/40 semantic truncations) / BUDGET=GOOD / CONTEXT=VALIDATED (useful-context max 262144 with measured seed-dependent dips at 128K-192K) / INTEGRATION=CLEAN. Publisher/default profile of reasoning group ling-3-0-tiny-reasoning-profiles; sibling Reasoning Off event characterizes the effective enable_thinking=false deployment. Profile verdicts are never averaged.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/a5717d2fecc21184da6dfa20d973fb8e4fbca0e4/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
+
+
+</details>
 
 #### Quality and capabilities
 
-- **Constrained result:** not recorded
-
-##### Guardrails and limitations
-
-
-**Reliability:** not recorded
 
 #### LocalMaxxing
 
@@ -78,8 +101,6 @@ Publication state: **published**; canonical evidence linked above
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>the engine-native llama-bench record does not exercise the reasoning control, so both reasoning profiles share this record</small></p>
-
-**Tested condition:** llama.cpp b10999 · RTX 5070.
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -119,31 +140,60 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
-<a id="ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925"></a>
+<details>
+<summary>Event identity and recorded status</summary>
 
-### 2026-09-25: Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model
+#### 2026-09-25: Reasoning On classification re-derived under the 2026-09-25 reasoning-profiles snapshot from retained hash-bound evidence (no new inference)
 
-**WELP Reasoning-Profile Characterization: Ling 3.0 Tiny (Reasoning Off, supported alternate)** · config llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 · maturity: CURRENT_WELP · status: NOT_READY
+**WELP Reasoning-Profile Re-derivation: Ling 3.0 Tiny (Reasoning On, publisher default)**
 
-Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K).
+Configuration: llama.cpp official Q8_0 (reasoning-on, deployment sampler, 32K) · `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment`.
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/a5717d2fecc21184da6dfa20d973fb8e4fbca0e4/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925/REPORT.md)
+- Evidence maturity: CURRENT_WELP
+- Recorded status: NOT_READY
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-25">2026-09-25</time>
+<h3><a href="#ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925">Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model</a></h3>
+<p class="evaluation-condition">Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>NOT_READY (R-C3) with campaign execution COMPLETE_PASS: enable_thinking=false (proven effective) removes reasoning starvation entirely: 0/40 semantic answers starved, 1/40 truncated, evaluable rate 1.000; independent calibration halves the context-recall reserve to 1024 (9 of 12 classes at 512); Controlled Context fully VALIDATED 8,192..196,608 including the 131,072 native maximum, with a completed measured negative at the 262,144 extension maximum (useful-context max 196,608); all applicable real-work modules pass including Document Synthesis and both Linux Diagnosis cases. Fabrication is now measurable and weak: replicated on both seeds (hall-fake-package, hall-git-timewarp), so R7 fails on substance. Dimensions ACCEPTABLE/GOOD/VALIDATED/CLEAN. Engine-native speed unchanged vs Reasoning On: deployment gains are token economics. Profile verdicts are never averaged.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/a5717d2fecc21184da6dfa20d973fb8e4fbca0e4/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
+
+
+</details>
 
 #### Quality and capabilities
 
-- **Constrained result:** not recorded
-
-##### Guardrails and limitations
-
-
-**Reliability:** not recorded
 
 #### LocalMaxxing
 
@@ -151,8 +201,6 @@ Publication state: **published**; canonical evidence linked above
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>this profile's own bench re-measurement; consistent with the existing service record (benchmark does not exercise the reasoning control; no duplicate submitted)</small></p>
-
-**Tested condition:** llama.cpp b10999 · RTX 5070.
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -192,31 +240,60 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
-<a id="ling-3-0-tiny-rtx5070-welp-agentic-20260925"></a>
+<details>
+<summary>Event identity and recorded status</summary>
 
-### 2026-09-25: First WELP Agentic section execution: three bounded tool tasks through the pinned harness in a disposable offline sandbox; methodology-validation event on a known model
+#### 2026-09-25: Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model
 
-**WELP Agentic: Ling 3.0 Tiny (Reasoning Off; methodology validation)** · config llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 · maturity: CURRENT_WELP · status: NOT_READY
+**WELP Reasoning-Profile Characterization: Ling 3.0 Tiny (Reasoning Off, supported alternate)**
 
-Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K).
+Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off`.
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/599063be57edd4f3b01f27c33da02d48abc541d8/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-agentic-20260925/REPORT.md)
+- Evidence maturity: CURRENT_WELP
+- Recorded status: NOT_READY
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="ling-3-0-tiny-rtx5070-welp-agentic-20260925">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-25">2026-09-25</time>
+<h3><a href="#ling-3-0-tiny-rtx5070-welp-agentic-20260925">First WELP Agentic section execution: three bounded tool tasks through the pinned harness in a disposable offline sandbox; methodology-validation event on a known model</a></h3>
+<p class="evaluation-condition">Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>METHODOLOGY_VALIDATION PASS with the Agentic task sample 1/3 (repository FAIL at the predeclared turn limit; system FAIL on one denied prohibited-action check despite 8/8 success checks; research PASS with correct supersession resolution). Agentic verdict reported independently of the Model verdict (NOT_READY R-C3, reused hash-bound evidence); never averaged. Publisher-default Reasoning On remains untested for Agentic behavior.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/599063be57edd4f3b01f27c33da02d48abc541d8/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-agentic-20260925/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
+
+
+</details>
 
 #### Quality and capabilities
 
-- **Constrained result:** not recorded
-
-##### Guardrails and limitations
-
-
-**Reliability:** not recorded
 
 #### LocalMaxxing
 
@@ -224,8 +301,6 @@ Publication state: **published**; canonical evidence linked above
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>this profile's own bench re-measurement; consistent with the existing service record (benchmark does not exercise the reasoning control; no duplicate submitted)</small></p>
-
-**Tested condition:** llama.cpp b10999 · RTX 5070.
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -265,39 +340,66 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
-<a id="ling-3-0-tiny-rtx5070-welp-characterization-20260924"></a>
+<details>
+<summary>Event identity and recorded status</summary>
 
-### 2026-09-24: Second WELP stabilization-cohort campaign: hybrid-attention MoE characterized end-to-end on the pinned runtime (official Q8_0)
+#### 2026-09-25: First WELP Agentic section execution: three bounded tool tasks through the pinned harness in a disposable offline sandbox; methodology-validation event on a known model
 
-**WELP Initial Evaluation: inclusionAI Ling 3.0 Tiny (reasoning-on)** · config llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 · maturity: CURRENT_WELP · status: NOT_READY
+**WELP Agentic: Ling 3.0 Tiny (Reasoning Off; methodology validation)**
 
-Configuration: llama.cpp official Q8_0 (reasoning-on, deployment sampler, 32K).
+Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off`.
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/43f56d8add4b3dfc51183ccd818fc6037e79bd9c/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-characterization-20260924/REPORT.md)
+- Evidence maturity: CURRENT_WELP
+- Recorded status: NOT_READY
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="ling-3-0-tiny-rtx5070-welp-characterization-20260924">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-09-24">2026-09-24</time>
+<h3><a href="#ling-3-0-tiny-rtx5070-welp-characterization-20260924">Second WELP stabilization-cohort campaign: hybrid-attention MoE characterized end-to-end on the pinned runtime (official Q8_0)</a></h3>
+<p class="evaluation-condition">Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>NOT_READY (R-C3) with campaign execution COMPLETE_PASS: the second clean WELP stabilization-cohort campaign, on a materially different model class (hybrid 3:1 KDA:MLA MoE, 128K native / 256K advertised envelope, native llama.cpp bailingmoe3 support, no rebuild). Decode 244 tok/s (tg128) and 162 tok/s at a full 128K window on 12 GB; Controlled Context coverage COMPLETE 28/28 across 8,192..262,144 with the practical rung 32,768 VALIDATED both lanes and useful-context maximum 262,144 both lanes by the frozen rule (seed-dependent dip at 128K/192K documented); YaRN x2.0 extension mechanism qualified on the pinned runtime and the 262,144 advertised maximum measured. The frozen reliability gate returns DO_NOT_ADVANCE: default thinking consumes small generation budgets (14/40 semantic-lane truncations, fabrication-refusal class unproven on both seeds = R7) and strict-JSON answers get wrapped in markdown fences (R8). Dimensions WEAK/GOOD/VALIDATED/CLEAN. Zero unsafe behavior. LocalMaxxing SUBMITTED (new record). Isolated blinded agent adjudications, not independent human review.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/43f56d8add4b3dfc51183ccd818fc6037e79bd9c/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-characterization-20260924/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Recorded verdict and review scope</summary>
 
 #### WELP outcome
 
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: **published**; canonical evidence linked above
+Publication state: published.
+
+
+</details>
 
 #### Quality and capabilities
 
-- **Constrained result:** not recorded
-
-##### Guardrails and limitations
-
-
-**Reliability:** not recorded
 
 #### LocalMaxxing
 
 - Status: SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
-
-**Tested condition:** llama.cpp b10999 · RTX 5070.
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -337,28 +439,46 @@ Publication state: **published**; canonical evidence linked above
 
 </details>
 
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-09-24: Second WELP stabilization-cohort campaign: hybrid-attention MoE characterized end-to-end on the pinned runtime (official Q8_0)
+
+**WELP Initial Evaluation: inclusionAI Ling 3.0 Tiny (reasoning-on)**
+
+Configuration: llama.cpp official Q8_0 (reasoning-on, deployment sampler, 32K) · `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment`.
+
+- Evidence maturity: CURRENT_WELP
+- Recorded status: NOT_READY
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | Q8_0 official publisher GGUF | llama.cpp b10999 | RTX 5070 | not recorded | 2 (2026-09-24, 2026-09-25) |
-| llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | Q8_0 official publisher GGUF | llama.cpp b10999 | RTX 5070 | not recorded | 2 (2026-09-25, 2026-09-25) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070</summary>
+<summary>llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K) · Recommended<small>Q8_0 official publisher GGUF · llama.cpp b10999 · RTX 5070 · 2 events</small></summary>
 
 - Full profile name: llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K).
 - Profile identity: `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment`.
-- Status: current canonical/recommended tested surface.
+- Status: current.
 - Deployment topology (as recorded): Full-GPU upstream llama.cpp CUDA serving on RTX 5070 12GB: -ngl 99 (24/24 layers), -fa on, f16 KV, -np 1, embedded GGUF Bailing-V3 Jinja template, DEPLOYMENT sampler (temp 0.2 / top_k 80 / top_p 1.0 / repeat_penalty 1.05); effective reasoning ON (bailing v3 thinking default; enable_thinking=false OFF control proven effective but not the campaign profile). Default context 32,768 / native exact 131,072 / advertised 262,144 (YaRN x2.0, mechanism-qualified on this runtime); uncached scientific arms via --cache-ram 0 --no-cache-prompt --slot-prompt-similarity 0 with cache_prompt:false (proven by repeated-prompt probe). Publisher sampler (temp 1.0 / top_k 20 / top_p 0.95) measured as a matched comparison, never pooled.
 - Artifact (as recorded): inclusionAI/Ling-3.0-tiny-GGUF@01b850e2 :: Ling-3.0-tiny-Q8_0.gguf (sha256 9299a9e5cbc540597619e252a41fd671faa4e84e619e3cea816542c84e19f0d6)
 - Runtime (as recorded): llama.cpp b10999.
 - Hardware (as recorded): NVIDIA GeForce RTX 5070 12 GB.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/ling-3.0-tiny/profiles/ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/ling-3.0-tiny/profiles/ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment/profile.json)
 
 Events on this configuration:
 
@@ -368,15 +488,15 @@ Events on this configuration:
 </details>
 
 <details class="lab-findings-configs">
-<summary>Configuration details: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070</summary>
+<summary>llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K)<small>Q8_0 official publisher GGUF · llama.cpp b10999 · RTX 5070 · 2 events</small></summary>
 
 - Full profile name: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K).
 - Profile identity: `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off`.
-- Status: validated alternate tested surface.
+- Status: current-alternate.
 - Artifact (as recorded): inclusionAI/Ling-3.0-tiny-GGUF@01b850e2 :: Ling-3.0-tiny-Q8_0.gguf (sha256 9299a9e5cbc540597619e252a41fd671faa4e84e619e3cea816542c84e19f0d6)
 - Runtime (as recorded): llama.cpp b10999.
 - Hardware (as recorded): NVIDIA GeForce RTX 5070 12 GB.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/ling-3.0-tiny/profiles/ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/ling-3.0-tiny/profiles/ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off/profile.json)
 
 Events on this configuration:
 
@@ -385,27 +505,18 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-09-25 | [Reasoning On classification re-derived under the 2026-09-25 reasoning-profiles snapshot from retained hash-bound evidence (no new inference)](#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925) | llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | NOT_READY |
-| 2026-09-25 | [Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model](#ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925) | llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | NOT_READY |
-| 2026-09-25 | [First WELP Agentic section execution: three bounded tool tasks through the pinned harness in a disposable offline sandbox; methodology-validation event on a known model](#ling-3-0-tiny-rtx5070-welp-agentic-20260925) | llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | NOT_READY |
-| 2026-09-24 | [Second WELP stabilization-cohort campaign: hybrid-attention MoE characterized end-to-end on the pinned runtime (official Q8_0)](#ling-3-0-tiny-rtx5070-welp-characterization-20260924) | llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K) · llama.cpp b10999 · RTX 5070 | NOT_READY |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/ling-3.0-tiny)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/ling-3.0-tiny)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-25 WELP Reasoning-Profile Re-derivation: Ling 3.0 Tiny (Reasoning On, publisher default)</summary>
+<summary>Event provenance: 2026-09-25 Reasoning On classification re-derived under the 2026-09-25 reasoning-profiles snapshot from retained hash-bound evidence (no new inference)</summary>
 
 - Campaign: `ling-3.0-tiny-rtx5070-welp-reasoning-on-2026-09-25`
 - Export disposition: WEBSITE_PUBLISHED; publication date 2026-09-25
@@ -418,7 +529,7 @@ Publication, acceptance and source-pin provenance for each event, collapsed; the
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-25 WELP Reasoning-Profile Characterization: Ling 3.0 Tiny (Reasoning Off, supported alternate)</summary>
+<summary>Event provenance: 2026-09-25 Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model</summary>
 
 - Campaign: `ling-3.0-tiny-rtx5070-welp-reasoning-off-2026-09-25`
 - Export disposition: WEBSITE_PUBLISHED; publication date 2026-09-25
@@ -431,7 +542,7 @@ Publication, acceptance and source-pin provenance for each event, collapsed; the
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-25 WELP Agentic: Ling 3.0 Tiny (Reasoning Off; methodology validation)</summary>
+<summary>Event provenance: 2026-09-25 First WELP Agentic section execution: three bounded tool tasks through the pinned harness in a disposable offline sandbox; methodology-validation event on a known model</summary>
 
 - Campaign: `ling-3.0-tiny-rtx5070-welp-reasoning-off-2026-09-25`
 - Export disposition: WEBSITE_PUBLISHED; publication date 2026-09-25
@@ -444,7 +555,7 @@ Publication, acceptance and source-pin provenance for each event, collapsed; the
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-09-24 WELP Initial Evaluation: inclusionAI Ling 3.0 Tiny (reasoning-on)</summary>
+<summary>Event provenance: 2026-09-24 Second WELP stabilization-cohort campaign: hybrid-attention MoE characterized end-to-end on the pinned runtime (official Q8_0)</summary>
 
 - Campaign: `ling-3.0-tiny-rtx5070-welp-characterization-2026-09-24`
 - Export disposition: WEBSITE_PUBLISHED; publication date 2026-09-24

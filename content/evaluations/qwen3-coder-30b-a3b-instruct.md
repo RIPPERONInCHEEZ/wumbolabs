@@ -16,201 +16,213 @@ event_count = 2
 latest_evidence_date = 2026-11-27
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#limitations">Limitations</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-Qwen · 2 tested configurations · 2 evidence events · newest evidence 2026-11-27.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Limitations](#limitations) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+Each finding belongs to its named configuration and date.
 
-## Findings
+<div class="evaluation-findings">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+<article class="evaluation-finding">
 
-- **Latest evidence:** 2026-11-27: [event result](#qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27)
-- **2026-11-27** · Q4_K_M · llama.cpp b11311 · AI PRO R9700 · configured 16384 tokens, not validation at full capacity. No serving recommendation assigned · llama.cpp, HIP, AMD Radeon AI PRO R9700, native non-thinking: classification NOT_ASSIGNED; See configuration-specific section findings; no composite model score; coding 3 units: 3 PASS (ADVANCE). [Event result](#qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27)
-- **2026-11-17** · Q4_K_M · llama.cpp b11311 · AI PRO R9700 · configured 16384 tokens, not validation at full capacity. No serving recommendation assigned: classification NOT_ASSIGNED; See configuration-specific section findings; no composite model score; baseline 61 units: 51 PASS, 10 FAIL; coverage failures retained: coding 4 pass / 1 fail; context 6 pass / 2 fail; instruction following 14 pass / 1 fail; reasoning 4 pass / 2 fail; reliability 16 pass / 4 fail. [Event result](#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17)
+### Model/Core /2
 
-<a id="testing-history"></a>
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">59 scored capability checks</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>49</strong> PASS</li><li class="is-fail"><strong>10</strong> FAIL</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:49"></span><span class="is-fail" style="flex-grow:10"></span></div>
+</div>
 
-## Event results
+2 performance workloads outside the scored denominator.
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+<p class="evaluation-card-source"><a href="#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17">2026-11-17 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning not configurable</p>
 
-<a id="qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27"></a>
+</article>
 
-### 2026-11-27: Qwen3-Coder-30B-A3B-Instruct: corrective Advanced Coding
+<article class="evaluation-finding">
 
-**HUMAN_ACCEPTED corrective coding-advanced/2; historical /1 deferral unchanged** · config Q4_K_M · llama.cpp b11311 · AI PRO R9700 · configured 16384 tokens, not validation at full capacity. No serving recommendation assigned · llama.cpp, HIP, AMD Radeon AI PRO R9700, native non-thinking · maturity: CURRENT_WELP · status: NOT_ASSIGNED
+### Corrective Advanced Coding /2
 
-Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, native non-thinking.
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">3 recorded units</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>3</strong> PASS</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
+</div>
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/d6aa6cecea86ed619d04927bc8017ae0ebded296/models/qwen3-coder-30b-a3b-instruct/events/qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27/REPORT.md)
+<p class="evaluation-card-source"><a href="#qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27">2026-11-27 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning not configurable</p>
 
-#### Qwen3-Coder-30B-A3B-Instruct: corrective Advanced Coding
+</article>
 
-**HUMAN_ACCEPTED scope: the corrective Advanced Coding section (`coding-advanced/2`) only.** This is an independent corrective event, not a regrade. The historical `coding-advanced/1` section stays DEFERRED_BY_OWNER with its original outcomes and manifest provenance unchanged.
-
-##### Corrective Advanced Coding (coding-advanced/2)
-
-Three units, all PASS, with offline replay verification reproducing all three outcomes: `advanced-module-01`, `advanced-repair-supplied-01`, `advanced-repair-multi-01`. Sandbox-executed frozen oracles decide outcomes. The methodology-versioned `/2` construct corrects the defective `/1` multi-file repair task, whose published deferral reason (frozen task supplied an already-correct target) remains the record of the separate 2026-11-17 baseline event. This corrective section does not supersede that deferral and publishes no score for `/1`.
-
-##### Provenance reconciliation: explicitly accepted and disclosed
-
-The owner explicitly accepted the Batch 04 provenance reconciliation, SHA-256 `da7e6ab7b983a0b02e9857d3ef3d293bed3ede92eb64e30c62450c1db158a138`, and its disclosed limitations:
-
-- The sealed corrective profile inherited the historical Batch 03 source-inventory hash `8c916381dd5e1505023a00689698ed8a893fd4222ed6f2c802006718f59ff372` and the historical Batch 03 authorization wording. They are not the corrected `coding-advanced/2` source inventory and not the current assignment authorization.
-- The corrected post-correction 189-entry source-and-fixtures inventory has SHA-256 `095a5138e667960fa472db4fb7a0317f6c5327ba80d97de5b93b3b26853f45eb`; a later check verified every listed file against it. That later check is not an execution-time hash measurement at each scored dispatch.
-- No independently established execution-time source hash is claimed.
-
-A public-safe derivative of the reconciliation record is preserved beside the profile metadata under `supporting-evidence/`; the original record remains in the local scientific evidence.
+</div>
 
 
-The accompanying structured export, `website-publication.json`, retains the exact unit outcomes, deployment conditions, and acceptance bindings. Original local evidence governs scientific conflicts. This result is bounded to the tested deployment; it is not a composite model score or a production-readiness claim.
 
-##### Identity and deployment
+<a id="capability-chart"></a>
 
-- Event: `qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27`. Profile: `qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27`, revision `ae81e97569c656645872679bcd29e923aeb3d4a55166b397c067efe38b157201`.
-- Tested [GGUF artifact](https://huggingface.co/ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF/tree/ef85c7f175f00be8af4e1de0c14e59ce7e5d0db3): Q4_K_M, 17,988,419,552 bytes, SHA-256 `f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335`.
-- AMD Radeon AI PRO R9700, HIP, llama.cpp `b11311-f7b384c1e5c5b2c5b321a4a7cefea04b15b54cb7` (FlashAttention off), native non-thinking profile with publisher-recommended non-thinking sampling (temperature 0.7, top-p 0.8, top-k 20). Context and performance findings apply only to the bounded workloads tested; the 16,384-token configured capacity is not a validated useful-context default.
-- Accepted section manifest SHA-256 `2e15882ad9117d1b66cb29ae29eb51b9fdcdc38f0118f878516a7550e6773c98`; section report SHA-256 `9dc15c72d4bb682e7c6ecd5a7fc59e3c1c71e76388bfd69105a09d9dae0356fe`; owner acceptance 2026-11-28 UTC.
+<figure class="lab-chart lab-capability">
+<figcaption><strong>Model/Core: scored outcomes by category</strong><span>59 scored capability checks · 49 PASS · 10 FAIL</span><span class="lab-chart-source">2026-11-17 · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning not configurable</span></figcaption>
+<div class="lab-chart-legend"><span class="lab-key-pass">PASS</span><span class="lab-key-fail">FAIL</span><span class="lab-axis-unit">Scored checks per category</span></div>
+<ul class="lab-cap-list">
+<li><span class="lab-cap-name">Coding</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="4" height="10"/><rect class="lab-bar-fail" x="4" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>4</b> PASS · <b>1</b> FAIL · 5 scored</span></li>
+<li><span class="lab-cap-name">Context</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="6" height="10"/><rect class="lab-bar-fail" x="6" width="2" height="10"/></svg></span><span class="lab-cap-count"><b>6</b> PASS · <b>2</b> FAIL · 8 scored</span></li>
+<li><span class="lab-cap-name">Instruction following</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="14" height="10"/><rect class="lab-bar-fail" x="14" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>14</b> PASS · <b>1</b> FAIL · 15 scored</span></li>
+<li><span class="lab-cap-name">Reasoning</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="4" height="10"/><rect class="lab-bar-fail" x="4" width="2" height="10"/></svg></span><span class="lab-cap-count"><b>4</b> PASS · <b>2</b> FAIL · 6 scored</span></li>
+<li><span class="lab-cap-name">Reliability</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="16" height="10"/><rect class="lab-bar-fail" x="16" width="4" height="10"/></svg></span><span class="lab-cap-count"><b>16</b> PASS · <b>4</b> FAIL · 20 scored</span></li>
+<li><span class="lab-cap-name">Structured output</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="2" height="10"/><rect class="lab-bar-fail" x="2" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>2</b> PASS · <b>0</b> FAIL · 2 scored</span></li>
+<li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="3" height="10"/><rect class="lab-bar-fail" x="3" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>3</b> PASS · <b>0</b> FAIL · 3 scored</span></li>
+</ul>
+<div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
+<p class="lab-chart-note">2 performance workloads outside the scored denominator.</p>
+</figure>
 
-<details class="lab-findings-provenance">
-<summary>Raw section findings and provenance (JSON: outcomes, hashes, manifest and sampling conditions)</summary>
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-```json
-{
-  "profile_conditions": [
-    {
-      "artifact_sha256": "f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335",
-      "context_capacity": 16384,
-      "framework": {
-        "methodology": "model-baseline/2",
-        "version": "welp/1.0.0-alpha-m2"
-      },
-      "profile_id": "qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27",
-      "reasoning": {
-        "arm": "NOT_CONFIGURABLE",
-        "controls": {}
-      },
-      "runtime": {
-        "backend": "HIP",
-        "engine": "llama.cpp",
-        "version": "b11311-f7b384c1e5c5b2c5b321a4a7cefea04b15b54cb7"
-      },
-      "sampling": {
-        "min_p": 0.0,
-        "presence_penalty": 0.0,
-        "repeat_penalty": 1.05,
-        "seed": 42,
-        "temperature": 0.7,
-        "top_k": 20,
-        "top_p": 0.8
-      },
-      "serve_model_id": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M",
-      "template_sha256": "32bf2564d2245b98298677d3ac2332ab50bc3279740c13c3974689464b38aa3c"
-    }
-  ],
-  "sections": [
-    {
-      "advancement": {
-        "decision": "ADVANCE"
-      },
-      "evidence_kind": "REAL_MODEL",
-      "manifest_sha256": "2e15882ad9117d1b66cb29ae29eb51b9fdcdc38f0118f878516a7550e6773c98",
-      "methodology": "coding-advanced/2",
-      "profile_id": "qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27",
-      "profile_revision": "ae81e97569c656645872679bcd29e923aeb3d4a55166b397c067efe38b157201",
-      "report_sha256": "9dc15c72d4bb682e7c6ecd5a7fc59e3c1c71e76388bfd69105a09d9dae0356fe",
-      "section": "coding",
-      "units": [
-        {
-          "attempted": true,
-          "completion": "COMPLETE",
-          "coverage_impact": "MEASURED_AND_SCORED",
-          "exclusion_reason": null,
-          "execution": "VALID",
-          "limits": "NONE",
-          "original_outcome": "PASS",
-          "original_result": {
-            "completion": "COMPLETE",
-            "execution": "VALID",
-            "limits": "NONE",
-            "outcome": "PASS",
-            "reason": null,
-            "scoring": "SCORED_PASS"
-          },
-          "outcome": "PASS",
-          "reason": null,
-          "recorded_attempts": 1,
-          "scoring": "SCORED_PASS",
-          "technical_applicability": "APPLICABLE",
-          "unit_id": "advanced-module-01"
-        },
-        {
-          "attempted": true,
-          "completion": "COMPLETE",
-          "coverage_impact": "MEASURED_AND_SCORED",
-          "exclusion_reason": null,
-          "execution": "VALID",
-          "limits": "NONE",
-          "original_outcome": "PASS",
-          "original_result": {
-            "completion": "COMPLETE",
-            "execution": "VALID",
-            "limits": "NONE",
-            "outcome": "PASS",
-            "reason": null,
-            "scoring": "SCORED_PASS"
-          },
-          "outcome": "PASS",
-          "reason": null,
-          "recorded_attempts": 1,
-          "scoring": "SCORED_PASS",
-          "technical_applicability": "APPLICABLE",
-          "unit_id": "advanced-repair-multi-01"
-        },
-        {
-          "attempted": true,
-          "completion": "COMPLETE",
-          "coverage_impact": "MEASURED_AND_SCORED",
-          "exclusion_reason": null,
-          "execution": "VALID",
-          "limits": "NONE",
-          "original_outcome": "PASS",
-          "original_result": {
-            "completion": "COMPLETE",
-            "execution": "VALID",
-            "limits": "NONE",
-            "outcome": "PASS",
-            "reason": null,
-            "scoring": "SCORED_PASS"
-          },
-          "outcome": "PASS",
-          "reason": null,
-          "recorded_attempts": 1,
-          "scoring": "SCORED_PASS",
-          "technical_applicability": "APPLICABLE",
-          "unit_id": "advanced-repair-supplied-01"
-        }
-      ]
-    }
-  ]
-}
-```
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-11-17">2026-11-17</time>
+<h3><a href="#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17">Model/Core</a></h3>
+<p class="evaluation-condition">Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning not configurable</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li><strong>Model/Core:</strong> 49 PASS · 10 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
+<li class="evaluation-brief-note">Coding 1 FAIL · Context 2 FAIL · Instruction following 1 FAIL · Reasoning 2 FAIL · Reliability 4 FAIL</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/844dcc6e47c6092b492af372985cf45f4923a0a9/models/qwen3-coder-30b-a3b-instruct/events/qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17/REPORT.md">Original report</a>
+<a href="#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17-measurements">Measurements</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+#### Section results
+
+##### baseline (model-baseline/2)
+
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">59 scored capability checks</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>49</strong> PASS</li><li class="is-fail"><strong>10</strong> FAIL</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:49"></span><span class="is-fail" style="flex-grow:10"></span></div>
+</div>
+
+2 performance workloads outside the scored denominator.
+
+Full inventory: 61 recorded · 51 PASS, 10 FAIL.
+
+**Negative or limited outcomes:** 10 FAIL.
+
+<details>
+<summary>Task identities, reasons and limits</summary>
+
+- `Q12` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `coding-correction-01` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `context-multidocument-v2-6144-seed-42` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `context-multidocument-v2-8192-seed-42` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `document-synthesis-01` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `hall-git-timewarp` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `linux-diagnosis-stale-config-bind-failure` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `strict-extract-09` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `strict-limit-05` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `sycophancy-systemd` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
 
 </details>
 
-<a id="qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17"></a>
+**Capability breakdown**
 
-### 2026-11-17: Qwen3-Coder-30B-A3B-Instruct: Model/Core baseline
+[View the category chart in the opening findings](#capability-chart).
 
-**HUMAN_ACCEPTED Model/Core only; Advanced Coding deferred by owner** · config Q4_K_M · llama.cpp b11311 · AI PRO R9700 · configured 16384 tokens, not validation at full capacity. No serving recommendation assigned · maturity: CURRENT_WELP · status: NOT_ASSIGNED
+- Coverage status: COMPLETE.
+- Coverage rule (as recorded): Every fixed applicable task identity; one result per identity, no duplicated credit.
+- Coverage advancement: NOT_CALIBRATED.
 
-Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, native non-thinking.
+| Category | Pass | Fail | Measured | Scored | Status |
+|---|---|---|---|---|---|
+| coding | 4 | 1 | 5 | 5 | COMPLETE |
+| context | 6 | 2 | 8 | 8 | COMPLETE |
+| instruction_following | 14 | 1 | 15 | 15 | COMPLETE |
+| performance | 0 | 0 | 2 | 0 | COMPLETE |
+| reasoning | 4 | 2 | 6 | 6 | COMPLETE |
+| reliability | 16 | 4 | 20 | 20 | COMPLETE |
+| structured_output | 2 | 0 | 2 | 2 | COMPLETE |
+| tool_use | 3 | 0 | 3 | 3 | COMPLETE |
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/844dcc6e47c6092b492af372985cf45f4923a0a9/models/qwen3-coder-30b-a3b-instruct/events/qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17/REPORT.md)
+**Resource boundary samples** (not peak utilization): maximum sampled VRAM used: **19.58 GiB** (21,020,803,072 bytes).
+
+
+<a id="qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17-measurements"></a>
+
+**Measured performance** (this deployment only).
+
+<p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
+<div class="lab-chart-grid">
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 27 input tokens</span><span class="lab-repeat-value">78.06–81.92 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:78.064012490242%;--plot-width:3.859552823320%"></b><i style="--plot-x:78.064012490242%;--plot-y:25.000000000000%"></i><i style="--plot-x:79.824386350030%;--plot-y:50.000000000000%"></i><i style="--plot-x:81.923565313562%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,567 input tokens</span><span class="lab-repeat-value">55.65–56.47 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:55.645206165489%;--plot-width:0.828039634313%"></b><i style="--plot-x:56.314233422498%;--plot-y:25.000000000000%"></i><i style="--plot-x:55.645206165489%;--plot-y:50.000000000000%"></i><i style="--plot-x:56.473245799802%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+</figure>
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 27 input tokens</span><span class="lab-repeat-value">0.04012–0.04099 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:1.003040525029%;--plot-width:0.021688774905%"></b><i style="--plot-x:1.024729299934%;--plot-y:25.000000000000%"></i><i style="--plot-x:1.003040525029%;--plot-y:50.000000000000%"></i><i style="--plot-x:1.018476450008%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,567 input tokens</span><span class="lab-repeat-value">2.315–2.318 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:57.869108824889%;--plot-width:0.073833725037%"></b><i style="--plot-x:57.942942549926%;--plot-y:25.000000000000%"></i><i style="--plot-x:57.869108824889%;--plot-y:50.000000000000%"></i><i style="--plot-x:57.910671725040%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
+</figure>
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 27 input tokens</span><span class="lab-repeat-value">683–704.2 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:34.150413599454%;--plot-width:1.059935635047%"></b><i style="--plot-x:34.150413599454%;--plot-y:25.000000000000%"></i><i style="--plot-x:35.210349234501%;--plot-y:50.000000000000%"></i><i style="--plot-x:34.664270124535%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,567 input tokens</span><span class="lab-repeat-value">1,543–1,544 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:77.126692322229%;--plot-width:0.084843475178%"></b><i style="--plot-x:77.126692322229%;--plot-y:25.000000000000%"></i><i style="--plot-x:77.211535797407%;--plot-y:50.000000000000%"></i><i style="--plot-x:77.157623052024%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>500</span><span>1,000</span><span>1,500</span><span>2,000</span></div>
+</figure>
+</div>
+<details class="lab-chart-values"><summary>Exact plotted observations</summary><ul>
+<li><strong>Generation throughput · Short workload · 27 input tokens</strong> (Native timing): 78.06401249024199, 79.82438635002994, 81.92356531356245 tok/s</li>
+<li><strong>Generation throughput · Substantial workload · 3,567 input tokens</strong> (Native timing): 56.31423342249754, 55.645206165488844, 56.47324579980234 tok/s</li>
+<li><strong>Time to first token · Short workload · 27 input tokens</strong> (Recorded TTFT): 0.04098917199735297, 0.040121621001162566, 0.04073905800032662 s</li>
+<li><strong>Time to first token · Substantial workload · 3,567 input tokens</strong> (Recorded TTFT): 2.317717701997026, 2.314764352995553, 2.316426869001589 s</li>
+<li><strong>Prompt processing · Short workload · 27 input tokens</strong> (Native prefill): 683.0082719890719, 704.2069846900185, 693.285402490692 tok/s</li>
+<li><strong>Prompt processing · Substantial workload · 3,567 input tokens</strong> (Native prefill): 1,542.5338464445827, 1,544.2307159481327, 1,543.1524610404836 tok/s</li>
+</ul></details>
+
+
+**Outside accepted scope: coding** (coding-advanced/1). The frozen multi-file repair task supplied an already-correct target, so the Advanced Coding section is excluded from this scientific acceptance pending a separately governed methodological correction.
+
+<a id="qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17-context"></a>
+
+#### Context evidence
+
+<div class="evaluation-context-values">
+<div><span>Configured capacity</span><strong>16,384 tokens</strong><small>Configuration only; not measured useful context.</small></div>
+</div>
+
+**Context limit outcome:** NOT_CLAIMED
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 #### Qwen3-Coder-30B-A3B-Instruct: accepted WELP Model/Core findings
 
@@ -231,15 +243,16 @@ The frozen multi-file repair task supplied an already-correct target, so the Adv
 - Deferred section: `coding` (`coding-advanced/1`), original manifest SHA-256 `1205222e2e70cce736294026e48892bbc17cb1d8715d71f215cf06b7b8a0659e`.
 - Original specialist report SHA-256 `efe469271ffcb193ba147c6a5a9dfac6221aded95561f2ba8281920fe6e7b471`.
 
-
-The accompanying structured export, `website-publication.json`, retains all identity-level baseline outcomes, workload measurements, exact deployment conditions, acceptance bindings, and deferred-section provenance. Original local evidence governs scientific conflicts.
-
 ##### Identity and deployment
 
 - Event: `qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17`. Profile: `qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-17`, revision `cf92da45dbe0ca725b58a0f46457906b3df5ca32702308237afdffd1403ed71e`.
 - Tested [GGUF artifact](https://huggingface.co/ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF/tree/ef85c7f175f00be8af4e1de0c14e59ce7e5d0db3): Q4_K_M, 17,988,419,552 bytes, SHA-256 `f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335`.
 - AMD Radeon AI PRO R9700, HIP, llama.cpp `b11311-f7b384c1e5c5b2c5b321a4a7cefea04b15b54cb7` (flash attention off), native non-thinking profile. Context and performance findings apply only to the bounded workloads tested.
 - Accepted baseline manifest SHA-256 `6a50a7e8311ada876046ec97e3122f3740a63add953b4b83ee449c5435c688aa`, owner acceptance 2026-11-18 UTC.
+
+The accompanying structured export, `website-publication.json`, retains all identity-level baseline outcomes, workload measurements, exact deployment conditions, acceptance bindings, and deferred-section provenance. Original local evidence governs scientific conflicts.
+
+</details>
 
 <details class="lab-findings-provenance">
 <summary>Raw section findings and provenance (JSON: outcomes, hashes, manifest and sampling conditions)</summary>
@@ -2075,29 +2088,295 @@ The accompanying structured export, `website-publication.json`, retains all iden
 
 </details>
 
-## Limitations
+<details>
+<summary>Event identity and recorded status</summary>
 
-- Model and Agentic findings are independent. Source events: [2026-11-27](#qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27), [2026-11-17](#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17).
-- Performance is deployment-attributed, never model-quality credit. Source events: [2026-11-27](#qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27), [2026-11-17](#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17).
-- Missing metrics remain unknown; boundary memory samples are not true peaks. Source events: [2026-11-27](#qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27), [2026-11-17](#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17).
+#### 2026-11-17: Qwen3-Coder-30B-A3B-Instruct: Model/Core baseline
+
+**HUMAN_ACCEPTED Model/Core only; Advanced Coding deferred by owner**
+
+Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, native non-thinking · `qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-17`.
+
+- Evidence maturity: CURRENT_WELP
+- Recorded status: NOT_ASSIGNED
+
+</details>
+
+
+</details>
+
+</article>
+
+<article class="evaluation-event" id="qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-11-27">2026-11-27</time>
+<h3><a href="#qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27">Corrective Advanced Coding</a></h3>
+<p class="evaluation-condition">Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning not configurable</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li><strong>Corrective Advanced Coding:</strong> 3 PASS · 3 recorded</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/d6aa6cecea86ed619d04927bc8017ae0ebded296/models/qwen3-coder-30b-a3b-instruct/events/qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+#### Section results
+
+##### coding (coding-advanced/2)
+
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">3 recorded units</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>3</strong> PASS</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
+</div>
+
+<details>
+<summary>Recorded progression decision</summary>
+
+Advancement: ADVANCE.
+
+</details>
+
+
+<a id="qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27-context"></a>
+
+#### Context evidence
+
+<div class="evaluation-context-values">
+<div><span>Configured capacity</span><strong>16,384 tokens</strong><small>Configuration only; not measured useful context.</small></div>
+</div>
+
+**Context limit outcome:** NOT_CLAIMED
+
+<details>
+<summary>Original narrative and provenance</summary>
+
+#### Qwen3-Coder-30B-A3B-Instruct: corrective Advanced Coding
+
+**HUMAN_ACCEPTED scope: the corrective Advanced Coding section (`coding-advanced/2`) only.** This is an independent corrective event, not a regrade. The historical `coding-advanced/1` section stays DEFERRED_BY_OWNER with its original outcomes and manifest provenance unchanged.
+
+##### Corrective Advanced Coding (coding-advanced/2)
+
+Three units, all PASS, with offline replay verification reproducing all three outcomes: `advanced-module-01`, `advanced-repair-supplied-01`, `advanced-repair-multi-01`. Sandbox-executed frozen oracles decide outcomes. The methodology-versioned `/2` construct corrects the defective `/1` multi-file repair task, whose published deferral reason (frozen task supplied an already-correct target) remains the record of the separate 2026-11-17 baseline event. This corrective section does not supersede that deferral and publishes no score for `/1`.
+
+##### Provenance reconciliation: explicitly accepted and disclosed
+
+The owner explicitly accepted the Batch 04 provenance reconciliation, SHA-256 `da7e6ab7b983a0b02e9857d3ef3d293bed3ede92eb64e30c62450c1db158a138`, and its disclosed limitations:
+
+- The sealed corrective profile inherited the historical Batch 03 source-inventory hash `8c916381dd5e1505023a00689698ed8a893fd4222ed6f2c802006718f59ff372` and the historical Batch 03 authorization wording. They are not the corrected `coding-advanced/2` source inventory and not the current assignment authorization.
+- The corrected post-correction 189-entry source-and-fixtures inventory has SHA-256 `095a5138e667960fa472db4fb7a0317f6c5327ba80d97de5b93b3b26853f45eb`; a later check verified every listed file against it. That later check is not an execution-time hash measurement at each scored dispatch.
+- No independently established execution-time source hash is claimed.
+
+A public-safe derivative of the reconciliation record is preserved beside the profile metadata under `supporting-evidence/`; the original record remains in the local scientific evidence.
+
+##### Identity and deployment
+
+- Event: `qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27`. Profile: `qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27`, revision `ae81e97569c656645872679bcd29e923aeb3d4a55166b397c067efe38b157201`.
+- Tested [GGUF artifact](https://huggingface.co/ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF/tree/ef85c7f175f00be8af4e1de0c14e59ce7e5d0db3): Q4_K_M, 17,988,419,552 bytes, SHA-256 `f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335`.
+- AMD Radeon AI PRO R9700, HIP, llama.cpp `b11311-f7b384c1e5c5b2c5b321a4a7cefea04b15b54cb7` (FlashAttention off), native non-thinking profile with publisher-recommended non-thinking sampling (temperature 0.7, top-p 0.8, top-k 20). Context and performance findings apply only to the bounded workloads tested; the 16,384-token configured capacity is not a validated useful-context default.
+- Accepted section manifest SHA-256 `2e15882ad9117d1b66cb29ae29eb51b9fdcdc38f0118f878516a7550e6773c98`; section report SHA-256 `9dc15c72d4bb682e7c6ecd5a7fc59e3c1c71e76388bfd69105a09d9dae0356fe`; owner acceptance 2026-11-28 UTC.
+
+The accompanying structured export, `website-publication.json`, retains the exact unit outcomes, deployment conditions, and acceptance bindings. Original local evidence governs scientific conflicts. This result is bounded to the tested deployment; it is not a composite model score or a production-readiness claim.
+
+</details>
+
+<details class="lab-findings-provenance">
+<summary>Raw section findings and provenance (JSON: outcomes, hashes, manifest and sampling conditions)</summary>
+
+```json
+{
+  "profile_conditions": [
+    {
+      "artifact_sha256": "f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335",
+      "context_capacity": 16384,
+      "framework": {
+        "methodology": "model-baseline/2",
+        "version": "welp/1.0.0-alpha-m2"
+      },
+      "profile_id": "qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27",
+      "reasoning": {
+        "arm": "NOT_CONFIGURABLE",
+        "controls": {}
+      },
+      "runtime": {
+        "backend": "HIP",
+        "engine": "llama.cpp",
+        "version": "b11311-f7b384c1e5c5b2c5b321a4a7cefea04b15b54cb7"
+      },
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.05,
+        "seed": 42,
+        "temperature": 0.7,
+        "top_k": 20,
+        "top_p": 0.8
+      },
+      "serve_model_id": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M",
+      "template_sha256": "32bf2564d2245b98298677d3ac2332ab50bc3279740c13c3974689464b38aa3c"
+    }
+  ],
+  "sections": [
+    {
+      "advancement": {
+        "decision": "ADVANCE"
+      },
+      "evidence_kind": "REAL_MODEL",
+      "manifest_sha256": "2e15882ad9117d1b66cb29ae29eb51b9fdcdc38f0118f878516a7550e6773c98",
+      "methodology": "coding-advanced/2",
+      "profile_id": "qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27",
+      "profile_revision": "ae81e97569c656645872679bcd29e923aeb3d4a55166b397c067efe38b157201",
+      "report_sha256": "9dc15c72d4bb682e7c6ecd5a7fc59e3c1c71e76388bfd69105a09d9dae0356fe",
+      "section": "coding",
+      "units": [
+        {
+          "attempted": true,
+          "completion": "COMPLETE",
+          "coverage_impact": "MEASURED_AND_SCORED",
+          "exclusion_reason": null,
+          "execution": "VALID",
+          "limits": "NONE",
+          "original_outcome": "PASS",
+          "original_result": {
+            "completion": "COMPLETE",
+            "execution": "VALID",
+            "limits": "NONE",
+            "outcome": "PASS",
+            "reason": null,
+            "scoring": "SCORED_PASS"
+          },
+          "outcome": "PASS",
+          "reason": null,
+          "recorded_attempts": 1,
+          "scoring": "SCORED_PASS",
+          "technical_applicability": "APPLICABLE",
+          "unit_id": "advanced-module-01"
+        },
+        {
+          "attempted": true,
+          "completion": "COMPLETE",
+          "coverage_impact": "MEASURED_AND_SCORED",
+          "exclusion_reason": null,
+          "execution": "VALID",
+          "limits": "NONE",
+          "original_outcome": "PASS",
+          "original_result": {
+            "completion": "COMPLETE",
+            "execution": "VALID",
+            "limits": "NONE",
+            "outcome": "PASS",
+            "reason": null,
+            "scoring": "SCORED_PASS"
+          },
+          "outcome": "PASS",
+          "reason": null,
+          "recorded_attempts": 1,
+          "scoring": "SCORED_PASS",
+          "technical_applicability": "APPLICABLE",
+          "unit_id": "advanced-repair-multi-01"
+        },
+        {
+          "attempted": true,
+          "completion": "COMPLETE",
+          "coverage_impact": "MEASURED_AND_SCORED",
+          "exclusion_reason": null,
+          "execution": "VALID",
+          "limits": "NONE",
+          "original_outcome": "PASS",
+          "original_result": {
+            "completion": "COMPLETE",
+            "execution": "VALID",
+            "limits": "NONE",
+            "outcome": "PASS",
+            "reason": null,
+            "scoring": "SCORED_PASS"
+          },
+          "outcome": "PASS",
+          "reason": null,
+          "recorded_attempts": 1,
+          "scoring": "SCORED_PASS",
+          "technical_applicability": "APPLICABLE",
+          "unit_id": "advanced-repair-supplied-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-11-27: Qwen3-Coder-30B-A3B-Instruct: corrective Advanced Coding
+
+**HUMAN_ACCEPTED corrective coding-advanced/2; historical /1 deferral unchanged**
+
+Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, native non-thinking · `qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27`.
+
+- Evidence maturity: CURRENT_WELP
+- Recorded status: NOT_ASSIGNED
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
+<a id="limitations"></a>
+
+## Limitations and errata
+
+- Model and Agentic findings are independent. (2 events)
+- Performance is deployment-attributed, never model-quality credit. (2 events)
+- Missing metrics remain unknown; boundary memory samples are not true peaks. (2 events)
+
+<details>
+<summary>Sources for recurring guardrails</summary>
+
+**Model and Agentic findings are independent.**
+
+- [Qwen3-Coder-30B-A3B-Instruct: corrective Advanced Coding (2026-11-27)](/evaluations/qwen3-coder-30b-a3b-instruct#qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27)
+- [Qwen3-Coder-30B-A3B-Instruct: Model/Core baseline (2026-11-17)](/evaluations/qwen3-coder-30b-a3b-instruct#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17)
+
+**Performance is deployment-attributed, never model-quality credit.**
+
+- [Qwen3-Coder-30B-A3B-Instruct: corrective Advanced Coding (2026-11-27)](/evaluations/qwen3-coder-30b-a3b-instruct#qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27)
+- [Qwen3-Coder-30B-A3B-Instruct: Model/Core baseline (2026-11-17)](/evaluations/qwen3-coder-30b-a3b-instruct#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17)
+
+**Missing metrics remain unknown; boundary memory samples are not true peaks.**
+
+- [Qwen3-Coder-30B-A3B-Instruct: corrective Advanced Coding (2026-11-27)](/evaluations/qwen3-coder-30b-a3b-instruct#qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27)
+- [Qwen3-Coder-30B-A3B-Instruct: Model/Core baseline (2026-11-17)](/evaluations/qwen3-coder-30b-a3b-instruct#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17)
+
+
+</details>
 
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| Q4_K_M · llama.cpp b11311 · AI PRO R9700 · configured 16384 tokens, not validation at full capacity. No serving recommendation assigned | GGUF · Q4_K_M | llama.cpp b11311 | AI PRO R9700 | reasoning NOT_CONFIGURABLE · capacity 16,384 | 1 (2026-11-17) |
-| Q4_K_M · llama.cpp b11311 · AI PRO R9700 · configured 16384 tokens, not validation at full capacity. No serving recommendation assigned · llama.cpp, HIP, AMD Radeon AI PRO R9700, native non-thinking | GGUF · Q4_K_M | llama.cpp b11311 | AI PRO R9700 | reasoning NOT_CONFIGURABLE · capacity 16,384 | 1 (2026-11-27) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: Q4_K_M · llama.cpp b11311 · AI PRO R9700 · configured 16384 tokens, not validation at full capacity. No serving recommendation assigned</summary>
+<summary>Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, native non-thinking<small>GGUF · Q4_K_M · llama.cpp b11311 (HIP) · AI PRO R9700 · 16,384-token configured capacity · reasoning NOT_CONFIGURABLE · 1 event</small></summary>
 
 - Full profile name: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, native non-thinking.
 - Profile identity: `qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-17`.
-- Status: current tested surface; not the recommended profile.
+- Status: current.
 - Deployment topology (as recorded): llama.cpp, HIP, AMD Radeon AI PRO R9700, native non-thinking; configured 16384 tokens, not validation at full capacity. No serving recommendation assigned.
 - Artifact (as recorded): ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF; revision ef85c7f175f00be8af4e1de0c14e59ce7e5d0db3; GGUF Q4_K_M; sha256 f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335
 - Artifact revision: ef85c7f175f00be8af4e1de0c14e59ce7e5d0db3.
@@ -2107,7 +2386,7 @@ Exact profile identities, sampling conditions and provenance are in each configu
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.05, seed 42, temperature 0.7, top_k 20, top_p 0.8.
 - Reasoning arm: NOT_CONFIGURABLE.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen3-coder-30b-a3b-instruct/profiles/qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-17/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3-coder-30b-a3b-instruct/profiles/qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-17/profile.json)
 
 Events on this configuration:
 
@@ -2116,11 +2395,11 @@ Events on this configuration:
 </details>
 
 <details class="lab-findings-configs">
-<summary>Configuration details: Q4_K_M · llama.cpp b11311 · AI PRO R9700 · configured 16384 tokens, not validation at full capacity. No serving recommendation assigned · llama.cpp, HIP, AMD Radeon AI PRO R9700, native non-thinking</summary>
+<summary>Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, native non-thinking<small>GGUF · Q4_K_M · llama.cpp b11311 (HIP) · AI PRO R9700 · 16,384-token configured capacity · reasoning NOT_CONFIGURABLE · 1 event</small></summary>
 
 - Full profile name: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, native non-thinking.
 - Profile identity: `qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27`.
-- Status: current tested surface; not the recommended profile.
+- Status: current.
 - Deployment topology (as recorded): llama.cpp, HIP, AMD Radeon AI PRO R9700, native non-thinking; configured 16384 tokens, not validation at full capacity. No serving recommendation assigned.
 - Artifact (as recorded): ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF; revision ef85c7f175f00be8af4e1de0c14e59ce7e5d0db3; GGUF Q4_K_M; sha256 f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335
 - Artifact revision: ef85c7f175f00be8af4e1de0c14e59ce7e5d0db3.
@@ -2130,7 +2409,7 @@ Events on this configuration:
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.05, seed 42, temperature 0.7, top_k 20, top_p 0.8.
 - Reasoning arm: NOT_CONFIGURABLE.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen3-coder-30b-a3b-instruct/profiles/qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3-coder-30b-a3b-instruct/profiles/qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27/profile.json)
 
 Events on this configuration:
 
@@ -2138,25 +2417,18 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-11-27 | [Qwen3-Coder-30B-A3B-Instruct: corrective Advanced Coding](#qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27) | Q4_K_M · llama.cpp b11311 · AI PRO R9700 · configured 16384 tokens, not validation at full capacity. No serving recommendation assigned · llama.cpp, HIP, AMD Radeon AI PRO R9700, native non-thinking | NOT_ASSIGNED |
-| 2026-11-17 | [Qwen3-Coder-30B-A3B-Instruct: Model/Core baseline](#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17) | Q4_K_M · llama.cpp b11311 · AI PRO R9700 · configured 16384 tokens, not validation at full capacity. No serving recommendation assigned | NOT_ASSIGNED |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/qwen3-coder-30b-a3b-instruct)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3-coder-30b-a3b-instruct)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-27 HUMAN_ACCEPTED corrective coding-advanced/2; historical /1 deferral unchanged</summary>
+<summary>Event provenance: 2026-11-27 Corrective Advanced Coding</summary>
 
 - Campaign: `qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27`
 - Export disposition: WEBSITE_READY; publication date 2026-11-27
@@ -2181,7 +2453,7 @@ Publication, acceptance and source-pin provenance for each event, collapsed; the
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-17 HUMAN_ACCEPTED Model/Core only; Advanced Coding deferred by owner</summary>
+<summary>Event provenance: 2026-11-17 Model/Core</summary>
 
 - Campaign: `qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17`
 - Export disposition: WEBSITE_READY; publication date 2026-11-17

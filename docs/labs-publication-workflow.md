@@ -35,11 +35,14 @@ hash before materializing:
 - `data/generated/evaluations-exports/*.json` — byte-identical frozen source exports.
 - `data/labs-events/*.md` — narrative derivatives with migrated evidence links.
 
-`scripts/sync_labs.py` consumes those derivatives, renders one page per model, and
-writes the model/event/freshness datasets, compatibility stubs, `_redirects`, and
-route map. There are no browser fetches or runtime dependencies: committed static
-artifacts are built by Zola. A second sync must change zero files; `--check` writes
-nothing and exits nonzero if either the central projection or rendered outputs are stale.
+`scripts/sync_labs.py` consumes those derivatives. For every new or updated
+evaluation, it uses the standard model-page renderer,
+`scripts/labs_findings_render.py`, to generate findings, tested configurations,
+and applicable charts. It also writes the existing model/event/freshness datasets,
+compatibility stubs, `_redirects`, and route map. Review the output; do not
+hand-author model pages, charts, or website-only datasets. Zola builds static
+artifacts. A second sync must change zero files; `--check` writes nothing and
+fails if the central projection or rendered outputs are stale.
 
 Historical exports retain optional identity, legacy `profile_repo`, and original
 canonical URLs unchanged. Only the in-memory rendered derivative overlays the new
@@ -49,18 +52,13 @@ must match their hash pins too. Never hand-edit cached exports to resolve a conf
 
 Current findings follow each event's `evidence_scope`, not merely the latest date.
 A context-only event must not replace classification, reliability, or capabilities.
-Human model pages use one findings-first renderer in `scripts/labs_findings_render.py`,
-called by `scripts/sync_labs.py` for every model. Overview and attributed findings
-precede independent event results, limitations, tested configurations, chronology,
-and supporting technical provenance. Each event has one clear full-report link;
-profile metadata, original event anchors, and legacy provenance remain accessible.
-Native details hold raw section JSON and lengthy identities, never substantive
-negative findings or objective scores. Narrative events retain their own methodology
-and authored findings; missing optional fields do not acquire invented values.
-No independent public research backlog or composite model verdict is generated.
-The registry's explicit `current_state` event/profile selections govern current
-classification, context and recommendation display, even when a newer specialist
-event exists. A current tested profile is not automatically a recommendation.
+The findings-first model page puts dated conditions, outcomes, material limits
+and pinned reports in the event browser. Results, original narratives,
+configurations, and provenance remain reachable through native disclosures.
+The registry's explicit `current_state` selections govern classification,
+context attribution, and recommendation; a newer specialist event or a
+current tested profile is not a recommendation. The searchable catalog is
+unchanged.
 The catalog shows the explicitly recommended profile if it has published
 artifact information; otherwise it uses the most recent published primary
 profile with artifact information (descending event date, then event slug).
@@ -79,15 +77,53 @@ text containing an em dash is not a publication rejection condition.
 Missing measurements display as “Not recorded,” never zero. Review all generated
 HTML pages after editorial changes, including compatibility pages and metadata.
 
+## Model-page renderer inputs and fallbacks
+
+| Existing source | Presentation |
+|---|---|
+| Registry `event_id`, `event_date`, `evidence_scope`, `event_title`, `profile_id`, `current_state` | Event anchors, dated findings, independent results and history; only `recommended_profile_id` earns the Recommended label. |
+| Export `welp_sections[].methodology`, `units[].outcome` / `scoring`, and `coverage.categories.*.{pass,fail,scored,measured}` | A category chart requires at least two scored categories, internally consistent counts and agreement with the recorded inventory size. It uses a common count axis, not rates; measured-but-unscored entries stay off the scored bars. A representative chart appears once before the event browser; that event links back to it. Other applicable charts stay with their event. Unreconciled or incomplete records keep their original coverage and section outcomes without a category chart. `objective_benchmark` retains independent scoring. |
+| `welp_sections[].performance_observations[].timings`, including `usage.prompt_tokens`, `cache_state.cache_n`, `streaming`, `tokens_per_second.generation`, `ttft_seconds`, `native_timings` | One point per valid recorded observation. Separate zero-based axes for generation, TTFT and qualified native prefill; group repeats only within the same workload and recorded conditions. Zero reused tokens means no prompt reuse recorded, not a cold start. Native prefill requires processed and reused counts to reconcile with the input. Spans are observed minima and maxima, not uncertainty intervals. Summary-only, wall-clock and other legacy observations stay labeled with their original scope and method. |
+| Legacy `performance.occupied_*k_decode_tps`, `performance.occupied_*k_ttft_s`, `surface_note`, plus context findings | Plot a metric only when the frozen export has at least two recorded occupied workload rungs for it. Rung names are categorical, not exact processed input; no interpolation, projections, or task-name/prose parsing. Preserve `surface_note` timing qualifications and `context.useful_context_finding`, `highest_measured_admitted`, fit/integration and untested dispositions separately. `context.configured_capacity_tokens` and `profile_conditions[].context_capacity` are configuration only. |
+| `welp_sections[].memory.sampled_vram_used_max_bytes`, `sampled_host_available_min_bytes` | Numeric boundary samples are labeled bounds, not utilization peaks, time series, or power/efficiency estimates. Missing telemetry is not zero. |
+| Export `artifact`, `runtime`, `hardware`, matching `profile_conditions`, and registry profile metadata | Compact deployment labels and browsable exact artifact, runtime, profile and sampling details. |
+| `quality.key_guardrails`, authored narratives, `welp_sections[].scoring_errata`, `excluded_sections` | Keep material limitations and review scope visible. An erratum identifies the affected event/section and separates the original outcome from the pinned source-check outcome; it never recalculates the result. |
+| `scientific_acceptance`, `welp`, `welp_sections[].manifest_sha256`, registry `canonical_evidence`, source pins and profile metadata URLs | Keep acceptance, exact methodology/manifest provenance, and immutable report and profile links tied to the originating event. Older records keep their own methodology and provenance. |
+
+Chart markup is generated by `scripts/labs_charts.py` at build time. Text
+and exact-value disclosures work without color, hover or JavaScript. SVG
+bars and local CSS use validated numerical geometry; labels are escaped
+and cannot add HTML, URLs or executable code. Charts have no client-side
+dependency or network request and require no browser-policy changes.
+Native event disclosures stay closed by default. Exact observations, task
+rows, authored prose, hashes and provenance are available on demand. The
+existing fragment script reveals closed ancestors of a link target;
+event-card anchors are visible without it. Omit unsupported plots and
+preserve older narrative evidence without backfill.
+
+### Publisher review
+
+Verify scientific acceptance and the exact pins. Compare plotted values,
+units, counts, exclusions and denominators with the accepted evidence.
+Verify event, profile, methodology and measurement conditions, including
+cache scope and the distinction between configured capacity and measured
+context. Missing values, inferred recommendations, or hidden material
+failures, limitations and errata are not acceptable. Check keyboard access,
+exact values, original fragments (including into closed details), immutable
+report/profile links, and representative narrow and wide layouts. A conflicting
+registry summary must be reconciled by the source owner before publication;
+do not repair it in the website cache or a frozen export.
+
 ## Update sequence
 
-Standing owner decision, 2026-11-11: **Evaluation → evidence verification →
-scientific review → HUMAN_ACCEPTED → automatic public-safe publication.**
-No second per-campaign approval follows scientific acceptance. This applies to
-the future separately authorized Qwen3.8-Flash-Next / Strata campaign; it grants
-no inference permission. Valid FAILs, low scores and budget-limited findings
-publish. Unresolved review, failed verification, unsafe content or technical
-INVALID coverage stops publication.
+Follow the canonical WELP publication contract and its current owner holds.
+Scientific acceptance is an evidence-bound decision, not a website flag.
+Valid FAILs and budget limits do not by themselves block publication; failed
+verification, unresolved review, unsafe content, or technical INVALID
+coverage do. If an owner website hold applies, leave the website pin and
+publication state alone, record `DEFERRED_BY_OWNER`, and keep exact central
+references. Presentation approval does not authorize importing unrelated
+held batches.
 
 1. Complete the authorized WELP campaign and its publication disposition. Preserve
    measured values, limitations, dates, source attribution, and negative results.
@@ -97,7 +133,8 @@ INVALID coverage stops publication.
    Never fabricate a future commit or publish pending evidence as if it exists.
 3. Set `data/evaluations-source.json` to the pushed central registry commit and hash.
    Add the campaign to the local campaign-side publication-gap registry if applicable.
-4. Run from this website repository:
+4. Run from this website repository. Run the publication-status check against
+   the campaign ledger when synchronizing newly accepted evidence.
 
    ```sh
    python3 scripts/check_site_content.py
@@ -109,12 +146,13 @@ INVALID coverage stops publication.
    zola build
    python3 scripts/check_evaluations_site.py
    node scripts/test_evaluations_catalog.js
+   node --check static/js/evaluation-fragments.js
+   git diff --check
    ```
 
-5. Review scoped working and staged diffs, public safety, exact report/profile links,
-   model scientific state, and every compatibility route. For HUMAN_ACCEPTED,
-   verified public-safe campaigns, routine commit/push/deploy is standing-authorized;
-   a local export or visibility flag alone never supplies scientific acceptance.
+5. Complete [Publisher review](#publisher-review) and inspect the scoped working
+   and staged diffs. Use only the existing authorization for the affected
+   records and website deployment; never promote through an active hold.
 6. Push the accepted website main commit for Cloudflare Pages deployment, then verify
    the **actual live** homepage, Evaluation index, model pages, report/profile links,
    and old routes. Mark `WEBSITE_PUBLISHED` only after verification.

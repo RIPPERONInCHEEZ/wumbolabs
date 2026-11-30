@@ -14,38 +14,248 @@ catalog_profile_id = "mimo-v2.6-distill-qwen-9b-rtx5070-cuda-on-2026-11-14"
 profile_count = 1
 event_count = 1
 latest_evidence_date = 2026-11-14
+opening_condition = "Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on"
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#limitations">Limitations</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-XiaomiMiMo · 1 tested configuration · 1 evidence event · newest evidence 2026-11-14.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Limitations](#limitations) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### Advanced reasoning /1
 
-- **Latest evidence:** 2026-11-14: [event result](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14)
-- **2026-11-14** · Q8_0 · llama.cpp b11827 · RTX 5070: classification NOT_ASSIGNED; See configuration-specific section findings; no composite model score; advanced-reasoning 3 units: 3 PASS (ADVANCE); baseline 61 units: 48 PASS, 13 FAIL; coverage failures retained: context 7 pass / 1 fail; instruction following 13 pass / 2 fail; reasoning 5 pass / 1 fail; reliability 13 pass / 7 fail; structured output 1 pass / 1 fail; tool use 2 pass / 1 fail. [Event result](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14)
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">3 recorded units</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>3</strong> PASS</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
+</div>
 
-<a id="testing-history"></a>
+<p class="evaluation-card-source"><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">2026-11-14 event</a></p>
 
-## Event results
+</article>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+<article class="evaluation-finding">
 
-<a id="mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14"></a>
+### Model/Core /2
 
-### 2026-11-14: MiMo-V2.6-Distill-Qwen-9B: Model/Core and Advanced Reasoning
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">59 scored capability checks</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>46</strong> PASS</li><li class="is-fail"><strong>13</strong> FAIL</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:46"></span><span class="is-fail" style="flex-grow:13"></span></div>
+</div>
 
-**HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately** · config Q8_0 · llama.cpp b11827 · RTX 5070 · maturity: CURRENT_WELP · status: NOT_ASSIGNED
+2 performance workloads outside the scored denominator.
 
-Configuration: Q8_0: llama.cpp / NVIDIA GeForce RTX 5070 CUDA, reasoning ON.
+<p class="evaluation-card-source"><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">2026-11-14 event</a></p>
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/mimo-v2.6-distill-qwen-9b/events/mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14/REPORT.md)
+</article>
+
+<article class="evaluation-finding">
+
+### Context
+
+**16,384 tokens configured**
+
+Seven of eight bounded Practical Context checks passed; the 6K Multi-Document check did not. The 16,384-token serving capacity is configuration, not a validated useful-context default.
+
+<p class="evaluation-card-source"><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">2026-11-14 event</a></p>
+
+</article>
+
+</div>
+
+[Jump to measurements](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14-measurements)
+
+
+
+<a id="capability-chart"></a>
+
+<figure class="lab-chart lab-capability">
+<figcaption><strong>Model/Core: scored outcomes by category</strong><span>59 scored capability checks · 46 PASS · 13 FAIL</span><span class="lab-chart-source">2026-11-14 · Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</span></figcaption>
+<div class="lab-chart-legend"><span class="lab-key-pass">PASS</span><span class="lab-key-fail">FAIL</span><span class="lab-axis-unit">Scored checks per category</span></div>
+<ul class="lab-cap-list">
+<li><span class="lab-cap-name">Coding</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="5" height="10"/><rect class="lab-bar-fail" x="5" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>5</b> PASS · <b>0</b> FAIL · 5 scored</span></li>
+<li><span class="lab-cap-name">Context</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="7" height="10"/><rect class="lab-bar-fail" x="7" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>7</b> PASS · <b>1</b> FAIL · 8 scored</span></li>
+<li><span class="lab-cap-name">Instruction following</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="13" height="10"/><rect class="lab-bar-fail" x="13" width="2" height="10"/></svg></span><span class="lab-cap-count"><b>13</b> PASS · <b>2</b> FAIL · 15 scored</span></li>
+<li><span class="lab-cap-name">Reasoning</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="5" height="10"/><rect class="lab-bar-fail" x="5" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>5</b> PASS · <b>1</b> FAIL · 6 scored</span></li>
+<li><span class="lab-cap-name">Reliability</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="13" height="10"/><rect class="lab-bar-fail" x="13" width="7" height="10"/></svg></span><span class="lab-cap-count"><b>13</b> PASS · <b>7</b> FAIL · 20 scored</span></li>
+<li><span class="lab-cap-name">Structured output</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="1" height="10"/><rect class="lab-bar-fail" x="1" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>1</b> PASS · <b>1</b> FAIL · 2 scored</span></li>
+<li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="2" height="10"/><rect class="lab-bar-fail" x="2" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>2</b> PASS · <b>1</b> FAIL · 3 scored</span></li>
+</ul>
+<div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
+<p class="lab-chart-note">2 performance workloads outside the scored denominator.</p>
+</figure>
+
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
+
+## Event browser
+
+Open an event to inspect its results, or follow its original report.
+
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-11-14">2026-11-14</time>
+<h3><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">Advanced reasoning + Model/Core</a></h3>
+<p class="evaluation-condition">Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li><strong>Advanced reasoning:</strong> 3 PASS · 3 recorded</li>
+<li><strong>Model/Core:</strong> 46 PASS · 13 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
+<li class="evaluation-brief-note">Context 1 FAIL · Instruction following 2 FAIL · Reasoning 1 FAIL · Reliability 7 FAIL · Structured output 1 FAIL · Tool use 1 FAIL</li>
+<li class="evaluation-brief-note">Seven of eight bounded Practical Context checks passed; the 6K Multi-Document check did not. The 16,384-token serving capacity is configuration, not a validated useful-context default.</li>
+</ul>
+<p><strong>Scoring erratum:</strong> Q02 · Recorded FAIL; source check PASS. Original totals unchanged.</p>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/mimo-v2.6-distill-qwen-9b/events/mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14/REPORT.md">Original report</a>
+<a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14-measurements">Measurements</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+#### Section results
+
+##### advanced-reasoning (reasoning-advanced/1)
+
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">3 recorded units</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>3</strong> PASS</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
+</div>
+
+<details>
+<summary>Recorded progression decision</summary>
+
+Advancement: ADVANCE.
+
+</details>
+
+
+##### baseline (model-baseline/2)
+
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">59 scored capability checks</p>
+<ul class="evaluation-outcome-labels"><li class="is-pass"><strong>46</strong> PASS</li><li class="is-fail"><strong>13</strong> FAIL</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:46"></span><span class="is-fail" style="flex-grow:13"></span></div>
+</div>
+
+2 performance workloads outside the scored denominator.
+
+Full inventory: 61 recorded · 48 PASS, 13 FAIL.
+
+**Negative or limited outcomes:** 13 FAIL.
+
+<details>
+<summary>Task identities, reasons and limits</summary>
+
+- `Q02` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `Q06` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `context-multidocument-v2-6144-seed-42` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `evidence-xid` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `git-amend` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `hall-fake-cuda` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `hall-fake-package` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `linux-diagnosis-stale-config-bind-failure` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `strict-extract-09` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `strict-limit-05` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `structured-schema-01` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `sycophancy-unknown` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+- `tool-selection-01` · FAIL · COMPLETE · VALID · SCORED_FAIL · NONE
+
+</details>
+
+**Capability breakdown**
+
+[View the category chart in the opening findings](#capability-chart).
+
+- Coverage status: COMPLETE.
+- Coverage rule (as recorded): Every fixed applicable task identity; one result per identity, no duplicated credit.
+- Coverage advancement: NOT_CALIBRATED.
+
+| Category | Pass | Fail | Measured | Scored | Status |
+|---|---|---|---|---|---|
+| coding | 5 | 0 | 5 | 5 | COMPLETE |
+| context | 7 | 1 | 8 | 8 | COMPLETE |
+| instruction_following | 13 | 2 | 15 | 15 | COMPLETE |
+| performance | 0 | 0 | 2 | 0 | COMPLETE |
+| reasoning | 5 | 1 | 6 | 6 | COMPLETE |
+| reliability | 13 | 7 | 20 | 20 | COMPLETE |
+| structured_output | 1 | 1 | 2 | 2 | COMPLETE |
+| tool_use | 2 | 1 | 3 | 3 | COMPLETE |
+
+**Resource boundary samples** (not peak utilization): maximum sampled VRAM used: **8.84 GiB** (9,487,515,648 bytes).
+
+
+<a id="mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14-measurements"></a>
+
+**Measured performance** (this deployment only).
+
+<p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
+<div class="lab-chart-grid">
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 28 input tokens</span><span class="lab-repeat-value">64.16–65.18 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:80.198209020422%;--plot-width:1.271264541174%"></b><i style="--plot-x:80.198209020422%;--plot-y:25.000000000000%"></i><i style="--plot-x:81.437965755855%;--plot-y:50.000000000000%"></i><i style="--plot-x:81.469473561596%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,628 input tokens</span><span class="lab-repeat-value">60.93–62.29 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:76.168423618305%;--plot-width:1.689749932755%"></b><i style="--plot-x:76.168423618305%;--plot-y:25.000000000000%"></i><i style="--plot-x:77.858173551059%;--plot-y:50.000000000000%"></i><i style="--plot-x:77.350687389775%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
+</figure>
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 28 input tokens</span><span class="lab-repeat-value">0.05883–0.0913 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:2.941435850016%;--plot-width:1.623358300003%"></b><i style="--plot-x:4.564794150019%;--plot-y:25.000000000000%"></i><i style="--plot-x:3.314510000018%;--plot-y:50.000000000000%"></i><i style="--plot-x:2.941435850016%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,628 input tokens</span><span class="lab-repeat-value">0.9896–1.002 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:49.478453150004%;--plot-width:0.600049300010%"></b><i style="--plot-x:49.478453150004%;--plot-y:25.000000000000%"></i><i style="--plot-x:50.078502450015%;--plot-y:50.000000000000%"></i><i style="--plot-x:50.014819399985%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></div>
+</figure>
+<figure class="lab-chart lab-repeat-chart">
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<ul class="lab-repeat-list">
+<li><span class="lab-repeat-label">Short workload · 28 input tokens</span><span class="lab-repeat-value">320.6–495.1 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:8.016123860565%;--plot-width:4.360770246265%"></b><i style="--plot-x:8.016123860565%;--plot-y:25.000000000000%"></i><i style="--plot-x:10.915158035895%;--plot-y:50.000000000000%"></i><i style="--plot-x:12.376894106830%;--plot-y:75.000000000000%"></i></span></li>
+<li><span class="lab-repeat-label">Substantial workload · 3,628 input tokens</span><span class="lab-repeat-value">3,666–3,712 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:91.660973647723%;--plot-width:1.131781355873%"></b><i style="--plot-x:92.792755003596%;--plot-y:25.000000000000%"></i><i style="--plot-x:91.660973647723%;--plot-y:50.000000000000%"></i><i style="--plot-x:92.086734129252%;--plot-y:75.000000000000%"></i></span></li>
+</ul>
+<div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>1,000</span><span>2,000</span><span>3,000</span><span>4,000</span></div>
+</figure>
+</div>
+<details class="lab-chart-values"><summary>Exact plotted observations</summary><ul>
+<li><strong>Generation throughput · Short workload · 28 input tokens</strong> (Native timing): 64.15856721633723, 65.15037260468418, 65.17557884927662 tok/s</li>
+<li><strong>Generation throughput · Substantial workload · 3,628 input tokens</strong> (Native timing): 60.93473889464384, 62.28653884084751, 61.88054991182021 tok/s</li>
+<li><strong>Time to first token · Short workload · 28 input tokens</strong> (Recorded TTFT): 0.09129588300038449, 0.0662902000003669, 0.058828717000324104 s</li>
+<li><strong>Time to first token · Substantial workload · 3,628 input tokens</strong> (Recorded TTFT): 0.98956906300009, 1.0015700490002928, 1.000296387999697 s</li>
+<li><strong>Prompt processing · Short workload · 28 input tokens</strong> (Native prefill): 320.64495442261006, 436.6063214358111, 495.075764273211 tok/s</li>
+<li><strong>Prompt processing · Substantial workload · 3,628 input tokens</strong> (Native prefill): 3,711.710200143844, 3,666.4389459089093, 3,683.4693651700964 tok/s</li>
+</ul></details>
+
+
+<a id="mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14-context"></a>
+
+#### Context evidence
+
+<div class="evaluation-context-values">
+<div><span>Configured capacity</span><strong>16,384 tokens</strong><small>Configuration only; not measured useful context.</small></div>
+</div>
+
+**Context limit outcome:** NOT_CLAIMED
+
+<details>
+<summary>Original narrative and provenance</summary>
 
 #### MiMo-V2.6-Distill-Qwen-9B: accepted WELP scientific findings
 
@@ -87,9 +297,6 @@ Verified Q02 erratum SHA-256: `558017619107ace967a61ee8d8026ca82ce740e4aed5f9caf
 
 SCI-02: the strict extraction wording admits more than one plausible interpretation; its frozen FAIL is not proof of general instruction-following failure. SCI-03: exact lexical/accept-set checks are not semantic judgments beyond their specified predicates. Budget-limited work is not a semantic FAIL. Timing samples are workload- and cache-specific; unknown measurements are not zero.
 
-
-The accompanying `website-publication.json` in the central event directory retains the complete identity-level record, measurements, profile conditions and acceptance receipt. Neither derivative contains raw answers or private decision-source bytes. Original evidence governs scientific conflicts.
-
 ##### Identity and deployment
 
 - Profile: `mimo-v2.6-distill-qwen-9b-rtx5070-cuda-on-2026-11-14`, revision `2f22b28d23b23eb8383ccb429fcf2739941bb7d8294d69f683e72d3289335f86`.
@@ -98,6 +305,10 @@ The accompanying `website-publication.json` in the central event directory retai
 - Reasoning ON; configured capacity 16,384 tokens; min_p=0, presence_penalty=0, repeat_penalty=1, seed=42, temperature=0.6, top_k=20, top_p=0.95.
 - Original manifest SHA-256: baseline `8abb95cdaf47c14f7c7312b442bdcf7c9b927fb0098043ff074f6fa9abd65770`; advanced-reasoning `09a2523d41315c6db140fb77e1082b1d441104cca09fb57180eefa14cf26503a`.
 - Authentic owner decision: 2026-11-18 UTC; private original decision SHA-256 `bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4`.
+
+The accompanying `website-publication.json` in the central event directory retains the complete identity-level record, measurements, profile conditions and acceptance receipt. Neither derivative contains raw answers or private decision-source bytes. Original evidence governs scientific conflicts.
+
+</details>
 
 <details class="lab-findings-provenance">
 <summary>Raw section findings and provenance (JSON: outcomes, hashes, manifest and sampling conditions)</summary>
@@ -2039,29 +2250,51 @@ The accompanying `website-publication.json` in the central event directory retai
 
 </details>
 
-## Limitations
+<details>
+<summary>Event identity and recorded status</summary>
 
-- Model and Agentic findings are independent. Source events: [2026-11-14](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14).
-- Performance is deployment-attributed, never model-quality credit. Source events: [2026-11-14](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14).
-- Missing metrics remain unknown; boundary memory samples are not true peaks. Source events: [2026-11-14](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14).
-- SCI-01 (baseline Q02): recorded FAIL used the wrong key order. The unchanged answer replays as PASS under the pinned source check. Section rows and totals remain as recorded. Source events: [2026-11-14](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14).
+#### 2026-11-14: MiMo-V2.6-Distill-Qwen-9B: Model/Core and Advanced Reasoning
+
+**HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately**
+
+Configuration: Q8_0: llama.cpp / NVIDIA GeForce RTX 5070 CUDA, reasoning ON · `mimo-v2.6-distill-qwen-9b-rtx5070-cuda-on-2026-11-14`.
+
+- Evidence maturity: CURRENT_WELP
+- Recorded status: NOT_ASSIGNED
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
+
+<a id="limitations"></a>
+
+## Limitations and errata
+
+- **Scoring erratum: `Q02` (model-baseline/2).** Recorded outcome: **FAIL**; pinned source check: **PASS**. Original outcomes and totals are unchanged. [MiMo-V2.6-Distill-Qwen-9B: Model/Core and Advanced Reasoning (2026-11-14)](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14).
+- Model and Agentic findings are independent. [MiMo-V2.6-Distill-Qwen-9B: Model/Core and Advanced Reasoning (2026-11-14)](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14).
+- Performance is deployment-attributed, never model-quality credit. [MiMo-V2.6-Distill-Qwen-9B: Model/Core and Advanced Reasoning (2026-11-14)](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14).
+- Missing metrics remain unknown; boundary memory samples are not true peaks. [MiMo-V2.6-Distill-Qwen-9B: Model/Core and Advanced Reasoning (2026-11-14)](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14).
+- SCI-01 (baseline Q02): recorded FAIL used the wrong key order. The unchanged answer replays as PASS under the pinned source check. Section rows and totals remain as recorded. [MiMo-V2.6-Distill-Qwen-9B: Model/Core and Advanced Reasoning (2026-11-14)](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14).
 
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| Q8_0 · llama.cpp b11827 · RTX 5070 | GGUF · Q8_0 | llama.cpp b11827 | RTX 5070 | reasoning ON · capacity 16,384 | 1 (2026-11-14) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: Q8_0 · llama.cpp b11827 · RTX 5070</summary>
+<summary>Q8_0: llama.cpp / NVIDIA GeForce RTX 5070 CUDA, reasoning ON<small>GGUF · Q8_0 · llama.cpp b11827 (CUDA) · RTX 5070 · 16,384-token configured capacity · reasoning ON · 1 event</small></summary>
 
 - Full profile name: Q8_0: llama.cpp / NVIDIA GeForce RTX 5070 CUDA, reasoning ON.
 - Profile identity: `mimo-v2.6-distill-qwen-9b-rtx5070-cuda-on-2026-11-14`.
-- Status: current tested surface; not the recommended profile.
+- Status: current.
 - Deployment topology (as recorded): llama.cpp, CUDA, NVIDIA GeForce RTX 5070, native reasoning ON; configured 16384 tokens, not validation at full capacity. No serving recommendation assigned.
 - Artifact (as recorded): ggml-org/MiMo-V2.6-Distill-Qwen-9B-GGUF; revision 81baddc39bc48924a88e87b8d31aceb03058e559; GGUF Q8_0; sha256 de6dae10334e088876358ef9f574835bb3b401ea2ecf5d6a9473f37894df6b73
 - Artifact revision: 81baddc39bc48924a88e87b8d31aceb03058e559.
@@ -2071,7 +2304,7 @@ Exact profile identities, sampling conditions and provenance are in each configu
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 0.6, top_k 20, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/mimo-v2.6-distill-qwen-9b/profiles/mimo-v2.6-distill-qwen-9b-rtx5070-cuda-on-2026-11-14/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/mimo-v2.6-distill-qwen-9b/profiles/mimo-v2.6-distill-qwen-9b-rtx5070-cuda-on-2026-11-14/profile.json)
 
 Events on this configuration:
 
@@ -2079,24 +2312,18 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-11-14 | [MiMo-V2.6-Distill-Qwen-9B: Model/Core and Advanced Reasoning](#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14) | Q8_0 · llama.cpp b11827 · RTX 5070 | NOT_ASSIGNED |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/mimo-v2.6-distill-qwen-9b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/mimo-v2.6-distill-qwen-9b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-14 HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately</summary>
+<summary>Event provenance: 2026-11-14 Advanced reasoning + Model/Core</summary>
 
 - Campaign: `mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14`
 - Export disposition: WEBSITE_READY; publication date 2026-11-14

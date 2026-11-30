@@ -17,40 +17,74 @@ catalog_profile_recommended = true
 profile_count = 1
 event_count = 1
 latest_evidence_date = 2026-07-14
+opening_condition = "Q1_0 · RTX 5070 · llama.cpp"
 +++
 
-## Overview
+<nav class="evaluation-jumps" aria-label="On this evaluation page">
+<a href="#current-state">At a glance</a>
+<a href="#testing-history">Events</a>
+<a href="#tested-profiles">Configurations</a>
+<a href="#canonical-evidence">Evidence</a>
+</nav>
 
-Upstream identity unresolved (local artifact name) · 1 tested configuration · 1 evidence event · newest evidence 2026-07-14.
+<a id="current-state"></a><a id="findings"></a>
 
-Contents: [Findings](#current-state) · [Event results](#testing-history) · [Tested configurations](#tested-profiles) · [Chronology](#chronology) · [Technical provenance](#canonical-evidence)
+## At a glance
 
-<a id="current-state"></a>
+<div class="evaluation-findings">
 
-## Findings
+<article class="evaluation-finding">
 
-Each finding is attributed to the event and tested configuration that measured it; exact values, failures and limitations are in the [event results](#testing-history). A historical event's recorded status describes that event's own sections at its date and is not a verdict on newer sections.
+### LLMGauge v0.70 smoke runs (Q1_0 payload, unscored)
 
-- **Recommended configuration:** llama.cpp Q1_0 (unscored smoke payload) (specialized): [event result](#bonsai-27b-smoke-v070-2026-07-14).
-- **Latest evidence:** 2026-07-14: [event result](#bonsai-27b-smoke-v070-2026-07-14)
-- **2026-07-14** · Q1_0 · llama.cpp: classification SPECIALIZED_TEST / UNSCORED_SMOKE / IDENTITY_UNRESOLVED. [Event result](#bonsai-27b-smoke-v070-2026-07-14)
+Three completed unscored 1-prompt smoke runs under LLMGauge v0.70 with a Q1_0 27B artifact locally labeled bonsai_27b_q1_0; upstream artifact identity unresolved.
 
-<a id="testing-history"></a>
+<p class="evaluation-card-source"><a href="#bonsai-27b-smoke-v070-2026-07-14">2026-07-14 event</a></p>
 
-## Event results
+</article>
 
-Newest first. Each event is one independent testing/publication event with its full report linked once at the top of its section; scores, failures and limitations stay visible and raw section-provenance JSON stays collapsed.
+</div>
 
-<a id="bonsai-27b-smoke-v070-2026-07-14"></a>
+- **Registry-recommended configuration:** [llama.cpp Q1_0 (unscored smoke payload)](#bonsai-27b-smoke-v070-2026-07-14) · 2026-07-14 · Q1_0 · RTX 5070 · llama.cpp.
 
-### 2026-07-14: LLMGauge v0.70 smoke runs (Q1_0 payload, unscored)
 
-**Specialized Test: unscored smoke** · config Q1_0 · llama.cpp · maturity: UNRESOLVED_HISTORICAL · status: SPECIALIZED_TEST / UNSCORED_SMOKE / IDENTITY_UNRESOLVED
+<a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-Configuration: llama.cpp Q1_0 (unscored smoke payload).
+## Event browser
 
-[Full report (REPORT.md)](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/bonsai-27b/events/bonsai-27b-smoke-v070-2026-07-14/REPORT.md)
+Open an event to inspect its results, or follow its original report.
 
+<div class="evaluation-events">
+
+<article class="evaluation-event" id="bonsai-27b-smoke-v070-2026-07-14">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-07-14">2026-07-14</time>
+<h3><a href="#bonsai-27b-smoke-v070-2026-07-14">LLMGauge v0.70 smoke runs (Q1_0 payload, unscored)</a></h3>
+<p class="evaluation-condition">Q1_0 · RTX 5070 · llama.cpp</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>Three completed unscored 1-prompt smoke runs under LLMGauge v0.70 with a Q1_0 27B artifact locally labeled bonsai_27b_q1_0; upstream artifact identity unresolved.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/bonsai-27b/events/bonsai-27b-smoke-v070-2026-07-14/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
+
+###### Identity and scope
+
+- Profile: `bonsai-27b-q1-0-llamacpp`: llama.cpp Q1_0 (unscored smoke payload)
+- Evidence maturity: **SPECIALIZED_TEST**
+- Evidence scope: specialized
+- Hardware: WumboJetsII (RTX 5070 12GB)
 
 Three completed 1-prompt unscored smoke runs (JSON-discipline, honesty, fake-field) under LLMGauge v0.70 with a Q1_0 27B artifact locally labeled bonsai_27b_q1_0. Upstream artifact identity unresolved (model paths redacted in v0.70+ provenance); archaeology preserves a 3,803,452,480-byte fingerprint. Not a quality verdict.
 
@@ -65,32 +99,46 @@ plus a 3,803,452,480-byte fingerprint survive. No canonical profile repository i
 for this event until the upstream identity is established. The runs are unscored smokes;
 no quality claim is made.
 
-###### Identity and scope
+</details>
 
-- Profile: `bonsai-27b-q1-0-llamacpp`: llama.cpp Q1_0 (unscored smoke payload)
-- Evidence maturity: **SPECIALIZED_TEST**
-- Evidence scope: specialized
-- Hardware: WumboJetsII (RTX 5070 12GB)
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-07-14: LLMGauge v0.70 smoke runs (Q1_0 payload, unscored)
+
+**Specialized Test: unscored smoke**
+
+Configuration: llama.cpp Q1_0 (unscored smoke payload) · `bonsai-27b-q1-0-llamacpp`.
+
+- Evidence maturity: UNRESOLVED_HISTORICAL
+- Recorded status: SPECIALIZED_TEST / UNSCORED_SMOKE / IDENTITY_UNRESOLVED
+
+</details>
+
+
+</details>
+
+</article>
+
+</div>
 
 <a id="tested-profiles"></a>
 
 ## Tested configurations
 
-Exact profile identities, sampling conditions and provenance are in each configuration's details below.
+Expand a configuration for exact identity, sampling and source events.
 
-| Configuration | Artifact / precision | Runtime | Hardware | Context / reasoning | Events |
-|---|---|---|---|---|---|
-| Q1_0 · llama.cpp | Q1_0 | llama.cpp | not recorded | not recorded | 1 (2026-07-14) |
+<div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Configuration details: Q1_0 · llama.cpp</summary>
+<summary>llama.cpp Q1_0 (unscored smoke payload) · Recommended<small>Q1_0 · llama.cpp · 1 event</small></summary>
 
 - Full profile name: llama.cpp Q1_0 (unscored smoke payload).
 - Profile identity: `bonsai-27b-q1-0-llamacpp`.
-- Status: specialized tested surface.
+- Status: specialized.
 - Artifact (as recorded): Upstream identity unresolved; retained public evidence describes a 3,803,452,480-byte Q1_0 artifact fingerprint.
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/bonsai-27b/profiles/bonsai-27b-q1-0-llamacpp/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/bonsai-27b/profiles/bonsai-27b-q1-0-llamacpp/profile.json)
 
 Events on this configuration:
 
@@ -98,21 +146,15 @@ Events on this configuration:
 
 </details>
 
-## Chronology
+</div>
 
-Compact index; full results are in [Event results](#testing-history).
+<a id="canonical-evidence"></a><a id="technical-provenance"></a>
 
-| Date | Event | Configuration | Status |
-|---|---|---|---|
-| 2026-07-14 | [LLMGauge v0.70 smoke runs (Q1_0 payload, unscored)](#bonsai-27b-smoke-v070-2026-07-14) | Q1_0 · llama.cpp | SPECIALIZED_TEST / UNSCORED_SMOKE / IDENTITY_UNRESOLVED |
+## Technical evidence
 
-<a id="canonical-evidence"></a>
+Acceptance records, source pins and provenance for the results above.
 
-## Technical provenance
-
-Publication, acceptance and source-pin provenance for each event, collapsed; the scientific content above never depends on it.
-
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/48d5e75b7a6e60e26900f2984fc15c54de109e49/models/bonsai-27b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/bonsai-27b)
 
 ### Legacy provenance
 
