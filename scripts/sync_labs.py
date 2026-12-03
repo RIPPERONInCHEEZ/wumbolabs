@@ -101,6 +101,7 @@ REQUIRED_EXPORT_KEYS = [
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
 EVENT_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+PUBLIC_ARTIFACT_PATH_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)*")
 
 # Evidence surfaces understood by the current-state precedence rule. A later
 # event only supersedes the surfaces its evidence_scope declares (context-only
@@ -230,7 +231,12 @@ def validate_registry(registry: dict[str, Any]) -> None:
             if evidence.get("repo") != "WumboLabs/evaluations" or not re.fullmatch(
                     r"[0-9a-f]{40}", str(evidence.get("commit", ""))):
                 fail(f"registry entry {slug!r}: canonical evidence requires central repo and full commit")
-            safe_rel_path(evidence.get("path"), "canonical_evidence.path", slug)
+            path = evidence.get("path")
+            if not isinstance(path, str) or not PUBLIC_ARTIFACT_PATH_RE.fullmatch(path):
+                fail(f"registry entry {slug!r}: invalid canonical evidence path")
+            expected_url = f"https://github.com/WumboLabs/evaluations/blob/{evidence['commit']}/{path}"
+            if evidence.get("url") != expected_url:
+                fail(f"registry entry {slug!r}: canonical evidence URL must match its immutable pin")
 
         authoring = entry.get("authoring")
         if authoring == "hand-authored":
@@ -312,7 +318,7 @@ def validate_export(raw: bytes, origin: str) -> dict[str, Any]:
         if evidence.get("repo") != "WumboLabs/evaluations" or not re.fullmatch(r"[0-9a-f]{40}", evidence.get("commit", "")):
             fail(f"{origin}: current evidence requires central repo and full commit SHA")
         path = evidence.get("path", "")
-        if not isinstance(path, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)*", path):
+        if not isinstance(path, str) or not PUBLIC_ARTIFACT_PATH_RE.fullmatch(path):
             fail(f"{origin}: current evidence requires a safe relative path")
         url = f"https://github.com/WumboLabs/evaluations/blob/{evidence['commit']}/{path}"
         if evidence.get("url") not in (None, url):
@@ -366,7 +372,9 @@ def resolve_source(entry: dict[str, Any], local_exports: Path | None) -> tuple[b
             if source.get("repo") != "WumboLabs/evaluations" or not re.fullmatch(
                     r"[0-9a-f]{40}", str(source.get("ref", ""))):
                 fail(f"registry entry {entry['slug']!r}: invalid central cache pin")
-            safe_rel_path(source.get("path"), "source.path", entry["slug"])
+            public_path = source.get("path")
+            if not isinstance(public_path, str) or not PUBLIC_ARTIFACT_PATH_RE.fullmatch(public_path):
+                fail(f"registry entry {entry['slug']!r}: invalid central export path")
             provenance.update({k: source[k] for k in ("repo", "ref", "path")})
             provenance["resolved_commit"] = source["ref"]
             provenance["url"] = f"https://raw.githubusercontent.com/{source['repo']}/{source['ref']}/{source['path']}"
@@ -670,6 +678,35 @@ def build_models_data(models: list[dict[str, Any]],
     }
 
 
+CATALOG_SECTIONS = {
+    "baseline": "Model/Core",
+    "coding": "Coding",
+    "advanced-reasoning": "Reasoning",
+    "advanced-long-context": "Long Context",
+    "advanced-tool-use": "Tool Use",
+    "agentic": "Agentic",
+    "agentic-readiness": "Agentic readiness",
+    "helicopterbench": "HelicopterBench",
+    "runtime-performance": "Runtime Performance",
+}
+CATALOG_GPU_RE = re.compile(r"\b(RTX 5070|RTX 2060 SUPER|AI PRO R9700)\b")
+
+
+def catalog_evidence(entry: dict[str, Any], export: dict[str, Any]) -> tuple[str, list[str]]:
+    if entry["publication_state"] != "published":
+        return "", []
+    sections = export.get("welp_sections") or []
+    section_labels = sorted({CATALOG_SECTIONS[s["section"]] for s in sections
+                             if s["section"] in CATALOG_SECTIONS})
+    # Only use explicitly named hardware and do not assign one accelerator to
+    # multiple deployments or a section whose profile differs from the event's.
+    hardware = (export.get("hardware") or {}).get("gpu") or entry.get("hardware")
+    gpus = set(CATALOG_GPU_RE.findall(str(hardware)))
+    if len(gpus) == 1 and all(s.get("profile_id") == entry["profile_id"] for s in sections):
+        return gpus.pop(), section_labels
+    return "", section_labels
+
+
 def build_events_data(registry: dict[str, Any], exports: dict[str, dict[str, Any]]) -> dict[str, Any]:
     models = {m["model_id"]: m for m in registry["models"]}
     events = []
@@ -684,6 +721,7 @@ def build_events_data(registry: dict[str, Any], exports: dict[str, dict[str, Any
             machine = hw.get("machine")
             hardware = f"{machine} ({gpu})" if machine else gpu
             headline = export.get("record_description") or export["public_summary"]
+        catalog_gpu, catalog_sections = catalog_evidence(entry, export or {})
         events.append({
             "event_id": entry["event_id"],
             "slug": entry["slug"],
@@ -695,6 +733,9 @@ def build_events_data(registry: dict[str, Any], exports: dict[str, dict[str, Any
             "profile_id": entry.get("profile_id"),
             "profile_name": entry.get("profile_name"),
             "date": entry.get("record_date"),
+            "publication_state": entry["publication_state"],
+            "catalog_gpu": catalog_gpu,
+            "catalog_sections": catalog_sections,
             "event_date": entry.get("event_date"),
             "status": entry.get("welp_status"),
             "evidence_maturity": entry.get("evidence_maturity"),
@@ -710,6 +751,8 @@ def build_events_data(registry: dict[str, Any], exports: dict[str, dict[str, Any
     return {
         "version": 1,
         "generated_by": "scripts/sync_labs.py (model-centric) from data/labs-registry.json",
+        "catalog_gpus": sorted({e["catalog_gpu"] for e in events if e["catalog_gpu"]}),
+        "catalog_sections": sorted({s for e in events for s in e["catalog_sections"]}),
         "events": events,
     }
 

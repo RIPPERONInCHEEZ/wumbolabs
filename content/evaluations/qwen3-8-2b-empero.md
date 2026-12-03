@@ -84,6 +84,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="qwen38-empero-2b-vendor-battery-2026-08-18-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>LLMGauge vendor-alignment battery (2B bf16) (2026-08-18). Event: qwen38-empero-2b-vendor-battery-2026-08-18. Configuration: qwen3.8-2b-empero-vllm-bf16. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-2b-empero/events/qwen38-empero-2b-vendor-battery-2026-08-18/REPORT.md.</p>
+<p><a href="#qwen38-empero-2b-vendor-battery-2026-08-18" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 

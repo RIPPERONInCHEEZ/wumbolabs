@@ -75,6 +75,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="initial-evaluation-2026-08-25-apodex-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Initial evaluation (bounded early stop) (2026-08-25). Event: initial-evaluation-2026-08-25-apodex. Configuration: apodex-1.1-mini-llamacpp-iq1m. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/apodex-1.1-mini/events/initial-evaluation-2026-08-25-apodex/REPORT.md.</p>
+<p><a href="#initial-evaluation-2026-08-25-apodex" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 

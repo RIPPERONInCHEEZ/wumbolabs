@@ -73,6 +73,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="bonsai-27b-smoke-v070-2026-07-14-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>LLMGauge v0.70 smoke runs (Q1_0 payload, unscored) (2026-07-14). Event: bonsai-27b-smoke-v070-2026-07-14. Configuration: bonsai-27b-q1-0-llamacpp. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/bonsai-27b/events/bonsai-27b-smoke-v070-2026-07-14/REPORT.md.</p>
+<p><a href="#bonsai-27b-smoke-v070-2026-07-14" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 

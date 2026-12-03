@@ -80,6 +80,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="bonsai2-27b-rtx5070-welp-20260918-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Current-WELP characterization + compression-retention + RTX 2060 SUPER portability (2026-09-18). Event: bonsai2-27b-rtx5070-welp-20260918. Configuration: bonsai2-27b-ptq1-0-prism-llamacpp. Original evidence: https://github.com/WumboLabs/evaluations/blob/190498671d69583af3202c7f4860531f24c5960c/models/bonsai-2-27b/events/bonsai2-27b-rtx5070-welp-20260918/REPORT.md.</p>
+<p><a href="#bonsai2-27b-rtx5070-welp-20260918" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -171,6 +179,8 @@ Vendor 5090 throughput claims remain EXTERNAL_REPORTED anchors.
 
 **Hardware conditions:** full GPU residency (-ngl 99); f16 K/V; FA on; -np 1; one heavy CUDA workload at a time
 
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/ea0bfa374bc22787357615d4fc2b8ff6883bccd7/models/bonsai-2-27b/events/bonsai2-27b-rtx5070-welp-20260918/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
+
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
 
@@ -247,6 +257,14 @@ Configuration: llama.cpp PTQ1_0 (reasoning-on, vendor default) · `bonsai2-27b-p
 </div>
 </div>
 
+<details class="publication-citation" id="bonsai2-27b-rtx5070-welp-methodology-supplement-20260920-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Methodology-revision supplement (thinking-off profile) (2026-09-20). Event: bonsai2-27b-rtx5070-welp-methodology-supplement-20260920. Configuration: bonsai2-27b-ptq1-0-prism-llamacpp-thinking-off. Original evidence: https://github.com/WumboLabs/evaluations/blob/190498671d69583af3202c7f4860531f24c5960c/models/bonsai-2-27b/events/bonsai2-27b-rtx5070-welp-methodology-supplement-20260920/REPORT.md.</p>
+<p><a href="#bonsai2-27b-rtx5070-welp-methodology-supplement-20260920" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -296,6 +314,8 @@ Publication state: published.
 **Runtime conditions:** Stock llama.cpp never executed PTQ1_0 science; ENHANCED_SEMANTIC admission passed (fork-quant battery)
 
 **Hardware conditions:** full GPU residency (-ngl 99); f16 K/V; FA on; -np 1; one heavy CUDA workload at a time
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/ea0bfa374bc22787357615d4fc2b8ff6883bccd7/models/bonsai-2-27b/events/bonsai2-27b-rtx5070-welp-methodology-supplement-20260920/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -432,7 +452,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_id `bonsai2-27b-rtx5070-welp-methodology-supplement-20260920`, event_type `follow-up`, model_id `bonsai-2-27b`, profile_id `bonsai2-27b-ptq1-0-prism-llamacpp-thinking-off`
 - Export source pin: repository-cache WumboLabs/evaluations @ `ea0bfa374bc22787357615d4fc2b8ff6883bccd7` path models/bonsai-2-27b/events/bonsai2-27b-rtx5070-welp-methodology-supplement-20260920/website-publication.json sha256 `4a5c4013173c00d2ef74378279b187ef3876f6ca3a6550a6d73c981284a8d715`
 
-<p><small>Publication provenance note (as recorded): Native event under WELP snapshot welp-next-snapshot-2026-09-19-methodology-revision, DRAFT - NOT v1.0, public WELP commit 79f9de13de04325e50e05b0eed28b56471a19028. Correction chronology represented: the same-day human-gate pass diagnosed (A) a prose-only aggregate transcription error (raw outcomes were always 36 PASS / 4 FAIL / 0 NOT_EVALUABLE, 40/40 COMPLETE) and (B) CASE 1 campaign/report invocation misuse - the reasoning-on Lane B completion had been fed to this profile's BUDGET_DISCIPLINE; no WELP protocol defect; classification recomputed profile-pure by the frozen harness with 0 additional inference requests. Prior event unchanged. LocalMaxxing: the canonical practical profile's measured arm (unchanged by the reasoning-state delta) is SUBMITTED via the prior event's record.</small></p>
+<p><small>Publication provenance note (as recorded): Native event under WELP snapshot welp-next-snapshot-2026-09-19-methodology-revision, DRAFT - NOT v1.0, public WELP commit 79f9de13de04325e50e05b0eed28b56471a19028. Correction chronology represented: the same-day human-gate pass diagnosed (A) a prose-only aggregate transcription error (raw outcomes were always 36 PASS / 4 FAIL / 0 NOT_EVALUABLE, 40/40 COMPLETE) and (B) CASE 1 campaign/report invocation misuse - the reasoning-on Lane B completion had been fed to this profile&#x27;s BUDGET_DISCIPLINE; no WELP protocol defect; classification recomputed profile-pure by the frozen harness with 0 additional inference requests. Prior event unchanged. LocalMaxxing: the canonical practical profile&#x27;s measured arm (unchanged by the reasoning-state delta) is SUBMITTED via the prior event&#x27;s record.</small></p>
 
 </details>
 
@@ -445,6 +465,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_id `bonsai2-27b-rtx5070-welp-20260918`, event_type `initial-evaluation`, model_id `bonsai-2-27b`, profile_id `bonsai2-27b-ptq1-0-prism-llamacpp`
 - Export source pin: repository-cache WumboLabs/evaluations @ `ea0bfa374bc22787357615d4fc2b8ff6883bccd7` path models/bonsai-2-27b/events/bonsai2-27b-rtx5070-welp-20260918/website-publication.json sha256 `1de9cc7c066e4b9743cfd0310c5b2c894bb4254ca1b0d786e46809f36037f740`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; no eval-* repository. Campaign snapshot welp-next-snapshot-2026-09-18-bonsai-2-27b-rtx5070-welp-characterization (WELP 9e3f0afbdfb767148f1612e307bb0150dbe23302). The methodology-revision supplement (separate event) later re-scoped this profile's 64K useful-context failure to reasoning starvation and added the thinking-off profile; this event's verdict and bytes are unchanged. LocalMaxxing terminal disposition recorded 2026-09-21: SUBMITTED origin NEW, id cmuajqjjd09y4lq01wrf8ht0j, APPROVED, verifiedRun false (honest; llama-bench local mode cannot supply prompt/output/engine-timing capture).</small></p>
+<p><small>Publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; no eval-* repository. Campaign snapshot welp-next-snapshot-2026-09-18-bonsai-2-27b-rtx5070-welp-characterization (WELP 9e3f0afbdfb767148f1612e307bb0150dbe23302). The methodology-revision supplement (separate event) later re-scoped this profile&#x27;s 64K useful-context failure to reasoning starvation and added the thinking-off profile; this event&#x27;s verdict and bytes are unchanged. LocalMaxxing terminal disposition recorded 2026-09-21: SUBMITTED origin NEW, id cmuajqjjd09y4lq01wrf8ht0j, APPROVED, verifiedRun false (honest; llama-bench local mode cannot supply prompt/output/engine-timing capture).</small></p>
 
 </details>

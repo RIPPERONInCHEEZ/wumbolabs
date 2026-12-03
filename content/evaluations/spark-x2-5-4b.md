@@ -81,6 +81,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="spark25-4b-rtx5070-welp-20260920-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Current-WELP characterization (official Q8_0, upstream llama.cpp b10999) (2026-09-20). Event: spark25-4b-rtx5070-welp-20260920. Configuration: spark25-4b-q8-0-llamacpp. Original evidence: https://github.com/WumboLabs/evaluations/blob/51a5ad2b0af17dff7502f1f55f94262ee1e67245/models/spark-x2.5-4b/events/spark25-4b-rtx5070-welp-20260920/REPORT.md.</p>
+<p><a href="#spark25-4b-rtx5070-welp-20260920" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -177,6 +185,8 @@ No vendor per-GPU numbers published for comparison; card benchmark-table claims 
 
 **Hardware conditions:** full GPU residency (-ngl 99); f16 K/V; FA on; -np 1; one heavy CUDA workload at a time
 
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/3fe25165969c303ad32dd5002943f17e368993e0/models/spark-x2.5-4b/events/spark25-4b-rtx5070-welp-20260920/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
+
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
 
@@ -213,7 +223,7 @@ No vendor per-GPU numbers published for comparison; card benchmark-table claims 
 | Model-card envelope complete | YES |
 | Native maximum disposition | FIT_LIMIT: f16 KV alone requires 38,654,705,664 bytes at the exact native maximum (36,864 B/token measured) - 3.16x the 12,227 MiB card; bounded admission attempt failed cleanly. Official extension: none advertised (documented absence). |
 
-<p><small>Useful context is PROFILE-SCOPED: USEFUL_CONTEXT_MAX_SEMANTIC = 131,072 on the predeclared thinking-off non-starving lane (2/2 seeds, all gates PASS at >=99% occupancy). The canonical vendor-default thinking-on lane is BUDGET_LIMITED at every tested rung (the standardized 512-token output reserve is consumed by thinking); retrieval capability is intact - the reserve-vs-thinking interaction is the blocker, not retrieval failure. The thinking-off lane is a declared alternative lane, not a separately fully characterized profile.</small></p>
+<p><small>Useful context is PROFILE-SCOPED: USEFUL_CONTEXT_MAX_SEMANTIC = 131,072 on the predeclared thinking-off non-starving lane (2/2 seeds, all gates PASS at &gt;=99% occupancy). The canonical vendor-default thinking-on lane is BUDGET_LIMITED at every tested rung (the standardized 512-token output reserve is consumed by thinking); retrieval capability is intact - the reserve-vs-thinking interaction is the blocker, not retrieval failure. The thinking-off lane is a declared alternative lane, not a separately fully characterized profile.</small></p>
 
 </details>
 

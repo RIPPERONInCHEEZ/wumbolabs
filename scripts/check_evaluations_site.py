@@ -37,6 +37,7 @@ Exit codes: 0 PASS; 1 FAIL.
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 from collections import Counter
 from html import escape as html_escape, unescape as html_unescape
@@ -365,9 +366,21 @@ def value_forms(value) -> list[str]:
     return [str(value)]
 
 
-def check_raw_sections(label: str, export: dict, dom: PageText,
-                       lo: int, hi: int) -> int | None:
-    """Round-trip every raw section value, including narrative-attached exports."""
+def check_structured_evidence(label: str, entry: dict, export: dict, dom: PageText,
+                              lo: int, hi: int) -> int | None:
+    """Check the exact public export link, and the bytes to which its pin refers."""
+    source = entry.get("source") or {}
+    if entry["publication_state"] == "published" and source.get("kind") == "repository-cache":
+        url = f"https://github.com/{source['repo']}/blob/{source['ref']}/{source['path']}"
+        offset = next((off for off, href, _ in dom.links if lo <= off < hi and href == url), None)
+        check(offset is not None, f"{label}: immutable structured evidence link missing")
+        check(hashlib.sha256(Path(source["file"]).read_bytes()).hexdigest() == source["sha256"],
+              f"{label}: structured evidence cache does not match the published byte pin")
+        check(not any('"sections"' in text for _, text in dom.pre_runs(lo, hi)),
+              f"{label}: unnecessarily duplicates published structured evidence in HTML")
+        return offset
+    if not export.get("welp_sections"):
+        return None
     for off, text in dom.pre_runs(lo, hi):
         try:
             payload = json.loads(text)
@@ -984,7 +997,8 @@ def main() -> int:
                           f"{label}: gameplay availability statement missing")
                 if export and export.get("welp_sections"):
                     check_section_counts(label, export, results, lo, hi)
-                    check_raw_sections(label, export, results, lo, hi)
+                if export:
+                    check_structured_evidence(label, entry, export, results, lo, hi)
                 continue
 
             check_generated_event(label, entry, export, results, lo, hi)
@@ -1340,11 +1354,11 @@ def check_generated_event(label: str, entry: dict, export: dict,
                         present("PASS" if subcheck.get("pass") else "FAIL",
                                 f"{what} subcheck {check_id} outcome")
 
-    payload_off = check_raw_sections(label, export, dom, lo, hi) if sections else None
+    payload_off = check_structured_evidence(label, entry, export, dom, lo, hi)
     if payload_off is not None:
         for off in ordered_offsets:
             check(off < payload_off,
-                  f"{label}: scientific results must precede collapsed raw JSON")
+                  f"{label}: scientific results must precede the structured evidence")
 
     # gameplay evidence: controls, source and hash preserved
     media = export.get("gameplay_media")

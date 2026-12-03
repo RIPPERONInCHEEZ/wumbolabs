@@ -81,6 +81,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="context-envelope-completion-2026-09-11-qwen35-4b-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Context envelope completion (2026-09-11). Event: context-envelope-completion-2026-09-11-qwen35-4b. Configuration: qwen35-4b-llamacpp-bf16. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen35-4b/events/context-envelope-completion-2026-09-11-qwen35-4b/REPORT.md.</p>
+<p><a href="#context-envelope-completion-2026-09-11-qwen35-4b" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -213,6 +221,8 @@ Publication state: published.
 **Runtime conditions:** All 33/33 runtime layers GPU-resident; non-thinking text-only greedy surface; identical inherited baseline stack
 
 **Hardware conditions:** Single-user workstation; AMD Ryzen 7 9800X3D; Fedora Linux
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen35-4b/events/context-envelope-completion-2026-09-11-qwen35-4b/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>

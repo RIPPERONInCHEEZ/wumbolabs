@@ -7,9 +7,8 @@
     <header class="operator-console-bar">
       <div>
         <span class="operator-signal" aria-hidden="true"></span>
-        <span>WUMBOLABS :: OPERATOR CONSOLE</span>
+        <span>WUMBOLABS / INDEPENDENT RESEARCH</span>
       </div>
-      <span>LOCAL / STATIC / ACTIVE</span>
     </header>
 
     <div class="operator-overview" id="overview">
@@ -25,7 +24,7 @@
 
     <section class="operator-pane operator-evidence" id="evidence" aria-labelledby="evidence-title">
       <div class="panel-topline">
-        <span id="evidence-title">PRIMARY ROUTES</span>
+        <span id="evidence-title">Explore the research</span>
       </div>
       <article class="operator-route">
         <span class="operator-route-index" aria-hidden="true">01</span>
@@ -50,6 +49,23 @@
           <p>See what the eight sections of the WELP framework measure and which comparisons the evidence supports.</p>
         </div>
       </article>
+    </section>
+
+    {% set events = load_data(path="data/generated/labs-events.json") %}
+    {% set recent = events.events | filter(attribute="publication_state", value="published") | filter(attribute="evidence_state", value="published") | sort(attribute="event_date") | reverse %}
+    {% set research = get_section(path="records/_index.md") %}
+    <section class="operator-pane recent-evidence" aria-labelledby="recent-evidence-title">
+      <h2 id="recent-evidence-title">Recent evidence</h2>
+      <ul>
+        {% for event in recent | slice(end=3) %}
+          <li><p>Evaluation evidence · <time datetime="{{ event.event_date }}">{{ event.event_date | date(format="%d %b %Y") }}</time></p>
+            <a href="{{ event.model_url }}#{{ event.event_id }}">{{ event.event_title }}</a></li>
+        {% endfor %}
+        {% for record in research.pages | slice(end=1) %}
+          <li><p>Research report · <time datetime="{{ record.date }}">{{ record.date | date(format="%d %b %Y") }}</time></p>
+            <a href="{{ record.permalink }}">{{ record.title }}</a></li>
+        {% endfor %}
+      </ul>
     </section>
   </div>
 </section>

@@ -73,6 +73,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="gemmable-lmx-speed-2026-07-04-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>LMX speed run (2026-07-04). Event: gemmable-lmx-speed-2026-07-04. Configuration: gemmable-4-12b-llamacpp-q4km. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemmable-4-12b/events/gemmable-lmx-speed-2026-07-04/REPORT.md.</p>
+<p><a href="#gemmable-lmx-speed-2026-07-04" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -129,6 +137,14 @@ Configuration: llama.cpp Q4_K_M · `gemmable-4-12b-llamacpp-q4km`.
 <a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemmable-4-12b/events/gemmable-agent-backend-2026-06-21/REPORT.md">Original report</a>
 </div>
 </div>
+
+<details class="publication-citation" id="gemmable-agent-backend-2026-06-21-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Agent-backend + fake-tool runs (2026-06-21). Event: gemmable-agent-backend-2026-06-21. Configuration: gemmable-4-12b-llamacpp-q4km. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemmable-4-12b/events/gemmable-agent-backend-2026-06-21/REPORT.md.</p>
+<p><a href="#gemmable-agent-backend-2026-06-21" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>

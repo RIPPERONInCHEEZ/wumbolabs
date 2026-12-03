@@ -75,6 +75,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="granite-42-8b-rtx5070-welp-context-completion-20260924-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>First published evaluation via linked completion of the methodology-repair predecessor (official Q4_K_M, upstream llama.cpp b10999) (2026-09-24). Event: granite-42-8b-rtx5070-welp-context-completion-20260924. Configuration: granite-4.2-8b-q4-k-m-llamacpp-b10999-rtx5070-deployment. Original evidence: https://github.com/WumboLabs/evaluations/blob/adcfa178b6dd9b52eede2c433ffc691dbcd26941/models/granite-4.2-8b/events/granite-42-8b-rtx5070-welp-context-completion-20260924/REPORT.md.</p>
+<p><a href="#granite-42-8b-rtx5070-welp-context-completion-20260924" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -100,6 +108,8 @@ Publication state: published.
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>SUBMITTED/NEW, service record cmug9qe0i0d5wlq01lep45uua (APPROVED, verifiedRun false)</small></p>
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/250afdf042677d8c6dc19275c357ad0f5a2b870a/models/granite-4.2-8b/events/granite-42-8b-rtx5070-welp-context-completion-20260924/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -207,6 +217,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-24`, event_id `granite-42-8b-rtx5070-welp-context-completion-20260924`, event_type `initial-evaluation`, model_id `granite-4.2-8b`, predecessor_campaign `granite-4.2-8b-rtx5070-welp-characterization-2026-09-24`, profile_id `granite-4.2-8b-q4-k-m-llamacpp-b10999-rtx5070-deployment`, profile_status `current`
 - Export source pin: repository-cache WumboLabs/evaluations @ `250afdf042677d8c6dc19275c357ad0f5a2b870a` path models/granite-4.2-8b/events/granite-42-8b-rtx5070-welp-context-completion-20260924/website-publication.json sha256 `978d09e20e166ff7ecec559a1b10a5a7d3de10292aa663ac3e6ce6e018cced1b`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP linked completion event under the consolidated architecture. The retained COMPLETE_WITH_GAPS predecessor campaign is preserved unchanged and unpublished; every raw evidence file is reused byte-identically (size + SHA-256 verified); only the answerless context cell's disposition/outcome is re-derived from original raw bytes under welp-context 0.3.0-draft.</small></p>
+<p><small>Publication provenance note (as recorded): Native current-WELP linked completion event under the consolidated architecture. The retained COMPLETE_WITH_GAPS predecessor campaign is preserved unchanged and unpublished; every raw evidence file is reused byte-identically (size + SHA-256 verified); only the answerless context cell&#x27;s disposition/outcome is re-derived from original raw bytes under welp-context 0.3.0-draft.</small></p>
 
 </details>

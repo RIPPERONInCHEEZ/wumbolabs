@@ -29,6 +29,8 @@ The v1.2.0 source adds prospective `coding-advanced/2` and `practical-context/3`
 
 Every model begins with the same Model/Core baseline. Capability evidence guides advanced-section selection under fixed methodology and workload budgets. Deferral, unsupported interfaces and explicit exploratory runs remain visible; they are not silently treated as ordinary advancement. Agentic readiness and results are independent of Model findings. Reasoning configurations and materially different deployment profiles are reported separately, never averaged.
 
+{{ welp_workflow() }}
+
 ## Original evidence and valid negative results
 
 Tasks, scoring and budgets are fixed before measurement. Original requests, responses, attempt accounting and configuration attribution are retained. Finalized sections carry manifests and support offline reconstruction; independent review is used where the method requires it. Public-safe evidence omits private operational material and reviewer identities, not unfavorable findings.

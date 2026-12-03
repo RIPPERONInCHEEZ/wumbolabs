@@ -74,6 +74,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="qwen25-3b-vllm-fingerprint-smoke-2026-07-15-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>vLLM fingerprint live smoke (2026-07-15). Event: qwen25-3b-vllm-fingerprint-smoke-2026-07-15. Configuration: qwen2.5-3b-vllm-bf16. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen2.5-3b/events/qwen25-3b-vllm-fingerprint-smoke-2026-07-15/REPORT.md.</p>
+<p><a href="#qwen25-3b-vllm-fingerprint-smoke-2026-07-15" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -130,6 +138,14 @@ Configuration: vLLM BF16 (cross-runtime lane) · `qwen2.5-3b-vllm-bf16`.
 <a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen2.5-3b/events/qwen25-3b-cross-runtime-2026-07-15/REPORT.md">Original report</a>
 </div>
 </div>
+
+<details class="publication-citation" id="qwen25-3b-cross-runtime-2026-07-15-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Cross-runtime comparison: llama.cpp F16 vs vLLM BF16 (2026-07-15). Event: qwen25-3b-cross-runtime-2026-07-15. Configuration: qwen2.5-3b-llamacpp-f16. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen2.5-3b/events/qwen25-3b-cross-runtime-2026-07-15/REPORT.md.</p>
+<p><a href="#qwen25-3b-cross-runtime-2026-07-15" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>

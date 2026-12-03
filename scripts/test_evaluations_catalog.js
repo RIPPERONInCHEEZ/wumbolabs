@@ -7,6 +7,8 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const models = JSON.parse(fs.readFileSync(path.join(root, 'data/generated/labs-models.json'))).models;
+const {events, catalog_gpus: gpus, catalog_sections: sections} = JSON.parse(
+  fs.readFileSync(path.join(root, 'data/generated/labs-events.json')));
 
 // The static catalog renders each Evaluation page's front matter verbatim, so this
 // harness parses those pages instead of assuming what the template exposes.
@@ -87,6 +89,14 @@ class Body {
 
 const rows = models.map((model) => {
   const page = pageById.get(model.model_id);
+  const links = events.filter((event) => event.model_id === model.model_id &&
+    (event.catalog_gpu || event.catalog_sections.length)).map((event) => ({
+    dataset: {gpu: event.catalog_gpu, sections: event.catalog_sections.join('|')},
+    parentElement: {hidden: false},
+    id: event.event_id,
+  }));
+  const all = {hidden: false};
+  const matches = {hidden: true, firstElementChild: {textContent: ''}};
   return {
     dataset: {
       model: page.title.toLowerCase(),
@@ -95,12 +105,18 @@ const rows = models.map((model) => {
       search: searchable(page).toLowerCase(),
     },
     hidden: false,
+    id: model.model_id,
+    links,
+    querySelector: (selector) => selector === '[data-all-events]' ? all : matches,
+    querySelectorAll: () => links,
   };
 });
 const body = new Body(rows);
 for (const row of rows) row.parentElement = body;
 const controls = {
   'evaluation-search': new Control(),
+  'evaluation-gpu': new Control(),
+  'evaluation-section': new Control(),
   'evaluation-sort': new Control('newest'),
   'evaluation-page-size': new Control('10'),
   'evaluation-results': new Control(),
@@ -329,5 +345,25 @@ const contextToken = frequentToken((page) => page.practical_context, 1);
 assert(contextToken, 'the corpus must contain a practical-context token');
 expectSearch(contextToken[0], 'practical context search must stay available');
 search('');
+
+// Every combination identifies only events that satisfy both filters on the
+// same record; matching one field on each of two events is not enough.
+for (const gpu of ['', ...gpus]) {
+  change('evaluation-gpu', gpu);
+  for (const section of ['', ...sections]) {
+    change('evaluation-section', section);
+    if (!gpu && !section) continue;
+    const matching = events.filter((event) => event.publication_state === 'published' &&
+      (!gpu || event.catalog_gpu === gpu) && (!section || event.catalog_sections.includes(section)));
+    assert.deepEqual(visible().map((row) => row.id).sort(), [...new Set(matching.map((event) => event.model_id))].sort());
+    for (const row of visible()) {
+      assert.deepEqual(row.links.filter((link) => !link.parentElement.hidden).map((link) => link.id).sort(),
+        matching.filter((event) => event.model_id === row.id).map((event) => event.event_id).sort());
+    }
+  }
+}
+change('evaluation-gpu', '');
+change('evaluation-section', '');
+assert.deepEqual(visibleModels(), newestOrder);
 
 console.log(`PASS: evaluations catalog interaction matrix (${models.length} models)`);

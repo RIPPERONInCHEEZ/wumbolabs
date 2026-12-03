@@ -2,7 +2,10 @@
 
 {% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
 
-{% block head %}<script src="{{ get_url(path='/js/evaluation-fragments.js') }}" defer></script>{% endblock head %}
+{% block head %}
+  <script src="/js/evaluation-fragments.js?v={{ config.extra.site_version }}" defer></script>
+  <script src="/js/citations.js?v={{ config.extra.site_version }}" defer></script>
+{% endblock head %}
 
 {% block content %}
 <section class="container page-record evaluation-model">
@@ -21,6 +24,8 @@
     </ul>
     {% if page.extra.opening_condition %}<p class="evaluation-header-condition">{{ page.extra.opening_condition }}</p>{% endif %}
   </header>
+
+  <p class="print-source">Printed evaluation summary. Full evidence, results and configuration details: {{ page.permalink }}</p>
 
   <div class="page-record-content">
     {{ page.content | replace(from='<table>', to='<div class="evaluation-data-scroll" tabindex="0" role="region" aria-label="Scrollable evaluation data"><table>') | replace(from='</table>', to='</table></div>') | safe }}

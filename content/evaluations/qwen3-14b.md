@@ -89,6 +89,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="qwen3-14b-rtx5070-welp-recharacterization-2026-09-14-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Current-WELP recharacterization (2026-09-14). Event: qwen3-14b-rtx5070-welp-recharacterization-2026-09-14. Configuration: qwen3-14b-llamacpp-q4km-q8kv. Original evidence: https://github.com/WumboLabs/evaluations/blob/3330db39e23d8a3a02b3d627a895af4b8ae5e4b1/models/qwen3-14b/events/qwen3-14b-rtx5070-welp-recharacterization-2026-09-14/REPORT.md.</p>
+<p><a href="#qwen3-14b-rtx5070-welp-recharacterization-2026-09-14" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -136,6 +144,8 @@ Publication state: published.
 **Context profile:** context 32,768 default / 32,768 guarded · native model-card maximum 32,768 tokens · envelope complete: YES.
 
 **Hardware conditions:** full GPU residency; KV q8_0; one heavy CUDA workload at a time
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/2950a5eacd376c4df28b4bf33b96cae0b3db397a/models/qwen3-14b/events/qwen3-14b-rtx5070-welp-recharacterization-2026-09-14/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -212,6 +222,14 @@ Configuration: llama.cpp Q4_K_M q8_0 KV (unsloth artifact, native-max 32K surfac
 </div>
 </div>
 
+<details class="publication-citation" id="qwen3-14b-fit-ladder-2026-07-15-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Fit-ladder success-fallback E2E (LLMGauge feature validation) (2026-07-15). Event: qwen3-14b-fit-ladder-2026-07-15. Configuration: qwen3-14b-llamacpp-q4km. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3-14b/events/qwen3-14b-fit-ladder-2026-07-15/REPORT.md.</p>
+<p><a href="#qwen3-14b-fit-ladder-2026-07-15" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -269,6 +287,14 @@ Configuration: llama.cpp Q4_K_M (unsloth) · `qwen3-14b-llamacpp-q4km`.
 </div>
 </div>
 
+<details class="publication-citation" id="qwen3-14b-lmx-speed-2026-07-05-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>LMX speed run (2026-07-05). Event: qwen3-14b-lmx-speed-2026-07-05. Configuration: qwen3-14b-llamacpp-q4km. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3-14b/events/qwen3-14b-lmx-speed-2026-07-05/REPORT.md.</p>
+<p><a href="#qwen3-14b-lmx-speed-2026-07-05" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -325,6 +351,14 @@ Configuration: llama.cpp Q4_K_M (unsloth) · `qwen3-14b-llamacpp-q4km`.
 <a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3-14b/events/qwen3-14b-wumbo-daily-evaluation-2026-05-07/REPORT.md">Original report</a>
 </div>
 </div>
+
+<details class="publication-citation" id="qwen3-14b-wumbo-daily-evaluation-2026-05-07-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Practical daily-driver evaluation (Ollama era, qwen3-14b-wumbo tag) (2026-05-07). Event: qwen3-14b-wumbo-daily-evaluation-2026-05-07. Configuration: qwen3-14b-ollama-q4km-wumbo. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3-14b/events/qwen3-14b-wumbo-daily-evaluation-2026-05-07/REPORT.md.</p>
+<p><a href="#qwen3-14b-wumbo-daily-evaluation-2026-05-07" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>

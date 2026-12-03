@@ -6,6 +6,7 @@
 
 {% block content %}
 {% set models = get_section(path="evaluations/_index.md") %}
+{% set evidence = load_data(path="data/generated/labs-events.json") %}
 <section class="container page-record archive-page evaluations-page">
   <div class="console-record-bar" aria-label="Record context">
     <span><span class="operator-signal" aria-hidden="true"></span> WUMBOLABS / EVALUATIONS</span>
@@ -31,7 +32,7 @@
     <div class="evaluation-catalog-controls" id="evaluation-controls" hidden>
       <div class="evaluation-search">
         <label for="evaluation-search">Search evaluations</label>
-        <input id="evaluation-search" type="search" placeholder="Model, producer, or artifact" autocomplete="off">
+        <input id="evaluation-search" type="search" placeholder="Model or artifact" autocomplete="off">
       </div>
       <div class="evaluation-sort">
         <label for="evaluation-sort">Sort</label>
@@ -51,6 +52,21 @@
           <option value="all">All</option>
         </select>
       </div>
+      <div class="evaluation-filter">
+        <label for="evaluation-gpu">Tested accelerator</label>
+        <select id="evaluation-gpu" aria-describedby="evaluation-filter-note">
+          <option value="">Any accelerator</option>
+          {% for gpu in evidence.catalog_gpus %}<option>{{ gpu }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="evaluation-filter">
+        <label for="evaluation-section">Recorded WELP section</label>
+        <select id="evaluation-section" aria-describedby="evaluation-filter-note">
+          <option value="">Any section</option>
+          {% for name in evidence.catalog_sections %}<option>{{ name }}</option>{% endfor %}
+        </select>
+      </div>
+      <p class="evaluation-filter-note" id="evaluation-filter-note">Filters must match the same event. Only recorded accelerators and WELP sections are filterable. Artifact and date columns describe the model overall.</p>
       <p class="evaluation-results" id="evaluation-results" role="status" aria-live="polite">All evaluations are shown.</p>
       <div class="evaluation-pagination" role="group" aria-label="Evaluation catalog pages">
         <button id="evaluation-previous" type="button">Previous</button>
@@ -83,7 +99,19 @@
                 <td>{{ page.extra.vendor }}</td>
                 <td>{% if artifact %}<a href="{{ page.permalink }}#tested-profiles">{{ artifact }}</a>{% if page.extra | get(key="catalog_profile_recommended", default=false) %}<br><small>Recommended profile</small>{% endif %}{% else %}Artifact not recorded{% endif %}</td>
                 <td>{% if latest_evidence_date %}{{ latest_evidence_date }}{% else %}Not recorded{% endif %}</td>
-                <td><a href="{{ page.permalink }}">{{ page.extra.event_count }} event{% if page.extra.event_count != 1 %}s{% endif %}</a></td>
+                <td>
+                  <a href="{{ page.permalink }}" data-all-events>{{ page.extra.event_count }} event{% if page.extra.event_count != 1 %}s{% endif %}</a>
+                  <details class="evaluation-match-list" data-evidence-matches hidden>
+                    <summary>Matching events</summary>
+                    <ul>
+                      {% for event in evidence.events | filter(attribute="model_id", value=page.extra.model_id) | sort(attribute="event_date") | reverse %}
+                        {% if event.catalog_gpu or event.catalog_sections %}
+                          <li><a href="{{ event.model_url }}#{{ event.event_id }}" data-evidence-link data-gpu="{{ event.catalog_gpu }}" data-sections="{{ event.catalog_sections | join(sep='|') }}">{{ event.event_title }} ({{ event.event_date }})</a></li>
+                        {% endif %}
+                      {% endfor %}
+                    </ul>
+                  </details>
+                </td>
               </tr>
             {% endif %}
           {% endfor %}
@@ -91,7 +119,7 @@
       </table>
     </div>
     <p class="evaluation-no-results" id="evaluation-no-results" hidden>No evaluations match this search.</p>
-    <noscript><p class="evaluation-noscript">All evaluation rows are shown. Enable JavaScript to search or paginate this catalog.</p></noscript>
+    <noscript><p class="evaluation-noscript">All evaluation rows are shown. Follow a model link to browse its events and configurations.</p></noscript>
   </section>
 </section>
 {% endblock content %}

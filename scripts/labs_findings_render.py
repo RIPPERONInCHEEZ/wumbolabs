@@ -699,11 +699,15 @@ def details_block(summary: str, body: list[str], css_class: str | None = None) -
     return [f"<details{attrs}>", f"<summary>{summary}</summary>", "", *body, "", "</details>"]
 
 
-def json_provenance_details(export: dict[str, Any]) -> list[str] | None:
-    """The immutable section findings/provenance JSON, collapsed.
-
-    The JSON payload stays byte-content-equivalent to the previous renderer.
-    """
+def structured_evidence(entry: dict[str, Any], export: dict[str, Any]) -> list[str] | None:
+    """Link to admitted immutable exports instead of duplicating them in HTML."""
+    source = entry.get("source") or {}
+    if entry["publication_state"] == "published" and source.get("kind") == "repository-cache":
+        url = f"https://github.com/{source['repo']}/blob/{source['ref']}/{source['path']}"
+        return [f'<p class="evaluation-export"><a href="{escape(url)}">'
+                'Structured evidence (JSON)</a>: published export with recorded findings '
+                'and provenance.</p>']
+    # Preserve section data when there is no public immutable export to link.
     sections = export.get("welp_sections")
     if not sections:
         return None
@@ -965,7 +969,7 @@ def gameplay_lines(export):
             "#### Independently captured gameplay", "",
             "Actual independently executed gameplay from the evaluated generated artifact.",
             "Supplementary evidence only; objective scoring remains authoritative.", "",
-            f'<video controls preload="metadata" width="{int(media["width"])}" '
+            f'<video controls preload="none" width="{int(media["width"])}" '
             f'height="{int(media["height"])}">',
             f'<source src="{media["url"]}" type="video/mp4">',
             f'<a href="{media["url"]}">Download the captured H.264 MP4</a>',
@@ -1034,7 +1038,19 @@ def _event_header(entry, export, label, context_summary, narrative):
             links.append(f'<span>Related profile: {escape(pid)}</span>')
     if links:
         lines.extend(['<div class="evaluation-event-links">', *links, '</div>'])
-    return [*lines, '</div>', ""]
+    lines.extend(['</div>', ""])
+    if entry["publication_state"] == "published":
+        citation = f'{event_title(entry, export)} ({date}). Event: {eid}. Configuration: {entry["profile_id"]}.'
+        if ev_url:
+            citation += f' Original evidence: {ev_url}.'
+        lines.extend([f'<details class="publication-citation" id="{eid}-citation">',
+                      '<summary>Cite this event</summary>',
+                      f'<p data-citation-text>{chart_text(citation)}</p>',
+                      f'<p><a href="#{eid}" data-citation-permalink>Permanent event link</a></p>',
+                      '<button type="button" data-copy-citation hidden>Copy citation</button>',
+                      '<span role="status" data-copy-status></span>',
+                      '</details>', ""])
+    return lines
 
 
 def event_metadata(entry, full_profile_name, fmt):
@@ -1083,7 +1099,7 @@ def event_results(entry, export, narrative_body, fmt, opening_chart):
             lines.extend([f'<a id="{entry["event_id"]}-context"></a>', "", *context])
         lines.extend(gameplay_lines(export))
         lines.extend([*details_block("Original narrative and provenance", narrative), ""])
-        if provenance := json_provenance_details(export):
+        if provenance := structured_evidence(entry, export):
             lines.extend([*provenance, ""])
         return lines
 
@@ -1178,7 +1194,7 @@ def event_results(entry, export, narrative_body, fmt, opening_chart):
     for title, record in (("Runtime conditions", runtime), ("Hardware conditions", hardware)):
         if record.get("notes"):
             lines.extend([f"**{title}:** {record['notes']}", ""])
-    provenance = json_provenance_details(export)
+    provenance = structured_evidence(entry, export)
     if provenance:
         lines.extend(provenance)
         lines.append("")
@@ -1238,7 +1254,7 @@ def event_results(entry, export, narrative_body, fmt, opening_chart):
             f'| Native maximum disposition | {fmt(ctx.get("native_maximum_disposition"))} |',
         ])
         if ctx.get("notes"):
-            detail.extend(["", f"<p><small>{ctx['notes']}</small></p>"])
+            detail.extend(["", f"<p><small>{chart_text(ctx['notes'])}</small></p>"])
     lines.extend(details_block(
         "Full tested identity, runtime and context details (exact hashes, versions "
         "and configuration)",
@@ -1318,16 +1334,16 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
     desc = f"Tested configurations, results, and original evidence for {display}."
 
     lines: list[str] = []
-    lines.extend(["+++", f'title = "{display}"', f"description = {json.dumps(desc, ensure_ascii=False)}",
+    lines.extend(["+++", f'title = {json.dumps(display, ensure_ascii=False)}', f"description = {json.dumps(desc, ensure_ascii=False)}",
                   'template = "lab_model.html"', f"weight = {catalog_weight}", "",
                   "[extra]", 'kind = "model"', f'model_id = "{mid}"',
-                  f'vendor = "{fmt(model.get("vendor"))}"',
+                  f'vendor = {json.dumps(fmt(model.get("vendor")), ensure_ascii=False)}',
                   'findings_first = true'])
     if cls_event:
         lines.append(f'classification = "{fmt(cls_event.get("welp_status"))}"')
     if rec_event and recommended_id:
         lines.append(f'recommended_profile_id = "{rec_event["profile_id"]}"')
-        lines.append(f'recommended_profile_name = "{fmt(rec_event.get("profile_name"))}"')
+        lines.append(f'recommended_profile_name = {json.dumps(fmt(rec_event.get("profile_name")), ensure_ascii=False)}')
     if catalog_profile:
         lines.append(f'catalog_artifact = {json.dumps(artifacts[catalog_profile], ensure_ascii=False)}')
         lines.append(f'catalog_profile_id = "{catalog_profile}"')
@@ -1620,7 +1636,7 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
             if note:
                 body.append("")
                 body.append(f"<p><small>Publication provenance note (as recorded): "
-                            f"{note}</small></p>")
+                            f"{chart_text(note)}</small></p>")
         if body:
             lines.extend(details_block(
                 f"Event provenance: {entry['event_date']} "

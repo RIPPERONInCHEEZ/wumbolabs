@@ -92,6 +92,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="initial-evaluation-2026-08-21-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Initial evaluation (deep evaluation, historical llama.cpp) (2026-08-21). Event: initial-evaluation-2026-08-21. Configuration: qwen38-27b-llamacpp-ud-q2-k-xl. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/initial-evaluation-2026-08-21/REPORT.md.</p>
+<p><a href="#initial-evaluation-2026-08-21" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -273,6 +281,14 @@ Configuration: Historical llama.cpp (Unsloth UD-Q2_K_XL GGUF) · `qwen38-27b-lla
 </div>
 </div>
 
+<details class="publication-citation" id="context-envelope-completion-2026-09-12-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Context envelope completion (2026-09-12). Event: context-envelope-completion-2026-09-12. Configuration: qwen38-27b-exl3-h1. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/context-envelope-completion-2026-09-12/REPORT.md.</p>
+<p><a href="#context-envelope-completion-2026-09-12" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -350,6 +366,8 @@ Publication state: published.
 
 **Hardware conditions:** Single-user workstation; AMD Ryzen 7 9800X3D; Fedora Linux 44; displays on iGPU
 
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/context-envelope-completion-2026-09-12/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
+
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
 
@@ -425,6 +443,14 @@ Configuration: ExLlamaV3 H1 (SC_2.20bpw_H3_V3) · `qwen38-27b-exl3-h1`.
 <a href="#h1-canonical-promotion-2026-09-09-measurements">Measurements</a>
 </div>
 </div>
+
+<details class="publication-citation" id="h1-canonical-promotion-2026-09-09-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>H1 deployment / canonical promotion (2026-09-09). Event: h1-canonical-promotion-2026-09-09. Configuration: qwen38-27b-exl3-h1. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/h1-canonical-promotion-2026-09-09/REPORT.md.</p>
+<p><a href="#h1-canonical-promotion-2026-09-09" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
@@ -513,6 +539,8 @@ E18H arm-B (H1) frozen 3,514-token prompt, five cold repetitions after warmup, m
 
 **Hardware conditions:** Single-user workstation; AMD Ryzen 7 9800X3D; Fedora Linux 44
 
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/h1-canonical-promotion-2026-09-09/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
+
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
 
@@ -547,7 +575,7 @@ E18H arm-B (H1) frozen 3,514-token prompt, five cold repetitions after warmup, m
 | Model-card envelope complete | NO |
 | Native maximum disposition | No full model-card context campaign exists for this profile; inherited validated evidence: E18E corrected combined oracle 3/3 requests / 15/15 target fields exact on H1 at ~58.8K actual input tokens (prompts 58,849/58,902/58,883) |
 
-<p><small>H1 scope is exact: text-only, width 1, batch 1, the named artifact and runtime release; no width>1, batch>1, multimodal, tensor-parallel, other architecture/artifact/runtime/release, or recurrent-geometry validation is implied.</small></p>
+<p><small>H1 scope is exact: text-only, width 1, batch 1, the named artifact and runtime release; no width&gt;1, batch&gt;1, multimodal, tensor-parallel, other architecture/artifact/runtime/release, or recurrent-geometry validation is implied.</small></p>
 
 </details>
 
@@ -586,6 +614,14 @@ Configuration: ExLlamaV3 H1 (SC_2.20bpw_H3_V3) · `qwen38-27b-exl3-h1`.
 <a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/qwen38-27b-quant-showdowns-2026-08-20/REPORT.md">Original report</a>
 </div>
 </div>
+
+<details class="publication-citation" id="qwen38-27b-quant-showdowns-2026-08-20-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>llama.cpp quant/variant showdown runs (LLMGauge era) (2026-08-20). Event: qwen38-27b-quant-showdowns-2026-08-20. Configuration: qwen38-27b-llamacpp-ud-q2-k-xl. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/qwen38-27b-quant-showdowns-2026-08-20/REPORT.md.</p>
+<p><a href="#qwen38-27b-quant-showdowns-2026-08-20" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>

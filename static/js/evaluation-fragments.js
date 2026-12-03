@@ -14,7 +14,7 @@
     if (!model.contains(target)) return null;
 
     let opened = false;
-    for (let details = target.parentElement?.closest('details'); details;
+    for (let details = target.closest('details'); details;
       details = details.parentElement?.closest('details')) {
       if (!details.open) {
         details.open = true;

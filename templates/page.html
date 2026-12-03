@@ -2,17 +2,26 @@
 
 {% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
 
+{% block head %}
+  {% if current_path is starting_with("/records/") %}
+    <script src="/js/citations.js?v={{ config.extra.site_version }}" defer></script>
+  {% endif %}
+{% endblock head %}
+
 {% block content %}
 {% set is_record = current_path is starting_with("/records/") %}
-<section class="container page-record{% if not is_record %} context-page{% endif %}">
+{% if is_record %}
+<article class="container page-record research-report" itemscope itemtype="https://schema.org/TechArticle">
+{% else %}
+<section class="container page-record context-page">
   <div class="console-record-bar" aria-label="Page context">
-    <span><span class="operator-signal" aria-hidden="true"></span> WUMBOLABS / {% if is_record %}RESEARCH{% elif current_path == "/contact/" %}LINKS &amp; CONTACT{% else %}ABOUT{% endif %}</span>
-    {% if is_record %}<span>TECHNICAL REPORT</span>{% endif %}
+    <span><span class="operator-signal" aria-hidden="true"></span> WUMBOLABS / {% if current_path == "/contact/" %}LINKS &amp; CONTACT{% else %}ABOUT{% endif %}</span>
   </div>
   <p class="console-record-path">
     <span class="operator-prompt" aria-hidden="true">wl@lab:~$</span>
     <span>{{ current_path }}</span>
   </p>
+{% endif %}
   {% set back_url = page.extra | get(key="back_url", default="/records/") %}
   {% set back_label = page.extra | get(key="back_label", default="Back to Reports") %}
   {% if is_record or page.extra | get(key="back_url", default=false) %}
@@ -22,18 +31,42 @@
   {% endif %}
 
   <header class="page-record-header">
-    <h1>{{ page.title }}</h1>
+    <h1{% if is_record %} itemprop="headline"{% endif %}>{{ page.title }}</h1>
     {% if page.description %}
-      <p class="page-record-description">{{ page.description }}</p>
+      <p class="page-record-description"{% if is_record %} itemprop="description"{% endif %}>{{ page.description }}</p>
     {% endif %}
-    {% if page.extra.record_type or page.date %}
-      <p class="page-record-date">{% if page.extra.record_type %}{{ page.extra.record_type }}{% endif %}{% if page.extra.record_type and page.date %} / {% endif %}{% if page.date %}{{ page.date }}{% endif %}</p>
+    {% if is_record %}
+      <p class="publication-meta">
+        {% if page.extra.record_type %}<span>{{ page.extra.record_type | title }}</span>{% endif %}
+        {% if page.date %}<time itemprop="datePublished" datetime="{{ page.date }}">{{ page.date | date(format="%d %b %Y") }}</time>{% endif %}
+        {% for author in page.authors %}<span itemprop="author">{{ author }}</span>{% endfor %}
+      </p>
     {% endif %}
   </header>
 
-  <div class="page-record-content">
+  {% if is_record %}
+    <p class="print-source">Printed research report. Original links and online version: {{ page.permalink }}</p>
+    {% if page.toc | length > 2 %}
+      <nav class="publication-contents" aria-label="On this page">
+        <p>On this page</p>
+        <ul>{% for heading in page.toc %}<li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>{% endfor %}</ul>
+      </nav>
+    {% endif %}
+  {% endif %}
+
+  <div class="page-record-content"{% if is_record %} itemprop="articleBody"{% endif %}>
     {{ page.content | safe }}
   </div>
+
+  {% if is_record %}
+    <details class="publication-citation" id="citation">
+      <summary>Cite this publication</summary>
+      <p data-citation-text>{% if page.authors %}{{ page.authors | join(sep=", ") }}. {% endif %}{{ page.title }}{% if page.date %} ({{ page.date }}){% endif %}. WumboLabs.</p>
+      <p><a href="{{ page.permalink }}" data-citation-permalink itemprop="url">Permanent report link</a></p>
+      <button type="button" data-copy-citation hidden>Copy citation</button>
+      <span role="status" data-copy-status></span>
+    </details>
+  {% endif %}
 
   {% if is_record and page.word_count >= 400 %}
     <nav class="page-exit" aria-label="After this record">
@@ -41,5 +74,5 @@
       <a href="#main-content">Back to top ↑</a>
     </nav>
   {% endif %}
-</section>
+{% if is_record %}</article>{% else %}</section>{% endif %}
 {% endblock content %}

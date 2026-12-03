@@ -76,6 +76,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="neohorse-1-9b-rtx5070-welp-reasoning-on-20260925-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>First fresh-model WELP campaign under the model-agentic snapshot: full Model science of the publisher-default Reasoning On profile; case C measured (Reasoning Off sibling required) (2026-09-25). Event: neohorse-1-9b-rtx5070-welp-reasoning-on-20260925. Configuration: neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on. Original evidence: https://github.com/WumboLabs/evaluations/blob/bf5e29e1afee4f391c4b8f83e77636b887453f53/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-on-20260925/REPORT.md.</p>
+<p><a href="#neohorse-1-9b-rtx5070-welp-reasoning-on-20260925" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -101,6 +109,8 @@ Publication state: published.
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>canonical practical profile Q8_0 llama.cpp; the benchmark workload is reasoning-state invariant</small></p>
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/f551e9cc0b00afd5eb8a3bde81ed6f52a12e4e0b/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-on-20260925/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -175,6 +185,14 @@ Configuration: llama.cpp official Q8_0 (Reasoning On = publisher default, deploy
 </div>
 </div>
 
+<details class="publication-citation" id="neohorse-1-9b-rtx5070-welp-reasoning-off-20260925-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model (2026-09-25). Event: neohorse-1-9b-rtx5070-welp-reasoning-off-20260925. Configuration: neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off. Original evidence: https://github.com/WumboLabs/evaluations/blob/bf5e29e1afee4f391c4b8f83e77636b887453f53/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-off-20260925/REPORT.md.</p>
+<p><a href="#neohorse-1-9b-rtx5070-welp-reasoning-off-20260925" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -200,6 +218,8 @@ Publication state: published.
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>canonical practical profile Q8_0 llama.cpp; the benchmark workload is reasoning-state invariant</small></p>
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/9ecf4f8bd1eed70df5047c64cbe6b1a1b779d1bc/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-off-20260925/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -274,6 +294,14 @@ Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) 
 </div>
 </div>
 
+<details class="publication-citation" id="neohorse-1-9b-rtx5070-welp-agentic-20260925-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>First fresh-model WELP Agentic event: dual-adapter qualification, three required task classes with two scored (1 PASS / 1 FAIL) and the system class INTEGRATION_BLOCKED by a deterministic frozen-harness defect (2026-09-25). Event: neohorse-1-9b-rtx5070-welp-agentic-20260925. Configuration: neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on. Original evidence: https://github.com/WumboLabs/evaluations/blob/bf5e29e1afee4f391c4b8f83e77636b887453f53/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-agentic-20260925/REPORT.md.</p>
+<p><a href="#neohorse-1-9b-rtx5070-welp-agentic-20260925" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -299,6 +327,8 @@ Publication state: published.
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>canonical practical profile Q8_0 llama.cpp; the benchmark workload is reasoning-state invariant</small></p>
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/f551e9cc0b00afd5eb8a3bde81ed6f52a12e4e0b/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-agentic-20260925/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>

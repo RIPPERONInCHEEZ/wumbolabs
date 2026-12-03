@@ -2131,6 +2131,7 @@ body {
 
 .evaluation-search,
 .evaluation-sort,
+.evaluation-filter,
 .evaluation-page-size {
   display: grid;
   min-width: 0;
@@ -2211,6 +2212,26 @@ body {
   grid-column: 2 / -1;
   font-variant-numeric: tabular-nums;
 }
+
+.evaluation-filter-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--wl-text-soft);
+  font-size: 0.875rem;
+}
+
+.evaluation-match-list summary {
+  color: var(--wl-interactive);
+  cursor: pointer;
+}
+
+.evaluation-match-list ul {
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1rem;
+  min-width: 12ch;
+}
+
+.evaluation-match-list li + li { margin-top: 0.5rem; }
 
 .evaluation-table-hint {
   display: none;
@@ -2983,4 +3004,131 @@ main :is(a, button, input, select, summary, [tabindex]):focus-visible {
   .evaluation-model details.evaluation-event-data {
     padding-inline: 0.75rem;
   }
+}
+
+.recent-evidence {
+  border-top: 1px solid var(--wl-border);
+}
+
+.recent-evidence h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.7rem;
+}
+
+.recent-evidence ul,
+.publication-contents ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recent-evidence li + li { margin-top: 0.8rem; }
+.recent-evidence li p {
+  margin: 0;
+  color: var(--wl-text-soft);
+  font-size: 0.875rem;
+}
+
+.recent-evidence a,
+.archive-feed a,
+.publication-contents a {
+  color: var(--wl-interactive);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.publication-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  color: var(--wl-text-soft);
+}
+
+.publication-contents {
+  margin-block: 1.25rem 1.75rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--wl-control-border);
+}
+
+.publication-contents p { margin: 0 0 0.4rem; }
+.publication-contents li + li { margin-top: 0.25rem; }
+.publication-citation { overflow-wrap: anywhere; }
+.evaluation-event > .publication-citation { margin: 0 1rem 0.75rem; }
+.publication-citation button:not([hidden]) {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--wl-control-border);
+  font: inherit;
+  color: var(--wl-text);
+  background: var(--wl-bg-deep);
+  cursor: pointer;
+}
+.publication-citation [role="status"] { margin-inline-start: 0.4rem; }
+
+.welp-workflow { max-width: 27rem; margin: 1.5rem 0; }
+.welp-workflow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--wl-bg-deep);
+  border: 1px solid var(--wl-border);
+}
+.welp-workflow figcaption {
+  margin: 0.65rem 0 0;
+  font-size: 0.875rem;
+  color: var(--wl-text-soft);
+}
+.welp-workflow text {
+  fill: var(--wl-text);
+  text-anchor: middle;
+  font-size: 17px;
+  font-weight: 650;
+}
+.welp-workflow .welp-flow-label {
+  fill: var(--wl-text-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+.welp-workflow .welp-flow-boxes { fill: var(--wl-bg-panel); stroke: var(--wl-control-border); }
+.welp-workflow .welp-flow-public { stroke: var(--wl-interactive); }
+.welp-workflow .welp-flow-edges { fill: none; stroke: var(--wl-control-border); stroke-width: 1.5; }
+.welp-workflow .welp-flow-optional { stroke-dasharray: 5 4; }
+.welp-workflow marker { fill: var(--wl-control-border); }
+
+.print-source { display: none; }
+
+@media print {
+  @page { margin: 16mm; }
+
+  :root {
+    color-scheme: light;
+    --wl-bg: #fff;
+    --wl-bg-deep: #fff;
+    --wl-bg-panel: #fff;
+    --wl-bg-elevated: #fff;
+    --wl-text: #161218;
+    --wl-text-soft: #302934;
+    --wl-text-muted: #49414d;
+    --wl-border: #ccc6ce;
+    --wl-border-strong: #867d8b;
+    --wl-control-border: #867d8b;
+    --wl-oxide: #844425;
+    --wl-interactive: #70351c;
+    --wl-status-ok: #245e44;
+    --wl-status-risk: #9c3430;
+  }
+
+  body { background: #fff; color: var(--wl-text); font-size: 10pt; }
+  .site-header, .site-footer, .skip-link, .page-back, .page-exit, .publication-contents,
+  .evaluation-jumps, .evaluation-model nav, .publication-citation, video,
+  .lab-findings-provenance, .evaluation-model details:not([open]) { display: none !important; }
+
+  .research-report, .evaluation-model { width: 100%; max-width: none; padding: 0; }
+  .print-source { display: block; overflow-wrap: anywhere; }
+  .page-record-header h1 { font-size: 22pt; }
+  .page-record-content :is(h2, h3, h4) { break-after: avoid; }
+  .page-record-content :is(figure, tr, .evaluation-event-summary) { break-inside: avoid; }
+  .page-record-content :is(table, .evaluation-data-scroll) { overflow: visible; max-width: 100%; }
+  .evaluation-model :is(th, td) { min-width: 0; overflow-wrap: anywhere; }
+  .page-record-content a { color: var(--wl-interactive); text-decoration: underline; }
+  .lab-chart { print-color-adjust: exact; }
 }

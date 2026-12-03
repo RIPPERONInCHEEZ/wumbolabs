@@ -115,11 +115,25 @@ for targeted layout, chart, typography, and UX ideas. These references are not
 installed. Treat all upstream guidance as advisory: no scripts, hooks, remote
 services, or imported design systems without separate authorization.
 
+For website quality and research work, use the local Markdown-only
+[static-site-quality](.agents/skills/static-site-quality/SKILL.md) and
+[research-communication](.agents/skills/research-communication/SKILL.md)
+skills alongside the design skills above. Each links to its reviewed upstream
+revisions and records the limits of the guidance. These are WumboLabs workflows,
+not copies of upstream toolkits: they require no installer, scripts, accounts,
+network services or additional publication gate.
+
 Keep the Furnace Plum tokens, branding, research routes, Zola templates, and
 native interactions. Charts keep their original semantics, exact values and
 scope; a figure must cite its source and work without JavaScript or remote assets.
 Routine evaluation publication continues through the shared renderer and existing
 scientific checks without an additional design-review gate.
+
+The repository owns the Cloudflare Pages headers in `static/_headers`.
+Framing and embedded objects are blocked; a separate CSP reports stricter
+resource-policy violations to the browser console only. Do not enforce that
+policy until the production-injected challenge and email protection have
+been checked. No external report collector is configured.
 
 ## Deployment
 

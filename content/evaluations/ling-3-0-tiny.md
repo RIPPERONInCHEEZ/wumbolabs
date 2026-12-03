@@ -76,6 +76,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Reasoning On classification re-derived under the 2026-09-25 reasoning-profiles snapshot from retained hash-bound evidence (no new inference) (2026-09-25). Event: ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925. Configuration: ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment. Original evidence: https://github.com/WumboLabs/evaluations/blob/a5717d2fecc21184da6dfa20d973fb8e4fbca0e4/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925/REPORT.md.</p>
+<p><a href="#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -101,6 +109,8 @@ Publication state: published.
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>the engine-native llama-bench record does not exercise the reasoning control, so both reasoning profiles share this record</small></p>
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/c41e09b5909f633e3d9093747398e162e17a50c4/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -176,6 +186,14 @@ Configuration: llama.cpp official Q8_0 (reasoning-on, deployment sampler, 32K) Â
 </div>
 </div>
 
+<details class="publication-citation" id="ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model (2026-09-25). Event: ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925. Configuration: ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off. Original evidence: https://github.com/WumboLabs/evaluations/blob/a5717d2fecc21184da6dfa20d973fb8e4fbca0e4/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925/REPORT.md.</p>
+<p><a href="#ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -201,6 +219,8 @@ Publication state: published.
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>this profile's own bench re-measurement; consistent with the existing service record (benchmark does not exercise the reasoning control; no duplicate submitted)</small></p>
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/c41e09b5909f633e3d9093747398e162e17a50c4/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -276,6 +296,14 @@ Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) 
 </div>
 </div>
 
+<details class="publication-citation" id="ling-3-0-tiny-rtx5070-welp-agentic-20260925-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>First WELP Agentic section execution: three bounded tool tasks through the pinned harness in a disposable offline sandbox; methodology-validation event on a known model (2026-09-25). Event: ling-3-0-tiny-rtx5070-welp-agentic-20260925. Configuration: ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off. Original evidence: https://github.com/WumboLabs/evaluations/blob/599063be57edd4f3b01f27c33da02d48abc541d8/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-agentic-20260925/REPORT.md.</p>
+<p><a href="#ling-3-0-tiny-rtx5070-welp-agentic-20260925" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -301,6 +329,8 @@ Publication state: published.
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>this profile's own bench re-measurement; consistent with the existing service record (benchmark does not exercise the reasoning control; no duplicate submitted)</small></p>
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/0382fc7dd89fd403869fa3d81830adc15233da7b/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-agentic-20260925/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -376,6 +406,14 @@ Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) 
 </div>
 </div>
 
+<details class="publication-citation" id="ling-3-0-tiny-rtx5070-welp-characterization-20260924-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Second WELP stabilization-cohort campaign: hybrid-attention MoE characterized end-to-end on the pinned runtime (official Q8_0) (2026-09-24). Event: ling-3-0-tiny-rtx5070-welp-characterization-20260924. Configuration: ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment. Original evidence: https://github.com/WumboLabs/evaluations/blob/43f56d8add4b3dfc51183ccd818fc6037e79bd9c/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-characterization-20260924/REPORT.md.</p>
+<p><a href="#ling-3-0-tiny-rtx5070-welp-characterization-20260924" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -400,6 +438,8 @@ Publication state: published.
 - Status: SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/719810861ab6d02136ea68fdd5d5e4e34e3e4ddb/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-characterization-20260924/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -524,7 +564,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-25`, event_id `ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925`, event_type `follow-up`, evidence_scope `['reliability', 'context', 'capabilities', 'performance', 'localmaxxing', 'model-classification']`, model_id `ling-3.0-tiny`, profile_id `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment`, profile_status `current`, related_profile_ids `['ling-3-0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off']`
 - Export source pin: repository-cache WumboLabs/evaluations @ `c41e09b5909f633e3d9093747398e162e17a50c4` path models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925/website-publication.json sha256 `84a8a7153682ff4d311ffc082b04758ddae1662a73983164c309b14dfb74f2e3`
 
-<p><small>Publication provenance note (as recorded): Reuse/re-derivation event under welp-reasoning-topology-0.1.0-draft: full migration matrix (REUSE/RE-DERIVED/INCOMPARABLE) in the campaign's REUSE-MIGRATION.md; the source event stays immutable. Executed under snapshot welp-next-snapshot-2026-09-25-reasoning-profiles (WELP commit 193cb645c81440cc1232447f3ebc32a8197a7f3e, DRAFT - NOT v1.0).</small></p>
+<p><small>Publication provenance note (as recorded): Reuse/re-derivation event under welp-reasoning-topology-0.1.0-draft: full migration matrix (REUSE/RE-DERIVED/INCOMPARABLE) in the campaign&#x27;s REUSE-MIGRATION.md; the source event stays immutable. Executed under snapshot welp-next-snapshot-2026-09-25-reasoning-profiles (WELP commit 193cb645c81440cc1232447f3ebc32a8197a7f3e, DRAFT - NOT v1.0).</small></p>
 
 </details>
 

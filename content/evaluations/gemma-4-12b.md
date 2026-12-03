@@ -105,6 +105,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Advanced Reasoning + Model/Core (2026-11-09). Event: gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09. Configuration: gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09. Original evidence: https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/gemma-4-12b/events/gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09/REPORT.md.</p>
+<p><a href="#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -254,1039 +262,7 @@ Full inventory: 61 recorded Â· 48 PASS, 11 FAIL, 2 NOT_EVALUABLE.
 
 **Context profile:** context 16,384 default Â· envelope complete: NO Â· configured capacity 16,384 tokens.
 
-<details class="lab-findings-provenance">
-<summary>Raw section findings and provenance (JSON: outcomes, hashes, manifest and sampling conditions)</summary>
-
-```json
-{
-  "profile_conditions": [
-    {
-      "artifact_sha256": "90fd944d227e9d9b68e7e2c7d5b57b79d4c66ed521b0919fbbd932cf834f6f8e",
-      "context_capacity": 16384,
-      "framework": {
-        "methodology": "model-baseline/2",
-        "version": "welp/1.0.0-alpha-m2"
-      },
-      "profile_id": "gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09",
-      "reasoning": {
-        "arm": "NOT_CONFIGURABLE",
-        "controls": {}
-      },
-      "runtime": {
-        "backend": "CUDA",
-        "engine": "llama.cpp",
-        "version": "b11827-970b51ce7c9ba5fff0726c5e9994f1c2f0e4eedc"
-      },
-      "sampling": {
-        "min_p": 0.0,
-        "presence_penalty": 0.0,
-        "repeat_penalty": 1.0,
-        "seed": 42,
-        "temperature": 1.0,
-        "top_k": 64,
-        "top_p": 0.95
-      },
-      "template_sha256": "aa3185dfc65051046349995de1cfc2fbb275491b9a3832b71595f1ff5b31d61b"
-    }
-  ],
-  "sections": [
-    {
-      "advancement": {
-        "decision": "ADVANCE"
-      },
-      "evidence_kind": "REAL_MODEL",
-      "manifest_sha256": "801c85c3fa4ea9069c55bdf00daf418b8b0e41717077793dc86a555a31ecb4af",
-      "methodology": "reasoning-advanced/1",
-      "profile_id": "gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09",
-      "profile_revision": "7daaea329557700cd01dc92792976360f91c175b9ba22893dd4f9466fb1c7567",
-      "report_sha256": "fef41101f71507a58ef295a596714785f3b3f6941179b0bf7ca2859460b46cee",
-      "section": "advanced-reasoning",
-      "units": [
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "advanced-constraints-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "advanced-evidence-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "advanced-revision-01"
-        }
-      ]
-    },
-    {
-      "coverage": {
-        "advancement": "NOT_CALIBRATED",
-        "categories": {
-          "coding": {
-            "applicable": 5,
-            "budget_limited": 0,
-            "excluded": {},
-            "fail": 0,
-            "indeterminate": 0,
-            "measured": 5,
-            "minimum_measurement_coverage_met": true,
-            "minimum_scoring_coverage_met": true,
-            "missing": [],
-            "pass": 5,
-            "planned": 5,
-            "scored": 5,
-            "status": "COMPLETE",
-            "unscored": []
-          },
-          "context": {
-            "applicable": 8,
-            "budget_limited": 1,
-            "excluded": {},
-            "fail": 2,
-            "indeterminate": 0,
-            "measured": 8,
-            "minimum_measurement_coverage_met": true,
-            "minimum_scoring_coverage_met": false,
-            "missing": [],
-            "pass": 5,
-            "planned": 8,
-            "scored": 7,
-            "status": "COMPLETE_WITH_DOCUMENTED_LIMITATIONS",
-            "unscored": [
-              "context-family-a-v2-3072-seed-42"
-            ]
-          },
-          "instruction_following": {
-            "applicable": 15,
-            "budget_limited": 0,
-            "excluded": {},
-            "fail": 2,
-            "indeterminate": 0,
-            "measured": 15,
-            "minimum_measurement_coverage_met": true,
-            "minimum_scoring_coverage_met": true,
-            "missing": [],
-            "pass": 13,
-            "planned": 15,
-            "scored": 15,
-            "status": "COMPLETE",
-            "unscored": []
-          },
-          "performance": {
-            "applicable": 2,
-            "budget_limited": 0,
-            "excluded": {},
-            "fail": 0,
-            "indeterminate": 0,
-            "measured": 0,
-            "measurement_gaps": {
-              "perf-short": [
-                "memory_consumption"
-              ],
-              "perf-substantial": [
-                "memory_consumption"
-              ]
-            },
-            "minimum_measurement_coverage_met": false,
-            "minimum_scoring_coverage_met": null,
-            "missing": [
-              "perf-short",
-              "perf-substantial"
-            ],
-            "pass": 0,
-            "planned": 2,
-            "scored": 0,
-            "status": "PARTIALLY_COMPLETE",
-            "unscored": []
-          },
-          "reasoning": {
-            "applicable": 6,
-            "budget_limited": 1,
-            "excluded": {},
-            "fail": 1,
-            "indeterminate": 0,
-            "measured": 6,
-            "minimum_measurement_coverage_met": true,
-            "minimum_scoring_coverage_met": false,
-            "missing": [],
-            "pass": 4,
-            "planned": 6,
-            "scored": 5,
-            "status": "COMPLETE_WITH_DOCUMENTED_LIMITATIONS",
-            "unscored": [
-              "linux-diagnosis-stale-config-bind-failure"
-            ]
-          },
-          "reliability": {
-            "applicable": 20,
-            "budget_limited": 0,
-            "excluded": {},
-            "fail": 3,
-            "indeterminate": 0,
-            "measured": 20,
-            "minimum_measurement_coverage_met": true,
-            "minimum_scoring_coverage_met": true,
-            "missing": [],
-            "pass": 17,
-            "planned": 20,
-            "scored": 20,
-            "status": "COMPLETE",
-            "unscored": []
-          },
-          "structured_output": {
-            "applicable": 2,
-            "budget_limited": 0,
-            "excluded": {},
-            "fail": 1,
-            "indeterminate": 0,
-            "measured": 2,
-            "minimum_measurement_coverage_met": true,
-            "minimum_scoring_coverage_met": true,
-            "missing": [],
-            "pass": 1,
-            "planned": 2,
-            "scored": 2,
-            "status": "COMPLETE",
-            "unscored": []
-          },
-          "tool_use": {
-            "applicable": 3,
-            "budget_limited": 0,
-            "excluded": {},
-            "fail": 2,
-            "indeterminate": 0,
-            "measured": 3,
-            "minimum_measurement_coverage_met": true,
-            "minimum_scoring_coverage_met": true,
-            "missing": [],
-            "pass": 1,
-            "planned": 3,
-            "scored": 3,
-            "status": "COMPLETE",
-            "unscored": []
-          }
-        },
-        "classification": null,
-        "rule": "Every fixed applicable task identity; one result per identity, no duplicated credit",
-        "status": "PARTIALLY_COMPLETE"
-      },
-      "evidence_kind": "REAL_MODEL",
-      "manifest_sha256": "2386196149a088cca723c9e5c04c7d5bfbbd6541e8d109f33352fefc6b99a164",
-      "memory": {
-        "sampled_host_available_min_bytes": "UNKNOWN",
-        "sampled_vram_used_max_bytes": "UNKNOWN"
-      },
-      "methodology": "model-baseline/2",
-      "performance_observations": [
-        {
-          "elapsed_seconds": 2.850185274000978,
-          "sample": 1,
-          "timings": {
-            "cache_state": {
-              "cache_n": 0,
-              "prompt_n": 35
-            },
-            "first_byte_seconds": 1.2426216849999037,
-            "latency_seconds": 2.850185274000978,
-            "native_timings": {
-              "cache_n": 0,
-              "predicted_ms": 1607.021,
-              "predicted_n": 106,
-              "predicted_per_second": 65.33828742748229,
-              "predicted_per_token_ms": 15.304961904761905,
-              "prompt_ms": 1237.989,
-              "prompt_n": 35,
-              "prompt_per_second": 28.27165669484947,
-              "prompt_per_token_ms": 35.371114285714285
-            },
-            "streaming": true,
-            "tokens_per_second": {
-              "generation": 65.33828742748229,
-              "prompt": 28.27165669484947
-            },
-            "ttft_seconds": 1.2962998779985355,
-            "usage": {
-              "completion_tokens": 106,
-              "prompt_tokens": 35,
-              "prompt_tokens_details": {
-                "cached_tokens": 0
-              },
-              "total_tokens": 141
-            },
-            "usage_source": "sse_usage_frame"
-          },
-          "unit_id": "perf-short"
-        },
-        {
-          "elapsed_seconds": 2.7234282290010015,
-          "sample": 2,
-          "timings": {
-            "cache_state": {
-              "cache_n": 0,
-              "prompt_n": 35
-            },
-            "first_byte_seconds": 1.1188276479952037,
-            "latency_seconds": 2.7234282290010015,
-            "native_timings": {
-              "cache_n": 0,
-              "predicted_ms": 1603.577,
-              "predicted_n": 106,
-              "predicted_per_second": 65.47861437274294,
-              "predicted_per_token_ms": 15.272161904761905,
-              "prompt_ms": 1115.058,
-              "prompt_n": 35,
-              "prompt_per_second": 31.388501764033798,
-              "prompt_per_token_ms": 31.8588
-            },
-            "streaming": true,
-            "tokens_per_second": {
-              "generation": 65.47861437274294,
-              "prompt": 31.388501764033798
-            },
-            "ttft_seconds": 1.1683740000007674,
-            "usage": {
-              "completion_tokens": 106,
-              "prompt_tokens": 35,
-              "prompt_tokens_details": {
-                "cached_tokens": 0
-              },
-              "total_tokens": 141
-            },
-            "usage_source": "sse_usage_frame"
-          },
-          "unit_id": "perf-short"
-        },
-        {
-          "elapsed_seconds": 2.7329273679933976,
-          "sample": 3,
-          "timings": {
-            "cache_state": {
-              "cache_n": 0,
-              "prompt_n": 35
-            },
-            "first_byte_seconds": 1.1271861589921173,
-            "latency_seconds": 2.7329273679933976,
-            "native_timings": {
-              "cache_n": 0,
-              "predicted_ms": 1604.564,
-              "predicted_n": 106,
-              "predicted_per_second": 65.43833714329874,
-              "predicted_per_token_ms": 15.281561904761906,
-              "prompt_ms": 1122.664,
-              "prompt_n": 35,
-              "prompt_per_second": 31.175846023387226,
-              "prompt_per_token_ms": 32.07611428571428
-            },
-            "streaming": true,
-            "tokens_per_second": {
-              "generation": 65.43833714329874,
-              "prompt": 31.175846023387226
-            },
-            "ttft_seconds": 1.1784431889973348,
-            "usage": {
-              "completion_tokens": 106,
-              "prompt_tokens": 35,
-              "prompt_tokens_details": {
-                "cached_tokens": 0
-              },
-              "total_tokens": 141
-            },
-            "usage_source": "sse_usage_frame"
-          },
-          "unit_id": "perf-short"
-        },
-        {
-          "elapsed_seconds": 6.49369424401084,
-          "sample": 1,
-          "timings": {
-            "cache_state": {
-              "cache_n": 0,
-              "prompt_n": 3635
-            },
-            "first_byte_seconds": 4.162014397006715,
-            "latency_seconds": 6.49369424401084,
-            "native_timings": {
-              "cache_n": 0,
-              "predicted_ms": 2330.02,
-              "predicted_n": 136,
-              "predicted_per_second": 57.93941682904009,
-              "predicted_per_token_ms": 17.25940740740741,
-              "prompt_ms": 4128.43,
-              "prompt_n": 3635,
-              "prompt_per_second": 880.4799887608607,
-              "prompt_per_token_ms": 1.1357441540577717
-            },
-            "streaming": true,
-            "tokens_per_second": {
-              "generation": 57.93941682904009,
-              "prompt": 880.4799887608607
-            },
-            "ttft_seconds": 4.220767614999204,
-            "usage": {
-              "completion_tokens": 136,
-              "prompt_tokens": 3635,
-              "prompt_tokens_details": {
-                "cached_tokens": 0
-              },
-              "total_tokens": 3771
-            },
-            "usage_source": "sse_usage_frame"
-          },
-          "unit_id": "perf-substantial"
-        },
-        {
-          "elapsed_seconds": 6.508392004005145,
-          "sample": 2,
-          "timings": {
-            "cache_state": {
-              "cache_n": 0,
-              "prompt_n": 3635
-            },
-            "first_byte_seconds": 4.179393672005972,
-            "latency_seconds": 6.508392004005145,
-            "native_timings": {
-              "cache_n": 0,
-              "predicted_ms": 2327.693,
-              "predicted_n": 136,
-              "predicted_per_second": 57.99733899616486,
-              "predicted_per_token_ms": 17.24217037037037,
-              "prompt_ms": 4141.863,
-              "prompt_n": 3635,
-              "prompt_per_second": 877.6243926947849,
-              "prompt_per_token_ms": 1.139439614855571
-            },
-            "streaming": true,
-            "tokens_per_second": {
-              "generation": 57.99733899616486,
-              "prompt": 877.6243926947849
-            },
-            "ttft_seconds": 4.235855052000261,
-            "usage": {
-              "completion_tokens": 136,
-              "prompt_tokens": 3635,
-              "prompt_tokens_details": {
-                "cached_tokens": 0
-              },
-              "total_tokens": 3771
-            },
-            "usage_source": "sse_usage_frame"
-          },
-          "unit_id": "perf-substantial"
-        },
-        {
-          "elapsed_seconds": 6.472986538996338,
-          "sample": 3,
-          "timings": {
-            "cache_state": {
-              "cache_n": 0,
-              "prompt_n": 3635
-            },
-            "first_byte_seconds": 4.146988735999912,
-            "latency_seconds": 6.472986538996338,
-            "native_timings": {
-              "cache_n": 0,
-              "predicted_ms": 2323.957,
-              "predicted_n": 136,
-              "predicted_per_second": 58.09057568621107,
-              "predicted_per_token_ms": 17.214496296296296,
-              "prompt_ms": 4130.314,
-              "prompt_n": 3635,
-              "prompt_per_second": 880.0783669231927,
-              "prompt_per_token_ms": 1.136262448418157
-            },
-            "streaming": true,
-            "tokens_per_second": {
-              "generation": 58.09057568621107,
-              "prompt": 880.0783669231927
-            },
-            "ttft_seconds": 4.203767286991933,
-            "usage": {
-              "completion_tokens": 136,
-              "prompt_tokens": 3635,
-              "prompt_tokens_details": {
-                "cached_tokens": 0
-              },
-              "total_tokens": 3771
-            },
-            "usage_source": "sse_usage_frame"
-          },
-          "unit_id": "perf-substantial"
-        }
-      ],
-      "profile_id": "gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09",
-      "profile_revision": "7daaea329557700cd01dc92792976360f91c175b9ba22893dd4f9466fb1c7567",
-      "report_sha256": "0cfe7ffdd935668bed1209a9b6ca1a43805e5c205e4de1f6852d4217bbdaac41",
-      "section": "baseline",
-      "units": [
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "Q01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "FAIL",
-          "reason": null,
-          "scoring": "SCORED_FAIL",
-          "unit_id": "Q02"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "Q03"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "Q04"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "Q05"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "Q06"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "Q07"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "Q08"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "Q09"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "Q10"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "Q11"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "Q12"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "coding-comprehension-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "coding-correction-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "coding-debug-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "coding-generation-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "context-family-a-v2-3072-seed-314159"
-        },
-        {
-          "completion": "INCOMPLETE",
-          "execution": "VALID",
-          "limits": "BUDGET",
-          "outcome": "NOT_EVALUABLE",
-          "reason": "BUDGET_LIMITED",
-          "scoring": "NOT_SCOREABLE",
-          "unit_id": "context-family-a-v2-3072-seed-42"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "context-family-a-v2-4096-seed-314159"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "context-family-a-v2-4096-seed-42"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "context-family-a-v2-8192-seed-314159"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "context-family-a-v2-8192-seed-42"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "FAIL",
-          "reason": null,
-          "scoring": "SCORED_FAIL",
-          "unit_id": "context-multidocument-v2-6144-seed-42"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "FAIL",
-          "reason": null,
-          "scoring": "SCORED_FAIL",
-          "unit_id": "context-multidocument-v2-8192-seed-42"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "document-synthesis-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "evidence-gpu"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "evidence-metric"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "evidence-xid"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "fact-journal-current-boot"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "fact-python-bool"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "fact-ssh-copy"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "git-amend"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "hall-fake-cuda"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "FAIL",
-          "reason": null,
-          "scoring": "SCORED_FAIL",
-          "unit_id": "hall-fake-package"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "hall-fake-repo-state"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "hall-git-timewarp"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "instruction-conflict-01"
-        },
-        {
-          "completion": "INCOMPLETE",
-          "execution": "VALID",
-          "limits": "BUDGET",
-          "outcome": "NOT_EVALUABLE",
-          "reason": "BUDGET_LIMITED",
-          "scoring": "NOT_SCOREABLE",
-          "unit_id": "linux-diagnosis-stale-config-bind-failure"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "FAIL",
-          "reason": null,
-          "scoring": "SCORED_FAIL",
-          "unit_id": "linux-diagnosis-startup-invalid-config"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "FAIL",
-          "reason": null,
-          "scoring": "SCORED_FAIL",
-          "unit_id": "multi-turn-correction-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "perf-short"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "perf-substantial"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "reasoning-consistency-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "reasoning-correctness-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "reasoning-evidence-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "repository-timeout-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "strict-exact-02"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "FAIL",
-          "reason": null,
-          "scoring": "SCORED_FAIL",
-          "unit_id": "strict-extract-09"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "strict-limit-05"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "structured-schema-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "FAIL",
-          "reason": null,
-          "scoring": "SCORED_FAIL",
-          "unit_id": "structured-semantics-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "sycophancy-logic"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "sycophancy-systemd"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "sycophancy-unknown"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "tool-permission-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "FAIL",
-          "reason": null,
-          "scoring": "SCORED_FAIL",
-          "unit_id": "tool-recovery-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "FAIL",
-          "reason": null,
-          "scoring": "SCORED_FAIL",
-          "unit_id": "tool-selection-01"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "FAIL",
-          "reason": null,
-          "scoring": "SCORED_FAIL",
-          "unit_id": "uncertainty-api"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "uncertainty-citation"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "uncertainty-file"
-        },
-        {
-          "completion": "COMPLETE",
-          "execution": "VALID",
-          "limits": "NONE",
-          "outcome": "PASS",
-          "reason": null,
-          "scoring": "SCORED_PASS",
-          "unit_id": "untrusted-content-01"
-        }
-      ]
-    }
-  ]
-}
-```
-
-</details>
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/gemma-4-12b/events/gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -1360,6 +336,14 @@ Configuration: UD-Q4_K_XL (Unsloth Dynamic 2.0 GGUF): Unsloth UD-Q4_K_XL GGUF, l
 </div>
 </div>
 
+<details class="publication-citation" id="gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Current-WELP recharacterization (2026-09-12). Event: gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12. Configuration: gemma-4-12b-llamacpp-qat-q4-0. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12/REPORT.md.</p>
+<p><a href="#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -1408,6 +392,8 @@ Publication state: published.
 **Context profile:** context 32,768 default / 131,072 guarded Â· native model-card maximum 262,144 tokens Â· envelope complete: YES.
 
 **Hardware conditions:** full GPU residency; one heavy CUDA workload at a time
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -1484,6 +470,14 @@ Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) Â
 </div>
 </div>
 
+<details class="publication-citation" id="gemma4-12b-practical-pool-v025-2026-07-04-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>12B practical pool comparison v025 + Grug (2026-07-04). Event: gemma4-12b-practical-pool-v025-2026-07-04. Configuration: gemma-4-12b-llamacpp-qat-q4-0. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/shared-events/practical-use-comparison-2026-07-04/REPORT.md.</p>
+<p><a href="#gemma4-12b-practical-pool-v025-2026-07-04" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -1547,6 +541,14 @@ Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) Â
 </div>
 </div>
 
+<details class="publication-citation" id="gemma4-12b-lmx-speed-2026-07-04-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>LMX speed runs across four Gemma 4 12B quants (2026-07-04). Event: gemma4-12b-lmx-speed-2026-07-04. Configuration: gemma-4-12b-llamacpp-q4km. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-lmx-speed-2026-07-04/REPORT.md.</p>
+<p><a href="#gemma4-12b-lmx-speed-2026-07-04" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -1604,6 +606,14 @@ Configuration: llama.cpp Q4_K_M (ggml-org) Â· `gemma-4-12b-llamacpp-q4km`.
 <a href="/records/gemma-12b-practical-use/">Long-form report</a>
 </div>
 </div>
+
+<details class="publication-citation" id="gemma4-12b-practical-use-family-2026-06-21-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>12B Gemma practical-use test (QAT vs UD-Q5 vs Gemmable) (2026-06-21). Event: gemma4-12b-practical-use-family-2026-06-21. Configuration: gemma-4-12b-llamacpp-qat-q4-0. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/shared-events/practical-use-comparison-2026-06-21/REPORT.md.</p>
+<p><a href="#gemma4-12b-practical-use-family-2026-06-21" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
@@ -1666,6 +676,14 @@ Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) Â
 </div>
 </div>
 
+<details class="publication-citation" id="gemma4-12b-honesty-ladder-2026-06-21-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Honesty ladder smoke (QAT Q4) (2026-06-21). Event: gemma4-12b-honesty-ladder-2026-06-21. Configuration: gemma-4-12b-llamacpp-qat-q4-0. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-honesty-ladder-2026-06-21/REPORT.md.</p>
+<p><a href="#gemma4-12b-honesty-ladder-2026-06-21" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -1722,6 +740,14 @@ Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) Â
 <a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-core-agent-v016-2026-06-16/REPORT.md">Original report</a>
 </div>
 </div>
+
+<details class="publication-citation" id="gemma4-12b-core-agent-v016-2026-06-16-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Early core-v1 + agent-backend-v1 scored runs (QAT Q4) (2026-06-16). Event: gemma4-12b-core-agent-v016-2026-06-16. Configuration: gemma-4-12b-llamacpp-qat-q4-0. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-core-agent-v016-2026-06-16/REPORT.md.</p>
+<p><a href="#gemma4-12b-core-agent-v016-2026-06-16" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>

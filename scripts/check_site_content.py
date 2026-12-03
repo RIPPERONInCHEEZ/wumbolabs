@@ -2,9 +2,14 @@
 """Validate public content ownership after zola build."""
 from __future__ import annotations
 
+import json
+import re
+import xml.etree.ElementTree as ET
 import tomllib
 from html import unescape as html_unescape
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 CONTENT = Path("content")
 PUBLIC = Path("public")
@@ -23,6 +28,78 @@ def frontmatter(path: Path) -> dict:
         raise ValueError(f"{path}: missing TOML frontmatter")
     _, raw, _ = text.split("+++", 2)
     return tomllib.loads(raw)
+
+
+class EvaluationMarkup(HTMLParser):
+    """Check rendered imports for active markup and unsafe URL contexts."""
+    def __init__(self, path: Path, failures: list[str]):
+        super().__init__()
+        self.path = path
+        self.failures = failures
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == "script":
+            if urlsplit(attrs.get("src", "")).path not in ("/js/evaluation-fragments.js", "/js/citations.js"):
+                self.reject("unexpected script")
+        if tag in {"base", "embed", "foreignobject", "form", "iframe", "object", "style"}:
+            self.reject(f"unexpected <{tag}>")
+        for name, value in attributes:
+            if name.startswith("on") or name in {"srcdoc", "srcset", "autoplay"}:
+                self.reject(f"unexpected {name} attribute")
+            if name == "style" and not re.fullmatch(
+                r"(?:--plot-[a-z]+:[0-9.]+%(?:;--plot-[a-z]+:[0-9.]+%)?|"
+                r"flex-grow:\s*[0-9]+;?|text-align:\s*(?:left|right|center);?)", value or ""
+            ):
+                self.reject("unexpected inline styling")
+            if name in {"href", "src", "poster", "xlink:href"}:
+                target = value or ""
+                if target.startswith(("//", "\\")) or re.search(r"[\x00-\x20\\]", target):
+                    self.reject(f"ambiguous {name} URL")
+                parts = urlsplit(target)
+                if (parts.scheme and parts.scheme != "https") or (
+                    name != "href" and not target.startswith("/")
+                ):
+                    self.reject(f"unexpected {name} URL")
+
+    def reject(self, message):
+        self.failures.append(f"{self.path}:{self.getpos()[0]}: {message}")
+
+
+def check_discovery(home, failures):
+    origin = "https://wumbolabs.dev"
+    reports = {f"{origin}/records/{p.stem}/": frontmatter(p)
+               for p in (CONTENT / "records").glob("*.md") if p.name != "_index.md"}
+    atom = "{http://www.w3.org/2005/Atom}"
+    feed = ET.parse(PUBLIC / "atom.xml")
+    entries = {node.findtext(atom + "id"): node for node in feed.findall(atom + "entry")}
+    if entries.keys() != reports.keys():
+        failures.append("Atom feed entries must match the public research archive")
+    for url, entry in entries.items():
+        if url in reports and (entry.findtext(atom + "title") != reports[url]["title"]
+                or not entry.findtext(atom + "published", "").startswith(str(reports[url]["date"]))):
+            failures.append(f"Atom entry has incorrect publication identity: {url}")
+
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    sitemap = {node.text for node in ET.parse(PUBLIC / "sitemap.xml").iter(ns + "loc")}
+    if not reports.keys() <= sitemap or any(
+        url.startswith((origin + "/labs/", origin + "/projects/")) for url in sitemap
+    ):
+        failures.append("Sitemap must include research reports and exclude compatibility URLs")
+
+    events = json.loads(Path("data/generated/labs-events.json").read_text())["events"]
+    published = {event["model_url"] + "#" + event["event_id"]: event["event_date"]
+                 for event in events if event["publication_state"] == event["evidence_state"] == "published"}
+    recent = re.search(r'<section class="operator-pane recent-evidence".*?</section>', home, re.S)
+    shown = re.findall(r'<time datetime="([^"]+)">[^<]+</time></p>\s*<a href="([^"]+)">', recent[0]) if recent else []
+    expected_dates = sorted(published.values(), reverse=True)[:3]
+    actual_dates = [date for date, url in shown if published.get(url) == date]
+    if actual_dates != expected_dates or len(shown) != len(expected_dates) + 1 or shown[-1] != max(
+        (str(report["date"]), url) for url, report in reports.items()
+    ):
+        failures.append("Recent evidence must use the newest published event dates and the latest report")
+    if 'rel="alternate" type="application/atom+xml"' not in home:
+        failures.append("Homepage is missing Atom feed discovery")
 
 
 def main() -> int:
@@ -82,6 +159,12 @@ def main() -> int:
             failures.append("evaluations catalog missing historical notice")
         if "results from WELP and other testing methods" not in evaluations:
             failures.append("evaluations notice implies every result was WELP")
+        check_discovery(home, failures)
+        for path in (PUBLIC / "evaluations").glob("*/index.html"):
+            EvaluationMarkup(path, failures).feed(path.read_text(encoding="utf-8"))
+        for name in (".agents", "tmp", "data"):
+            if (PUBLIC / name).exists():
+                failures.append(f"Private source directory unexpectedly present in public output: {name}")
 
     if failures:
         print("FAIL")

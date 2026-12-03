@@ -74,6 +74,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="qwen38-empero-9b-distill-wumboserver-2026-09-01-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>WumboServer RTX 2060S admission/boundary + LocalMaxxing (Q4/Q5/Q6) (2026-09-01). Event: qwen38-empero-9b-distill-wumboserver-2026-09-01. Configuration: qwen3.8-9b-empero-distill-llamacpp-q4q5q6-wumboserver. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-9b-empero/events/qwen38-empero-9b-distill-wumboserver-2026-09-01/REPORT.md.</p>
+<p><a href="#qwen38-empero-9b-distill-wumboserver-2026-09-01" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -130,6 +138,14 @@ Configuration: llama.cpp Distill Q4_K_M/Q5_K_M/Q6_K (WumboServer RTX 2060S lane)
 <a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-9b-empero/events/qwen38-empero-9b-vendor-battery-2026-08-18/REPORT.md">Original report</a>
 </div>
 </div>
+
+<details class="publication-citation" id="qwen38-empero-9b-vendor-battery-2026-08-18-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>LLMGauge vendor-alignment battery (9B Q8_0) (2026-08-18). Event: qwen38-empero-9b-vendor-battery-2026-08-18. Configuration: qwen3.8-9b-empero-vendor-battery. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-9b-empero/events/qwen38-empero-9b-vendor-battery-2026-08-18/REPORT.md.</p>
+<p><a href="#qwen38-empero-9b-vendor-battery-2026-08-18" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>

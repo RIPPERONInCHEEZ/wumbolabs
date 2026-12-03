@@ -75,6 +75,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="initial-evaluation-2026-08-27-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Initial evaluation (full-lifecycle WELP campaign) (2026-08-27). Event: initial-evaluation-2026-08-27. Configuration: ornith-1.5-9b-llamacpp-q4km. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/ornith-1.5-9b/events/initial-evaluation-2026-08-27/REPORT.md.</p>
+<p><a href="#initial-evaluation-2026-08-27" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -243,6 +251,14 @@ Configuration: llama.cpp Q4_K_M · `ornith-1.5-9b-llamacpp-q4km`.
 <a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/ornith-1.5-9b/events/ornith-9b-wumboserver-admission-2026-09-02/REPORT.md">Original report</a>
 </div>
 </div>
+
+<details class="publication-citation" id="ornith-9b-wumboserver-admission-2026-09-02-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>WumboServer RTX 2060S admission benchmark (2026-09-02). Event: ornith-9b-wumboserver-admission-2026-09-02. Configuration: ornith-1.5-9b-llamacpp-q4km. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/ornith-1.5-9b/events/ornith-9b-wumboserver-admission-2026-09-02/REPORT.md.</p>
+<p><a href="#ornith-9b-wumboserver-admission-2026-09-02" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>

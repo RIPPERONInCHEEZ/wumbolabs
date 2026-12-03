@@ -3,8 +3,19 @@
   if (!catalog) return;
 
   const rows = Array.from(catalog.querySelectorAll('[data-evaluation-row]'));
+  const evidence = new Map(rows.map((row) => [row, {
+    all: row.querySelector('[data-all-events]'),
+    matches: row.querySelector('[data-evidence-matches]'),
+    links: Array.from(row.querySelectorAll('[data-evidence-link]'), (link) => ({
+      item: link.parentElement,
+      gpu: link.dataset.gpu,
+      sections: link.dataset.sections.split('|'),
+    })),
+  }]));
   const tbody = rows[0]?.parentElement;
   const search = document.getElementById('evaluation-search');
+  const gpu = document.getElementById('evaluation-gpu');
+  const section = document.getElementById('evaluation-section');
   const sort = document.getElementById('evaluation-sort');
   const pageSize = document.getElementById('evaluation-page-size');
   const status = document.getElementById('evaluation-results');
@@ -24,7 +35,26 @@
   const pageSizeValue = () => pageSize.value === 'all' ? Infinity : Number(pageSize.value);
   const matchingRows = () => {
     const query = search.value.trim().toLowerCase();
-    return rows.filter((row) => row.dataset.search.includes(query));
+    const accelerator = gpu.value;
+    const recordedSection = section.value;
+    const filtering = Boolean(accelerator || recordedSection);
+    return rows.filter((row) => {
+      const {all, matches, links} = evidence.get(row);
+      all.hidden = filtering;
+      matches.hidden = !filtering;
+      if (!row.dataset.search.includes(query)) return false;
+      if (!filtering) return true;
+
+      let count = 0;
+      for (const link of links) {
+        const match = (!accelerator || link.gpu === accelerator) &&
+          (!recordedSection || link.sections.includes(recordedSection));
+        link.item.hidden = !match;
+        if (match) count += 1;
+      }
+      if (count) matches.firstElementChild.textContent = `${count} matching event${count === 1 ? '' : 's'}`;
+      return count > 0;
+    });
   };
   const sortedRows = (matching) => matching.sort((left, right) => {
     if (sort.value === 'model') return compareModel(left, right);
@@ -60,7 +90,9 @@
     indicator.textContent = `Page ${page} of ${pages}`;
 
     if (!matching.length) {
-      status.textContent = 'No evaluations match this search.';
+      const message = gpu.value || section.value ? 'No evaluations match these filters.' : 'No evaluations match this search.';
+      status.textContent = message;
+      noResults.textContent = message;
       noResults.hidden = false;
     } else if (size === Infinity) {
       noResults.hidden = true;
@@ -74,6 +106,8 @@
 
   search.addEventListener('input', () => { page = 1; render(); });
   sort.addEventListener('change', () => { page = 1; render(); });
+  gpu.addEventListener('change', () => { page = 1; render(); });
+  section.addEventListener('change', () => { page = 1; render(); });
   pageSize.addEventListener('change', () => { page = 1; render(); });
   previous.addEventListener('click', () => { page -= 1; render(); });
   next.addEventListener('click', () => { page += 1; render(); });

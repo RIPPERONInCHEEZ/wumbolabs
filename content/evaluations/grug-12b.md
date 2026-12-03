@@ -73,6 +73,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="grug-lmx-speed-2026-07-04-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>LMX speed run (2026-07-04). Event: grug-lmx-speed-2026-07-04. Configuration: grug-12b-llamacpp-q4km. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/grug-12b/events/grug-lmx-speed-2026-07-04/REPORT.md.</p>
+<p><a href="#grug-lmx-speed-2026-07-04" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -129,6 +137,14 @@ Configuration: llama.cpp Q4_K_M · `grug-12b-llamacpp-q4km`.
 <a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/grug-12b/events/grug-honesty-smoke-2026-07-04/REPORT.md">Original report</a>
 </div>
 </div>
+
+<details class="publication-citation" id="grug-honesty-smoke-2026-07-04-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Honesty smoke + provenance refresh (2026-07-04). Event: grug-honesty-smoke-2026-07-04. Configuration: grug-12b-llamacpp-q4km. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/grug-12b/events/grug-honesty-smoke-2026-07-04/REPORT.md.</p>
+<p><a href="#grug-honesty-smoke-2026-07-04" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>

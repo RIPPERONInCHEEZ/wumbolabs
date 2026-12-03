@@ -81,6 +81,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="initial-evaluation-2026-09-10-minicpm5-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Initial evaluation (full characterization) (2026-09-10). Event: initial-evaluation-2026-09-10-minicpm5. Configuration: minicpm5-2b-vllm-bf16. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/minicpm5-2b/events/initial-evaluation-2026-09-10-minicpm5/REPORT.md.</p>
+<p><a href="#initial-evaluation-2026-09-10-minicpm5" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -169,6 +177,8 @@ Medians over five measured repetitions per surface at 8,192 baseline context; ne
 **Runtime conditions:** Qualified contained CUDA 13.0 toolchain (compute_120f/sm_120f); full transformer GPU residency; fresh-cache containment proven; greedy temperature-0 primary surface
 
 **Hardware conditions:** Single-user workstation; AMD Ryzen 7 9800X3D; Fedora Linux 44
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/minicpm5-2b/events/initial-evaluation-2026-09-10-minicpm5/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>

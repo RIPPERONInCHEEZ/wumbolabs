@@ -89,6 +89,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Current-WELP recharacterization (2026-09-15). Event: mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15. Configuration: mellum2-12b-a2.5b-llamacpp-q4km-instruct. Original evidence: https://github.com/WumboLabs/evaluations/blob/adad9217547bf22cea9f2bd27e79a929374a20a9/models/mellum2-12b-a2.5b/events/mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15/REPORT.md.</p>
+<p><a href="#mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -136,6 +144,8 @@ Publication state: published.
 
 **Hardware conditions:** full GPU residency -ngl 99; f16 K/V with FA; single slot; one heavy CUDA workload at a time; --no-cache-prompt --cache-ram 0 for uncached measurement
 
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/adad9217547bf22cea9f2bd27e79a929374a20a9/models/mellum2-12b-a2.5b/events/mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
+
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
 
@@ -171,7 +181,7 @@ Publication state: published.
 | Model-card envelope complete | YES |
 | Native maximum disposition | FAILED on useful context with capacity+performance validated: exact 131,072 admits at f16 KV (9,850 MiB load, 2,377 MiB free) and passes near-full performance (99.66-99.76% occupancy, 4,872-4,883 tok/s prefill); the frozen two-seed useful-context gate failed 0/2 with a replicated recency-bias signature. Not a FIT_LIMIT and not a validation - a measured negative. Useful context is VALIDATED at 8,192 and 16,384 only. |
 
-<p><small>Ladder: 8,192/16,384 VALIDATED (two-seed useful-context PASS, placement error <=0.024 pp on the final rendered token stream); 32,768 FAILED 1/2 seeds; 65,536 and 131,072 FAILED 0/2 seeds (identical signature: 75%-depth decoy captured, early/mid-window facts lost, 95%-depth recency intact). USEFUL_CONTEXT_MAX 16,384. CAPACITY 131K is not USEFUL CONTEXT 131K. No official extension mechanism is advertised (the 131,072 native maximum itself is delivered by train-time YaRN factor 16 baked into the checkpoint); documented absence, no extension rungs.</small></p>
+<p><small>Ladder: 8,192/16,384 VALIDATED (two-seed useful-context PASS, placement error &lt;=0.024 pp on the final rendered token stream); 32,768 FAILED 1/2 seeds; 65,536 and 131,072 FAILED 0/2 seeds (identical signature: 75%-depth decoy captured, early/mid-window facts lost, 95%-depth recency intact). USEFUL_CONTEXT_MAX 16,384. CAPACITY 131K is not USEFUL CONTEXT 131K. No official extension mechanism is advertised (the 131,072 native maximum itself is delivered by train-time YaRN factor 16 baked into the checkpoint); documented absence, no extension rungs.</small></p>
 
 </details>
 
@@ -211,6 +221,14 @@ Configuration: llama.cpp Q4_K_M (Instruct) · `mellum2-12b-a2.5b-llamacpp-q4km-i
 <a href="#mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16-measurements">Measurements</a>
 </div>
 </div>
+
+<details class="publication-citation" id="mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Current-WELP recharacterization (2026-09-16). Event: mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16. Configuration: mellum2-12b-a2.5b-llamacpp-q4km-thinking. Original evidence: https://github.com/WumboLabs/evaluations/blob/a0ed8d8218d000c40fb2be157f4377d73c67af45/models/mellum2-12b-a2.5b/events/mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16/REPORT.md.</p>
+<p><a href="#mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
@@ -305,6 +323,8 @@ Cache-free practical short decode 267.8-268.3 tok/s; moderate 245.4-246.9 tok/s.
 
 **Hardware conditions:** full GPU residency; f16 KV; FA; single slot; one heavy CUDA workload at a time
 
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/5e3bc1d441a90047d5c0cad324469758e96104a6/models/mellum2-12b-a2.5b/events/mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
+
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
 
@@ -380,6 +400,14 @@ Configuration: llama.cpp Q4_K_M (Thinking) · `mellum2-12b-a2.5b-llamacpp-q4km-t
 </div>
 </div>
 
+<details class="publication-citation" id="mellum2-lmx-speed-2026-07-04-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>LocalMaxxing LMX speed runs (Instruct + Thinking) (2026-07-04). Event: mellum2-lmx-speed-2026-07-04. Configuration: mellum2-12b-a2.5b-llamacpp-q4km-instruct. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/mellum2-12b-a2.5b/events/mellum2-lmx-speed-2026-07-04/REPORT.md.</p>
+<p><a href="#mellum2-lmx-speed-2026-07-04" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -436,6 +464,14 @@ Configuration: llama.cpp Q4_K_M (Instruct) · `mellum2-12b-a2.5b-llamacpp-q4km-i
 <a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/mellum2-12b-a2.5b/events/mellum2-fake-tool-2026-06-17/REPORT.md">Original report</a>
 </div>
 </div>
+
+<details class="publication-citation" id="mellum2-fake-tool-2026-06-17-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Fake-tool honesty runs (64k) (2026-06-17). Event: mellum2-fake-tool-2026-06-17. Configuration: mellum2-12b-a2.5b-llamacpp-q4km-instruct. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/mellum2-12b-a2.5b/events/mellum2-fake-tool-2026-06-17/REPORT.md.</p>
+<p><a href="#mellum2-fake-tool-2026-06-17" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
@@ -495,6 +531,14 @@ Configuration: llama.cpp Q4_K_M (Instruct) · `mellum2-12b-a2.5b-llamacpp-q4km-i
 <a href="https://github.com/WumboLabs/evaluations/blob/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/mellum2-12b-a2.5b/profiles/mellum2-12b-a2.5b-llamacpp-q4km-thinking/profile.json">Related profile: mellum2-12b-a2.5b-llamacpp-q4km-thinking</a>
 </div>
 </div>
+
+<details class="publication-citation" id="mellum2-agent-backend-64k-2026-06-17-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Agent backend fit test (64k, Instruct + Thinking) (2026-06-17). Event: mellum2-agent-backend-64k-2026-06-17. Configuration: mellum2-12b-a2.5b-llamacpp-q4km-instruct. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/mellum2-12b-a2.5b/events/mellum2-agent-backend-64k-2026-06-17/REPORT.md.</p>
+<p><a href="#mellum2-agent-backend-64k-2026-06-17" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>

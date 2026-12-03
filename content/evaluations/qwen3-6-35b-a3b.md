@@ -89,6 +89,14 @@ Expand an event to see its results and supporting evidence.
 </div>
 </div>
 
+<details class="publication-citation" id="qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Current-WELP recharacterization (2026-09-15). Event: qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15. Configuration: qwen3.6-35b-a3b-llamacpp-ud-iq2-m-q8kv. Original evidence: https://github.com/WumboLabs/evaluations/blob/7009751ff83088b435eba61730e94b511f1103c4/models/qwen3.6-35b-a3b/events/qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15/REPORT.md.</p>
+<p><a href="#qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -135,6 +143,8 @@ Publication state: published.
 **Context profile:** context 32,768 default / 16,384 guarded · native model-card maximum 262,144 tokens · envelope complete: YES.
 
 **Hardware conditions:** requested full GPU placement -ngl 99; q8_0 K/V; one heavy CUDA workload at a time; --no-cache-prompt; --no-mmproj
+
+<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/3e9292e40ce307e58219d0b962f4c9a9360a73cd/models/qwen3.6-35b-a3b/events/qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -211,6 +221,14 @@ Configuration: llama.cpp UD-IQ2_M q8_0 KV (32K text-generation profile) · `qwen
 </div>
 </div>
 
+<details class="publication-citation" id="qwen36-35b-practical-v071-2026-07-22-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>LLMGauge v0.71 practical re-run (2026-07-22). Event: qwen36-35b-practical-v071-2026-07-22. Configuration: qwen3.6-35b-a3b-llamacpp-ud-iq2-m. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.6-35b-a3b/events/qwen36-35b-practical-v071-2026-07-22/REPORT.md.</p>
+<p><a href="#qwen36-35b-practical-v071-2026-07-22" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>
 
@@ -267,6 +285,14 @@ Configuration: llama.cpp Unsloth UD-IQ2_M · `qwen3.6-35b-a3b-llamacpp-ud-iq2-m`
 <a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.6-35b-a3b/events/qwen36-35b-fit-ladder-e2e-2026-07-15/REPORT.md">Original report</a>
 </div>
 </div>
+
+<details class="publication-citation" id="qwen36-35b-fit-ladder-e2e-2026-07-15-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Fit-ladder E2E (LLMGauge feature validation) (2026-07-15). Event: qwen36-35b-fit-ladder-e2e-2026-07-15. Configuration: qwen3.6-35b-a3b-llamacpp-ud-iq2-m. Original evidence: https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.6-35b-a3b/events/qwen36-35b-fit-ladder-e2e-2026-07-15/REPORT.md.</p>
+<p><a href="#qwen36-35b-fit-ladder-e2e-2026-07-15" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
 
 <details class="evaluation-event-data">
 <summary>Results and evidence</summary>

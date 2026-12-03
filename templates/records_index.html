@@ -4,14 +4,6 @@
 
 {% block content %}
 <section class="container page-record archive-page">
-  <div class="console-record-bar" aria-label="Record context">
-    <span><span class="operator-signal" aria-hidden="true"></span> WUMBOLABS / RESEARCH</span>
-    <span>TECHNICAL REPORTS</span>
-  </div>
-  <p class="console-record-path">
-    <span class="operator-prompt" aria-hidden="true">wl@lab:~$</span>
-    <span>/records</span>
-  </p>
 
   <header class="page-record-header">
     <h1>{{ section.title }}</h1>
@@ -24,11 +16,12 @@
 
   {% if section.pages %}
     <section class="archive-section" aria-labelledby="records-catalog">
-      <h2 id="records-catalog">Technical reports</h2>
+      <h2 id="records-catalog">Reports and notes</h2>
+      <p class="archive-feed"><a href="/atom.xml">Subscribe to the research feed (Atom)</a></p>
       <div class="record-list record-list--archive">
         {% for page in section.pages %}
           <article class="record-row">
-            {% if page.date %}<time class="archive-record-date" datetime="{{ page.date }}">{{ page.date }}</time>{% endif %}
+            {% if page.date %}<time class="archive-record-date" datetime="{{ page.date }}">{{ page.date | date(format="%d %b %Y") }}</time>{% endif %}
             <div class="record-row-main">
               <h3><a href="{{ page.permalink }}">{{ page.title }}</a></h3>
               {% if page.extra.record_type %}<div class="archive-record-meta"><span>{{ page.extra.record_type }}</span></div>{% endif %}
