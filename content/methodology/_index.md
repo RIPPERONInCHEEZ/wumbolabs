@@ -1,6 +1,6 @@
 +++
-title = "WELP - Evaluation Methodology"
-description = "Eight modular evaluation sections, original evidence, independent validation, and configuration-specific findings."
+title = "WELP: Evaluation Methodology"
+description = "How WELP tests local language models, verifies evidence, and limits comparisons across configurations."
 template = "methodology.html"
 
 [extra]
@@ -16,7 +16,7 @@ The v1.2.0 source adds prospective `coding-advanced/2` and `practical-context/3`
 
 | Section | What it measures |
 |---|---|
-| Model / Core | A standardized baseline covering reliability, instruction following, assistant quality, practical context, real work, and capability probes. |
+| Model/Core | A standardized baseline covering reliability, instruction following, assistant quality, practical context, real work, and capability probes. |
 | Coding | Advanced construction and repair, with sandbox-executed checks. |
 | Reasoning | Multi-constraint reasoning, grounded evidence, and revised conditions. |
 | Long Context | Retrieval, synthesis, and retention/update tasks at fixed context checkpoints. |
@@ -35,7 +35,7 @@ Tasks, scoring and budgets are fixed before measurement. Original requests, resp
 
 A genuine **FAIL** or low benchmark score is a valid result. Token, turn, or time exhaustion is **BUDGET_LIMITED**, not an invented semantic failure. Technical **INVALID** means the affected measurement cannot support scientific credit. Failed evidence verification, unresolved review, unsafe content, or technical invalidity compromising required coverage must stop publication for correction.
 
-HelicopterBench /2 reports objective raw points and a normalized score, with no subjective visual score. Genuine captured gameplay is supplementary evidence, not a replacement for scoring. Historical /1 scores and footage retain their original methodology and attribution; /1 is never retrospectively scored under /2.
+HelicopterBench v2 (`helicopterbench/2`) reports objective raw points and a normalized score, with no subjective visual score. Captured gameplay supplements the scores. Historical v1 scores and footage retain their original method and attribution; those results are not rescored under v2.
 
 ## Attribution and comparison limits
 
@@ -45,9 +45,9 @@ There is no universal overall score, no averaged Model/Agentic verdict and no cr
 
 ## Review to publication
 
-**Evaluation → evidence verification → scientific review → HUMAN_ACCEPTED → automatic public-safe publication.** Scientific acceptance authorizes routine publication without another per-campaign approval. Negative findings and budget-limited outcomes remain publishable; integrity, privacy, acceptance and provenance gates remain mandatory.
+Results are published after the evidence is verified and the findings are accepted through scientific review. Negative and budget-limited results can be published if they meet the same requirements for integrity, privacy, acceptance, and provenance.
 
-[WumboLabs/evaluations](https://github.com/WumboLabs/evaluations) is the canonical public results registry. Each published event has immutable repository/commit/path citations. This website pins a registry snapshot and renders it deterministically. [Evaluations](/evaluations/) provides model discovery; [Research](/records/) retains technical reports.
+[WumboLabs/evaluations](https://github.com/WumboLabs/evaluations) is the public results registry. Each event cites a fixed repository, commit, and path. [Evaluations](/evaluations/) organizes results by model, and [Research](/records/) archives technical reports.
 
 ## Historical boundary
 

@@ -1,28 +1,22 @@
 +++
 title = "About"
-description = "About Kevin Dickinson and the WumboLabs research effort."
+description = "About Kevin Dickinson and the independent research behind WumboLabs."
 [extra]
 back_label = "Back to Home"
 back_url = "/"
 +++
 
-WumboLabs is an independent local-AI research effort. The public site publishes model evaluations, technical reports, and methodology notes from tests run on real hardware.
-
-The work is about what was tested, how it was tested, what the evidence showed, and what the limits are. It is not a software catalog and it is not a model ranking.
+WumboLabs is an independent research publication about local language models. I document what ran on consumer hardware, how I tested it, and where the results stop applying.
 
 My interest in local AI goes back to 2021, when I started experimenting with projects like DeepDaze. Hardware limits kept those experiments small. The question that stayed was simpler: what can actually be run, measured, and documented on consumer hardware?
 
-That question is now the site's research focus. [Evaluations](/evaluations/) holds model evidence. [Research](/records/) holds technical reports and investigations. [Methodology](/methodology/) explains the scientifically accepted WELP v1.0 framework and its evidence boundaries.
-
-The goal isn't to chase hype.
-
-The goal is to keep the evidence bounded and usable.
+That question guides the site. [Evaluations](/evaluations/) collects results by model. [Research](/records/) archives technical reports and investigations. [Methodology](/methodology/) explains WELP and the limits of comparisons.
 
 ## Professional Background
 
 My professional technical work began in support and network operations.
 
-I worked in customer support, service assurance, and technical support roles troubleshooting wireless networks, hardware, configuration issues, outages, vendor coordination, field technician support, ticket documentation, and customer-facing communication.
+In customer support, service assurance, and technical support roles, I troubleshot wireless networks, hardware, and configuration issues. I also documented outages and coordinated with vendors, technicians, and customers.
 
 That experience shaped how I approach systems:
 

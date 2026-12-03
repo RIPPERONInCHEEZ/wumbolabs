@@ -1,6 +1,6 @@
 +++
 title = "Spark-X2.5-4B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Spark-X2.5-4B."
 template = "lab_model.html"
 weight = 18
 
@@ -51,7 +51,7 @@ READY_WITH_GUARDRAILS (R-C5) on the canonical reasoning-on profile: semantics AC
 [Jump to measurements](#spark25-4b-rtx5070-welp-20260920-measurements)
 
 - **Model classification: READY_WITH_GUARDRAILS** · [2026-09-20 event](#spark25-4b-rtx5070-welp-20260920) · Q8_0 · RTX 5070 · llama.cpp b10999.
-- **Registry-recommended configuration:** [llama.cpp upstream official Q8_0 (reasoning-on, vendor default)](#spark25-4b-rtx5070-welp-20260920) · 2026-09-20 · Q8_0 · RTX 5070 · llama.cpp b10999.
+- **Recommended configuration:** [llama.cpp upstream official Q8_0 (reasoning-on, vendor default)](#spark25-4b-rtx5070-welp-20260920) · 2026-09-20 · Q8_0 · RTX 5070 · llama.cpp b10999.
 - **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-20 event](#spark25-4b-rtx5070-welp-20260920) · Q8_0 · RTX 5070 · llama.cpp b10999.
 
 
@@ -59,7 +59,7 @@ READY_WITH_GUARDRAILS (R-C5) on the canonical reasoning-on profile: semantics AC
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -251,7 +251,7 @@ Configuration: llama.cpp upstream official Q8_0 (reasoning-on, vendor default) �
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

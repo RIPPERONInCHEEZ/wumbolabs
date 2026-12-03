@@ -794,10 +794,10 @@ def event_conditions(entry, export, profile, fallback):
 
 
 _SECTION_TITLES = {
-    "baseline": "Model/Core", "coding": "Advanced Coding", "advanced-reasoning": "Advanced reasoning",
-    "advanced-tool-use": "Advanced tool use", "advanced-long-context": "Advanced long context",
-    "agentic": "Agent workflows", "agentic-readiness": "Agent readiness",
-    "runtime-performance": "Runtime performance", "helicopterbench": "HelicopterBench",
+    "baseline": "Model/Core", "coding": "Advanced Coding", "advanced-reasoning": "Advanced Reasoning",
+    "advanced-tool-use": "Advanced Tool Use", "advanced-long-context": "Advanced Long Context",
+    "agentic": "Agent Workflows", "agentic-readiness": "Agent Readiness",
+    "runtime-performance": "Runtime Performance", "helicopterbench": "HelicopterBench",
 }
 
 
@@ -805,7 +805,7 @@ def section_title(section, entry):
     name = section.get("section") or "Evaluation"
     if name == "coding" and "corrective" in (entry.get("event_title") or "").casefold():
         return "Corrective Advanced Coding"
-    return _SECTION_TITLES.get(name, name.replace("-", " ").capitalize())
+    return _SECTION_TITLES.get(name, name.replace("-", " ").title())
 
 
 def event_title(entry, export):
@@ -853,10 +853,11 @@ def short_context(export):
     return ctx.get("notes") or ""
 
 
-def result_card(entry, title, condition, body, target=None):
+def result_card(entry, title, condition, body, target=None, *, heading_id=""):
     eid = entry["event_id"]
     date = entry["event_date"]
-    return ['<article class="evaluation-finding">', "", f"### {title}", "",
+    heading = f"### {title}" + (f" {{#{heading_id}}}" if heading_id else "")
+    return ['<article class="evaluation-finding">', "", heading, "",
             *body, f'<p class="evaluation-card-source"><a href="#{target or eid}">{date} event</a>'
             + (f' · {escape(condition)}' if condition else '') + '</p>', "", '</article>', ""]
 
@@ -870,9 +871,12 @@ def finding_cards(entry, export, condition):
         coverage = scored_coverage(section)
         title = section_title(section, entry)
         version = (section.get("methodology") or "").partition("/")[2]
-        if version:
-            title += f" /{version}"
+        # Keep the existing fragment for links to the formerly suffixed heading.
+        heading_id = re.sub(r"[^a-z0-9]+", "-", f"{title} {version}".lower()).strip("-") if version else ""
         if (score := section.get("objective_benchmark")):
+            benchmark, _, revision = (score.get("methodology") or "").partition("/")
+            if benchmark == "helicopterbench" and revision:
+                title = f"{title} v{revision}"
             body = [f"**{_objective_headline(score)}**", ""]
         elif coverage and units:
             passed, failed, scored, unscored = coverage
@@ -885,7 +889,7 @@ def finding_cards(entry, export, condition):
             continue
         if limits := unit_limits(section):
             body.extend([limits + ".", ""])
-        lines.extend(result_card(entry, title, condition, body))
+        lines.extend(result_card(entry, title, condition, body, heading_id=heading_id))
     if not lines and not admission_facts(export.get("context") or {}):
         summary = (entry.get("headline") or (export.get("quality") or {}).get("constrained_result"))
         if not summary and measurements_present(export):
@@ -1311,11 +1315,10 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
             for unit, erratum in (section.get("scoring_errata") or {}).items():
                 errata.append((entry, section, unit, erratum))
 
-    desc = ("Published evaluation evidence and testing history. Results remain "
-            "attributed to their original configurations and methods.")
+    desc = f"Tested configurations, results, and original evidence for {display}."
 
     lines: list[str] = []
-    lines.extend(["+++", f'title = "{display}"', f'description = "{desc}"',
+    lines.extend(["+++", f'title = "{display}"', f"description = {json.dumps(desc, ensure_ascii=False)}",
                   'template = "lab_model.html"', f"weight = {catalog_weight}", "",
                   "[extra]", 'kind = "model"', f'model_id = "{mid}"',
                   f'vendor = "{fmt(model.get("vendor"))}"',
@@ -1387,7 +1390,7 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
                      f"· [{cls_event['event_date']} event](#{cls_event['event_id']}) · "
                      f"{conditions[cls_event['event_id']]}.")
     if rec_event and recommended_id:
-        lines.append(f'- **Registry-recommended configuration:** '
+        lines.append(f'- **Recommended configuration:** '
                      f'[{fmt(rec_event.get("profile_name"))}](#{rec_event["event_id"]}) · '
                      f'{rec_event["event_date"]} · {conditions[rec_event["event_id"]]}.')
     if ctx_export and isinstance(ctx_export.get("context"), dict) \
@@ -1420,7 +1423,7 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
     # One directory; the historical section fragments still land here.
     lines.extend(['<a id="testing-history"></a><a id="event-results"></a>'
                   '<a id="chronology"></a><a id="event-history"></a>', "", "## Event browser", "",
-                  "Open an event to inspect its results, or follow its original report.", "",
+                  "Expand an event to see its results and supporting evidence.", "",
                   '<div class="evaluation-events">', ""])
     result_order = ([core] + [e for e in entries_sorted if e != core]) if core else entries_sorted
     for entry in result_order:
@@ -1463,7 +1466,7 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
 
     # ---- compact tested configurations ----
     lines.extend(['<a id="tested-profiles"></a>', "", "## Tested configurations", "",
-                  "Expand a configuration for exact identity, sampling and source events.", "",
+                  "Expand a configuration to see its settings and related events.", "",
                   '<div class="evaluation-configurations">', ""])
     for pid in profile_ids:
         pevents = profile_entries[pid]

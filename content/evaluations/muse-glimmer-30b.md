@@ -1,6 +1,6 @@
 +++
 title = "Muse Glimmer 30B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Muse Glimmer 30B."
 template = "lab_model.html"
 weight = 6
 
@@ -33,7 +33,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 
 <article class="evaluation-finding">
 
-### Advanced tool use /1
+### Advanced Tool Use {#advanced-tool-use-1}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">3 recorded units</p>
@@ -47,7 +47,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 
 <article class="evaluation-finding">
 
-### Model/Core /2
+### Model/Core {#model-core-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">55 scored capability checks</p>
@@ -103,7 +103,7 @@ Both 3K controlled checks and both Multi-Document checks passed; all four 4K/8K 
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -111,12 +111,12 @@ Open an event to inspect its results, or follow its original report.
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-17">2026-11-17</time>
-<h3><a href="#muse-glimmer-30b-r9700-hip-high-2026-11-17">Advanced tool use + Model/Core</a></h3>
+<h3><a href="#muse-glimmer-30b-r9700-hip-high-2026-11-17">Advanced Tool Use + Model/Core</a></h3>
 <p class="evaluation-condition">Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning not configurable</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Advanced tool use:</strong> 3 PASS · 3 recorded</li>
+<li><strong>Advanced Tool Use:</strong> 3 PASS · 3 recorded</li>
 <li><strong>Model/Core:</strong> 51 PASS · 4 FAIL · 55 scored. 2 performance workloads and 4 NOT_EVALUABLE outside the scored denominator.</li>
 <li class="evaluation-brief-note">4 BUDGET_LIMITED.</li>
 <li class="evaluation-brief-note">Reliability 4 FAIL</li>
@@ -2240,7 +2240,7 @@ Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, native always-on
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 
@@ -2278,7 +2278,7 @@ Acceptance records, source pins and provenance for the results above.
 [Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/muse-glimmer-30b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-17 Advanced tool use + Model/Core</summary>
+<summary>Event provenance: 2026-11-17 Advanced Tool Use + Model/Core</summary>
 
 - Campaign: `muse-glimmer-30b-r9700-hip-high-2026-11-17`
 - Export disposition: WEBSITE_READY; publication date 2026-11-17

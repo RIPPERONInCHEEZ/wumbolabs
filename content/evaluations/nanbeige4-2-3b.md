@@ -1,6 +1,6 @@
 +++
 title = "Nanbeige4.2-3B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Nanbeige4.2-3B."
 template = "lab_model.html"
 weight = 3
 
@@ -34,7 +34,7 @@ Each finding belongs to its named configuration and date.
 
 <article class="evaluation-finding">
 
-### Model/Core /2
+### Model/Core {#model-core-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">53 scored capability checks</p>
@@ -52,7 +52,7 @@ Each finding belongs to its named configuration and date.
 
 <article class="evaluation-finding">
 
-### Corrective Advanced Coding /2
+### Corrective Advanced Coding {#corrective-advanced-coding-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">3 recorded units</p>
@@ -90,7 +90,7 @@ Each finding belongs to its named configuration and date.
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -2395,7 +2395,7 @@ Configuration: Q8_0: llama.cpp / NVIDIA GeForce RTX 5070 CUDA, native reasoning 
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

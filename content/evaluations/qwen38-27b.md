@@ -1,6 +1,6 @@
 +++
 title = "Qwen3.8-27B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Qwen3.8-27B."
 template = "lab_model.html"
 weight = 23
 
@@ -62,7 +62,7 @@ retrieval-quality evidence is bounded to the tested fixture style and depths; it
 </div>
 
 - **Model classification: COMPLETED_DEEP_EVALUATION** · [2026-08-21 event](#initial-evaluation-2026-08-21) · UD-Q2_K_XL · RTX 5070, SM120 · llama.cpp b10449.
-- **Registry-recommended configuration:** [ExLlamaV3 H1 (SC_2.20bpw_H3_V3)](#h1-canonical-promotion-2026-09-09) · 2026-09-09 · 2.20 bpw EXL3; q4 target KV; q4 draft KV · RTX 5070 · ExLlamaV3.
+- **Recommended configuration:** [ExLlamaV3 H1 (SC_2.20bpw_H3_V3)](#h1-canonical-promotion-2026-09-09) · 2026-09-09 · 2.20 bpw EXL3; q4 target KV; q4 draft KV · RTX 5070 · ExLlamaV3.
 - **Practical context:** 65,536 default / 98,304 guarded tokens · [2026-09-12 event](#context-envelope-completion-2026-09-12) · 2.20 bpw EXL3; q4 target KV; q4 draft KV; MTP width 1 · RTX 5070 · ExLlamaV3.
 
 
@@ -70,7 +70,7 @@ retrieval-quality evidence is bounded to the tested fixture style and depths; it
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -646,7 +646,7 @@ Configuration: Historical llama.cpp (Unsloth UD-Q2_K_XL GGUF) · `qwen38-27b-lla
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

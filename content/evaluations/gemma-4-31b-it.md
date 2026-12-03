@@ -1,6 +1,6 @@
 +++
 title = "Gemma 4 31B IT"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Gemma 4 31B IT."
 template = "lab_model.html"
 weight = 2
 
@@ -33,7 +33,7 @@ opening_condition = "Q5_K_M · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reas
 
 <article class="evaluation-finding">
 
-### Model/Core /2
+### Model/Core {#model-core-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">59 scored capability checks</p>
@@ -49,7 +49,7 @@ opening_condition = "Q5_K_M · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reas
 
 <article class="evaluation-finding">
 
-### Corrective Advanced Coding /2
+### Corrective Advanced Coding {#corrective-advanced-coding-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">3 recorded units</p>
@@ -101,7 +101,7 @@ All six controlled Family A context checks passed; both Multi-Document checks fa
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -2240,7 +2240,7 @@ Configuration: Q5_K_M: llama.cpp / AMD Radeon AI PRO R9700 Vulkan, reasoning OFF
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

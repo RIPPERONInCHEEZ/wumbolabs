@@ -14,7 +14,7 @@ content_kind = "compatibility"
 
 ## Try Monolith
 
-Monolith is the local AI workbench layer on WumboLabs: a local web UI for model tracking and future LLMGauge import workflows. LLMGauge remains the flagship public evidence tool.
+Monolith is a local web interface for tracking models and importing LLMGauge results.
 
 It is a technical public alpha. Setup is still manual, and it is intended for users comfortable with Linux, Python, local model files, GGUF, and llama.cpp-style workflows.
 
@@ -49,12 +49,8 @@ It is a technical public alpha. Setup is still manual, and it is intended for us
 
 The current public alpha release is **v0.11.12**. Development at this release centers on repo-local bootstrap and guided-setup preparation: clean-clone install validation, setup diagnostics, dependency and runtime detection, and safer model onboarding. The next planned milestone is **v0.11.13**, the guided setup wizard.
 
-LLMGauge artifact import is a shipped Monolith capability: Monolith consumes LLMGauge artifacts as a UI/operator layer, while LLMGauge remains the evaluation engine.
-
 {{ monolith_status() }}
 
-## Current Roadmap
-
-The roadmap below is synced from Monolith's canonical `docs/ROADMAP.md` public website block.
+<a id="current-roadmap"></a>
 
 {{ generated_markdown(path="data/generated/monolith-roadmap.md") }}

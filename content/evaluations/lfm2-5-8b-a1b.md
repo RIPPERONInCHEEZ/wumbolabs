@@ -1,6 +1,6 @@
 +++
 title = "LFM2.5-8B-A1B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for LFM2.5-8B-A1B."
 template = "lab_model.html"
 weight = 11
 
@@ -39,7 +39,7 @@ Each finding belongs to its named configuration and date.
 
 <article class="evaluation-finding">
 
-### Advanced reasoning /1
+### Advanced Reasoning {#advanced-reasoning-1}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">3 recorded units</p>
@@ -53,7 +53,7 @@ Each finding belongs to its named configuration and date.
 
 <article class="evaluation-finding">
 
-### Model/Core /2
+### Model/Core {#model-core-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">59 scored capability checks</p>
@@ -69,7 +69,7 @@ Each finding belongs to its named configuration and date.
 
 <article class="evaluation-finding">
 
-### HelicopterBench /2
+### HelicopterBench v2 {#helicopterbench-2}
 
 **21.1 / 100 normalized (PARTIAL)**
 
@@ -80,7 +80,7 @@ Each finding belongs to its named configuration and date.
 </div>
 
 - **Model classification: NOT_READY** · [2026-09-24 event](#lfm25-8b-a1b-rtx5070-welp-adjudication-20260924) · Q6_K · RTX 5070 · llama.cpp b10999.
-- **Registry-recommended configuration:** [llama.cpp upstream official Q6_K (reasoning-on, publisher sampler)](#lfm25-8b-a1b-rtx5070-welp-adjudication-20260924) · 2026-09-24 · Q6_K · RTX 5070 · llama.cpp b10999.
+- **Recommended configuration:** [llama.cpp upstream official Q6_K (reasoning-on, publisher sampler)](#lfm25-8b-a1b-rtx5070-welp-adjudication-20260924) · 2026-09-24 · Q6_K · RTX 5070 · llama.cpp b10999.
 - **Practical context:** 32,768 default / 128,000 guarded tokens · [2026-09-24 event](#lfm25-8b-a1b-rtx5070-welp-adjudication-20260924) · Q6_K · RTX 5070 · llama.cpp b10999.
 
 
@@ -106,7 +106,7 @@ Each finding belongs to its named configuration and date.
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -114,12 +114,12 @@ Open an event to inspect its results, or follow its original report.
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-10">2026-11-10</time>
-<h3><a href="#lfm25-8b-a1b-rtx5070-cuda-m2-2026-11-10">Advanced reasoning + Model/Core</a></h3>
+<h3><a href="#lfm25-8b-a1b-rtx5070-cuda-m2-2026-11-10">Advanced Reasoning + Model/Core</a></h3>
 <p class="evaluation-condition">Q5_K_M · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning not configurable</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Advanced reasoning:</strong> 2 PASS, 1 FAIL · 3 recorded</li>
+<li><strong>Advanced Reasoning:</strong> 2 PASS, 1 FAIL · 3 recorded</li>
 <li><strong>Model/Core:</strong> 43 PASS · 16 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
 <li class="evaluation-brief-note">Context 4 FAIL · Instruction following 2 FAIL · Reasoning 2 FAIL · Reliability 7 FAIL · Tool use 1 FAIL</li>
 </ul>
@@ -2078,7 +2078,7 @@ Configuration: llama.cpp upstream official Q6_K (reasoning-on, publisher sampler
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 
@@ -2183,7 +2183,7 @@ Acceptance records, source pins and provenance for the results above.
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-10 Advanced reasoning + Model/Core</summary>
+<summary>Event provenance: 2026-11-10 Advanced Reasoning + Model/Core</summary>
 
 - Campaign: `lfm25-8b-a1b-rtx5070-cuda-m2-2026-11-10`
 - Export disposition: WEBSITE_READY; publication date 2026-11-10

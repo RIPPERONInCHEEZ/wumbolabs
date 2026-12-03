@@ -1,6 +1,6 @@
 +++
 title = "Ornith 1.5 9B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Ornith 1.5 9B."
 template = "lab_model.html"
 weight = 28
 
@@ -47,14 +47,14 @@ Full WELP campaign completed. Phase 3 practical viability ADVANCE (0.922); Phase
 </div>
 
 - **Model classification: COMPLETE / FINAL_WELP_READINESS_NOT_READY** · [2026-08-27 event](#initial-evaluation-2026-08-27) · Q4_K_M · RTX 5070 · llama.cpp.
-- **Registry-recommended configuration:** [llama.cpp Q4_K_M](#ornith-9b-wumboserver-admission-2026-09-02) · 2026-09-02 · Q4_K_M · RTX 5070 · llama.cpp.
+- **Recommended configuration:** [llama.cpp Q4_K_M](#ornith-9b-wumboserver-admission-2026-09-02) · 2026-09-02 · Q4_K_M · RTX 5070 · llama.cpp.
 
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -293,7 +293,7 @@ Configuration: llama.cpp Q4_K_M · `ornith-1.5-9b-llamacpp-q4km`.
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

@@ -652,6 +652,16 @@ def main() -> int:
     lfm = html(PUBLIC / "evaluations" / "lfm2-5-8b-a1b" / "index.html")
     check("welp-next-snapshot-2026-09-24-review-and-setup-hardening" in lfm,
           "LFM adjudication event missing recorded export snapshot")
+    for needle in ('id="helicopterbench-2">HelicopterBench v2</h3>',
+                   "21.1 / 100 normalized", "helicopterbench/2"):
+        check(needle in lfm, f"LFM HelicopterBench summary or provenance missing {needle!r}")
+    for slug, headings in (
+            ("qwen35-9b", {"model-core-2": "Model/Core", "agent-workflows-3": "Agent Workflows"}),
+            ("devstral-small-2-24b-instruct-2512", {"corrective-advanced-coding-2": "Corrective Advanced Coding"})):
+        rendered = html(PUBLIC / "evaluations" / slug / "index.html")
+        for anchor, title in headings.items():
+            check(f'<h3 id="{anchor}">{title}</h3>' in rendered,
+                  f"{slug}: missing clean heading {title!r} at #{anchor}")
 
     qwen_eval = html(PUBLIC / "evaluations" / "qwen38-27b" / "index.html")
     check('href="/records/qwen38-27b-rtx5070-evaluation/"' in qwen_eval,
@@ -781,6 +791,9 @@ def main() -> int:
         entries = records_by_model.get(mid, [])
         raw = dom.raw
         check_capability_charts(mid, entries, raw)
+        headings = re.findall(r'<article class="evaluation-finding">\s*<h3\b[^>]*>([^<]+)</h3>', raw)
+        check(not any(re.search(r"\s/\d+$", heading) for heading in headings),
+              f"{mid}: summary card exposes an unlabeled methodology revision")
 
         for section_id in REQUIRED_MODEL_SECTIONS:
             check(section_id in dom.ids,
@@ -1219,7 +1232,8 @@ def check_generated_event(label: str, entry: dict, export: dict,
             if isinstance(ctx.get("envelope_complete"), bool)
             else ctx.get("envelope_complete"), "envelope completion")
     present(ctx.get("native_maximum_disposition"), "native maximum disposition")
-    present(ctx.get("notes"), "context notes")
+    if notes := ctx.get("notes"):
+        present(editorial_presentation(notes), "context notes")
 
     # headline performance
     for key, what_key in (("short_ttft_s", "short-context TTFT"),

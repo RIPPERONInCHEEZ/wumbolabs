@@ -1,6 +1,6 @@
 +++
 title = "Gemma 4 12B IT"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Gemma 4 12B IT."
 template = "lab_model.html"
 weight = 13
 
@@ -39,7 +39,7 @@ Each finding belongs to its named configuration and date.
 
 <article class="evaluation-finding">
 
-### Advanced reasoning /1
+### Advanced Reasoning {#advanced-reasoning-1}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">3 recorded units</p>
@@ -53,7 +53,7 @@ Each finding belongs to its named configuration and date.
 
 <article class="evaluation-finding">
 
-### Model/Core /2
+### Model/Core {#model-core-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">57 scored capability checks</p>
@@ -72,7 +72,7 @@ Each finding belongs to its named configuration and date.
 </div>
 
 - **Model classification: READY_WITH_GUARDRAILS** · [2026-09-12 event](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
-- **Registry-recommended configuration:** [llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging)](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · 2026-09-12 · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
+- **Recommended configuration:** [llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging)](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · 2026-09-12 · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
 - **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-12 event](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
 
 
@@ -80,7 +80,7 @@ Each finding belongs to its named configuration and date.
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -88,12 +88,12 @@ Open an event to inspect its results, or follow its original report.
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-09">2026-11-09</time>
-<h3><a href="#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09">Advanced reasoning + Model/Core</a></h3>
+<h3><a href="#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09">Advanced Reasoning + Model/Core</a></h3>
 <p class="evaluation-condition">UD-Q4_K_XL · UNKNOWN · llama.cpp b11827 (CUDA) · Reasoning not configurable</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Advanced reasoning:</strong> 3 PASS · 3 recorded</li>
+<li><strong>Advanced Reasoning:</strong> 3 PASS · 3 recorded</li>
 <li><strong>Model/Core:</strong> 46 PASS · 11 FAIL · 57 scored. 2 measured but not scored in the coverage record.</li>
 <li class="evaluation-brief-note">2 BUDGET_LIMITED.</li>
 <li class="evaluation-brief-note">Context 2 FAIL · Instruction following 2 FAIL · Reasoning 1 FAIL · Reliability 3 FAIL · Structured output 1 FAIL · Tool use 2 FAIL</li>
@@ -1381,7 +1381,7 @@ Publication state: published.
 
 #### Context evidence
 
-**Context limit outcome:** FIT_LIMIT: measured: one bounded admission attempt failed with CUDA OOM (compute buffer) and KV-slope accounting (17.4 KiB/token) proves the point cannot fit with required reserve on 12GB; nearest measured boundary 131,072
+**Context limit outcome:** FIT_LIMIT (measured): one bounded admission attempt failed with CUDA OOM (compute buffer) and KV-slope accounting (17.4 KiB/token) proves the point cannot fit with required reserve on 12GB; nearest measured boundary 131,072
 
 **Context boundaries:** Native rungs 8K/16K/32K/64K/128K VALIDATED (near-full performance; useful-context at 131,072 with 2 seeds, all gates passing at 99.5% occupancy). Official extensions: NONE documented on official cards (EXTERNAL_REPORTED).
 
@@ -1442,7 +1442,7 @@ Publication state: published.
 | Guarded context | 131072 tokens |
 | Native model-card maximum | 262144 tokens |
 | Model-card envelope complete | YES |
-| Native maximum disposition | FIT_LIMIT: measured: one bounded admission attempt failed with CUDA OOM (compute buffer) and KV-slope accounting (17.4 KiB/token) proves the point cannot fit with required reserve on 12GB; nearest measured boundary 131,072 |
+| Native maximum disposition | FIT_LIMIT (measured): one bounded admission attempt failed with CUDA OOM (compute buffer) and KV-slope accounting (17.4 KiB/token) proves the point cannot fit with required reserve on 12GB; nearest measured boundary 131,072 |
 
 <p><small>Native rungs 8K/16K/32K/64K/128K VALIDATED (near-full performance; useful-context at 131,072 with 2 seeds, all gates passing at 99.5% occupancy). Official extensions: NONE documented on official cards (EXTERNAL_REPORTED).</small></p>
 
@@ -1782,7 +1782,7 @@ Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) �
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 
@@ -1890,7 +1890,7 @@ Acceptance records, source pins and provenance for the results above.
 [Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/gemma-4-12b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-09 Advanced reasoning + Model/Core</summary>
+<summary>Event provenance: 2026-11-09 Advanced Reasoning + Model/Core</summary>
 
 - Campaign: `gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09`
 - Export disposition: WEBSITE_READY; publication date 2026-11-09

@@ -1,6 +1,6 @@
 +++
 title = "MiniCPM5-2B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for MiniCPM5-2B."
 template = "lab_model.html"
 weight = 27
 
@@ -51,7 +51,7 @@ opening_condition = "BF16 weights and BF16 KV · RTX 5070 · vLLM"
 [Jump to measurements](#initial-evaluation-2026-09-10-minicpm5-measurements)
 
 - **Model classification: READY_WITH_GUARDRAILS** · [2026-09-10 event](#initial-evaluation-2026-09-10-minicpm5) · BF16 weights and BF16 KV · RTX 5070 · vLLM.
-- **Registry-recommended configuration:** [contained vLLM BF16](#initial-evaluation-2026-09-10-minicpm5) · 2026-09-10 · BF16 weights and BF16 KV · RTX 5070 · vLLM.
+- **Recommended configuration:** [contained vLLM BF16](#initial-evaluation-2026-09-10-minicpm5) · 2026-09-10 · BF16 weights and BF16 KV · RTX 5070 · vLLM.
 - **Practical context:** 32,768 default / 65,536 guarded tokens · [2026-09-10 event](#initial-evaluation-2026-09-10-minicpm5) · BF16 weights and BF16 KV · RTX 5070 · vLLM.
 
 
@@ -59,7 +59,7 @@ opening_condition = "BF16 weights and BF16 KV · RTX 5070 · vLLM"
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -243,7 +243,7 @@ Configuration: contained vLLM BF16 · `minicpm5-2b-vllm-bf16`.
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

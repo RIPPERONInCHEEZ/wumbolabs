@@ -1,6 +1,6 @@
 +++
 title = "Qwen2.5-3B Instruct"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Qwen2.5-3B Instruct."
 template = "lab_model.html"
 weight = 35
 
@@ -46,14 +46,14 @@ Cross-runtime llama.cpp F16 vs vLLM BF16 agent-backend comparison incl. failed-c
 
 </div>
 
-- **Registry-recommended configuration:** [vLLM BF16 (cross-runtime lane)](#qwen25-3b-vllm-fingerprint-smoke-2026-07-15) · 2026-07-15 · RTX 5070 · vLLM.
+- **Recommended configuration:** [vLLM BF16 (cross-runtime lane)](#qwen25-3b-vllm-fingerprint-smoke-2026-07-15) · 2026-07-15 · RTX 5070 · vLLM.
 
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -177,7 +177,7 @@ Configuration: llama.cpp F16 (comparison reference) · `qwen2.5-3b-llamacpp-f16`
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

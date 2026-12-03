@@ -1,6 +1,6 @@
 +++
 title = "Occamy-1.0"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Occamy-1.0."
 template = "lab_model.html"
 weight = 7
 
@@ -33,7 +33,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 
 <article class="evaluation-finding">
 
-### Advanced reasoning /1
+### Advanced Reasoning {#advanced-reasoning-1}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">3 recorded units</p>
@@ -47,7 +47,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 
 <article class="evaluation-finding">
 
-### Model/Core /2
+### Model/Core {#model-core-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">59 scored capability checks</p>
@@ -101,7 +101,7 @@ Six of eight bounded Practical Context checks passed; both Multi-Document checks
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -109,12 +109,12 @@ Open an event to inspect its results, or follow its original report.
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-17">2026-11-17</time>
-<h3><a href="#occamy10-r9700-hip-on-2026-11-17">Advanced reasoning + Model/Core</a></h3>
+<h3><a href="#occamy10-r9700-hip-on-2026-11-17">Advanced Reasoning + Model/Core</a></h3>
 <p class="evaluation-condition">Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Advanced reasoning:</strong> 3 PASS · 3 recorded</li>
+<li><strong>Advanced Reasoning:</strong> 3 PASS · 3 recorded</li>
 <li><strong>Model/Core:</strong> 47 PASS · 12 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
 <li class="evaluation-brief-note">Context 2 FAIL · Instruction following 1 FAIL · Reasoning 2 FAIL · Reliability 6 FAIL · Tool use 1 FAIL</li>
 <li class="evaluation-brief-note">Six of eight bounded Practical Context checks passed; both Multi-Document checks failed. The 16,384-token serving capacity is configuration, not a validated useful-context default.</li>
@@ -2284,7 +2284,7 @@ Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON · 
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 
@@ -2322,7 +2322,7 @@ Acceptance records, source pins and provenance for the results above.
 [Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/occamy-1.0)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-17 Advanced reasoning + Model/Core</summary>
+<summary>Event provenance: 2026-11-17 Advanced Reasoning + Model/Core</summary>
 
 - Campaign: `occamy10-r9700-hip-on-2026-11-17`
 - Export disposition: WEBSITE_READY; publication date 2026-11-17

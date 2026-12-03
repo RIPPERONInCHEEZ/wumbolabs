@@ -1,6 +1,6 @@
 +++
 title = "Qwen3.8-Flash-Next"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Qwen3.8-Flash-Next."
 template = "lab_model.html"
 weight = 12
 
@@ -33,7 +33,7 @@ opening_condition = "IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on"
 
 <article class="evaluation-finding">
 
-### Advanced tool use /1
+### Advanced Tool Use {#advanced-tool-use-1}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">3 recorded units</p>
@@ -47,7 +47,7 @@ opening_condition = "IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on"
 
 <article class="evaluation-finding">
 
-### Model/Core /2
+### Model/Core {#model-core-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">59 scored capability checks</p>
@@ -101,7 +101,7 @@ Configured196608 tokens; all8 bounded Practical Context identities PASS at3057 t
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -109,15 +109,15 @@ Open an event to inspect its results, or follow its original report.
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-11">2026-11-11</time>
-<h3><a href="#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11">Advanced tool use + Model/Core + Runtime performance</a></h3>
+<h3><a href="#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11">Advanced Tool Use + Model/Core + Runtime Performance</a></h3>
 <p class="evaluation-condition">IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Advanced tool use:</strong> 3 PASS · 3 recorded</li>
+<li><strong>Advanced Tool Use:</strong> 3 PASS · 3 recorded</li>
 <li><strong>Model/Core:</strong> 55 PASS · 4 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
 <li class="evaluation-brief-note">Instruction following 3 FAIL · Reliability 1 FAIL</li>
-<li><strong>Runtime performance:</strong> 2 recorded workloads; deployment measurements only</li>
+<li><strong>Runtime Performance:</strong> 2 recorded workloads; deployment measurements only</li>
 <li class="evaluation-brief-note">Configured196608 tokens; all8 bounded Practical Context identities PASS at3057 to8178 native prompt tokens. No practical-context default, advanced long-context or full196K semantic claim.</li>
 </ul>
 </div>
@@ -3366,7 +3366,7 @@ Configuration: IQ3_S: Strata v0.2.11 / R9700 HIP, reasoning ON/low · `qwen3.8-f
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 
@@ -3404,7 +3404,7 @@ Acceptance records, source pins and provenance for the results above.
 [Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3.8-flash-next)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-11 Advanced tool use + Model/Core + Runtime performance</summary>
+<summary>Event provenance: 2026-11-11 Advanced Tool Use + Model/Core + Runtime Performance</summary>
 
 - Campaign: `qwen38-flash-next-welp-v11-strata-r9700-2026-11-11`
 - Export disposition: WEBSITE_READY; publication date 2026-11-11

@@ -1,6 +1,6 @@
 +++
 title = "Nanbeige4.3-33B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Nanbeige4.3-33B."
 template = "lab_model.html"
 weight = 9
 
@@ -33,7 +33,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 
 <article class="evaluation-finding">
 
-### Advanced reasoning /1
+### Advanced Reasoning {#advanced-reasoning-1}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">3 recorded units</p>
@@ -47,7 +47,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 
 <article class="evaluation-finding">
 
-### Model/Core /2
+### Model/Core {#model-core-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">58 scored capability checks</p>
@@ -103,7 +103,7 @@ Seven of eight bounded Practical Context checks passed; the 4K seed-42 family-A 
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -111,12 +111,12 @@ Open an event to inspect its results, or follow its original report.
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-16">2026-11-16</time>
-<h3><a href="#nanbeige43-33b-r9700-hip-on-recovery-2026-11-16">Advanced reasoning + Model/Core</a></h3>
+<h3><a href="#nanbeige43-33b-r9700-hip-on-recovery-2026-11-16">Advanced Reasoning + Model/Core</a></h3>
 <p class="evaluation-condition">Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Advanced reasoning:</strong> 3 PASS · 3 recorded</li>
+<li><strong>Advanced Reasoning:</strong> 3 PASS · 3 recorded</li>
 <li><strong>Model/Core:</strong> 53 PASS · 5 FAIL · 58 scored. 2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.</li>
 <li class="evaluation-brief-note">1 BUDGET_LIMITED.</li>
 <li class="evaluation-brief-note">Context 1 FAIL · Instruction following 1 FAIL · Reasoning 1 FAIL · Reliability 2 FAIL</li>
@@ -2278,7 +2278,7 @@ Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON · 
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 
@@ -2316,7 +2316,7 @@ Acceptance records, source pins and provenance for the results above.
 [Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/nanbeige4.3-33b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-16 Advanced reasoning + Model/Core</summary>
+<summary>Event provenance: 2026-11-16 Advanced Reasoning + Model/Core</summary>
 
 - Campaign: `nanbeige43-33b-r9700-hip-on-recovery-2026-11-16`
 - Export disposition: WEBSITE_READY; publication date 2026-11-16

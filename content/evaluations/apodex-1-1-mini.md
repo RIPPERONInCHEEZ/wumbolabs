@@ -1,6 +1,6 @@
 +++
 title = "Apodex 1.1 mini"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Apodex 1.1 mini."
 template = "lab_model.html"
 weight = 33
 
@@ -47,14 +47,14 @@ Early stop at Phase 3 gate. Model failed the applicable advancement gate; later 
 </div>
 
 - **Model classification: BOUNDED_EARLY_STOP / PHASE_3_DO_NOT_ADVANCE** · [2026-08-25 event](#initial-evaluation-2026-08-25-apodex) · IQ1_M · RTX 5070 · llama.cpp.
-- **Registry-recommended configuration:** [llama.cpp IQ1_M (community conversion)](#initial-evaluation-2026-08-25-apodex) · 2026-08-25 · IQ1_M · RTX 5070 · llama.cpp.
+- **Recommended configuration:** [llama.cpp IQ1_M (community conversion)](#initial-evaluation-2026-08-25-apodex) · 2026-08-25 · IQ1_M · RTX 5070 · llama.cpp.
 
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -113,7 +113,7 @@ Open an event to inspect its results, or follow its original report.
 
 The model failed the applicable advancement gate. Per WELP protocol, later phases were not run. This is a bounded result, not a complete capability review.
 
-The early-stop behavior is a feature of WELP transparency: the model failed the gate, so the evaluation stopped. This is not a protocol failure; it is the protocol working as designed.
+The evaluation stopped at the required gate because the model failed it.
 
 ###### Performance
 
@@ -201,7 +201,7 @@ Configuration: llama.cpp IQ1_M (community conversion) · `apodex-1.1-mini-llamac
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

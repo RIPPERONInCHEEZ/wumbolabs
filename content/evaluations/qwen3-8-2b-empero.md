@@ -1,6 +1,6 @@
 +++
 title = "Qwen3.8-2B (Empero)"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Qwen3.8-2B (Empero)."
 template = "lab_model.html"
 weight = 34
 
@@ -55,14 +55,14 @@ LLMGauge vendor-alignment battery (BF16/GGUF): full suites at vendor 8192 plus c
 
 </div>
 
-- **Registry-recommended configuration:** [vLLM BF16 vendor-alignment battery](#qwen38-empero-2b-vendor-battery-2026-08-18) · 2026-08-18 · RTX 5070 · vLLM/llama.cpp.
+- **Recommended configuration:** [vLLM BF16 vendor-alignment battery](#qwen38-empero-2b-vendor-battery-2026-08-18) · 2026-08-18 · RTX 5070 · vLLM/llama.cpp.
 
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -130,7 +130,7 @@ Configuration: vLLM BF16 vendor-alignment battery · `qwen3.8-2b-empero-vllm-bf1
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

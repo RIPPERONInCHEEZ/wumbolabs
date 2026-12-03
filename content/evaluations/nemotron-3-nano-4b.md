@@ -1,6 +1,6 @@
 +++
 title = "Nemotron 3 Nano 4B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Nemotron 3 Nano 4B."
 template = "lab_model.html"
 weight = 24
 
@@ -48,7 +48,7 @@ frozen 12-task model-neutral screen 12/12 PASS (mechanical scorer frozen before 
 </div>
 
 - **Model classification: READY_WITH_GUARDRAILS** · [2026-09-11 event](#welp-recharacterization-2026-09-11) · Q4_K_M weights; f16 KV cache; dense hybrid · RTX 5070 · llama.cpp b10449.
-- **Registry-recommended configuration:** [llama.cpp Q4_K_M](#welp-recharacterization-2026-09-11) · 2026-09-11 · Q4_K_M weights; f16 KV cache; dense hybrid · RTX 5070 · llama.cpp b10449.
+- **Recommended configuration:** [llama.cpp Q4_K_M](#welp-recharacterization-2026-09-11) · 2026-09-11 · Q4_K_M weights; f16 KV cache; dense hybrid · RTX 5070 · llama.cpp b10449.
 - **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-11 event](#welp-recharacterization-2026-09-11) · Q4_K_M weights; f16 KV cache; dense hybrid · RTX 5070 · llama.cpp b10449.
 
 
@@ -56,7 +56,7 @@ frozen 12-task model-neutral screen 12/12 PASS (mechanical scorer frozen before 
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -140,7 +140,7 @@ Publication state: published.
 
 #### Context evidence
 
-**Useful-context finding:** All five useful-context fields (exact retrieval, synthesis, decoy resistance, absent-information grounding, instruction/output compliance) passed the strict aggregate at every tested rung: 8,192 / 32,768 / 131,072 / 262,144: including both native-maximum seeds. The tested frozen near-full context fixture passes strictly; this is not proof of universal long-document reasoning on arbitrary material
+**Useful-context finding:** All five useful-context fields (exact retrieval, synthesis, decoy resistance, absent-information grounding, instruction/output compliance) passed the strict aggregate at every tested rung (8,192, 32,768, 131,072 and 262,144 tokens), including both native-maximum seeds. The tested frozen near-full context fixture passes strictly; this is not proof of universal long-document reasoning on arbitrary material
 
 <p class="lab-chart-note">Short/moderate values are campaign-measured streaming surfaces; context-rung values are near-full occupancy measurements with unique prompts (cached tokens 0 at the native-maximum rungs)</p>
 
@@ -422,7 +422,7 @@ Configuration: llama.cpp Q4_K_M · `nemotron-3-nano-4b-llamacpp-q4km`.
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

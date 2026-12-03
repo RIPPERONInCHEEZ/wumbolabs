@@ -1,6 +1,6 @@
 +++
 title = "Nemotron 3.5 Bolt E4B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Nemotron 3.5 Bolt E4B."
 template = "lab_model.html"
 weight = 4
 
@@ -33,7 +33,7 @@ opening_condition = "Q4_K_M · RTX 5070 · llama.cpp b12556 (CUDA) · Reasoning 
 
 <article class="evaluation-finding">
 
-### Advanced tool use /1
+### Advanced Tool Use {#advanced-tool-use-1}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">3 recorded units</p>
@@ -47,7 +47,7 @@ opening_condition = "Q4_K_M · RTX 5070 · llama.cpp b12556 (CUDA) · Reasoning 
 
 <article class="evaluation-finding">
 
-### Model/Core /2
+### Model/Core {#model-core-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">59 scored capability checks</p>
@@ -101,7 +101,7 @@ All six controlled Family A context checks and both Multi-Document checks passed
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -109,12 +109,12 @@ Open an event to inspect its results, or follow its original report.
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-27">2026-11-27</time>
-<h3><a href="#nemotron35-bolt-e4b-rtx5070-cuda-off-2026-11-27">Advanced tool use + Model/Core</a></h3>
+<h3><a href="#nemotron35-bolt-e4b-rtx5070-cuda-off-2026-11-27">Advanced Tool Use + Model/Core</a></h3>
 <p class="evaluation-condition">Q4_K_M · RTX 5070 · llama.cpp b12556 (CUDA) · Reasoning off</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Advanced tool use:</strong> 3 PASS · 3 recorded</li>
+<li><strong>Advanced Tool Use:</strong> 3 PASS · 3 recorded</li>
 <li><strong>Model/Core:</strong> 46 PASS · 13 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
 <li class="evaluation-brief-note">Coding 1 FAIL · Reasoning 4 FAIL · Reliability 8 FAIL</li>
 <li class="evaluation-brief-note">All six controlled Family A context checks and both Multi-Document checks passed. The 16,384-token configured capacity is not a validated useful-context default.</li>
@@ -2239,7 +2239,7 @@ Configuration: Q4_K_M: llama.cpp / NVIDIA GeForce RTX 5070 CUDA, reasoning OFF (
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 
@@ -2277,7 +2277,7 @@ Acceptance records, source pins and provenance for the results above.
 [Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/nemotron-3.5-bolt-e4b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-27 Advanced tool use + Model/Core</summary>
+<summary>Event provenance: 2026-11-27 Advanced Tool Use + Model/Core</summary>
 
 - Campaign: `nemotron35-bolt-e4b-rtx5070-cuda-off-2026-11-27`
 - Export disposition: WEBSITE_READY; publication date 2026-11-27

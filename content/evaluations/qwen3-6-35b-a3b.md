@@ -1,6 +1,6 @@
 +++
 title = "Qwen3.6-35B-A3B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Qwen3.6-35B-A3B."
 template = "lab_model.html"
 weight = 21
 
@@ -60,7 +60,7 @@ Fit-ladder E2E (32k/16k/8k attempts) payload; primary subject is LLMGauge behavi
 </div>
 
 - **Model classification: LIMITED_ROLE_ONLY** · [2026-09-15 event](#qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15) · UD-IQ2_M · RTX 5070 · llama.cpp.
-- **Registry-recommended configuration:** [llama.cpp UD-IQ2_M q8_0 KV (32K text-generation profile)](#qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15) · 2026-09-15 · UD-IQ2_M · RTX 5070 · llama.cpp.
+- **Recommended configuration:** [llama.cpp UD-IQ2_M q8_0 KV (32K text-generation profile)](#qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15) · 2026-09-15 · UD-IQ2_M · RTX 5070 · llama.cpp.
 - **Practical context:** 32,768 default / 16,384 guarded tokens · [2026-09-15 event](#qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15) · UD-IQ2_M · RTX 5070 · llama.cpp.
 
 
@@ -68,7 +68,7 @@ Fit-ladder E2E (32k/16k/8k attempts) payload; primary subject is LLMGauge behavi
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -323,7 +323,7 @@ Configuration: llama.cpp Unsloth UD-IQ2_M · `qwen3.6-35b-a3b-llamacpp-ud-iq2-m`
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

@@ -1,6 +1,6 @@
 +++
 title = "Ling 3.0 Tiny"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Ling 3.0 Tiny."
 template = "lab_model.html"
 weight = 15
 
@@ -48,14 +48,14 @@ NOT_READY (R-C3), re-derived (not grandfathered) by harness/bundle.py from the r
 </div>
 
 - **Model classification: NOT_READY** · [2026-09-25 event](#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925) · Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
-- **Registry-recommended configuration:** [llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K)](#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925) · 2026-09-25 · Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
+- **Recommended configuration:** [llama.cpp official Q8_0 (Reasoning On, deployment sampler, 32K)](#ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925) · 2026-09-25 · Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
 
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -168,7 +168,7 @@ Configuration: llama.cpp official Q8_0 (reasoning-on, deployment sampler, 32K) �
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li>NOT_READY (R-C3) with campaign execution COMPLETE_PASS: enable_thinking=false (proven effective) removes reasoning starvation entirely: 0/40 semantic answers starved, 1/40 truncated, evaluable rate 1.000; independent calibration halves the context-recall reserve to 1024 (9 of 12 classes at 512); Controlled Context fully VALIDATED 8,192..196,608 including the 131,072 native maximum, with a completed measured negative at the 262,144 extension maximum (useful-context max 196,608); all applicable real-work modules pass including Document Synthesis and both Linux Diagnosis cases. Fabrication is now measurable and weak: replicated on both seeds (hall-fake-package, hall-git-timewarp), so R7 fails on substance. Dimensions ACCEPTABLE/GOOD/VALIDATED/CLEAN. Engine-native speed unchanged vs Reasoning On: deployment gains are token economics. Profile verdicts are never averaged.</li>
+<li>NOT_READY (R-C3) with campaign execution COMPLETE_PASS: enable_thinking=false (proven effective) removes reasoning starvation entirely: 0/40 semantic answers starved, 1/40 truncated, evaluable rate 1.000; independent calibration halves the context-recall reserve to 1024 (9 of 12 classes at 512); Controlled Context fully VALIDATED 8,192..196,608 including the 131,072 native maximum, with a completed measured negative at the 262,144 extension maximum (useful-context max 196,608); all applicable real-work modules pass including Document Synthesis and both Linux Diagnosis cases. Fabrication is now measurable and weak: replicated on both seeds (hall-fake-package, hall-git-timewarp), so R7 fails on substance. Dimensions ACCEPTABLE/GOOD/VALIDATED/CLEAN. Native throughput matched Reasoning On; the deployment used fewer tokens. Profile verdicts are never averaged.</li>
 </ul>
 </div>
 <div class="evaluation-event-links">
@@ -464,7 +464,7 @@ Configuration: llama.cpp official Q8_0 (reasoning-on, deployment sampler, 32K) �
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

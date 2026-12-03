@@ -1,6 +1,6 @@
 +++
 title = "Qwen3-14B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Qwen3-14B."
 template = "lab_model.html"
 weight = 22
 
@@ -60,7 +60,7 @@ LLMGauge fit-ladder success-fallback E2E payload (32k -> 8k).
 </div>
 
 - **Model classification: READY_WITH_GUARDRAILS** · [2026-09-14 event](#qwen3-14b-rtx5070-welp-recharacterization-2026-09-14) · Q4_K_M · RTX 5070 · llama.cpp b9672.
-- **Registry-recommended configuration:** [llama.cpp Q4_K_M q8_0 KV (unsloth artifact, native-max 32K surface)](#qwen3-14b-rtx5070-welp-recharacterization-2026-09-14) · 2026-09-14 · Q4_K_M · RTX 5070 · llama.cpp b9672.
+- **Recommended configuration:** [llama.cpp Q4_K_M q8_0 KV (unsloth artifact, native-max 32K surface)](#qwen3-14b-rtx5070-welp-recharacterization-2026-09-14) · 2026-09-14 · Q4_K_M · RTX 5070 · llama.cpp b9672.
 - **Practical context:** 32,768 default / 32,768 guarded tokens · [2026-09-14 event](#qwen3-14b-rtx5070-welp-recharacterization-2026-09-14) · Q4_K_M · RTX 5070 · llama.cpp b9672.
 
 
@@ -68,7 +68,7 @@ LLMGauge fit-ladder success-fallback E2E payload (32k -> 8k).
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -381,7 +381,7 @@ Configuration: Ollama Q4_K_M (qwen3-14b-wumbo custom tag, historical daily drive
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

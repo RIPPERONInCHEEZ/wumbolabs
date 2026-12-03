@@ -1,6 +1,6 @@
 +++
 title = "Granite 4.2 8B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Granite 4.2 8B."
 template = "lab_model.html"
 weight = 17
 
@@ -38,7 +38,7 @@ opening_condition = "Q4_K_M official publisher GGUF; f16 K/V cache · RTX 5070 �
 
 ### First published evaluation via linked completion of the methodology-repair predecessor (official Q4_K_M, upstream llama.cpp b10999)
 
-NOT_READY (R-C3) with campaign execution COMPLETE_PASS: the first WELP stabilization-cohort campaign to complete cleanly. The predecessor stopped on a frozen-methodology defect: an execution-valid Controlled Context cell exhausted its full 8,192-token reserve inside reasoning and emitted no visible answer, which the frozen vocabulary could not represent. The repaired methodology represents it as a measured budget-limited cell (semantic NOT_EVALUABLE, never a semantic failure); raw evidence reused byte-identically, no inference rerun. Coverage COMPLETE 8/8; practical rung 32,768 VALIDATED both lanes; useful context 32,768 both lanes; dimensions ACCEPTABLE/GOOD/VALIDATED/CLEAN with a replicated semantic-lane fabrication guardrail (R7 FAIL, DO_NOT_ADVANCE). LocalMaxxing SUBMITTED (new record). Isolated blinded agent adjudications, not independent human review.
+NOT_READY (R-C3) with campaign execution COMPLETE_PASS: the first WELP stabilization-cohort campaign to complete cleanly. The predecessor stopped because the frozen methodology could not classify the outcome. An execution-valid Controlled Context cell exhausted its full 8,192-token reserve inside reasoning and emitted no visible answer. The repaired methodology represents it as a measured budget-limited cell (semantic NOT_EVALUABLE, never a semantic failure); raw evidence reused byte-identically, no inference rerun. Coverage COMPLETE 8/8; practical rung 32,768 VALIDATED both lanes; useful context 32,768 both lanes; dimensions ACCEPTABLE/GOOD/VALIDATED/CLEAN with a replicated semantic-lane fabrication guardrail (R7 FAIL, DO_NOT_ADVANCE). LocalMaxxing SUBMITTED (new record). Isolated blinded agent adjudications, not independent human review.
 
 <p class="evaluation-card-source"><a href="#granite-42-8b-rtx5070-welp-context-completion-20260924">2026-09-24 event</a></p>
 
@@ -47,14 +47,14 @@ NOT_READY (R-C3) with campaign execution COMPLETE_PASS: the first WELP stabiliza
 </div>
 
 - **Model classification: NOT_READY** · [2026-09-24 event](#granite-42-8b-rtx5070-welp-context-completion-20260924) · Q4_K_M official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
-- **Registry-recommended configuration:** [llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K)](#granite-42-8b-rtx5070-welp-context-completion-20260924) · 2026-09-24 · Q4_K_M official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
+- **Recommended configuration:** [llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K)](#granite-42-8b-rtx5070-welp-context-completion-20260924) · 2026-09-24 · Q4_K_M official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
 
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -67,7 +67,7 @@ Open an event to inspect its results, or follow its original report.
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li>NOT_READY (R-C3) with campaign execution COMPLETE_PASS: the first WELP stabilization-cohort campaign to complete cleanly. The predecessor stopped on a frozen-methodology defect: an execution-valid Controlled Context cell exhausted its full 8,192-token reserve inside reasoning and emitted no visible answer, which the frozen vocabulary could not represent. The repaired methodology represents it as a measured budget-limited cell (semantic NOT_EVALUABLE, never a semantic failure); raw evidence reused byte-identically, no inference rerun. Coverage COMPLETE 8/8; practical rung 32,768 VALIDATED both lanes; useful context 32,768 both lanes; dimensions ACCEPTABLE/GOOD/VALIDATED/CLEAN with a replicated semantic-lane fabrication guardrail (R7 FAIL, DO_NOT_ADVANCE). LocalMaxxing SUBMITTED (new record). Isolated blinded agent adjudications, not independent human review.</li>
+<li>NOT_READY (R-C3) with campaign execution COMPLETE_PASS: the first WELP stabilization-cohort campaign to complete cleanly. The predecessor stopped because the frozen methodology could not classify the outcome. An execution-valid Controlled Context cell exhausted its full 8,192-token reserve inside reasoning and emitted no visible answer. The repaired methodology represents it as a measured budget-limited cell (semantic NOT_EVALUABLE, never a semantic failure); raw evidence reused byte-identically, no inference rerun. Coverage COMPLETE 8/8; practical rung 32,768 VALIDATED both lanes; useful context 32,768 both lanes; dimensions ACCEPTABLE/GOOD/VALIDATED/CLEAN with a replicated semantic-lane fabrication guardrail (R7 FAIL, DO_NOT_ADVANCE). LocalMaxxing SUBMITTED (new record). Isolated blinded agent adjudications, not independent human review.</li>
 </ul>
 </div>
 <div class="evaluation-event-links">
@@ -166,7 +166,7 @@ Configuration: llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K)
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

@@ -12,11 +12,7 @@ public_project = false
 content_kind = "compatibility"
 +++
 
-LLMGauge is the flagship WumboLabs public-evidence tool for practical local LLM evaluation on real consumer hardware.
-
-It is a local-first CLI. The released LLMGauge CLI defaults to llama.cpp / GGUF and also offers a bounded optional local vLLM adapter. These are product implementation choices, not WELP-wide runtime preferences. LLMGauge preserves raw outputs, logs, and evidence; validates artifacts; supports manual and reviewed scoring; generates reports and bounded comparisons; and exports sanitized, machine-readable indexes.
-
-<strong>Flagship WumboLabs evidence tool</strong>
+LLMGauge is a local-first CLI for practical language-model evaluation. It defaults to llama.cpp with GGUF models and offers an optional local vLLM adapter. These are LLMGauge runtime choices, not WELP requirements. The CLI preserves raw outputs and logs, validates artifacts, supports manual and reviewed scoring, and generates reports, bounded comparisons, and sanitized exports.
 
 ## Current Checkpoint
 
@@ -54,7 +50,7 @@ It is a local-first CLI. The released LLMGauge CLI defaults to llama.cpp / GGUF 
 
 v0.78 is the current formal release, published to production PyPI as `llmgauge` 0.78.0. It is the Area 4 evidence-integrity and qualification hardening release: native llama.cpp diagnostics capture is now admitted against a frozen upstream runtime-lineage manifest instead of a single pinned build, qualified current llama-cli builds contribute backend-owned placement and slot-timing evidence, and the vLLM streaming TTFT validator re-derives the first-token channel from preserved raw stream evidence instead of trusting stored labels. Schemas and artifact contracts evolve additively: previously valid v0.77 result directories remain valid.
 
-LLMGauge is not a hype benchmark, leaderboard, automatic judge, model downloader, cloud evaluation service, or autonomous Agent runtime.
+LLMGauge does not download models, automatically judge model quality, run cloud evaluations, or act as an autonomous agent.
 
 ## Current Development (post-v0.78)
 

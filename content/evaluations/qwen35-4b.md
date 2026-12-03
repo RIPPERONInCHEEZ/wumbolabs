@@ -1,6 +1,6 @@
 +++
 title = "Qwen3.5-4B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Qwen3.5-4B."
 template = "lab_model.html"
 weight = 25
 
@@ -51,7 +51,7 @@ Near-full-occupancy instruction retention defect: auxiliary JSON fields (synthes
 
 [Jump to measurements](#context-envelope-completion-2026-09-11-qwen35-4b-measurements)
 
-- **Registry-recommended configuration:** [llama.cpp BF16 GGUF](#context-envelope-completion-2026-09-11-qwen35-4b) · 2026-09-11 · BF16 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded).
+- **Recommended configuration:** [llama.cpp BF16 GGUF](#context-envelope-completion-2026-09-11-qwen35-4b) · 2026-09-11 · BF16 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded).
 - **Practical context:** 32,768 default / 65,536 guarded tokens · [2026-09-11 event](#context-envelope-completion-2026-09-11-qwen35-4b) · BF16 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded).
 
 
@@ -59,7 +59,7 @@ Near-full-occupancy instruction retention defect: auxiliary JSON fields (synthes
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -180,8 +180,8 @@ Publication state: published.
 <details>
 <summary>Per-surface fit and integration dispositions</summary>
 
-- `native_262144_f16_primary`: FIT_LIMIT: arithmetic lower bound: weights + f16 KV = 16,215.7 MiB > 12,227 MiB total VRAM
-- `native_262144_q4_0_alternate`: FIT_LIMIT: measured admission failure (compute buffer 1,330.28 MiB cudaMalloc OOM with weights+KV resident)
+- `native_262144_f16_primary`: FIT_LIMIT (arithmetic lower bound): weights + f16 KV = 16,215.7 MiB > 12,227 MiB total VRAM
+- `native_262144_q4_0_alternate`: FIT_LIMIT (measured admission failure) (compute buffer 1,330.28 MiB cudaMalloc OOM with weights+KV resident)
 - `yarn_1010000`: FIT_LIMIT: exceeds total VRAM at every representable KV precision; mechanism representation separately confirmed (freq_scale 0.25)
 
 </details>
@@ -287,7 +287,7 @@ Configuration: llama.cpp BF16 GGUF · `qwen35-4b-llamacpp-bf16`.
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

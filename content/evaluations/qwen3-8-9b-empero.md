@@ -1,6 +1,6 @@
 +++
 title = "Qwen3.8-9B (Empero)"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Qwen3.8-9B (Empero)."
 template = "lab_model.html"
 weight = 30
 
@@ -46,14 +46,14 @@ LLMGauge vendor-alignment battery on the 9B artifact (Q8_0 + base Q4 lanes).
 
 </div>
 
-- **Registry-recommended configuration:** [llama.cpp Distill Q4_K_M/Q5_K_M/Q6_K (WumboServer RTX 2060S lane)](#qwen38-empero-9b-distill-wumboserver-2026-09-01) · 2026-09-01 · RTX 2060 SUPER · llama.cpp.
+- **Recommended configuration:** [llama.cpp Distill Q4_K_M/Q5_K_M/Q6_K (WumboServer RTX 2060S lane)](#qwen38-empero-9b-distill-wumboserver-2026-09-01) · 2026-09-01 · RTX 2060 SUPER · llama.cpp.
 
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -177,7 +177,7 @@ Configuration: LLMGauge vendor-alignment battery Q8_0 · `qwen3.8-9b-empero-vend
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

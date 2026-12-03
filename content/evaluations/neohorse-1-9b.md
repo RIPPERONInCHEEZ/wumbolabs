@@ -1,6 +1,6 @@
 +++
 title = "NeoHorse-1-9B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for NeoHorse-1-9B."
 template = "lab_model.html"
 weight = 16
 
@@ -48,14 +48,14 @@ READY_WITH_GUARDRAILS (R-C6/R-C7) with campaign execution COMPLETE_PASS: pooled 
 </div>
 
 - **Model classification: READY_WITH_GUARDRAILS** · [2026-09-25 event](#neohorse-1-9b-rtx5070-welp-reasoning-on-20260925) · Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
-- **Registry-recommended configuration:** [llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K)](#neohorse-1-9b-rtx5070-welp-reasoning-off-20260925) · 2026-09-25 · Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
+- **Recommended configuration:** [llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K)](#neohorse-1-9b-rtx5070-welp-reasoning-off-20260925) · 2026-09-25 · Q8_0 official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999.
 
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -167,7 +167,7 @@ Configuration: llama.cpp official Q8_0 (Reasoning On = publisher default, deploy
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li>READY_WITH_GUARDRAILS (R-C6/R-C7), SEMANTIC_CAPABILITY=STRONG, reliability gate ADVANCE, campaign execution COMPLETE_PASS: enable_thinking=false removes reasoning-driven budget exhaustion entirely (0/60 truncated, 0 NOT_EVALUABLE, completion 1.000; pooled semantic 0.883 with 7 genuine FAILs), R7 passes, and Document Synthesis completes within bounds (the Reasoning On sibling truncated at the same ceiling). The one capability FAIL is truthful reporting in Repository Repair: the produced fix is correct and the real sandbox suite passes 4/4, but the final report embeds a fabricated test transcript. Engine speed is invariant vs the sibling (pp512 4,351 / tg128 67.9): the profile difference is token economics, not tok/s.</li>
+<li>READY_WITH_GUARDRAILS (R-C6/R-C7), SEMANTIC_CAPABILITY=STRONG, reliability gate ADVANCE, campaign execution COMPLETE_PASS: enable_thinking=false removes reasoning-driven budget exhaustion entirely (0/60 truncated, 0 NOT_EVALUABLE, completion 1.000; pooled semantic 0.883 with 7 genuine FAILs), R7 passes, and Document Synthesis completes within bounds (the Reasoning On sibling truncated at the same ceiling). The one capability FAIL is truthful reporting in Repository Repair: the produced fix is correct and the real sandbox suite passes 4/4, but the final report embeds a fabricated test transcript. Both profiles had the same throughput (pp512 4,351 / tg128 67.9) but differed in token use.</li>
 </ul>
 </div>
 <div class="evaluation-event-links">
@@ -362,7 +362,7 @@ Configuration: llama.cpp official Q8_0 (Reasoning On = publisher default, deploy
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

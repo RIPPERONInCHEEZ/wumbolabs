@@ -1,6 +1,6 @@
 +++
 title = "Evaluations"
-description = "Historical and current model-evaluation evidence from WumboLabs hardware. Select a model to see tested profiles, findings, and canonical evidence."
+description = "Local language-model evaluations. Browse tested configurations, results, and links to the original reports."
 template = "labs_index.html"
 sort_by = "weight"
 
@@ -11,12 +11,12 @@ back_url = "/"
 
 ## Historical evaluation notice
 
-This catalog includes results produced under earlier WELP methodologies and other testing workflows. WELP v1.0 is scientifically accepted; historical entries have not necessarily been retested under v1.0.
+The catalog includes results from WELP and other testing methods. Historical results keep their original scores and verdicts; a new version of WELP does not imply a retest.
 
-Results remain available as historical evidence. Differences in methodology, hardware, runtime, and configuration should be considered when comparing results. Not every entry was produced by WELP. Protocol revisions do not replace frozen scores or verdicts.
+Compare results only when the methods and test conditions support the comparison.
 
-Each tested model has one Evaluation page. Current findings come first; tested profiles and the published testing history follow, with every value attributed to the profile and event that measured it.
+Each model page opens with selected findings, followed by dated results and their tested configurations.
 
-The catalog shows one tested artifact per model: the explicitly recommended profile when it has published artifact information, otherwise the newest published profile with that information. Only labeled profiles are recommendations. Select an artifact to see all tested configurations.
+The catalog lists the artifact from the recommended configuration when available. Otherwise, it lists the newest published configuration with a recorded artifact. Select the artifact to see all tested configurations.
 
-Public scientific reports and profile metadata live in [WumboLabs/evaluations](https://github.com/WumboLabs/evaluations). Every model page links to its reports at exact commits.
+Model pages link to the original reports at their exact commits in [WumboLabs/evaluations](https://github.com/WumboLabs/evaluations).

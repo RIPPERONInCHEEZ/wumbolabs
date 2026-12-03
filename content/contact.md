@@ -23,7 +23,7 @@ Links marked ↗ lead to external websites.
     <span class="contact-icon" aria-hidden="true">↗</span>
     <span>
       <strong>Website source repository</strong>
-      <small>Source code for the WumboLabs website, hosted under the personal GitHub account.</small>
+      <small>Source code for this site, hosted on Kevin Dickinson's GitHub account.</small>
     </span>
   </a>
 </div>
@@ -63,9 +63,9 @@ Links marked ↗ lead to external websites.
     <span class="contact-icon" aria-hidden="true">↗</span>
     <span>
       <strong>X / Twitter</strong>
-      <small>Personal X / Twitter profile: @cheeez42.</small>
+      <small>@cheeez42</small>
     </span>
   </a>
 </div>
 
-Technical discussions, project questions, and corrections are welcome. Responses may not be immediate.
+Technical questions and corrections are welcome.

@@ -1,6 +1,6 @@
 +++
 title = "MiMo-V2.6-Distill-Qwen-9B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for MiMo-V2.6-Distill-Qwen-9B."
 template = "lab_model.html"
 weight = 10
 
@@ -33,7 +33,7 @@ opening_condition = "Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on
 
 <article class="evaluation-finding">
 
-### Advanced reasoning /1
+### Advanced Reasoning {#advanced-reasoning-1}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">3 recorded units</p>
@@ -47,7 +47,7 @@ opening_condition = "Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on
 
 <article class="evaluation-finding">
 
-### Model/Core /2
+### Model/Core {#model-core-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">59 scored capability checks</p>
@@ -101,7 +101,7 @@ Seven of eight bounded Practical Context checks passed; the 6K Multi-Document ch
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -109,12 +109,12 @@ Open an event to inspect its results, or follow its original report.
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-14">2026-11-14</time>
-<h3><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">Advanced reasoning + Model/Core</a></h3>
+<h3><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">Advanced Reasoning + Model/Core</a></h3>
 <p class="evaluation-condition">Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Advanced reasoning:</strong> 3 PASS · 3 recorded</li>
+<li><strong>Advanced Reasoning:</strong> 3 PASS · 3 recorded</li>
 <li><strong>Model/Core:</strong> 46 PASS · 13 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
 <li class="evaluation-brief-note">Context 1 FAIL · Instruction following 2 FAIL · Reasoning 1 FAIL · Reliability 7 FAIL · Structured output 1 FAIL · Tool use 1 FAIL</li>
 <li class="evaluation-brief-note">Seven of eight bounded Practical Context checks passed; the 6K Multi-Document check did not. The 16,384-token serving capacity is configuration, not a validated useful-context default.</li>
@@ -2285,7 +2285,7 @@ Configuration: Q8_0: llama.cpp / NVIDIA GeForce RTX 5070 CUDA, reasoning ON · `
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 
@@ -2323,7 +2323,7 @@ Acceptance records, source pins and provenance for the results above.
 [Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/mimo-v2.6-distill-qwen-9b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-14 Advanced reasoning + Model/Core</summary>
+<summary>Event provenance: 2026-11-14 Advanced Reasoning + Model/Core</summary>
 
 - Campaign: `mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14`
 - Export disposition: WEBSITE_READY; publication date 2026-11-14

@@ -492,9 +492,11 @@ def latest_evidence_date(entries: list[dict[str, Any]]) -> str | None:
 
 
 def editorial_presentation(markdown: str) -> str:
-    """Copyedit display text only; preserve source evidence and citation targets."""
+    """Copyedit known display text; leave unrecognized source wording intact."""
     replacements = {
-        "failure — it is": "failure; it is",
+        "The early-stop behavior is a feature of WELP transparency: the model failed the gate, so the evaluation stopped. "
+        "This is not a protocol failure — it is the protocol working as designed.":
+            "The evaluation stopped at the required gate because the model failed it.",
         "persists and worsens — BF16": "persists and worsens: BF16",
         "explanations — 0/12": "explanations: 0/12",
         "saturated — 5/5": "saturated: 5/5",
@@ -514,9 +516,28 @@ def editorial_presentation(markdown: str) -> str:
         "Q4_K_M.gguf — the only": "Q4_K_M.gguf; the only",
         "6/7 constrained checks — one": "6/7 constrained checks; one",
         "VALIDATED — capacity": "VALIDATED: capacity",
-        "FIT_LIMIT — measured:": "FIT_LIMIT: measured:",
+        "FIT_LIMIT — measured:": "FIT_LIMIT (measured):",
         " — frozen gate G6": "; frozen gate G6",
         " — screening-level only.": "; screening-level only.",
+        "reasoning starvation entirely — 0/40": "reasoning starvation entirely: 0/40",
+        "Engine speed is invariant vs the sibling (pp512 4,351 / tg128 67.9) — the profile difference is token economics, not tok/s.":
+            "Both profiles had the same throughput (pp512 4,351 / tg128 67.9) but differed in token use.",
+        "Engine-native speed unchanged vs Reasoning On — deployment gains are token economics.":
+            "Native throughput matched Reasoning On; the deployment used fewer tokens.",
+        "The predecessor stopped on a frozen-methodology defect — an execution-valid":
+            "The predecessor stopped because the frozen methodology could not classify the outcome. An execution-valid",
+        "and emitted no visible answer, which the frozen vocabulary could not represent.":
+            "and emitted no visible answer.",
+        "at every tested rung — 8,192 / 32,768 / 131,072 / 262,144 — including":
+            "at every tested rung (8,192, 32,768, 131,072 and 262,144 tokens), including",
+        "Strict aggregate gate FAILED at every rung; divergence is explicit — content retrieval is perfect everywhere":
+            "The strict aggregate gate failed at every rung. Content retrieval passed at every rung",
+        "Hallucination resistance absent at 1.2B scale — every quant":
+            "Hallucination resistance was absent at 1.2B scale: every quant",
+        "FIT_LIMIT — arithmetic lower bound:": "FIT_LIMIT (arithmetic lower bound):",
+        "FIT_LIMIT — measured admission failure": "FIT_LIMIT (measured admission failure)",
+        "FIT_LIMIT — exceeds total VRAM": "FIT_LIMIT: exceeds total VRAM",
+        "scored Agentic M3 — ": "scored Agentic M3: ",
         "1 recorded identities": "1 recorded identity",
         "not recorded tokens": "not recorded",
         "asserted 25 prime": "asserted that 25 is prime",
@@ -525,7 +546,7 @@ def editorial_presentation(markdown: str) -> str:
     protected = re.compile(
         r"(?ms:^```.*?^```[^\n]*$|^~~~.*?^~~~[^\n]*$)|"
         r"(?m:^>[^\n]*$|^(?: {4}|\t)[^\n]*$)|"
-        r"`+[^`\n]*`+|(?<=\]\()[^)\n]+(?=\))|https?://[^\s)<>]+|</?[A-Za-z][^>\n]*>")
+        r"`+[^`\n]*`+|“[^”\n]*”|(?<=\]\()[^)\n]+(?=\))|https?://[^\s)<>]+|</?[A-Za-z][^>\n]*>")
     tokens: list[str] = []
 
     def preserve(match: re.Match[str]) -> str:
@@ -535,18 +556,19 @@ def editorial_presentation(markdown: str) -> str:
     text = protected.sub(preserve, markdown)
     for old, new in replacements.items():
         text = text.replace(old, new)
-    rows = text.splitlines(keepends=True)
-    for n, row in enumerate(rows):
-        if row.lstrip().startswith("|"):
-            row = re.sub(r"(?<=\|) — (?=\|)", " Not recorded ", row)
-        elif row.startswith(("#", "- Profile:", "Shared comparison:", "Related tested profile:")):
-            row = row.replace(" — ", ": ")
-        elif row.startswith("**") and " · profile:" in row:
-            row = row.replace(" — ", ": ")
-        # New source labels and visible link titles follow the same display rule.
-        # Protected evidence/code/URLs are restored below, never rejected.
-        rows[n] = row.replace(" — ", ": ").replace("—", ": ")
-    return re.sub(r"\x00(\d+)\x00", lambda m: tokens[int(m[1])], "".join(rows))
+    # A colon introduces the qualifier in structured titles and report labels.
+    label = re.compile(
+        r"^(?:#{1,6} |Configuration:|Related tested profile:|Shared comparison:|"
+        r"- (?:Profile:|\*\*(?:Outcome|Classification):\*\*)|"
+        r"\*\*(?:Benchmark Only|Context Envelope|H1 Canonical Promotion|Initial Evaluation|"
+        r"Practical Use|Profile Optimization|Specialized Test|WELP[^—\n]*) — )")
+    text = "".join(
+        re.sub(r"(?<=\|) — (?=\|)", " Not recorded ", row) if row.lstrip().startswith("|")
+        else row.replace(" — ", ": ") if label.match(row)
+        else row
+        for row in text.splitlines(keepends=True)
+    )
+    return re.sub(r"\x00(\d+)\x00", lambda m: tokens[int(m[1])], text)
 
 
 def render_model_page(model: dict[str, Any], entries: list[dict[str, Any]],
@@ -921,14 +943,16 @@ def selftest() -> int:
         # Display punctuation must not mutate scientific evidence or link identity.
         display_source = (
             "- **Outcome:** PASS — RECORDED\n\n"
-            "[Event—detail](/event—id#anchor—id)\n\n"
+            "[scored Agentic M3 — detail](/event—id#anchor—id)\n\n"
             "`a—b`\n\n> Original — quotation\n\n"
+            "Quoted response: “not recorded tokens — verbatim”.\n\n"
             "```json\n{\"original\": \"A—B\"}\n```\n\n"
             '<a id="anchor—id"></a>\n')
         display_expected = (
             "- **Outcome:** PASS: RECORDED\n\n"
-            "[Event: detail](/event—id#anchor—id)\n\n"
+            "[scored Agentic M3: detail](/event—id#anchor—id)\n\n"
             "`a—b`\n\n> Original — quotation\n\n"
+            "Quoted response: “not recorded tokens — verbatim”.\n\n"
             "```json\n{\"original\": \"A—B\"}\n```\n\n"
             '<a id="anchor—id"></a>\n')
         if editorial_presentation(display_source) != display_expected:

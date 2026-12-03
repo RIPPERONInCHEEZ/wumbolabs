@@ -13,10 +13,6 @@ content_kind = "infrastructure"
 
 WumboJetsII is the WumboLabs AI compute node: a headless Fedora 44 system dedicated to local-model evaluation and compute work rather than daily desktop use.
 
-It runs Fedora 44 without a desktop session and supports LLMGauge testing, deeper local-model evaluation campaigns, and local execution work for the wider lab.
-
-<strong>Headless AI compute / evaluation hardware</strong>
-
 ## At a Glance
 
 <div class="info-grid">

@@ -80,7 +80,7 @@ def main() -> int:
         evaluations = html_unescape((PUBLIC / "evaluations" / "index.html").read_text(encoding="utf-8"))
         if "Historical evaluation notice" not in evaluations:
             failures.append("evaluations catalog missing historical notice")
-        if "Not every entry was produced by WELP" not in evaluations:
+        if "results from WELP and other testing methods" not in evaluations:
             failures.append("evaluations notice implies every result was WELP")
 
     if failures:

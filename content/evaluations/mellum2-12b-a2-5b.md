@@ -1,6 +1,6 @@
 +++
 title = "Mellum2 12B-A2.5B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Mellum2 12B-A2.5B."
 template = "lab_model.html"
 weight = 20
 
@@ -60,7 +60,7 @@ LIMITED_ROLE_ONLY: 16,384 useful-context VALIDATED (two-seed five-depth); 32K/64
 </div>
 
 - **Model classification: LIMITED_ROLE_ONLY** · [2026-09-15 event](#mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15) · Q4_K_M · RTX 5070 · llama.cpp b9672.
-- **Registry-recommended configuration:** [llama.cpp Q4_K_M (Instruct)](#mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15) · 2026-09-15 · Q4_K_M · RTX 5070 · llama.cpp b9672.
+- **Recommended configuration:** [llama.cpp Q4_K_M (Instruct)](#mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15) · 2026-09-15 · Q4_K_M · RTX 5070 · llama.cpp b9672.
 - **Practical context:** 16,384 default / 8,192 guarded tokens · [2026-09-15 event](#mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15) · Q4_K_M · RTX 5070 · llama.cpp b9672.
 
 
@@ -68,7 +68,7 @@ LIMITED_ROLE_ONLY: 16,384 useful-context VALIDATED (two-seed five-depth); 32K/64
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -557,7 +557,7 @@ Configuration: llama.cpp Q4_K_M (Instruct) · `mellum2-12b-a2.5b-llamacpp-q4km-i
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

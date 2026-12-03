@@ -1,6 +1,6 @@
 +++
 title = "Qwen3.5-9B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Qwen3.5-9B."
 template = "lab_model.html"
 weight = 14
 
@@ -38,7 +38,7 @@ Each finding belongs to its named configuration and date.
 
 <article class="evaluation-finding">
 
-### Model/Core /2
+### Model/Core {#model-core-2}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">53 scored capability checks</p>
@@ -56,7 +56,7 @@ Each finding belongs to its named configuration and date.
 
 <article class="evaluation-finding">
 
-### Agent workflows /3
+### Agent Workflows {#agent-workflows-3}
 
 <div class="evaluation-outcomes">
 <p class="evaluation-denominator">2 recorded units</p>
@@ -84,7 +84,7 @@ At >=99.4% near-full occupancy the absent-information value is returned under th
 
 </div>
 
-- **Registry-recommended configuration:** [llama.cpp Q8_0 GGUF](#context-envelope-completion-2026-09-11-qwen35-9b) · 2026-09-11 · Q8_0 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded).
+- **Recommended configuration:** [llama.cpp Q8_0 GGUF](#context-envelope-completion-2026-09-11-qwen35-9b) · 2026-09-11 · Q8_0 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded).
 - **Practical context:** 16,384 default tokens · [2026-10-22 event](#qwen35-9b-r9700-hip-m2-geometry-2026-10-22) · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on.
 
 
@@ -110,7 +110,7 @@ At >=99.4% near-full occupancy the absent-information value is returned under th
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -1321,12 +1321,12 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp H
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-08">2026-11-08</time>
-<h3><a href="#qwen35-9b-rtx5070-cuda-runtime-performance-2026-11-08">Runtime performance</a></h3>
+<h3><a href="#qwen35-9b-rtx5070-cuda-runtime-performance-2026-11-08">Runtime Performance</a></h3>
 <p class="evaluation-condition">Q4_K_M · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Runtime performance:</strong> 2 recorded workloads; deployment measurements only</li>
+<li><strong>Runtime Performance:</strong> 2 recorded workloads; deployment measurements only</li>
 </ul>
 </div>
 <div class="evaluation-event-links">
@@ -1790,12 +1790,12 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp C
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-06">2026-11-06</time>
-<h3><a href="#qwen35-9b-rtx5070-cuda-m3-scored-remaining-2026-11-06">Agent workflows</a></h3>
+<h3><a href="#qwen35-9b-rtx5070-cuda-m3-scored-remaining-2026-11-06">Agent Workflows</a></h3>
 <p class="evaluation-condition">Q4_K_M · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Agent workflows:</strong> 2 FAIL · 2 recorded</li>
+<li><strong>Agent Workflows:</strong> 2 FAIL · 2 recorded</li>
 <li class="evaluation-brief-note">Repository and Research: FAIL.</li>
 </ul>
 </div>
@@ -2014,13 +2014,13 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp C
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-06">2026-11-06</time>
-<h3><a href="#qwen35-9b-rtx5070-cuda-m3-scored-2026-11-06">Agent workflows + Agent readiness</a></h3>
+<h3><a href="#qwen35-9b-rtx5070-cuda-m3-scored-2026-11-06">Agent Workflows + Agent Readiness</a></h3>
 <p class="evaluation-condition">Q4_K_M · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Agent workflows:</strong> 1 PASS · 1 recorded</li>
-<li><strong>Agent readiness:</strong> 1 PASS · 1 recorded</li>
+<li><strong>Agent Workflows:</strong> 1 PASS · 1 recorded</li>
+<li><strong>Agent Readiness:</strong> 1 PASS · 1 recorded</li>
 </ul>
 </div>
 <div class="evaluation-event-links">
@@ -2248,12 +2248,12 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp C
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-06">2026-11-06</time>
-<h3><a href="#qwen35-9b-rtx5070-cuda-advanced-tool-use-2026-11-06">Advanced tool use</a></h3>
+<h3><a href="#qwen35-9b-rtx5070-cuda-advanced-tool-use-2026-11-06">Advanced Tool Use</a></h3>
 <p class="evaluation-condition">Q4_K_M · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Advanced tool use:</strong> 3 PASS · 3 recorded</li>
+<li><strong>Advanced Tool Use:</strong> 3 PASS · 3 recorded</li>
 </ul>
 </div>
 <div class="evaluation-event-links">
@@ -2464,12 +2464,12 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp C
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-06">2026-11-06</time>
-<h3><a href="#qwen35-9b-rtx5070-cuda-advanced-reasoning-2026-11-06">Advanced reasoning</a></h3>
+<h3><a href="#qwen35-9b-rtx5070-cuda-advanced-reasoning-2026-11-06">Advanced Reasoning</a></h3>
 <p class="evaluation-condition">Q4_K_M · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Advanced reasoning:</strong> 2 PASS, 1 NOT_EVALUABLE · 3 recorded</li>
+<li><strong>Advanced Reasoning:</strong> 2 PASS, 1 NOT_EVALUABLE · 3 recorded</li>
 <li class="evaluation-brief-note">1 BUDGET_LIMITED.</li>
 </ul>
 </div>
@@ -2692,12 +2692,12 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp C
 <div class="evaluation-event-summary">
 <div class="evaluation-event-identity">
 <time datetime="2026-11-06">2026-11-06</time>
-<h3><a href="#qwen35-9b-rtx5070-cuda-advanced-long-context-2026-11-06">Advanced long context</a></h3>
+<h3><a href="#qwen35-9b-rtx5070-cuda-advanced-long-context-2026-11-06">Advanced Long Context</a></h3>
 <p class="evaluation-condition">Q4_K_M · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Advanced long context:</strong> 2 PASS, 1 NOT_EVALUABLE · 3 recorded</li>
+<li><strong>Advanced Long Context:</strong> 2 PASS, 1 NOT_EVALUABLE · 3 recorded</li>
 <li class="evaluation-brief-note">1 BUDGET_LIMITED.</li>
 <li class="evaluation-brief-note">Exploratory result.</li>
 </ul>
@@ -3262,8 +3262,8 @@ Publication state: published.
 <details>
 <summary>Per-surface fit and integration dispositions</summary>
 
-- `native_262144_f16_primary`: FIT_LIMIT: arithmetic lower bound: weights + f16 KV = 16,237.0 MiB > 12,227 MiB total VRAM
-- `native_262144_q4_0_alternate`: FIT_LIMIT: measured admission failure (compute buffer 1,336.28 MiB cudaMalloc OOM with weights + 2,304.00 MiB q4_0 KV resident)
+- `native_262144_f16_primary`: FIT_LIMIT (arithmetic lower bound): weights + f16 KV = 16,237.0 MiB > 12,227 MiB total VRAM
+- `native_262144_q4_0_alternate`: FIT_LIMIT (measured admission failure) (compute buffer 1,336.28 MiB cudaMalloc OOM with weights + 2,304.00 MiB q4_0 KV resident)
 - `yarn_1010000`: FIT_LIMIT: exceeds total VRAM at every representable KV precision; mechanism representation separately confirmed (freq_scale 0.25)
 
 </details>
@@ -3408,7 +3408,7 @@ Configuration: llama.cpp Q8_0 GGUF · `qwen35-9b-llamacpp-q8`.
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 
@@ -3558,7 +3558,7 @@ Acceptance records, source pins and provenance for the results above.
 [Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen35-9b)
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-08 Runtime performance</summary>
+<summary>Event provenance: 2026-11-08 Runtime Performance</summary>
 
 - Campaign: `qwen35-9b-rtx5070-cuda-runtime-performance-2026-11-08`
 - Export disposition: WEBSITE_READY; publication date 2026-11-08
@@ -3583,7 +3583,7 @@ Acceptance records, source pins and provenance for the results above.
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-06 Agent workflows</summary>
+<summary>Event provenance: 2026-11-06 Agent Workflows</summary>
 
 - Campaign: `qwen35-9b-rtx5070-cuda-m3-scored-remaining-2026-11-06`
 - Export disposition: WEBSITE_READY; publication date 2026-11-06
@@ -3608,7 +3608,7 @@ Acceptance records, source pins and provenance for the results above.
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-06 Agent workflows + Agent readiness</summary>
+<summary>Event provenance: 2026-11-06 Agent Workflows + Agent Readiness</summary>
 
 - Campaign: `qwen35-9b-rtx5070-cuda-m3-scored-2026-11-06`
 - Export disposition: WEBSITE_READY; publication date 2026-11-06
@@ -3634,7 +3634,7 @@ Acceptance records, source pins and provenance for the results above.
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-06 Advanced tool use</summary>
+<summary>Event provenance: 2026-11-06 Advanced Tool Use</summary>
 
 - Campaign: `qwen35-9b-rtx5070-cuda-advanced-tool-use-2026-11-06`
 - Export disposition: WEBSITE_READY; publication date 2026-11-06
@@ -3659,7 +3659,7 @@ Acceptance records, source pins and provenance for the results above.
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-06 Advanced reasoning</summary>
+<summary>Event provenance: 2026-11-06 Advanced Reasoning</summary>
 
 - Campaign: `qwen35-9b-rtx5070-cuda-advanced-reasoning-2026-11-06`
 - Export disposition: WEBSITE_READY; publication date 2026-11-06
@@ -3684,7 +3684,7 @@ Acceptance records, source pins and provenance for the results above.
 </details>
 
 <details class="lab-findings-provenance">
-<summary>Event provenance: 2026-11-06 Advanced long context</summary>
+<summary>Event provenance: 2026-11-06 Advanced Long Context</summary>
 
 - Campaign: `qwen35-9b-rtx5070-cuda-advanced-long-context-2026-11-06`
 - Export disposition: WEBSITE_READY; publication date 2026-11-06

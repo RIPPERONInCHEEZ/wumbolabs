@@ -1,6 +1,6 @@
 +++
 title = "Gemmable 4 12B MTP"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Gemmable 4 12B MTP."
 template = "lab_model.html"
 weight = 37
 
@@ -45,14 +45,14 @@ Agent-backend-v1 and fake-tool answer-only probes for the Gemmable MTP artifact.
 
 </div>
 
-- **Registry-recommended configuration:** [llama.cpp Q4_K_M](#gemmable-lmx-speed-2026-07-04) · 2026-07-04 · RTX 5070 · llama.cpp.
+- **Recommended configuration:** [llama.cpp Q4_K_M](#gemmable-lmx-speed-2026-07-04) · 2026-07-04 · RTX 5070 · llama.cpp.
 
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -176,7 +176,7 @@ Configuration: llama.cpp Q4_K_M · `gemmable-4-12b-llamacpp-q4km`.
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

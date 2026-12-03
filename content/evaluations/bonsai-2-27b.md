@@ -1,6 +1,6 @@
 +++
 title = "Ternary Bonsai 2 27B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Ternary Bonsai 2 27B."
 template = "lab_model.html"
 weight = 19
 
@@ -50,7 +50,7 @@ NOT_READY (reasoning-on profile, immutable): quality 12/12 and useful context 32
 </div>
 
 - **Model classification: READY_WITH_GUARDRAILS** · [2026-09-20 event](#bonsai2-27b-rtx5070-welp-methodology-supplement-20260920) · PTQ1_0 · RTX 5070 · llama.cpp (PrismML-Eng fork) b10709.
-- **Registry-recommended configuration:** [llama.cpp PTQ1_0 (thinking-off)](#bonsai2-27b-rtx5070-welp-methodology-supplement-20260920) · 2026-09-20 · PTQ1_0 · RTX 5070 · llama.cpp (PrismML-Eng fork) b10709.
+- **Recommended configuration:** [llama.cpp PTQ1_0 (thinking-off)](#bonsai2-27b-rtx5070-welp-methodology-supplement-20260920) · 2026-09-20 · PTQ1_0 · RTX 5070 · llama.cpp (PrismML-Eng fork) b10709.
 - **Practical context:** 32,768 default / 65,536 guarded tokens · [2026-09-20 event](#bonsai2-27b-rtx5070-welp-methodology-supplement-20260920) · PTQ1_0 · RTX 5070 · llama.cpp (PrismML-Eng fork) b10709.
 
 
@@ -58,7 +58,7 @@ NOT_READY (reasoning-on profile, immutable): quality 12/12 and useful context 32
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -373,7 +373,7 @@ Configuration: llama.cpp PTQ1_0 (thinking-off) · `bonsai2-27b-ptq1-0-prism-llam
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 

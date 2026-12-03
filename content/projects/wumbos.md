@@ -13,9 +13,7 @@ public_project = false
 content_kind = "compatibility"
 +++
 
-<strong>MAIN FOCUS / ACTIVE DEVELOPMENT</strong>
-
-wumbOS is a developing Linux desktop environment / desktop shell centered on Hyprland, Quickshell, a cohesive WumboLabs desktop experience, local-first Agent integration, and practical workstation use. It integrates proven Linux components rather than replacing them first. It is not yet a separately distributable operating system: today's releases are a signed component/composition set plus a qualified live ISO, and the first independently installable distro alpha is still ahead.
+wumbOS is a Linux desktop shell built around Hyprland and Quickshell, with optional integrations for local agent harnesses. The public releases include a signed set of components and a qualified live ISO. There is not yet a separately installable distribution.
 
 The website distinguishes the **public baseline** from **current development**. The current public baseline is the signed **wumbOS v0.2.0-alpha.1** composition, which pins the Shell ([WumboLabs/wumbo-quickshell](https://github.com/WumboLabs/wumbo-quickshell) `v0.2.0-alpha.1`) and the wumbosd daemon ([WumboLabs/wumbosd](https://github.com/WumboLabs/wumbosd) `v0.1.0-alpha.1`). Current prealpha work is active and has not shipped as a public release.
 

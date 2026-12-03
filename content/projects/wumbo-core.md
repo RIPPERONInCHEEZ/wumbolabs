@@ -55,8 +55,6 @@ The workstation transition and headless compute conversion are complete. Standar
 
 ## Operating Goal
 
-Wumbo Core is not just a server. It is the local infrastructure layer.
-
 The priorities are stable home networking, reliable local services, clear documentation, recoverable configuration, conservative changes, practical monitoring, and room for future expansion.
 
 <details class="project-details">

@@ -1,6 +1,6 @@
 +++
 title = "Gemma 4 E4B"
-description = "Published evaluation evidence and testing history. Results remain attributed to their original configurations and methods."
+description = "Tested configurations, results, and original evidence for Gemma 4 E4B."
 template = "lab_model.html"
 weight = 26
 
@@ -51,7 +51,7 @@ opening_condition = "QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10
 [Jump to measurements](#initial-evaluation-2026-09-10-gemma4-measurements)
 
 - **Model classification: READY_WITH_GUARDRAILS / CLOSED_WELP_CROSS_FAMILY_CONTROL** · [2026-09-10 event](#initial-evaluation-2026-09-10-gemma4) · QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449.
-- **Registry-recommended configuration:** [llama.cpp official QAT Q4_0](#initial-evaluation-2026-09-10-gemma4) · 2026-09-10 · QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449.
+- **Recommended configuration:** [llama.cpp official QAT Q4_0](#initial-evaluation-2026-09-10-gemma4) · 2026-09-10 · QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449.
 - **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-10 event](#initial-evaluation-2026-09-10-gemma4) · QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449.
 
 
@@ -59,7 +59,7 @@ opening_condition = "QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10
 
 ## Event browser
 
-Open an event to inspect its results, or follow its original report.
+Expand an event to see its results and supporting evidence.
 
 <div class="evaluation-events">
 
@@ -72,7 +72,7 @@ Open an event to inspect its results, or follow its original report.
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li>Strict aggregate gate FAILED at every rung; divergence is explicit: content retrieval is perfect everywhere (decoy resistance 10/10), while strict output/instruction compliance is the failure surface (absent-field fills a present value instead of NOT_SPECIFIED; JSON tail truncation from 16K upward). No official context extensions exist for E4B (source-backed absence).</li>
+<li>The strict aggregate gate failed at every rung. Content retrieval passed at every rung (decoy resistance 10/10), while strict output/instruction compliance is the failure surface (absent-field fills a present value instead of NOT_SPECIFIED; JSON tail truncation from 16K upward). No official context extensions exist for E4B (source-backed absence).</li>
 </ul>
 </div>
 <div class="evaluation-event-links">
@@ -141,7 +141,7 @@ Medians over five measured repetitions per surface; near-full ladder values are 
 
 **Context limit outcome:** Exact native 131,072: measured FAILED on the strict aggregate useful-context gate while near-full performance itself was valid (both seeds 99.50% occupancy, TTFT ~38 s, decode ~79 tok/s, zero errors) and five-needle target retrieval stayed perfect (10/10 across ALL rungs including the exact maximum)
 
-**Context boundaries:** Strict aggregate gate FAILED at every rung; divergence is explicit: content retrieval is perfect everywhere (decoy resistance 10/10), while strict output/instruction compliance is the failure surface (absent-field fills a present value instead of NOT_SPECIFIED; JSON tail truncation from 16K upward). No official context extensions exist for E4B (source-backed absence).
+**Context boundaries:** The strict aggregate gate failed at every rung. Content retrieval passed at every rung (decoy resistance 10/10), while strict output/instruction compliance is the failure surface (absent-field fills a present value instead of NOT_SPECIFIED; JSON tail truncation from 16K upward). No official context extensions exist for E4B (source-backed absence).
 
 #### Quality and capabilities
 
@@ -206,7 +206,7 @@ Medians over five measured repetitions per surface; near-full ladder values are 
 | Model-card envelope complete | YES |
 | Native maximum disposition | Exact native 131,072: measured FAILED on the strict aggregate useful-context gate while near-full performance itself was valid (both seeds 99.50% occupancy, TTFT ~38 s, decode ~79 tok/s, zero errors) and five-needle target retrieval stayed perfect (10/10 across ALL rungs including the exact maximum) |
 
-<p><small>Strict aggregate gate FAILED at every rung; divergence is explicit: content retrieval is perfect everywhere (decoy resistance 10/10), while strict output/instruction compliance is the failure surface (absent-field fills a present value instead of NOT_SPECIFIED; JSON tail truncation from 16K upward). No official context extensions exist for E4B (source-backed absence).</small></p>
+<p><small>The strict aggregate gate failed at every rung. Content retrieval passed at every rung (decoy resistance 10/10), while strict output/instruction compliance is the failure surface (absent-field fills a present value instead of NOT_SPECIFIED; JSON tail truncation from 16K upward). No official context extensions exist for E4B (source-backed absence).</small></p>
 
 </details>
 
@@ -243,7 +243,7 @@ Configuration: llama.cpp official QAT Q4_0 · `gemma4-e4b-llamacpp-qat-q4-0`.
 
 ## Tested configurations
 
-Expand a configuration for exact identity, sampling and source events.
+Expand a configuration to see its settings and related events.
 
 <div class="evaluation-configurations">
 
