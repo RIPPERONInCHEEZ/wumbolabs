@@ -195,14 +195,14 @@ MTP speculative decoding (`--spec-type draft-mtp`): +9.9% throughput but output 
 
 ###### Evidence Links
 
-- **Canonical evaluation repo:** https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/ornith-1.5-9b/profiles/ornith-1.5-9b-llamacpp-q4km
+- **Canonical evaluation repo:** https://github.com/WumboLabs/evaluations/tree/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/ornith-1.5-9b/profiles/ornith-1.5-9b-llamacpp-q4km
 - **WELP protocol:** https://github.com/WumboLabs/welp
-- **Labs catalog:** https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models
+- **Labs catalog:** https://github.com/WumboLabs/evaluations/tree/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models
 - **LocalMaxxing:** Speed result submitted and APPROVED (ID `cmtc6sopl0007o601d7hqrj1z`; decode 102.04 tok/s, prefill 4,046.67 tok/s, Q4_K_M, llama.cpp b10449, RTX 5070 12 GB). Model page: https://www.localmaxxing.com/en/models/ornith-ai/Ornith-1.5-9B
 
 ###### Reproduction
 
-Direct link to canonical reproduction material: [Central evidence](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/ornith-1.5-9b/profiles/ornith-1.5-9b-llamacpp-q4km)
+Direct link to canonical reproduction material: [Central evidence](https://github.com/WumboLabs/evaluations/tree/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/ornith-1.5-9b/profiles/ornith-1.5-9b-llamacpp-q4km)
 
 This Lab Record is a summary; the canonical repo is the source of truth.
 
@@ -305,7 +305,7 @@ Expand a configuration to see its settings and related events.
 - Status: current.
 - Artifact (as recorded): Ornith-1.5-9B-Q4_K_M.gguf (source rev 489cb97981b8654bcfcf30ce1f94ed1b62e07b53)
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/ornith-1.5-9b/profiles/ornith-1.5-9b-llamacpp-q4km/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/ornith-1.5-9b/profiles/ornith-1.5-9b-llamacpp-q4km/profile.json)
 
 Events on this configuration:
 
@@ -322,7 +322,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/ornith-1.5-9b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/ornith-1.5-9b)
 
 ### Legacy provenance
 

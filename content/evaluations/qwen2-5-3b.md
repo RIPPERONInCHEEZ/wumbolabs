@@ -189,7 +189,7 @@ Expand a configuration to see its settings and related events.
 - Status: current.
 - Artifact (as recorded): Qwen2.5-3B-Instruct F16 GGUF (6,178,317,312-byte fingerprint)
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen2.5-3b/profiles/qwen2.5-3b-llamacpp-f16/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/qwen2.5-3b/profiles/qwen2.5-3b-llamacpp-f16/profile.json)
 
 Events on this configuration:
 
@@ -205,7 +205,7 @@ Events on this configuration:
 - Status: current.
 - Artifact (as recorded): Qwen/Qwen2.5-3B-Instruct BF16
 - Runtime (as recorded): vLLM.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen2.5-3b/profiles/qwen2.5-3b-vllm-bf16/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/qwen2.5-3b/profiles/qwen2.5-3b-vllm-bf16/profile.json)
 
 Events on this configuration:
 
@@ -221,7 +221,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen2.5-3b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/qwen2.5-3b)
 
 ### Legacy provenance
 

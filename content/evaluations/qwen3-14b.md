@@ -395,7 +395,7 @@ Expand a configuration to see its settings and related events.
 - Artifact (as recorded): unsloth/Qwen3-14B-GGUF Q4_K_M (9,001,753,376-byte Q4_K_M; sha256 712c0791d5124d3dd6d1e4968de1201207afeae49c6e10fbeb9c58fe00c58555)
 - Runtime (as recorded): llama.cpp b9672 (74ade5274), CUDA SM120.
 - Hardware (as recorded): WumboJetsII (NVIDIA GeForce RTX 5070 12GB).
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3-14b/profiles/qwen3-14b-llamacpp-q4km-q8kv/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/qwen3-14b/profiles/qwen3-14b-llamacpp-q4km-q8kv/profile.json)
 
 Events on this configuration:
 
@@ -411,7 +411,7 @@ Events on this configuration:
 - Status: historical.
 - Artifact (as recorded): unsloth/Qwen3-14B-GGUF Q4_K_M (custom qwen3-14b-wumbo Ollama tag; 9,001,753,376-byte weights fingerprint)
 - Runtime (as recorded): Ollama.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3-14b/profiles/qwen3-14b-ollama-q4km-wumbo/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/qwen3-14b/profiles/qwen3-14b-ollama-q4km-wumbo/profile.json)
 
 Events on this configuration:
 
@@ -427,7 +427,7 @@ Events on this configuration:
 - Status: historical.
 - Artifact (as recorded): unsloth/Qwen3-14B-GGUF Q4_K_M
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3-14b/profiles/qwen3-14b-llamacpp-q4km/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/qwen3-14b/profiles/qwen3-14b-llamacpp-q4km/profile.json)
 
 Events on this configuration:
 
@@ -444,7 +444,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen3-14b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/qwen3-14b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-09-14 Current-WELP recharacterization</summary>

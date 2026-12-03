@@ -142,10 +142,12 @@ The evidence does not support use as an unattended agent, source of unverified t
 
 ###### Performance
 
+**Correction (2026-12-03):** The UD-IQ2_M full-GPU 4K row in the [original website summary](https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/initial-evaluation-2026-08-21/WEBSITE-SUMMARY.md) printed `362/5`. The original comparison report records **3.62/5 across six prompts**. The Local LLM Testing/WELP scientific owner accepted this transcription correction. No evidence was rescored, and the original summary is preserved.
+
 | Configuration | Decode tok/s | Prefill tok/s | Context | Notes |
 |---|---|---|---|---|
 | Quality/balance (Q4_K_M, 38 GPU layers, 8K) | 6.4–6.8 | ~880 | 8K | 4.85–5.0/5 coding score; 467 MiB min headroom |
-| Speed (UD-IQ2_M, full GPU, 4K) | 42.0–42.9 | Not recorded | 4K | 362/5 manual avg; task-dependent quality |
+| Speed (UD-IQ2_M, full GPU, 4K) | 42.0–42.9 | Not recorded | 4K | 3.62/5 manual avg across six prompts; task-dependent quality |
 | Agent-safe (UD-IQ2_XXS, full GPU, 12K) | Not recorded | Not recorded | 12K | Bounded one-file OMP pass |
 | Large context (Q2_K_XL, 64K Q4/Q4) | ~30 | ~704 | 64K | Low-headroom reviewed work |
 
@@ -213,14 +215,14 @@ A two-hour balanced-profile soak completed 225/225 HTTP successes and 46/46 exac
 
 ###### Evidence Links
 
-- **Canonical evaluation repo (historical llama.cpp profile):** https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen38-27b/profiles/qwen38-27b-llamacpp-ud-q2-k-xl
+- **Canonical evaluation repo (historical llama.cpp profile):** https://github.com/WumboLabs/evaluations/tree/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/qwen38-27b/profiles/qwen38-27b-llamacpp-ud-q2-k-xl
 - **WELP protocol:** https://github.com/WumboLabs/welp
-- **Labs catalog:** https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models
+- **Labs catalog:** https://github.com/WumboLabs/evaluations/tree/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models
 - **LocalMaxxing:** APPROVED speed-test submissions (`cmt3jngze0njfmv0133xpneeu` BALANCED 16K; `cmt3jp2cn0njpmv01t5u8m6wd` FAST 8K MTP) + benchmark suite APPROVED/PUBLIC; ref-quant `cmsv68xl3085ims01w8aeacig`
 
 ###### Reproduction
 
-Direct link to canonical reproduction material: [Central evidence](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen38-27b/profiles/qwen38-27b-llamacpp-ud-q2-k-xl)
+Direct link to canonical reproduction material: [Central evidence](https://github.com/WumboLabs/evaluations/tree/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/qwen38-27b/profiles/qwen38-27b-llamacpp-ud-q2-k-xl)
 
 Full reproduction instructions, manifests, and checksums are published in the canonical repository. This Lab Record is a summary; the canonical repo is the source of truth.
 
@@ -660,7 +662,7 @@ Expand a configuration to see its settings and related events.
 - Artifact (as recorded): Qwen3.8-27B-SC_2.20bpw_H3_V3 (EXL3)
 - Runtime (as recorded): ExLlamaV3 1.4.6+cu128.torch2.10.0 (torch 2.10.0+cu128, CUDA 12.8).
 - Hardware (as recorded): WumboJetsII (NVIDIA GeForce RTX 5070 12GB).
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen38-27b/profiles/qwen38-27b-exl3-h1/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/qwen38-27b/profiles/qwen38-27b-exl3-h1/profile.json)
 
 Events on this configuration:
 
@@ -678,7 +680,7 @@ Events on this configuration:
 - Deployment topology (as recorded): Full-GPU llama.cpp CUDA serving on a single-user workstation; quant-matrix and placement evidence in reports/ and manifests/
 - Artifact (as recorded): Unsloth Qwen3.8-27B UD-Q2_K_XL GGUF (Unsloth rev 27af057ecb382ddfea5d12837360a8980560e3ed)
 - Runtime (as recorded): llama.cpp b10449 (0d9ceae1e38291035605613ab41a8f5e693d6fcd).
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen38-27b/profiles/qwen38-27b-llamacpp-ud-q2-k-xl/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/qwen38-27b/profiles/qwen38-27b-llamacpp-ud-q2-k-xl/profile.json)
 
 Events on this configuration:
 
@@ -695,7 +697,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/87152b3f2d0d0c7610f43c3efa39c6f550f81b3a/models/qwen38-27b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/dd0f2fc6b6d317ecb5b4ea3304991fae822aaa85/models/qwen38-27b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-09-12 Context envelope completion</summary>
