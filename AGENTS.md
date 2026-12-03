@@ -370,3 +370,9 @@ Never stage unrelated work, private evidence, tmp/ or public/. Never force-push,
 Audit-only, research-only, do-not-deploy, human-review-required, and explicit human opt-out instructions prohibit automatic publication.
 
 All other repositories retain their existing Git safeguards. The human may revoke this delegation.
+
+## Keep WumboLabs work simple
+
+- Start with the smallest correct solution that fully meets the current need. Reuse the existing tools and workflow when they work. Do not add services, dependencies, approval steps, or other moving parts without a concrete need.
+- Normal work should stay normal. Protect against specific, meaningful failures without blocking routine use or owner-authorized maintenance. Where a safeguard can block legitimate maintenance, use the existing approval path for a narrow, auditable exception. If routine work repeatedly needs exceptions, simplify the safeguard rather than adding another layer.
+- Verify only what is needed to establish the result, then stop. Preserve genuine safety, data integrity, and scientific evidence requirements. This rule does not expand authorization or bypass required safeguards.
