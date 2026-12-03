@@ -25,7 +25,8 @@
     {% endif %}
   </header>
 
-  <nav id="methodology-contents" class="methodology-contents" aria-label="On this page" tabindex="-1">
+  <nav id="methodology-contents" class="methodology-contents" aria-labelledby="methodology-contents-label" tabindex="-1">
+    <p id="methodology-contents-label">On this page</p>
     {% for heading in section.toc %}
       <a href="#{{ heading.id }}">{{ heading.title }}</a>
     {% endfor %}

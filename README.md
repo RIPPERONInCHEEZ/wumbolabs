@@ -90,6 +90,37 @@ is retained without adding redundant page branding. Metadata lives in
 `templates/base.html`; the canonical release value remains
 `zola.toml` → `[extra].site_version`.
 
+## Design review
+
+For substantial presentation work, use `better-interface` to scope the screen or flow,
+the installed `better-layout`, `better-typography`, `better-ui`, and
+`better-accessibility` skills for the affected details, and `interface-review` for
+an explicit change review. Start from the rendered page and report what actually
+changed at desktop and narrow widths. Check keyboard focus, reflow, data and link
+preservation, and any applicable empty or expanded states.
+
+The six Markdown skills and their local references are under `.agents/skills/`,
+pinned to [Jakub Krehel's skills at `672ae44`](https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578).
+The upstream MIT notice is included. Use `interface-review` only on request;
+it is adapted to keep verification local by default. In OMP, use `skill://<name>`
+or `/skill:<name>`. In ZCode, look under Settings → Skills or the `/` menu.
+The same checked-in Markdown can also be read directly. No installer is required.
+
+[Hallmark](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92)
+is a reference for restrained before/after audits;
+[Diagram Design](https://github.com/cathrynlavery/diagram-design/tree/8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6)
+for source-grounded, accessible figures; and
+[UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/9ef93c0d87e466c23a5352ca0bc59f10c5fcca9f)
+for targeted layout, chart, typography, and UX ideas. These references are not
+installed. Treat all upstream guidance as advisory: no scripts, hooks, remote
+services, or imported design systems without separate authorization.
+
+Keep the Furnace Plum tokens, branding, research routes, Zola templates, and
+native interactions. Charts keep their original semantics, exact values and
+scope; a figure must cite its source and work without JavaScript or remote assets.
+Routine evaluation publication continues through the shared renderer and existing
+scientific checks without an additional design-review gate.
+
 ## Deployment
 
 Deployments are handled automatically by Cloudflare Pages when changes are pushed to the main branch.

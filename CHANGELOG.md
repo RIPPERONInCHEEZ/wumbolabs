@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.23 - Website design refinement
+
+- Clarify mobile navigation and homepage routes, improve keyboard focus, and keep model names visible when scrolling the mobile catalog.
+- Refine chart typography, research report tables, methodology navigation, and Links & Contact without changing scientific results or evidence links.
+- Add six pinned, project-scoped design skills for substantial design work, with no new gate for routine evaluation publication.
+
 ## v0.22 - Scientific visualizations for model evaluations
 
 - Chart accepted capability counts, measured generation and latency, and recorded occupied-context timings on model evaluation pages.

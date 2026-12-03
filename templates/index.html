@@ -30,49 +30,29 @@
         <span id="evidence-title">PRIMARY ROUTES</span>
         <span>RESEARCH FIRST</span>
       </div>
-      <div class="operator-route-list">
-        <article class="operator-route">
-          <div class="operator-route-key">
-            <span>01</span>
-            <strong>EVALUATIONS / MODEL EVIDENCE</strong>
-          </div>
-          <div>
-            <h2>Evaluations</h2>
-            <p>Hardware-scoped model evaluations: tested configurations, capabilities, limitations, and original evidence. WELP v1.0 results and historical evaluations retain their distinct methods and attribution.</p>
-          </div>
-          <div class="operator-route-links">
-            <a href="{{ get_url(path='/evaluations/') }}">Evaluations →</a>
-          </div>
-        </article>
+      <article class="operator-route">
+        <span class="operator-route-index" aria-hidden="true">01</span>
+        <div>
+          <h2><a href="{{ get_url(path='/evaluations/') }}">Evaluations <span aria-hidden="true">→</span></a></h2>
+          <p>Hardware-scoped model evaluations: tested configurations, capabilities, limitations, and original evidence. WELP v1.0 results and historical evaluations retain their distinct methods and attribution.</p>
+        </div>
+      </article>
 
-        <article class="operator-route">
-          <div class="operator-route-key">
-            <span>02</span>
-            <strong>RESEARCH / TECHNICAL REPORTS</strong>
-          </div>
-          <div>
-            <h2>Research</h2>
-            <p>Technical reports, inference and runtime investigations, hardware measurements, and controlled benchmarks. These are evidence records, not rankings. Research papers will be listed when publications exist.</p>
-          </div>
-          <div class="operator-route-links">
-            <a href="{{ get_url(path='/records/') }}">Research →</a>
-          </div>
-        </article>
+      <article class="operator-route">
+        <span class="operator-route-index" aria-hidden="true">02</span>
+        <div>
+          <h2><a href="{{ get_url(path='/records/') }}">Research <span aria-hidden="true">→</span></a></h2>
+          <p>Technical reports, inference and runtime investigations, hardware measurements, and controlled benchmarks. These are evidence records, not rankings. Research papers will be listed when publications exist.</p>
+        </div>
+      </article>
 
-        <article class="operator-route">
-          <div class="operator-route-key">
-            <span>03</span>
-            <strong>METHODOLOGY / WELP</strong>
-          </div>
-          <div>
-            <h2>Methodology</h2>
-            <p>WELP is the publicly released evaluation framework. Its eight modular sections record reproducible, deployment-specific findings. Historical evaluations retain their original evidence and methodology.</p>
-          </div>
-          <div class="operator-route-links">
-            <a href="{{ get_url(path='/methodology/') }}">Methodology →</a>
-          </div>
-        </article>
-      </div>
+      <article class="operator-route">
+        <span class="operator-route-index" aria-hidden="true">03</span>
+        <div>
+          <h2><a href="{{ get_url(path='/methodology/') }}">Methodology <span aria-hidden="true">→</span></a></h2>
+          <p>WELP is the publicly released evaluation framework. Its eight modular sections record reproducible, deployment-specific findings. Historical evaluations retain their original evidence and methodology.</p>
+        </div>
+      </article>
     </section>
   </div>
 </section>

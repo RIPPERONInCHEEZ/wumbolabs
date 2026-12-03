@@ -19,6 +19,7 @@
   <header class="page-record-header">
     <h1>{{ models.title }}</h1>
     <p class="page-record-description">{{ models.description }}</p>
+    <p class="evaluation-catalog-jump"><a href="#model-catalog">Jump to model catalog <span aria-hidden="true">↓</span></a></p>
   </header>
 
   <div class="page-record-content">
@@ -30,7 +31,7 @@
     <div class="evaluation-catalog-controls" id="evaluation-controls" hidden>
       <div class="evaluation-search">
         <label for="evaluation-search">Search evaluations</label>
-        <input id="evaluation-search" type="search" placeholder="Search model, producer, or artifact" autocomplete="off">
+        <input id="evaluation-search" type="search" placeholder="Model, producer, or artifact" autocomplete="off">
       </div>
       <div class="evaluation-sort">
         <label for="evaluation-sort">Sort</label>
@@ -58,7 +59,8 @@
       </div>
     </div>
 
-    <div class="evaluation-table-scroll" tabindex="0" aria-label="Model evaluation catalog">
+    <p id="evaluation-table-hint" class="evaluation-table-hint">If columns are offscreen, scroll the table sideways.</p>
+    <div class="evaluation-table-scroll" tabindex="0" role="region" aria-label="Model evaluation catalog" aria-describedby="evaluation-table-hint">
       <table class="evaluation-table">
         <thead>
           <tr>
