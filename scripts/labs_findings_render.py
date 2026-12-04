@@ -704,7 +704,11 @@ def structured_evidence(entry: dict[str, Any], export: dict[str, Any]) -> list[s
     source = entry.get("source") or {}
     if entry["publication_state"] == "published" and source.get("kind") == "repository-cache":
         url = f"https://github.com/{source['repo']}/blob/{source['ref']}/{source['path']}"
-        return [f'<p class="evaluation-export"><a href="{escape(url)}">'
+        # The former player fragment now lands on the archived source.
+        legacy_anchor = (' id="independently-captured-gameplay"'
+                         if entry["event_id"] == "lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11"
+                         else "")
+        return [f'<p class="evaluation-export"{legacy_anchor}><a href="{escape(url)}">'
                 'Structured evidence (JSON)</a>: published export with recorded findings '
                 'and provenance.</p>']
     # Preserve section data when there is no public immutable export to link.
@@ -962,26 +966,6 @@ def section_results(export, entry, fmt, opening_chart):
     return lines
 
 
-def gameplay_lines(export):
-    media = export.get("gameplay_media")
-    if media:
-        return [
-            "#### Independently captured gameplay", "",
-            "Actual independently executed gameplay from the evaluated generated artifact.",
-            "Supplementary evidence only; objective scoring remains authoritative.", "",
-            f'<video controls preload="none" width="{int(media["width"])}" '
-            f'height="{int(media["height"])}">',
-            f'<source src="{media["url"]}" type="video/mp4">',
-            f'<a href="{media["url"]}">Download the captured H.264 MP4</a>',
-            "</video>", "",
-            f'Video SHA-256: `{media["sha256"]}`. Methodology: `{media["methodology"]}`.',
-            "Historical /1 scores and videos retain their separate attribution.", "",
-        ]
-    if export.get("gameplay_unavailable_reason"):
-        return ["#### Gameplay footage", "", export["gameplay_unavailable_reason"], ""]
-    return []
-
-
 def review_scope_lines(export):
     acceptance = export.get("scientific_acceptance") or {}
     basis = acceptance.get("basis")
@@ -1097,7 +1081,6 @@ def event_results(entry, export, narrative_body, fmt, opening_chart):
             lines.extend([f'<a id="{measurement_id}"></a>', "", *legacy_performance(perf, plotted)])
         if context := context_lines(ctx, context_graphs):
             lines.extend([f'<a id="{entry["event_id"]}-context"></a>', "", *context])
-        lines.extend(gameplay_lines(export))
         lines.extend([*details_block("Original narrative and provenance", narrative), ""])
         if provenance := structured_evidence(entry, export):
             lines.extend([*provenance, ""])
@@ -1169,8 +1152,6 @@ def event_results(entry, export, narrative_body, fmt, opening_chart):
         if lmx.get("note"):
             lines.append(f"<p><small>{lmx['note']}</small></p>")
         lines.append("")
-
-    lines.extend(gameplay_lines(export))
 
     # Keep practical and model-card boundaries distinct from measurements.
     attribution: list[str] = []

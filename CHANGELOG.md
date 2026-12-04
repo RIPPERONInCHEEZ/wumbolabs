@@ -5,6 +5,7 @@
 - Surface recent published evidence on the homepage and add report contents, citations, Atom discovery, and print summaries.
 - Filter the evaluation catalog by tested accelerator and recorded WELP section, with links to the events that satisfy both filters.
 - Link directly to immutable structured exports instead of embedding duplicate JSON. Preserve original reports, scores, chart data, and compatibility URLs.
+- Remove inline HelicopterBench playback while preserving its measurements, methodology, and original evidence.
 - Add the WELP review-to-publication diagram, repository-managed security headers, and two advisory project skills.
 
 ## v0.23 - Website design refinement

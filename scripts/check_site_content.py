@@ -42,7 +42,7 @@ class EvaluationMarkup(HTMLParser):
         if tag == "script":
             if urlsplit(attrs.get("src", "")).path not in ("/js/evaluation-fragments.js", "/js/citations.js"):
                 self.reject("unexpected script")
-        if tag in {"base", "embed", "foreignobject", "form", "iframe", "object", "style"}:
+        if tag in {"base", "embed", "foreignobject", "form", "iframe", "object", "style", "video"}:
             self.reject(f"unexpected <{tag}>")
         for name, value in attributes:
             if name.startswith("on") or name in {"srcdoc", "srcset", "autoplay"}:

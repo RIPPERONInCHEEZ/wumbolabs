@@ -23,12 +23,10 @@ Checks:
   - every generated event result keeps its recorded WELP outcome,
     classification, constrained result, highlights, guardrails, reliability,
     context/performance notes, section counts/outcomes/coverage/objective
-    scores and subchecks visible outside collapsed <details>, and its raw
-    section JSON decodes back to the recorded export sections and
-    profile_conditions; narrative events keep their hand-authored bodies;
+    scores and subchecks visible outside collapsed <details>, and access to
+    the immutable structured export; narrative events keep hand-authored bodies;
   - every event keeps its anchor, canonical report link, long-form secondary
-    report, profile identities and profile metadata links, and gameplay
-    media controls/source/hash;
+    report, profile identities and profile metadata links;
   - all local links in built HTML resolve, including #fragment targets
     (redirect routes resolve through the recorded route mappings).
 
@@ -131,7 +129,7 @@ _BLOCK_TAGS = frozenset({
     "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2",
     "h3", "h4", "h5", "h6", "header", "hr", "html", "li", "main", "nav", "ol",
     "p", "pre", "section", "summary", "table", "tbody", "td", "tfoot", "th",
-    "thead", "tr", "ul", "video", "source", "br",
+    "thead", "tr", "ul", "br",
 })
 
 
@@ -145,7 +143,7 @@ def _alnum_len(text: str) -> int:
 
 
 class _PageParser(HTMLParser):
-    """Collect positioned runs, links, ids and media from one built page.
+    """Collect positioned runs, links and IDs from one built page.
 
     Treat only the primary event disclosure as open when requested. Secondary
     technical details stay closed in that view; source parity is checked separately.
@@ -158,7 +156,6 @@ class _PageParser(HTMLParser):
         self.runs: list[tuple[int, str, bool, bool]] = []  # offset, text, visible, in_pre
         self.links: list[tuple[int, str, bool]] = []       # offset, href/src, visible
         self.ids: dict[str, int] = {}
-        self.videos: list[tuple[int, dict[str, str]]] = []
         self._reveal_events = reveal_events
         self._closed_details: list[bool] = []
         self._summary_depth = None
@@ -192,10 +189,8 @@ class _PageParser(HTMLParser):
                 self.ids.setdefault(attr_map[key], where)
         if tag == "a" and attr_map.get("href"):
             self.links.append((where, attr_map["href"], self._visible()))
-        elif tag in ("video", "source", "img") and attr_map.get("src"):
+        elif tag == "img" and attr_map.get("src"):
             self.links.append((where, attr_map["src"], self._visible()))
-        if tag == "video":
-            self.videos.append((where, attr_map))
         if tag == "details":
             event = "evaluation-event-data" in attr_map.get("class", "").split()
             self._closed_details.append("open" not in attr_map and not (event and self._reveal_events))
@@ -241,10 +236,6 @@ class PageText:
     @property
     def links(self) -> list[tuple[int, str, bool]]:
         return self.parser.links
-
-    @property
-    def videos(self) -> list[tuple[int, dict[str, str]]]:
-        return self.parser.videos
 
     def visible_text(self, lo: int = 0, hi: int | None = None) -> str:
         hi = len(self.raw) if hi is None else hi
@@ -668,6 +659,8 @@ def main() -> int:
     for needle in ('id="helicopterbench-2">HelicopterBench v2</h3>',
                    "21.1 / 100 normalized", "helicopterbench/2"):
         check(needle in lfm, f"LFM HelicopterBench summary or provenance missing {needle!r}")
+    check('id="independently-captured-gameplay"><a href="https://github.com/' in lfm,
+          "LFM legacy gameplay fragment must lead to the immutable export")
     for slug, headings in (
             ("qwen35-9b", {"model-core-2": "Model/Core", "agent-workflows-3": "Agent Workflows"}),
             ("devstral-small-2-24b-instruct-2512", {"corrective-advanced-coding-2": "Corrective Advanced Coding"})):
@@ -984,17 +977,6 @@ def main() -> int:
                         check(not gaps,
                               f"{label}: hand-authored narrative dropped or altered, "
                               f"e.g. {gaps[:2]}")
-                # narrative attached exports must still preserve media evidence
-                media = (export or {}).get("gameplay_media")
-                if media:
-                    slice_text = dom.raw_text(lo, hi)
-                    check(media["url"] in slice_text and media["sha256"] in slice_text,
-                          f"{label}: narrative event lost attached gameplay "
-                          f"source/hash evidence")
-                reason = (export or {}).get("gameplay_unavailable_reason")
-                if reason:
-                    check(reason in dom.raw_text(lo, hi),
-                          f"{label}: gameplay availability statement missing")
                 if export and export.get("welp_sections"):
                     check_section_counts(label, export, results, lo, hi)
                 if export:
@@ -1359,22 +1341,6 @@ def check_generated_event(label: str, entry: dict, export: dict,
         for off in ordered_offsets:
             check(off < payload_off,
                   f"{label}: scientific results must precede the structured evidence")
-
-    # gameplay evidence: controls, source and hash preserved
-    media = export.get("gameplay_media")
-    if media:
-        video_hits = [attrs for off, attrs in dom.videos if lo <= off < hi]
-        check(any("controls" in attrs for attrs in video_hits),
-              f"{label}: gameplay video must keep native controls")
-        media_links = [1 for off, href, _ in dom.links
-                       if lo <= off < hi and href == media["url"]]
-        check(len(media_links) >= 2,
-              f"{label}: gameplay video source and download links missing")
-        present(media.get("sha256"), "gameplay video SHA-256", before_json=False)
-        present(media.get("methodology"), "gameplay methodology", before_json=False)
-    elif export.get("gameplay_unavailable_reason"):
-        present(export["gameplay_unavailable_reason"], "gameplay availability "
-                "statement", before_json=False)
 
     # LocalMaxxing record
     present(lmx.get("status"), "LocalMaxxing status", before_json=False)

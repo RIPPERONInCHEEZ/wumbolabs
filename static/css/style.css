@@ -39,8 +39,7 @@ html {
   box-sizing: border-box;
 }
 
-img,
-video {
+img {
   max-width: 100%;
   height: auto;
 }
@@ -3119,7 +3118,7 @@ main :is(a, button, input, select, summary, [tabindex]):focus-visible {
 
   body { background: #fff; color: var(--wl-text); font-size: 10pt; }
   .site-header, .site-footer, .skip-link, .page-back, .page-exit, .publication-contents,
-  .evaluation-jumps, .evaluation-model nav, .publication-citation, video,
+  .evaluation-jumps, .evaluation-model nav, .publication-citation,
   .lab-findings-provenance, .evaluation-model details:not([open]) { display: none !important; }
 
   .research-report, .evaluation-model { width: 100%; max-width: none; padding: 0; }

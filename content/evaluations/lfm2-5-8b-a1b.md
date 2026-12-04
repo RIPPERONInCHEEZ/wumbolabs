@@ -471,22 +471,9 @@ Advancement: ADVANCE.
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
 
-#### Independently captured gameplay
-
-Actual independently executed gameplay from the evaluated generated artifact.
-Supplementary evidence only; objective scoring remains authoritative.
-
-<video controls preload="none" width="800" height="364">
-<source src="/media/evaluations/lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11/gameplay.mp4" type="video/mp4">
-<a href="/media/evaluations/lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11/gameplay.mp4">Download the captured H.264 MP4</a>
-</video>
-
-Video SHA-256: `72a16a92c3fb259322ef01969e401ac8a7e2ab56cd2fddafc678f7175d4f3fc4`. Methodology: `helicopterbench/2`.
-Historical /1 scores and videos retain their separate attribution.
-
 **Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
-<p class="evaluation-export"><a href="https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
+<p class="evaluation-export" id="independently-captured-gameplay"><a href="https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
