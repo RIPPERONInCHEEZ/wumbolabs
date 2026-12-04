@@ -408,6 +408,42 @@
       "http_status": 301
     },
     {
+      "old_url": "/labs/qwen4-35b-a3b/",
+      "content_type": "model-page",
+      "model_id": "qwen4-35b-a3b",
+      "event_id": null,
+      "new_url": "/evaluations/qwen4-35b-a3b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/daisyrose-27b/",
+      "content_type": "model-page",
+      "model_id": "daisyrose-27b",
+      "event_id": null,
+      "new_url": "/evaluations/daisyrose-27b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/ternary-bonsai-2-5-27b/",
+      "content_type": "model-page",
+      "model_id": "ternary-bonsai-2.5-27b",
+      "event_id": null,
+      "new_url": "/evaluations/ternary-bonsai-2-5-27b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/arete-27b/",
+      "content_type": "model-page",
+      "model_id": "arete-27b",
+      "event_id": null,
+      "new_url": "/evaluations/arete-27b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
       "old_url": "/labs/qwen3.8-27b/",
       "content_type": "event-url",
       "model_id": "qwen38-27b",

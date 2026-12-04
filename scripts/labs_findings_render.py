@@ -783,6 +783,22 @@ def _demote_headings(lines: list[str]) -> list[str]:
     return out
 
 
+def supplementary_report_sections(body):
+    """Select marked report sections without changing generated event presentation."""
+    sections = {}
+    current = None
+    fence = False
+    for line in body:
+        if not fence and line.startswith("## "):
+            current = line[3:].strip()
+            sections[current] = [line]
+        elif current is not None:
+            sections[current].append(line)
+        fence = _in_fence(line, fence)
+    required = ("Practical Context — measured prompt geometry", "Deployment-specific limitations")
+    return sections if all(name in sections for name in required) else {}
+
+
 # ---------------------------------------------------------------------------
 # per-event rendering
 # ---------------------------------------------------------------------------
@@ -1070,10 +1086,21 @@ def event_metadata(entry, full_profile_name, fmt):
 
 
 def event_section_lines(entry, export, label, full_profile_name, fmt, narrative_body=None,
-                        context_summary="", opening_chart=None):
+                        context_summary="", opening_chart=None, supplementary=None):
     export = export or {}
     header = _event_header(entry, export, label, context_summary, narrative_body)
     body = event_results(entry, export, narrative_body, fmt, opening_chart)
+    if supplementary:
+        report_url = (entry.get("canonical_evidence") or {}).get("url", "")
+        selected = []
+        for title in ("Model/Core — capability outcomes", "Practical Context — measured prompt geometry",
+                      "Advanced Coding — independent result"):
+            selected.extend(supplementary.get(title, []))
+        if selected:
+            body.extend([*details_block("Supplementary report findings",
+                         _demote_headings(_dedupe_report_links(selected, report_url))), ""])
+        header.extend(_demote_headings(_dedupe_report_links(
+            supplementary["Deployment-specific limitations"], report_url)))
     body.extend([*event_metadata(entry, full_profile_name, fmt), ""])
     return [*header, *details_block("Results and evidence", body, css_class="evaluation-event-data"),
             "", '</article>', ""]
@@ -1307,6 +1334,8 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
         (exports.get(e["slug"]) or {}).get("context") or {})), None)
     narratives = {e["event_id"]: event_body(e, exports).rstrip().splitlines()
                   for e in entries if e.get("authoring") != "generated"}
+    supplements = {e["event_id"]: supplementary_report_sections(event_body(e, exports).splitlines())
+                   for e in entries if e.get("authoring") == "generated" and e.get("event_body")}
     single_context = (model.get("context_summary") or "") if len(entries) == 1 and ctx_event else ""
     # Omit registry digests that serialize field names instead of a short finding.
     if len(single_context) > 280 or "practical_default_tokens:" in single_context:
@@ -1445,7 +1474,7 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
             fmt(profile_names.get(entry["profile_id"]), default=entry["profile_id"]),
             fmt, narrative_body=narratives.get(eid),
             context_summary=single_context if entry == ctx_event else "",
-            opening_chart=opening_chart))
+            opening_chart=opening_chart, supplementary=supplements.get(eid)))
     lines.extend(['</div>', ""])
 
     # ---- source-attributed limitations; no empty boilerplate section ----

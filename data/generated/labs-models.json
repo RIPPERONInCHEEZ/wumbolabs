@@ -3,6 +3,24 @@
   "generated_by": "scripts/sync_labs.py (model-centric) from data/labs-registry.json",
   "models": [
     {
+      "model_id": "arete-27b",
+      "display_name": "Arete-27B",
+      "page": "/evaluations/arete-27b/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 1,
+      "latest_evidence_date": "2026-12-03"
+    },
+    {
+      "model_id": "daisyrose-27b",
+      "display_name": "DaisyRose-27B",
+      "page": "/evaluations/daisyrose-27b/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 1,
+      "latest_evidence_date": "2026-12-03"
+    },
+    {
       "model_id": "glm-4.7-flash",
       "display_name": "GLM-4.7-Flash",
       "page": "/evaluations/glm-4-7-flash/",
@@ -21,9 +39,27 @@
       "latest_evidence_date": "2026-12-03"
     },
     {
+      "model_id": "qwen4-35b-a3b",
+      "display_name": "Qwen4-35B-A3B",
+      "page": "/evaluations/qwen4-35b-a3b/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 1,
+      "latest_evidence_date": "2026-12-03"
+    },
+    {
       "model_id": "flint-v1.1",
       "display_name": "Recursive Flint v1.1",
       "page": "/evaluations/flint-v1-1/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 1,
+      "latest_evidence_date": "2026-12-03"
+    },
+    {
+      "model_id": "ternary-bonsai-2.5-27b",
+      "display_name": "Ternary Bonsai 2.5 27B",
+      "page": "/evaluations/ternary-bonsai-2-5-27b/",
       "classification": null,
       "profile_count": 1,
       "event_count": 1,

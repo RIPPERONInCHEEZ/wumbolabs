@@ -2,7 +2,7 @@
 title = "Bonsai 27B (Q1_0)"
 description = "Tested configurations, results, and original evidence for Bonsai 27B (Q1_0)."
 template = "lab_model.html"
-weight = 42
+weight = 46
 
 [extra]
 kind = "model"
@@ -146,7 +146,7 @@ Expand a configuration to see its settings and related events.
 - Status: specialized.
 - Artifact (as recorded): Upstream identity unresolved; retained public evidence describes a 3,803,452,480-byte Q1_0 artifact fingerprint.
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/a11de1b086eafe9db4833782a5445cb01b330ed6/models/bonsai-27b/profiles/bonsai-27b-q1-0-llamacpp/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/1c679de75e465369273d984a5f0d114d17c2b4d5/models/bonsai-27b/profiles/bonsai-27b-q1-0-llamacpp/profile.json)
 
 Events on this configuration:
 
@@ -162,7 +162,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/a11de1b086eafe9db4833782a5445cb01b330ed6/models/bonsai-27b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/1c679de75e465369273d984a5f0d114d17c2b4d5/models/bonsai-27b)
 
 ### Legacy provenance
 

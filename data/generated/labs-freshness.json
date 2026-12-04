@@ -551,9 +551,53 @@
       "resolved_commit": "67e3384e27a3ae8de36222172c9e34ac697e0568",
       "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/67e3384e27a3ae8de36222172c9e34ac697e0568/models/spark-x2.6-4b/events/spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28/website-publication.json",
       "kind": "repository-cache"
+    },
+    "eval-qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03": {
+      "file": "data/generated/evaluations-exports/qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03.json",
+      "sha256": "9f8a3e24f9c0a60ab2bee92d9cf543b3d54d00d32226da4fff97477f5e2a4371",
+      "repo": "WumboLabs/evaluations",
+      "ref": "934bbf07d56800d4793951a160a797f89df58376",
+      "path": "models/qwen4-35b-a3b/events/qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03/website-publication.json",
+      "resolved_commit": "934bbf07d56800d4793951a160a797f89df58376",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/934bbf07d56800d4793951a160a797f89df58376/models/qwen4-35b-a3b/events/qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-daisyrose-27b-r9700-vulkan-batch07-2026-12-03": {
+      "file": "data/generated/evaluations-exports/daisyrose-27b-r9700-vulkan-batch07-2026-12-03.json",
+      "sha256": "e6b1fccab2dfa7df2a904b50f383faa6ea705d53d2c9e6b9e0c1d29c2e7cf43e",
+      "repo": "WumboLabs/evaluations",
+      "ref": "934bbf07d56800d4793951a160a797f89df58376",
+      "path": "models/daisyrose-27b/events/daisyrose-27b-r9700-vulkan-batch07-2026-12-03/website-publication.json",
+      "resolved_commit": "934bbf07d56800d4793951a160a797f89df58376",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/934bbf07d56800d4793951a160a797f89df58376/models/daisyrose-27b/events/daisyrose-27b-r9700-vulkan-batch07-2026-12-03/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03": {
+      "file": "data/generated/evaluations-exports/ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03.json",
+      "sha256": "13b5f53b6dc39a87b4448c83b657b2598d87ea3e745c95b71a03b6f11cf1e68b",
+      "repo": "WumboLabs/evaluations",
+      "ref": "934bbf07d56800d4793951a160a797f89df58376",
+      "path": "models/ternary-bonsai-2.5-27b/events/ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03/website-publication.json",
+      "resolved_commit": "934bbf07d56800d4793951a160a797f89df58376",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/934bbf07d56800d4793951a160a797f89df58376/models/ternary-bonsai-2.5-27b/events/ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-arete-27b-r9700-vulkan-batch07-2026-12-03": {
+      "file": "data/generated/evaluations-exports/arete-27b-r9700-vulkan-batch07-2026-12-03.json",
+      "sha256": "d1d9135c31a70b048177204ce8f1d72370d15055d29b9da5da23b5b3f833b371",
+      "repo": "WumboLabs/evaluations",
+      "ref": "934bbf07d56800d4793951a160a797f89df58376",
+      "path": "models/arete-27b/events/arete-27b-r9700-vulkan-batch07-2026-12-03/website-publication.json",
+      "resolved_commit": "934bbf07d56800d4793951a160a797f89df58376",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/934bbf07d56800d4793951a160a797f89df58376/models/arete-27b/events/arete-27b-r9700-vulkan-batch07-2026-12-03/website-publication.json",
+      "kind": "repository-cache"
     }
   },
   "latest_represented_campaigns": [
+    {
+      "slug": "eval-arete-27b-r9700-vulkan-batch07-2026-12-03",
+      "campaign": "arete-27b-r9700-vulkan-batch07-2026-12-03"
+    },
     {
       "slug": "eval-bonsai2-27b-welp-characterization-2026-09-18",
       "campaign": "bonsai-2-27b-rtx5070-welp-characterization-2026-09-18"
@@ -561,6 +605,10 @@
     {
       "slug": "eval-bonsai2-27b-welp-methodology-supplement-2026-09-20",
       "campaign": "bonsai-2-27b-welp-methodology-supplement-2026-09-20"
+    },
+    {
+      "slug": "eval-daisyrose-27b-r9700-vulkan-batch07-2026-12-03",
+      "campaign": "daisyrose-27b-r9700-vulkan-batch07-2026-12-03"
     },
     {
       "slug": "eval-devstral-r9700-vulkan-native-2026-11-27",
@@ -739,12 +787,20 @@
       "campaign": "qwen38-flash-next-welp-v11-strata-r9700-2026-11-11"
     },
     {
+      "slug": "eval-qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03",
+      "campaign": "qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03"
+    },
+    {
       "slug": "eval-spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28",
       "campaign": "spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28"
     },
     {
       "slug": "eval-spark25-4b-rtx5070-welp-20260920",
       "campaign": "spark-x2.5-4b-rtx5070-welp-characterization-2026-09-20"
+    },
+    {
+      "slug": "eval-ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03",
+      "campaign": "ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03"
     },
     {
       "slug": "eval-tess45-27b-r9700-hip-on-2026-11-17",
@@ -776,6 +832,6 @@
     }
   ],
   "pending_public_evidence": [],
-  "models": 44,
-  "model_events": 88
+  "models": 48,
+  "model_events": 92
 }

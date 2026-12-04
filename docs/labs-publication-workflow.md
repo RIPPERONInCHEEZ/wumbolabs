@@ -101,6 +101,12 @@ existing fragment script reveals closed ancestors of a link target;
 event-card anchors are visible without it. Omit unsupported plots and
 preserve older narrative evidence without backfill.
 
+Generated events with a pinned report containing both “Practical Context — measured
+prompt geometry” and “Deployment-specific limitations” also surface those original
+sections alongside structured results; marked Core and Advanced Coding outcome
+sections remain available in supplementary findings. Other generated and historical
+events retain their existing presentation.
+
 ### Publisher review
 
 Verify scientific acceptance and the exact pins. Compare plotted values,

@@ -54,3 +54,7 @@
 /labs/glm-4-7-flash/ /evaluations/glm-4-7-flash/ 301
 /labs/nemotron-3-5-lightning-30b-a3b/ /evaluations/nemotron-3-5-lightning-30b-a3b/ 301
 /labs/spark-x2-6-4b/ /evaluations/spark-x2-6-4b/ 301
+/labs/qwen4-35b-a3b/ /evaluations/qwen4-35b-a3b/ 301
+/labs/daisyrose-27b/ /evaluations/daisyrose-27b/ 301
+/labs/ternary-bonsai-2-5-27b/ /evaluations/ternary-bonsai-2-5-27b/ 301
+/labs/arete-27b/ /evaluations/arete-27b/ 301

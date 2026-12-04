@@ -2,7 +2,7 @@
 title = "NVIDIA Nemotron 3.5 Lightning 30B-A3B"
 description = "Tested configurations, results, and original evidence for NVIDIA Nemotron 3.5 Lightning 30B-A3B."
 template = "lab_model.html"
-weight = 2
+weight = 4
 
 [extra]
 kind = "model"
@@ -379,7 +379,7 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 1.0, top_k 0, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/a11de1b086eafe9db4833782a5445cb01b330ed6/models/nemotron-3.5-lightning-30b-a3b/profiles/nemotron-3.5-lightning-30b-a3b-r9700-vulkan-batch06-on-2026-12-03/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/1c679de75e465369273d984a5f0d114d17c2b4d5/models/nemotron-3.5-lightning-30b-a3b/profiles/nemotron-3.5-lightning-30b-a3b-r9700-vulkan-batch06-on-2026-12-03/profile.json)
 
 Events on this configuration:
 
@@ -395,7 +395,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/a11de1b086eafe9db4833782a5445cb01b330ed6/models/nemotron-3.5-lightning-30b-a3b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/1c679de75e465369273d984a5f0d114d17c2b4d5/models/nemotron-3.5-lightning-30b-a3b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-12-03 Model/Core + Advanced Coding</summary>

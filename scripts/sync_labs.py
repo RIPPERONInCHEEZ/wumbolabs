@@ -1495,6 +1495,12 @@ def selftest() -> int:
         measured["scientific_acceptance"] = dict(hybrid_export["scientific_acceptance"],
                                                  campaign_id=event, decision="HUMAN_ACCEPTED")
         raw = json.dumps(measured).encode()
+        supplement = ("# Fixture report\n\n## Model/Core — capability outcomes\n\n"
+                      "Two capability identities.\n\n"
+                      "## Practical Context — measured prompt geometry\n\n"
+                      "| Unit | Rendered tokens |\n|---|---:|\n| probe | 512 |\n\n"
+                      "## Deployment-specific limitations\n\n"
+                      "The client deadline does not bound native processing.\n")
         old = dict(registry["records"][0], canonical_evidence=citation(old_report),
                    body_source={"commit": evidence_commit, "path": old_report,
                                 "sha256": sha256_bytes(hand_body.encode())})
@@ -1502,7 +1508,9 @@ def selftest() -> int:
                    event_type="welp-recharacterization", event_date="2026-01-04", record_date="2026-01-04",
                    event_title="Fixture measured event", profile_id=profile, profile_name="Fixture measured profile",
                    evidence_scope=["capabilities", "performance"], canonical_evidence=citation(f"{event_path}/REPORT.md"),
-                   source={"commit": evidence_commit, "path": export_path, "sha256": sha256_bytes(raw)})
+                   source={"commit": evidence_commit, "path": export_path, "sha256": sha256_bytes(raw)},
+                   body_source={"commit": evidence_commit, "path": f"{event_path}/REPORT.md",
+                                "sha256": sha256_bytes(supplement.encode())})
         central = {
             "schema": "wumbolabs-evaluations/1",
             "models": [dict(registry["models"][0], current_state={"capabilities": event, "recommended_profile_id": None})],
@@ -1512,7 +1520,8 @@ def selftest() -> int:
             "website_event_order": [old_id, event],
         }
         outputs = project(central, {"repo": "WumboLabs/evaluations", "commit": registry_commit},
-                          {(evidence_commit, export_path): raw, (evidence_commit, old_report): hand_body.encode()})
+                          {(evidence_commit, export_path): raw, (evidence_commit, old_report): hand_body.encode(),
+                           (evidence_commit, f"{event_path}/REPORT.md"): supplement.encode()})
         for rel, content in outputs.items():
             path = root / rel
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -1525,9 +1534,15 @@ def selftest() -> int:
                 '42.25 tok/s · n=1', '0.4375 s · n=1', '800 tok/s · n=1', '512 input tokens',
                 'No prompt reuse recorded', 'fixture-runtime b1234 (Vulkan)',
                 '4,096-token configured capacity', f'`{profile}`', f'{evidence_commit}/{event_path}/REPORT.md',
-                'Bounded hand-authored evidence body.'):
+                'Bounded hand-authored evidence body.', 'Two capability identities.',
+                '| probe | 512 |', 'The client deadline does not bound native processing.'):
             if finding not in rendered:
                 failures.append(f"selftest: new v3 event missing {finding!r}")
+        event_markup = rendered.split(f'<article class="evaluation-event" id="{event}">', 1)[1].split(
+            "</article>", 1)[0]
+        if event_markup.index("The client deadline does not bound native processing.") > event_markup.index(
+                '<details class="evaluation-event-data">'):
+            failures.append("selftest: generated report deployment limitation hidden in results")
         if ('class="lab-context-chart"' in rendered or " · Recommended" in rendered
                 or run(None, check_only=True) != 0):
             failures.append("selftest: new v3 event invented findings or generated non-deterministically")
@@ -1561,6 +1576,7 @@ def selftest() -> int:
             "conflicting export identity rejected; matching identity accepted",
             "narrative attached structured evidence retains deployment identity and enforces scientific acceptance",
             "a newly projected central event automatically generates attributed findings, charts and configuration",
+            "generated events preserve marked report geometry and visible deployment limitations",
         ]}, indent=2))
         return 0
 
