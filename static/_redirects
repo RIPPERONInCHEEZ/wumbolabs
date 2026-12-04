@@ -48,3 +48,9 @@
 /labs/devstral-small-2-24b-instruct-2512/ /evaluations/devstral-small-2-24b-instruct-2512/ 301
 /labs/nemotron-3-5-bolt-e4b/ /evaluations/nemotron-3-5-bolt-e4b/ 301
 /labs/gemma-4-31b-it/ /evaluations/gemma-4-31b-it/ 301
+/labs/mellum2-1-12b-a2-5b-thinking/ /evaluations/mellum2-1-12b-a2-5b-thinking/ 301
+/labs/lfm3-1-7b/ /evaluations/lfm3-1-7b/ 301
+/labs/flint-v1-1/ /evaluations/flint-v1-1/ 301
+/labs/glm-4-7-flash/ /evaluations/glm-4-7-flash/ 301
+/labs/nemotron-3-5-lightning-30b-a3b/ /evaluations/nemotron-3-5-lightning-30b-a3b/ 301
+/labs/spark-x2-6-4b/ /evaluations/spark-x2-6-4b/ 301

@@ -354,6 +354,60 @@
       "http_status": 301
     },
     {
+      "old_url": "/labs/mellum2-1-12b-a2-5b-thinking/",
+      "content_type": "model-page",
+      "model_id": "mellum2.1-12b-a2.5b-thinking",
+      "event_id": null,
+      "new_url": "/evaluations/mellum2-1-12b-a2-5b-thinking/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/lfm3-1-7b/",
+      "content_type": "model-page",
+      "model_id": "lfm3-1.7b",
+      "event_id": null,
+      "new_url": "/evaluations/lfm3-1-7b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/flint-v1-1/",
+      "content_type": "model-page",
+      "model_id": "flint-v1.1",
+      "event_id": null,
+      "new_url": "/evaluations/flint-v1-1/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/glm-4-7-flash/",
+      "content_type": "model-page",
+      "model_id": "glm-4.7-flash",
+      "event_id": null,
+      "new_url": "/evaluations/glm-4-7-flash/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/nemotron-3-5-lightning-30b-a3b/",
+      "content_type": "model-page",
+      "model_id": "nemotron-3.5-lightning-30b-a3b",
+      "event_id": null,
+      "new_url": "/evaluations/nemotron-3-5-lightning-30b-a3b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/spark-x2-6-4b/",
+      "content_type": "model-page",
+      "model_id": "spark-x2.6-4b",
+      "event_id": null,
+      "new_url": "/evaluations/spark-x2-6-4b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
       "old_url": "/labs/qwen3.8-27b/",
       "content_type": "event-url",
       "model_id": "qwen38-27b",

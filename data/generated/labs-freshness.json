@@ -491,6 +491,66 @@
       "resolved_commit": "92906a38562272c0824bdd4a5e7118811d7a5b9b",
       "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/92906a38562272c0824bdd4a5e7118811d7a5b9b/models/gemma-4-31b-it/events/gemma-4-31b-it-r9700-vulkan-off-2026-11-27/website-publication.json",
       "kind": "repository-cache"
+    },
+    "eval-mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05": {
+      "file": "data/generated/evaluations-exports/mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05.json",
+      "sha256": "533a36c486062c4b0513a8d64132c2f2c22cad7a87e08083d071742a80e36a72",
+      "repo": "WumboLabs/evaluations",
+      "ref": "2798b731bdc686f0e47b7c36b477aa89aa7f90ae",
+      "path": "models/mellum2.1-12b-a2.5b-thinking/events/mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05/website-publication.json",
+      "resolved_commit": "2798b731bdc686f0e47b7c36b477aa89aa7f90ae",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/2798b731bdc686f0e47b7c36b477aa89aa7f90ae/models/mellum2.1-12b-a2.5b-thinking/events/mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05": {
+      "file": "data/generated/evaluations-exports/lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05.json",
+      "sha256": "c33784190692e4bee33b037e4d2f37d3630d12612b1e578dc3c46b3c662db4b0",
+      "repo": "WumboLabs/evaluations",
+      "ref": "2798b731bdc686f0e47b7c36b477aa89aa7f90ae",
+      "path": "models/lfm3-1.7b/events/lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05/website-publication.json",
+      "resolved_commit": "2798b731bdc686f0e47b7c36b477aa89aa7f90ae",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/2798b731bdc686f0e47b7c36b477aa89aa7f90ae/models/lfm3-1.7b/events/lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-flint-v11-r9700-vulkan-batch06-2026-12-03": {
+      "file": "data/generated/evaluations-exports/flint-v11-r9700-vulkan-batch06-2026-12-03.json",
+      "sha256": "497317b6e5b11f480178c528461177d851527b3a5a410b95e272058ba04ee416",
+      "repo": "WumboLabs/evaluations",
+      "ref": "ad87adbd181ef3566004ad8d095f73c325142aa9",
+      "path": "models/flint-v1.1/events/flint-v11-r9700-vulkan-batch06-2026-12-03/website-publication.json",
+      "resolved_commit": "ad87adbd181ef3566004ad8d095f73c325142aa9",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/ad87adbd181ef3566004ad8d095f73c325142aa9/models/flint-v1.1/events/flint-v11-r9700-vulkan-batch06-2026-12-03/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-glm-47-flash-r9700-vulkan-batch06-2026-12-03": {
+      "file": "data/generated/evaluations-exports/glm-47-flash-r9700-vulkan-batch06-2026-12-03.json",
+      "sha256": "0bc1d72139b95b2d349c596a35b50634363b79d625ab709658d4a492166933dd",
+      "repo": "WumboLabs/evaluations",
+      "ref": "ad87adbd181ef3566004ad8d095f73c325142aa9",
+      "path": "models/glm-4.7-flash/events/glm-47-flash-r9700-vulkan-batch06-2026-12-03/website-publication.json",
+      "resolved_commit": "ad87adbd181ef3566004ad8d095f73c325142aa9",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/ad87adbd181ef3566004ad8d095f73c325142aa9/models/glm-4.7-flash/events/glm-47-flash-r9700-vulkan-batch06-2026-12-03/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03": {
+      "file": "data/generated/evaluations-exports/nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03.json",
+      "sha256": "ad158b9ca084833c9bb0cc5a6aeee73c80eb1da1e64a80dcb2c7e7806142bc66",
+      "repo": "WumboLabs/evaluations",
+      "ref": "ad87adbd181ef3566004ad8d095f73c325142aa9",
+      "path": "models/nemotron-3.5-lightning-30b-a3b/events/nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03/website-publication.json",
+      "resolved_commit": "ad87adbd181ef3566004ad8d095f73c325142aa9",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/ad87adbd181ef3566004ad8d095f73c325142aa9/models/nemotron-3.5-lightning-30b-a3b/events/nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28": {
+      "file": "data/generated/evaluations-exports/spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28.json",
+      "sha256": "4078c5fb089eac3469b19d01a1fda1c7e6ec9537710cf176c9977db3ed6c3a6b",
+      "repo": "WumboLabs/evaluations",
+      "ref": "67e3384e27a3ae8de36222172c9e34ac697e0568",
+      "path": "models/spark-x2.6-4b/events/spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28/website-publication.json",
+      "resolved_commit": "67e3384e27a3ae8de36222172c9e34ac697e0568",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/67e3384e27a3ae8de36222172c9e34ac697e0568/models/spark-x2.6-4b/events/spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28/website-publication.json",
+      "kind": "repository-cache"
     }
   },
   "latest_represented_campaigns": [
@@ -507,6 +567,10 @@
       "campaign": "devstral-r9700-vulkan-native-2026-11-27"
     },
     {
+      "slug": "eval-flint-v11-r9700-vulkan-batch06-2026-12-03",
+      "campaign": "flint-v11-r9700-vulkan-batch06-2026-12-03"
+    },
+    {
       "slug": "eval-gemma-4-12b-recharacterization-2026-09-12",
       "campaign": "gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12"
     },
@@ -517,6 +581,10 @@
     {
       "slug": "eval-gemma-4-31b-it-r9700-vulkan-off-2026-11-27",
       "campaign": "gemma-4-31b-it-r9700-vulkan-off-2026-11-27"
+    },
+    {
+      "slug": "eval-glm-47-flash-r9700-vulkan-batch06-2026-12-03",
+      "campaign": "glm-47-flash-r9700-vulkan-batch06-2026-12-03"
     },
     {
       "slug": "eval-granite-42-8b-rtx5070-welp-context-completion-20260924",
@@ -537,6 +605,10 @@
     {
       "slug": "eval-lfm25-8b-a1b-rtx5070-welp-adjudication-20260924",
       "campaign": "lfm2.5-8b-a1b-rtx5070-welp-review-adjudication-2026-09-24"
+    },
+    {
+      "slug": "eval-lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05",
+      "campaign": "lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05"
     },
     {
       "slug": "eval-ling-3-0-tiny-rtx5070-welp-agentic-20260925",
@@ -563,6 +635,10 @@
       "campaign": "mellum2-12b-a2.5b-thinking-rtx5070-welp-recharacterization-2026-09-16"
     },
     {
+      "slug": "eval-mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05",
+      "campaign": "mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05"
+    },
+    {
       "slug": "eval-mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14",
       "campaign": "mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14"
     },
@@ -585,6 +661,10 @@
     {
       "slug": "eval-nemotron-3-nano-4b-recharacterization-2026-09-11",
       "campaign": "nemotron3-nano-4b-rtx5070-welp-recharacterization-2026-09-11"
+    },
+    {
+      "slug": "eval-nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03",
+      "campaign": "nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03"
     },
     {
       "slug": "eval-nemotron35-bolt-e4b-rtx5070-cuda-off-2026-11-27",
@@ -659,6 +739,10 @@
       "campaign": "qwen38-flash-next-welp-v11-strata-r9700-2026-11-11"
     },
     {
+      "slug": "eval-spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28",
+      "campaign": "spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28"
+    },
+    {
       "slug": "eval-spark25-4b-rtx5070-welp-20260920",
       "campaign": "spark-x2.5-4b-rtx5070-welp-characterization-2026-09-20"
     },
@@ -692,6 +776,6 @@
     }
   ],
   "pending_public_evidence": [],
-  "models": 38,
-  "model_events": 82
+  "models": 44,
+  "model_events": 88
 }

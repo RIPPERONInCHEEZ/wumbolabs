@@ -1183,12 +1183,17 @@ def selftest() -> int:
             {"unit_id": chart_source, "timings": {"ttft_seconds": .125}},
             {"unit_id": chart_source, "timings": {"ttft_seconds": None}},
             {"unit_id": chart_source, "timings": {"ttft_seconds": float("inf")}},
+            {"unit_id": "perf-short", "timings": {}},
         ]}
-        chart_html = "\n".join(labs_findings_render.observed_performance(timing_fixture)).strip()
+        chart, unavailable = labs_findings_render.observed_performance(timing_fixture)
+        chart_html = "\n".join(chart).strip()
+        missing_html = "\n".join(unavailable)
         if ('<template ' in chart_html or "\n\n" in chart_html
                 or '&lt;template data-review=&quot;quoted&quot;&gt; &amp; notes' not in chart_html
                 or chart_html.count('style="--plot-x:') != 1 or "0.125 s" not in chart_html
-                or '<a ' in chart_html):
+                or 'Short workload: no chartable timing for 1 recorded observation.' not in missing_html
+                or 'no chartable timing for 2 recorded observations.' not in missing_html
+                or '<a ' in chart_html + missing_html or '<template ' in missing_html):
             failures.append("selftest: chart text was not inert or missing measurements became observations")
 
         # 2. current-state precedence: classification from the full-characterization

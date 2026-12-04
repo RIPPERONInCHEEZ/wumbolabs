@@ -445,8 +445,9 @@ def metric_views(metrics: list[tuple[str, list[tuple[str, str]]]]) -> list[str]:
     return [*lines, "</div>", ""]
 
 
-def observed_performance(section: dict[str, Any]) -> list[str]:
+def observed_performance(section: dict[str, Any]) -> tuple[list[str], list[str]]:
     groups: dict[tuple, list] = {}
+    unavailable: Counter[str | None] = Counter()
     for index, obs in enumerate(section.get("performance_observations") or []):
         t = obs.get("timings") or {}
         usage = t.get("usage") or {}
@@ -469,13 +470,27 @@ def observed_performance(section: dict[str, Any]) -> list[str]:
                 or processed <= 0 or processed + cache != prompt):
             prefill = None
         workload, streaming = obs.get("unit_id"), t.get("streaming")
+        values = (rate, t.get("ttft_seconds"), prefill)
+        if not any(measurement(value) for value in values):
+            unavailable[workload] += 1
+            continue
         known = bool(workload) and prompt is not None and cache is not None and type(streaming) is bool
         groups.setdefault((workload, prompt, cache, streaming, method, t.get("usage_source"),
-                           None if known else index), []).append((rate, t.get("ttft_seconds"), prefill))
+                           None if known else index), []).append(values)
+
+    def workload_name(workload: str | None) -> str:
+        workload = workload or "Unnamed workload"
+        return {"perf-short": "Short workload", "perf-substantial": "Substantial workload"}.get(
+            workload, workload)
+
+    missing = [
+        f'<p class="lab-chart-note">{chart_text(workload_name(workload))}: no chartable timing for '
+        f'{count} recorded {"observation" if count == 1 else "observations"}.</p>'
+        for workload, count in unavailable.items()
+    ]
     rows = []
     for (workload, prompt, cache, streaming, method, _, sample), samples in groups.items():
-        name = {"perf-short": "Short workload", "perf-substantial": "Substantial workload"}.get(
-            workload, workload or "Unnamed workload")
+        name = workload_name(workload)
         if prompt is not None:
             name += f" · {prompt:,} input tokens"
         if sample is not None:
@@ -498,7 +513,7 @@ def observed_performance(section: dict[str, Any]) -> list[str]:
         if metrics:
             rows.append((name, conditions, metrics))
     if not rows:
-        return []
+        return [], missing
     shared = tuple(i for i, condition in enumerate(rows[0][1])
                    if all(other[i] == condition for _, other, _ in rows))
     caption = " · ".join(rows[0][1][i] for i in shared)
@@ -506,7 +521,7 @@ def observed_performance(section: dict[str, Any]) -> list[str]:
     return repeat_charts([
         (name, " · ".join(c for i, c in enumerate(conditions) if i not in shared), metrics)
         for name, conditions, metrics in rows
-    ], caption)
+    ], caption), missing
 
 
 def summarized_performance(section: dict[str, Any]) -> list[str]:
@@ -669,14 +684,14 @@ def section_lines(section: dict[str, Any], measurement_anchor: str = "", opening
             bounds.append(f"minimum sampled host memory available: **{host / 2**30:.2f} GiB** ({host:,} bytes)")
         if bounds:
             lines.extend(["**Resource boundary samples** (not peak utilization): " + "; ".join(bounds) + ".", ""])
-    timings = observed_performance(section) or summarized_performance(section)
+    timings, unavailable = observed_performance(section)
+    timings = timings or summarized_performance(section)
     if measurement_anchor:
         lines.extend(["", f'<a id="{measurement_anchor}"></a>'])
     if timings:
         lines.extend(["", "**Measured performance** (this deployment only).", "", *timings])
-    elif section.get("performance_observations"):
-        lines.extend(["", "Generation and TTFT measurements are unavailable for these "
-                      "observations. See the original timings in the section evidence.", ""])
+    if unavailable:
+        lines.extend(["", *unavailable, ""])
     score = section.get("objective_benchmark")
     if score:
         if lines and lines[-1] != "":
