@@ -55,7 +55,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:47"></span><span class="is-fail" style="flex-grow:12"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#occamy10-r9700-hip-on-2026-11-17">2026-11-17 event</a></p>
 
@@ -94,7 +94,7 @@ Six of eight bounded Practical Context checks passed; both Multi-Document checks
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="2" height="10"/><rect class="lab-bar-fail" x="2" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>2</b> PASS · <b>1</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads outside the scored denominator.</p>
+<p class="lab-chart-note">Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -115,7 +115,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-event-brief">
 <ul>
 <li><strong>Advanced Reasoning:</strong> 3 PASS · 3 recorded</li>
-<li><strong>Model/Core:</strong> 47 PASS · 12 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
+<li><strong>Model/Core:</strong> 47 PASS · 12 FAIL · 59 scored. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Context 2 FAIL · Instruction following 1 FAIL · Reasoning 2 FAIL · Reliability 6 FAIL · Tool use 1 FAIL</li>
 <li class="evaluation-brief-note">Six of eight bounded Practical Context checks passed; both Multi-Document checks failed. The 16,384-token serving capacity is configuration, not a validated useful-context default.</li>
 </ul>
@@ -164,7 +164,7 @@ Advancement: ADVANCE.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:47"></span><span class="is-fail" style="flex-grow:12"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 49 PASS, 12 FAIL.
 
@@ -323,7 +323,7 @@ The accompanying `website-publication.json` in the central event directory retai
 
 #### 2026-11-17: Occamy-1.0: Model/Core and Advanced Reasoning
 
-**HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately**
+HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately
 
 Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON · `occamy-1.0-r9700-hip-on-2026-11-17`.
 
@@ -398,7 +398,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/occamy-1.0/events/occamy10-r9700-hip-on-2026-11-17/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-18
-- Acceptance basis (as recorded): Owner accepted the original Model/Core and Advanced Reasoning findings for this tested profile, including genuine negative outcomes. Advanced Reasoning passed all three bounded tasks. Model/Core retained failures in strict answer formatting, present-health inference, bounded Multi-Document tasks and tool-recovery final formatting. The retained inputs were already NFC; this does not establish arbitrary Unicode tokenizer equivalence. SCI-01 Q02 remains recorded FAIL; only the unchanged answer under the pinned source oracle replays as PASS. Original totals are retained. SCI-02 exact extraction is ambiguous; SCI-03 lexical checks do not establish broad semantic failures. Tested artifact, reasoning mode and bounded context only; no general readiness certification.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner accepted the original Model/Core and Advanced Reasoning findings for this tested profile, including genuine negative outcomes. Advanced Reasoning passed all three bounded tasks. Model/Core retained failures in strict answer formatting, present-health inference, bounded Multi-Document tasks and tool-recovery final formatting. The retained inputs were already NFC; this does not establish arbitrary Unicode tokenizer equivalence. SCI-01 Q02 remains recorded FAIL; only the unchanged answer under the pinned source oracle replays as PASS. Original totals are retained. SCI-02 exact extraction is ambiguous; SCI-03 lexical checks do not establish broad semantic failures. Tested artifact, reasoning mode and bounded context only; no general readiness certification.
 - Review source SHA-256: `bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4`
 
 | Section | Manifest SHA-256 |
@@ -412,6 +412,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-17`, event_id `occamy10-r9700-hip-on-2026-11-17`, event_type `welp-recharacterization`, model_id `occamy-1.0`, profile_id `occamy-1.0-r9700-hip-on-2026-11-17`
 - Export source pin: repository-cache WumboLabs/evaluations @ `5a8ecd7cafe5ff70c5f718620820d02f03be9ca5` path models/occamy-1.0/events/occamy10-r9700-hip-on-2026-11-17/website-publication.json sha256 `0e96117c73f217a47299d97feb87804a8bcc96e5f2f297c27eb5f57e8130fad2`
 
-<p><small>Publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-18 UTC with private decision-source SHA-256 bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4. Original sections and outcomes retained; SCI-01 Q02 is an attributed interpretation, not a rescore. Event and registry pins remain distinct.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-18 UTC with private decision-source SHA-256 bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4. Original sections and outcomes retained; SCI-01 Q02 is an attributed interpretation, not a rescore. Event and registry pins remain distinct.</small></p>
 
 </details>

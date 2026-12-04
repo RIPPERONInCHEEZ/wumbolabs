@@ -2,6 +2,8 @@
 
 ## v0.24 - Research and evidence access
 
+- Clarify current publication status and separate capability counts from performance coverage. Reveal targeted evaluation results on direct links. Keep verified gameplay available as a download without bringing back inline playback.
+
 - Surface recent published evidence on the homepage and add report contents, citations, Atom discovery, and print summaries.
 - Filter the evaluation catalog by tested accelerator and recorded WELP section, with links to the events that satisfy both filters.
 - Link directly to immutable structured exports instead of embedding duplicate JSON. Preserve original reports, scores, chart data, and compatibility URLs.

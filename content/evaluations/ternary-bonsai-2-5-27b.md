@@ -41,9 +41,7 @@ opening_condition = "Q2_0 · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reason
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:54"></span><span class="is-fail" style="flex-grow:3"></span></div>
 </div>
 
-2 performance workloads and 2 NOT_EVALUABLE outside the scored denominator.
-
-2 BUDGET_LIMITED.
+2 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03">2026-12-03 event</a></p>
 
@@ -96,7 +94,7 @@ opening_condition = "Q2_0 · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reason
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="3" height="10"/><rect class="lab-bar-fail" x="3" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>3</b> PASS · <b>0</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads and 2 NOT_EVALUABLE outside the scored denominator.</p>
+<p class="lab-chart-note">2 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -116,8 +114,7 @@ Expand an event to see its results and supporting evidence.
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Model/Core:</strong> 54 PASS · 3 FAIL · 57 scored. 2 performance workloads and 2 NOT_EVALUABLE outside the scored denominator.</li>
-<li class="evaluation-brief-note">2 BUDGET_LIMITED.</li>
+<li><strong>Model/Core:</strong> 54 PASS · 3 FAIL · 57 scored. 2 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Reliability 3 FAIL</li>
 <li><strong>Advanced Coding:</strong> 3 PASS · 3 recorded</li>
 <li class="evaluation-brief-note">8/8 Practical Context probes passed (practical-context/3). Measured 99.219–99.719% of task-specific prompt targets; largest rendered prompt 8,169 tokens. Configured 16,384 is not a useful-context default or maximum.</li>
@@ -154,9 +151,9 @@ This report is a public-safe derivative; original scientific evidence governs. N
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** The owner accepted Model/Core and Advanced Coding for this exact deployment, including original failures and budget limits, deployment-specific performance and context, scientific caveats and artifact provenance limits. Central registry and website publication authorized.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -171,7 +168,7 @@ Publication state: published.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:54"></span><span class="is-fail" style="flex-grow:3"></span></div>
 </div>
 
-2 performance workloads and 2 NOT_EVALUABLE outside the scored denominator.
+2 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 56 PASS, 3 FAIL, 2 NOT_EVALUABLE.
 
@@ -282,12 +279,15 @@ Advancement: ADVANCE.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** envelope complete: NO.
 
@@ -302,7 +302,7 @@ Advancement: ADVANCE.
 |---|---|
 | Profile identity | `ternary-bonsai-2.5-27b-r9700-vulkan-batch07-on-2026-12-03` |
 | Model | ternary-bonsai-2.5-27b |
-| Producer | not recorded |
+| Producer (model catalog) | PrismML |
 | Tested artifact | ternary-bonsai-2.5-27b |
 | Precision | Q2_0 |
 | Artifact SHA-256 | `84496171ca79d4d33fb45612a2afd8303ec494baf916281023b7dc9cb3b3b9fa` |
@@ -372,7 +372,7 @@ Occupancy measures the full native render. Marker depth percentages below omit m
 
 #### 2026-12-03: Ternary Bonsai 2.5 27B: Model/Core and Advanced Coding
 
-**HUMAN_ACCEPTED: exact R9700 Vulkan deployment**
+HUMAN_ACCEPTED: exact R9700 Vulkan deployment
 
 Configuration: Q2_0: llama.cpp / AMD Radeon AI PRO R9700 / Vulkan, reasoning ON, native xhigh · `ternary-bonsai-2.5-27b-r9700-vulkan-batch07-on-2026-12-03`.
 
@@ -445,7 +445,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/934bbf07d56800d4793951a160a797f89df58376/models/ternary-bonsai-2.5-27b/events/ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-12-04
-- Acceptance basis (as recorded): The owner accepted Model/Core and Advanced Coding for this exact deployment, including original failures and budget limits, deployment-specific performance and context, scientific caveats and artifact provenance limits. Central registry and website publication authorized.
+- Historical acceptance basis (including publication scope at the time, not current site status): The owner accepted Model/Core and Advanced Coding for this exact deployment, including original failures and budget limits, deployment-specific performance and context, scientific caveats and artifact provenance limits. Central registry and website publication authorized.
 - Review source SHA-256: `43c7c4e61fb4bfdaf30a2f0d4bdc0b3fa07ae86f796b70e4dbd8af3ba08a2c7d`
 
 | Section | Manifest SHA-256 |
@@ -459,6 +459,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-12-03`, event_id `ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03`, event_type `welp-recharacterization`, model_id `ternary-bonsai-2.5-27b`, profile_id `ternary-bonsai-2.5-27b-r9700-vulkan-batch07-on-2026-12-03`
 - Export source pin: repository-cache WumboLabs/evaluations @ `934bbf07d56800d4793951a160a797f89df58376` path models/ternary-bonsai-2.5-27b/events/ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03/website-publication.json sha256 `13b5f53b6dc39a87b4448c83b657b2598d87ea3e745c95b71a03b6f11cf1e68b`
 
-<p><small>Publication provenance note (as recorded): Direct owner scientific acceptance (2026-12-04 UTC), decision-source SHA-256 43c7c4e61fb4bfdaf30a2f0d4bdc0b3fa07ae86f796b70e4dbd8af3ba08a2c7d.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner scientific acceptance (2026-12-04 UTC), decision-source SHA-256 43c7c4e61fb4bfdaf30a2f0d4bdc0b3fa07ae86f796b70e4dbd8af3ba08a2c7d.</small></p>
 
 </details>

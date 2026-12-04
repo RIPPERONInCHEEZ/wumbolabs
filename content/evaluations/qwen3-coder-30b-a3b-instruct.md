@@ -42,7 +42,7 @@ Each finding belongs to its named configuration and date.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:49"></span><span class="is-fail" style="flex-grow:10"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17">2026-11-17 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning not configurable</p>
 
@@ -81,7 +81,7 @@ Each finding belongs to its named configuration and date.
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="3" height="10"/><rect class="lab-bar-fail" x="3" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>3</b> PASS · <b>0</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads outside the scored denominator.</p>
+<p class="lab-chart-note">Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -101,7 +101,7 @@ Expand an event to see its results and supporting evidence.
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Model/Core:</strong> 49 PASS · 10 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
+<li><strong>Model/Core:</strong> 49 PASS · 10 FAIL · 59 scored. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Coding 1 FAIL · Context 2 FAIL · Instruction following 1 FAIL · Reasoning 2 FAIL · Reliability 4 FAIL</li>
 </ul>
 </div>
@@ -132,7 +132,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:49"></span><span class="is-fail" style="flex-grow:10"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 51 PASS, 10 FAIL.
 
@@ -269,7 +269,7 @@ The accompanying structured export, `website-publication.json`, retains all iden
 
 #### 2026-11-17: Qwen3-Coder-30B-A3B-Instruct: Model/Core baseline
 
-**HUMAN_ACCEPTED Model/Core only; Advanced Coding deferred by owner**
+HUMAN_ACCEPTED Model/Core only; Advanced Coding deferred by owner
 
 Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, native non-thinking · `qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-17`.
 
@@ -378,7 +378,7 @@ The accompanying structured export, `website-publication.json`, retains the exac
 
 #### 2026-11-27: Qwen3-Coder-30B-A3B-Instruct: corrective Advanced Coding
 
-**HUMAN_ACCEPTED corrective coding-advanced/2; historical /1 deferral unchanged**
+HUMAN_ACCEPTED corrective coding-advanced/2; historical /1 deferral unchanged
 
 Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, native non-thinking · `qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27`.
 
@@ -495,7 +495,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/d6aa6cecea86ed619d04927bc8017ae0ebded296/models/qwen3-coder-30b-a3b-instruct/events/qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-28
-- Acceptance basis (as recorded): Direct owner scientific acceptance delivered 2026-11-28T12:58:44Z (UTC date 2026-11-28). HUMAN_ACCEPTED scope: the corrective Advanced Coding section coding-advanced/2 of this campaign only (three units, three PASS, offline replay verified); an independent corrective event, not a regrade. The historical coding-advanced/1 section stays DEFERRED_BY_OWNER with its original outcomes and manifest provenance unchanged. The owner explicitly accepted the Batch 04 provenance reconciliation, SHA-256 da7e6ab7b983a0b02e9857d3ef3d293bed3ede92eb64e30c62450c1db158a138, and its disclosed limitations: the sealed corrective profile inherited the historical Batch 03 source-inventory hash and authorization wording, which are neither the corrected coding-advanced/2 source inventory nor the current assignment authorization. The corrected post-correction source-and-fixtures inventory (SHA-256 095a5138e667960fa472db4fb7a0317f6c5327ba80d97de5b93b3b26853f45eb) was verified afterward against the current files; that later verification is not an execution-time hash measurement, and no independently established execution-time source hash is claimed. Original negative results, historical deferrals and budget observations are retained. This acceptance covers the bounded scientific findings of the tested deployment, not general model production readiness.
+- Historical acceptance basis (including publication scope at the time, not current site status): Direct owner scientific acceptance delivered 2026-11-28T12:58:44Z (UTC date 2026-11-28). HUMAN_ACCEPTED scope: the corrective Advanced Coding section coding-advanced/2 of this campaign only (three units, three PASS, offline replay verified); an independent corrective event, not a regrade. The historical coding-advanced/1 section stays DEFERRED_BY_OWNER with its original outcomes and manifest provenance unchanged. The owner explicitly accepted the Batch 04 provenance reconciliation, SHA-256 da7e6ab7b983a0b02e9857d3ef3d293bed3ede92eb64e30c62450c1db158a138, and its disclosed limitations: the sealed corrective profile inherited the historical Batch 03 source-inventory hash and authorization wording, which are neither the corrected coding-advanced/2 source inventory nor the current assignment authorization. The corrected post-correction source-and-fixtures inventory (SHA-256 095a5138e667960fa472db4fb7a0317f6c5327ba80d97de5b93b3b26853f45eb) was verified afterward against the current files; that later verification is not an execution-time hash measurement, and no independently established execution-time source hash is claimed. Original negative results, historical deferrals and budget observations are retained. This acceptance covers the bounded scientific findings of the tested deployment, not general model production readiness.
 - Review source SHA-256: `a76ccf29e6db88c0f415676f121d0438002bdb6511ebd37b5f6af9c5324105a2`
 
 | Section | Manifest SHA-256 |
@@ -508,7 +508,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-27`, event_id `qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27`, event_type `welp-recharacterization`, model_id `qwen3-coder-30b-a3b-instruct`, profile_id `qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27`
 - Export source pin: repository-cache WumboLabs/evaluations @ `92906a38562272c0824bdd4a5e7118811d7a5b9b` path models/qwen3-coder-30b-a3b-instruct/events/qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27/website-publication.json sha256 `985952d7b85ee08620d55e4c73d7cdf32cc75c84412cc4b4a25f03e749a1cda1`
 
-<p><small>Publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-28 UTC with private decision-source SHA-256 a76ccf29e6db88c0f415676f121d0438002bdb6511ebd37b5f6af9c5324105a2. All accepted outcomes retained; the two Batch 04 reconciliations are explicitly accepted and disclosed with their limitations; no execution-time source hash is claimed.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-28 UTC with private decision-source SHA-256 a76ccf29e6db88c0f415676f121d0438002bdb6511ebd37b5f6af9c5324105a2. All accepted outcomes retained; the two Batch 04 reconciliations are explicitly accepted and disclosed with their limitations; no execution-time source hash is claimed.</small></p>
 
 </details>
 
@@ -520,7 +520,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/844dcc6e47c6092b492af372985cf45f4923a0a9/models/qwen3-coder-30b-a3b-instruct/events/qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-18
-- Acceptance basis (as recorded): The owner reviewed and accepted the verified Model/Core baseline for this tested deployment, including original negative and budget-limited findings and the SCI-02 strict-extraction and SCI-03 lexical-check reporting limitations. Q02 originally passed with the prospective SCI-01 ordering correction. No general production readiness is certified.
+- Historical acceptance basis (including publication scope at the time, not current site status): The owner reviewed and accepted the verified Model/Core baseline for this tested deployment, including original negative and budget-limited findings and the SCI-02 strict-extraction and SCI-03 lexical-check reporting limitations. Q02 originally passed with the prospective SCI-01 ordering correction. No general production readiness is certified.
 - Review source SHA-256: `891b97683f05246b5c8321af0cb0b1e02ebe1218549229cda04f5abf835dbd3c`
 
 | Section | Manifest SHA-256 |
@@ -533,6 +533,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-17`, event_id `qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17`, event_type `welp-recharacterization`, model_id `qwen3-coder-30b-a3b-instruct`, profile_id `qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-17`
 - Export source pin: repository-cache WumboLabs/evaluations @ `844dcc6e47c6092b492af372985cf45f4923a0a9` path models/qwen3-coder-30b-a3b-instruct/events/qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17/website-publication.json sha256 `59dad2a877205933116f1c2bcfc2913732a9c9d0267fecbd037ed6e08525129b`
 
-<p><small>Publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-18 UTC with private decision-source SHA-256 891b97683f05246b5c8321af0cb0b1e02ebe1218549229cda04f5abf835dbd3c. All accepted outcomes retained; Advanced Coding retains original manifest provenance only.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-18 UTC with private decision-source SHA-256 891b97683f05246b5c8321af0cb0b1e02ebe1218549229cda04f5abf835dbd3c. All accepted outcomes retained; Advanced Coding retains original manifest provenance only.</small></p>
 
 </details>

@@ -101,7 +101,7 @@ Expand an event to see its results and supporting evidence.
 - **Classification:** READY_WITH_GUARDRAILS (unchanged; new occupancy-dependent instruction-retention guardrail added)
 - **Artifact classification:** Comfortable-fit high-precision BF16 text control
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -208,7 +208,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Canonical context: 32,768 tokens
 - tok/s out: 68.0
 - TTFT: 76.92 ms
@@ -233,7 +233,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `qwen35-4b-llamacpp-bf16` |
 | Model | Qwen3.5-4B |
-| Producer | Alibaba (Qwen team); GGUF conversion by Unsloth |
+| Producer (event record) | Alibaba (Qwen team); GGUF conversion by Unsloth |
 | Official model | Qwen/Qwen3.5-4B @ `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` |
 | Tested artifact | Qwen3.5-4B-BF16.gguf (text-only conversion; Unsloth revision e87f176479d0855a907a41277aca2f8ee7a09523) |
 | Precision | BF16 weights; f16 KV (primary surface); q4_0 KV (one alternate admission surface) |
@@ -269,7 +269,7 @@ Publication state: published.
 
 #### 2026-09-11: Context envelope completion
 
-**Context Envelope: llama.cpp BF16**
+Context Envelope — llama.cpp BF16
 
 Configuration: llama.cpp BF16 GGUF · `qwen35-4b-llamacpp-bf16`.
 

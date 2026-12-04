@@ -98,7 +98,7 @@ Expand an event to see its results and supporting evidence.
 - **Classification:** READY_WITH_GUARDRAILS (reliability is the guardrail)
 - **Artifact classification:** Canonical official llama.cpp deployment surface (sole official quant); BF16 fit-limited on this GPU at the tested context targets; Q4_K_M quality confound disclosed
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -203,7 +203,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Canonical context: 32,768 tokens
 - tok/s out: 185.8
 - TTFT: 125.1 ms
@@ -228,7 +228,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `nemotron-3-nano-4b-llamacpp-q4km` |
 | Model | Nemotron 3 Nano 4B |
-| Producer | NVIDIA |
+| Producer (event record) | NVIDIA |
 | Official model | nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF (GGUF) / nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 (BF16 weights) @ `ba223d14e45525f7fae81db77ea8cabeb2fc6c25` |
 | Tested artifact | NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf; the only official llama.cpp quant NVIDIA publishes for this model |
 | Precision | Q4_K_M weights; f16 KV cache; dense hybrid (no MoE) |
@@ -264,7 +264,7 @@ Publication state: published.
 
 #### 2026-09-11: Current-WELP recharacterization
 
-**WELP Recharacterization: llama.cpp Q4_K_M**
+WELP Recharacterization — llama.cpp Q4_K_M
 
 Configuration: llama.cpp Q4_K_M · `nemotron-3-nano-4b-llamacpp-q4km`.
 
@@ -411,7 +411,7 @@ This Lab Record is a summary; the canonical repo is the source of truth.
 
 #### 2026-08-25: Initial evaluation (protocol development, PROTOCOL_BLOCKED)
 
-**Initial Evaluation: PROTOCOL_BLOCKED (historical, preserved)**
+Initial Evaluation — PROTOCOL_BLOCKED (historical, preserved)
 
 Configuration: llama.cpp Q4_K_M · `nemotron-3-nano-4b-llamacpp-q4km`.
 

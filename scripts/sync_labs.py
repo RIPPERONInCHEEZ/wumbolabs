@@ -1530,7 +1530,7 @@ def selftest() -> int:
         rendered = page_a.read_text()
         for finding in (
                 f'id="{event}"', '2 scored capability checks · 1 PASS · 1 FAIL',
-                '1 performance workload outside the scored denominator.', 'lab-capability',
+                'Performance: 1 of 1 workload measured (not scored).', 'lab-capability',
                 '42.25 tok/s · n=1', '0.4375 s · n=1', '800 tok/s · n=1', '512 input tokens',
                 'No prompt reuse recorded', 'fixture-runtime b1234 (Vulkan)',
                 '4,096-token configured capacity', f'`{profile}`', f'{evidence_commit}/{event_path}/REPORT.md',

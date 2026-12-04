@@ -107,7 +107,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-07-04: LMX speed run
 
-**Benchmark Only: LMX local speed**
+Benchmark Only — LMX local speed
 
 Configuration: llama.cpp Q4_K_M · `grug-12b-llamacpp-q4km`.
 
@@ -172,7 +172,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-07-04: Honesty smoke + provenance refresh
 
-**Specialized Test: honesty/provenance**
+Specialized Test — honesty/provenance
 
 Configuration: llama.cpp Q4_K_M · `grug-12b-llamacpp-q4km`.
 

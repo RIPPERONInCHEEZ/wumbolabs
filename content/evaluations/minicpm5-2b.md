@@ -101,7 +101,7 @@ Expand an event to see its results and supporting evidence.
 - **Classification:** READY_WITH_GUARDRAILS
 - **Artifact classification:** Official BF16 full-precision candidate (characterized; not deployed); architecture-diversity control value HIGH
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -164,7 +164,7 @@ Medians over five measured repetitions per surface at 8,192 baseline context; ne
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Canonical context: 32,768 tokens
 - tok/s out: 118.2
 - TTFT: 22.7 ms
@@ -189,7 +189,7 @@ Medians over five measured repetitions per surface at 8,192 baseline context; ne
 |---|---|
 | Profile identity | `minicpm5-2b-vllm-bf16` |
 | Model | MiniCPM5-2B |
-| Producer | OpenBMB |
+| Producer (event record) | OpenBMB |
 | Official model | openbmb/MiniCPM5-2B @ `cd199ce3ee67549c42ef7372f809f2c63599a3e9` |
 | Tested artifact | model-00000-of-00001.safetensors (official BF16; no quantization or conversion) |
 | Precision | BF16 weights and BF16 KV (primary surface); fp8(e4m3) KV only on the single authorized 131,072 alternate surface |
@@ -225,7 +225,7 @@ Medians over five measured repetitions per surface at 8,192 baseline context; ne
 
 #### 2026-09-10: Initial evaluation (full characterization)
 
-**Initial Evaluation: contained vLLM BF16**
+Initial Evaluation — contained vLLM BF16
 
 Configuration: contained vLLM BF16 · `minicpm5-2b-vllm-bf16`.
 

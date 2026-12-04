@@ -55,7 +55,7 @@ opening_condition = "IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on"
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:55"></span><span class="is-fail" style="flex-grow:4"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11">2026-11-11 event</a></p>
 
@@ -94,7 +94,7 @@ Configured196608 tokens; all8 bounded Practical Context identities PASS at3057 t
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="3" height="10"/><rect class="lab-bar-fail" x="3" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>3</b> PASS · <b>0</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads outside the scored denominator.</p>
+<p class="lab-chart-note">Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -115,7 +115,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-event-brief">
 <ul>
 <li><strong>Advanced Tool Use:</strong> 3 PASS · 3 recorded</li>
-<li><strong>Model/Core:</strong> 55 PASS · 4 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
+<li><strong>Model/Core:</strong> 55 PASS · 4 FAIL · 59 scored. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Instruction following 3 FAIL · Reliability 1 FAIL</li>
 <li><strong>Runtime Performance:</strong> 2 recorded workloads; deployment measurements only</li>
 <li class="evaluation-brief-note">Configured196608 tokens; all8 bounded Practical Context identities PASS at3057 to8178 native prompt tokens. No practical-context default, advanced long-context or full196K semantic claim.</li>
@@ -164,7 +164,7 @@ Advancement: ADVANCE.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:55"></span><span class="is-fail" style="flex-grow:4"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 57 PASS, 4 FAIL.
 
@@ -496,7 +496,7 @@ All four original manifests and67 original unit outcomes verify offline, includi
 
 #### 2026-11-11: Qwen3.8-Flash-Next IQ3_S: accepted Model/Core, Tool Use and Runtime Performance (Strata / R9700 HIP)
 
-**HUMAN_ACCEPTED independent sections; HelicopterBench deferred by owner**
+HUMAN_ACCEPTED independent sections; HelicopterBench deferred by owner
 
 Configuration: IQ3_S: Strata v0.2.11 / R9700 HIP, reasoning ON/low · `qwen3.8-flash-next-strata-r9700-hip-v11-on-2026-11-11`.
 
@@ -569,7 +569,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/b50eb6546cb01b95b329bf614e51e688b2f77714/models/qwen3.8-flash-next/events/qwen38-flash-next-welp-v11-strata-r9700-2026-11-11/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-11
-- Acceptance basis (as recorded): Owner explicitly accepts only the verified complete Model/Core baseline including all four substantive failures, Advanced Tool Use and deployment-attributed Runtime Performance with original limitations. HelicopterBench is deferred by owner and not scientifically accepted.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner explicitly accepts only the verified complete Model/Core baseline including all four substantive failures, Advanced Tool Use and deployment-attributed Runtime Performance with original limitations. HelicopterBench is deferred by owner and not scientifically accepted.
 - Review source SHA-256: `08becfc90444cdbfa1a6366969792b92d1927aaef608dca7e644a2a4716b5a2d`
 
 | Section | Manifest SHA-256 |
@@ -584,6 +584,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-11`, event_id `qwen38-flash-next-welp-v11-strata-r9700-2026-11-11`, event_type `welp-recharacterization`, model_id `qwen3.8-flash-next`, profile_id `qwen3.8-flash-next-strata-r9700-hip-v11-on-2026-11-11`
 - Export source pin: repository-cache WumboLabs/evaluations @ `b50eb6546cb01b95b329bf614e51e688b2f77714` path models/qwen3.8-flash-next/events/qwen38-flash-next-welp-v11-strata-r9700-2026-11-11/website-publication.json sha256 `9216f3befacc94a16938bb1bc2e40f4dd8a7b4f53f2b9ed13516666176ec7468`
 
-<p><small>Publication provenance note (as recorded): Real owner scientific acceptance, welp-scientific-acceptance/1, original delivered source sha256 08becfc90444cdbfa1a6366969792b92d1927aaef608dca7e644a2a4716b5a2d. Accepted baseline/advanced-tool-use/runtime-performance only; helicopterbench excluded DEFERRED_BY_OWNER. Original section manifests and all accepted negative findings preserved. Event-introduction and registry snapshot pins remain distinct.</small></p>
+<p><small>Historical publication provenance note (as recorded): Real owner scientific acceptance, welp-scientific-acceptance/1, original delivered source sha256 08becfc90444cdbfa1a6366969792b92d1927aaef608dca7e644a2a4716b5a2d. Accepted baseline/advanced-tool-use/runtime-performance only; helicopterbench excluded DEFERRED_BY_OWNER. Original section manifests and all accepted negative findings preserved. Event-introduction and registry snapshot pins remain distinct.</small></p>
 
 </details>

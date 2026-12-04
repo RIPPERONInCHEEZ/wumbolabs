@@ -101,7 +101,7 @@ Expand an event to see its results and supporting evidence.
 - **Classification:** READY_WITH_GUARDRAILS
 - **Artifact classification:** current
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -171,7 +171,7 @@ No vendor per-GPU numbers published for comparison; card benchmark-table claims 
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Canonical context: 32,768 tokens
 - tok/s out: 126.14
 - TTFT: 55.2 ms
@@ -196,7 +196,7 @@ No vendor per-GPU numbers published for comparison; card benchmark-table claims 
 |---|---|
 | Profile identity | `spark25-4b-q8-0-llamacpp` |
 | Model | Spark-X2.5-4B |
-| Producer | XHToken (SparkLLM Team, iFlytek) |
+| Producer (event record) | XHToken (SparkLLM Team, iFlytek) |
 | Official model | XHToken/Spark-X2.5-4B @ `0bcb35678590218655dff3765b9e61c83b35e9c4` |
 | Tested artifact | Spark-X2.5-4B-Q8_0.gguf; 4,375,021,152 bytes; SHA-256 verified exact official LFS identity |
 | Precision | Q8_0 (official publisher GGUF, 8.50 BPW) |
@@ -232,7 +232,7 @@ No vendor per-GPU numbers published for comparison; card benchmark-table claims 
 
 #### 2026-09-20: Current-WELP characterization (official Q8_0, upstream llama.cpp b10999)
 
-**WELP Characterization: iFlytek Spark-X2.5-4B (reasoning-on)**
+WELP Characterization — iFlytek Spark-X2.5-4B (reasoning-on)
 
 Configuration: llama.cpp upstream official Q8_0 (reasoning-on, vendor default) · `spark25-4b-q8-0-llamacpp`.
 
@@ -302,6 +302,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-20`, event_id `spark25-4b-rtx5070-welp-20260920`, event_type `initial-evaluation`, evidence_scope `['performance', 'reliability', 'quality', 'capability-probes', 'context-envelope', 'useful-context', 'localmaxxing', 'model-classification']`, model_id `spark-x2.5-4b`, profile_id `spark25-4b-q8-0-llamacpp`, profile_status `current`
 - Export source pin: repository-cache WumboLabs/evaluations @ `3fe25165969c303ad32dd5002943f17e368993e0` path models/spark-x2.5-4b/events/spark25-4b-rtx5070-welp-20260920/website-publication.json sha256 `a93b2c8c3d9049e9007aa70c7a7bb29b5f0687ad3e566c5ab3559ef92ad01d09`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; no eval-* repository. Campaign measurement snapshot welp-next-snapshot-2026-09-19-methodology-revision (WELP commit 79f9de13de04325e50e05b0eed28b56471a19028); the science closed 2026-09-20/21 under the then-applicable two-stage human-acceptance gate, superseded before terminal closeout by the 2026-09-22 execution-state lifecycle (welp-next-snapshot-2026-09-22-automatic-closeout-lifecycle, methodology_changed: NO) - historical evidence states preserved unchanged. LocalMaxxing terminal disposition recorded 2026-09-22: SUBMITTED origin NEW, id cmudarhyh0aw9lq018zug8yna, APPROVED, verifiedRun false (honest; llama-bench local mode cannot supply prompt/output/engine-timing capture); duplicate audit NO_EXACT_MATCH.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; no eval-* repository. Campaign measurement snapshot welp-next-snapshot-2026-09-19-methodology-revision (WELP commit 79f9de13de04325e50e05b0eed28b56471a19028); the science closed 2026-09-20/21 under the then-applicable two-stage human-acceptance gate, superseded before terminal closeout by the 2026-09-22 execution-state lifecycle (welp-next-snapshot-2026-09-22-automatic-closeout-lifecycle, methodology_changed: NO) - historical evidence states preserved unchanged. LocalMaxxing terminal disposition recorded 2026-09-22: SUBMITTED origin NEW, id cmudarhyh0aw9lq018zug8yna, APPROVED, verifiedRun false (honest; llama-bench local mode cannot supply prompt/output/engine-timing capture); duplicate audit NO_EXACT_MATCH.</small></p>
 
 </details>

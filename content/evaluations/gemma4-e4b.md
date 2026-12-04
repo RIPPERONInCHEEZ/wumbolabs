@@ -101,7 +101,7 @@ Expand an event to see its results and supporting evidence.
 - **Classification:** READY_WITH_GUARDRAILS
 - **Artifact classification:** Official Google QAT Q4_0 + official mmproj; the only official precision that hosts the full card range with reserve on this GPU; community Q4_K_M pair retained as evidence only (provenance unknown)
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -164,7 +164,7 @@ Medians over five measured repetitions per surface; near-full ladder values are 
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Canonical context: 32,768 tokens
 - tok/s out: 152.7
 - TTFT: 59.74 ms
@@ -189,7 +189,7 @@ Medians over five measured repetitions per surface; near-full ladder values are 
 |---|---|
 | Profile identity | `gemma4-e4b-llamacpp-qat-q4-0` |
 | Model | Gemma 4 E4B |
-| Producer | Google |
+| Producer (event record) | Google |
 | Official model | google/gemma-4-E4B-it @ `ee0ef6023621cff504d758262d4e04895a5af4a2` |
 | Tested artifact | gemma-4-E4B_q4_0-it.gguf + official gemma-4-E4B-it-mmproj.gguf (Google official QAT release) |
 | Precision | QAT Q4_0 weights, F16 KV cache |
@@ -225,7 +225,7 @@ Medians over five measured repetitions per surface; near-full ladder values are 
 
 #### 2026-09-10: Initial evaluation (full characterization)
 
-**Initial Evaluation: official QAT Q4_0**
+Initial Evaluation — official QAT Q4_0
 
 Configuration: llama.cpp official QAT Q4_0 · `gemma4-e4b-llamacpp-qat-q4-0`.
 

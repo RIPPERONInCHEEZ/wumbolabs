@@ -61,9 +61,7 @@ Each finding belongs to its named configuration and date.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:46"></span><span class="is-fail" style="flex-grow:11"></span></div>
 </div>
 
-2 measured but not scored in the coverage record.
-
-2 BUDGET_LIMITED.
+2 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09">2026-11-09 event</a> · UD-Q4_K_XL · UNKNOWN · llama.cpp b11827 (CUDA) · Reasoning not configurable</p>
 
@@ -94,8 +92,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-event-brief">
 <ul>
 <li><strong>Advanced Reasoning:</strong> 3 PASS · 3 recorded</li>
-<li><strong>Model/Core:</strong> 46 PASS · 11 FAIL · 57 scored. 2 measured but not scored in the coverage record.</li>
-<li class="evaluation-brief-note">2 BUDGET_LIMITED.</li>
+<li><strong>Model/Core:</strong> 46 PASS · 11 FAIL · 57 scored. 2 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Context 2 FAIL · Instruction following 2 FAIL · Reasoning 1 FAIL · Reliability 3 FAIL · Structured output 1 FAIL · Tool use 2 FAIL</li>
 </ul>
 </div>
@@ -125,9 +122,9 @@ Expand an event to see its results and supporting evidence.
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** Owner-accepted fresh second-family Model/Core baseline (model-baseline/2) plus its Advanced Reasoning ADVANCE decision (reasoning-advanced/1, three PASS), recorded in the accepted 2026-11-11 WELP v1.0 reconciliation report; the reasoning arm is additionally covered by the owner HUMAN_ACCEPTED Advanced Reasoning decision of 2026-11-11. Original negatives, budget-limited identities and partially complete performance coverage are retained unchanged.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -158,7 +155,7 @@ Advancement: ADVANCE.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:46"></span><span class="is-fail" style="flex-grow:11"></span></div>
 </div>
 
-2 measured but not scored in the coverage record.
+2 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 48 PASS, 11 FAIL, 2 NOT_EVALUABLE.
 
@@ -253,12 +250,15 @@ Full inventory: 61 recorded · 48 PASS, 11 FAIL, 2 NOT_EVALUABLE.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
@@ -273,7 +273,7 @@ Full inventory: 61 recorded · 48 PASS, 11 FAIL, 2 NOT_EVALUABLE.
 |---|---|
 | Profile identity | `gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09` |
 | Model | gemma-4-12b |
-| Producer | not recorded |
+| Producer (model catalog) | Google |
 | Tested artifact | gemma-4-12b |
 | Precision | UNKNOWN |
 | Artifact SHA-256 | `90fd944d227e9d9b68e7e2c7d5b57b79d4c66ed521b0919fbbd932cf834f6f8e` |
@@ -305,7 +305,7 @@ Full inventory: 61 recorded · 48 PASS, 11 FAIL, 2 NOT_EVALUABLE.
 
 #### 2026-11-09: Gemma 4 12B IT fresh Model/Core baseline + advanced reasoning (RTX 5070 CUDA)
 
-**WELP v1.0 fresh second-family baseline and reasoning arm**
+WELP v1.0 fresh second-family baseline and reasoning arm
 
 Configuration: UD-Q4_K_XL (Unsloth Dynamic 2.0 GGUF): Unsloth UD-Q4_K_XL GGUF, llama.cpp CUDA on RTX 5070, thinking not configurable, fresh NVMe (SSD) canonical deployment · `gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09`.
 
@@ -356,7 +356,7 @@ Configuration: UD-Q4_K_XL (Unsloth Dynamic 2.0 GGUF): Unsloth UD-Q4_K_XL GGUF, l
 - **Classification:** READY_WITH_GUARDRAILS
 - **Artifact classification:** current
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -384,7 +384,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: MEASURED_NOT_SUBMITTED
+- Status as recorded: MEASURED_NOT_SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>local canonical-profile benchmark pp512 3201 tok/s / tg128 72.92 tok/s (5 reps); no exact existing service record (historical 2026-07-04 gemma4 LMX record is an unexecuted dry-run); submission requires separate human gate</small></p>
@@ -404,7 +404,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `gemma-4-12b-llamacpp-qat-q4-0` |
 | Model | Gemma 4 12B IT |
-| Producer | Google |
+| Producer (event record) | Google |
 | Official model | google/gemma-4-12b-it-qat-q4_0-gguf @ `unsloth/gemma-4-12b-it-GGUF fc034cfff751157913579611efad8462ac1be606` |
 | Tested artifact | unsloth/gemma-4-12b-it-GGUF gemma-4-12b-it-UD-Q4_K_XL.gguf (re-acquired 2026-09-13T01:29:47Z after archive-gap repair authorization) |
 | Precision | UD-Q4_K_XL (Unsloth Dynamic 2.0 over QAT Q4_0 lineage) |
@@ -439,7 +439,7 @@ Publication state: published.
 
 #### 2026-09-12: Current-WELP recharacterization
 
-**WELP Recharacterization: llama.cpp QAT UD-Q4_K_XL**
+WELP Recharacterization — llama.cpp QAT UD-Q4_K_XL
 
 Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) · `gemma-4-12b-llamacpp-qat-q4-0`.
 
@@ -507,7 +507,7 @@ this event with their own measured entries.
 
 #### 2026-07-04: 12B practical pool comparison v025 + Grug
 
-**Practical Use: shared comparison (canonical)**
+Practical Use — shared comparison (canonical)
 
 Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) · `gemma-4-12b-llamacpp-qat-q4-0`.
 
@@ -575,7 +575,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-07-04: LMX speed runs across four Gemma 4 12B quants
 
-**Benchmark Only: LMX local speed**
+Benchmark Only — LMX local speed
 
 Configuration: llama.cpp Q4_K_M (ggml-org) · `gemma-4-12b-llamacpp-q4km`.
 
@@ -644,7 +644,7 @@ this event with their own measured entries.
 
 #### 2026-06-21: 12B Gemma practical-use test (QAT vs UD-Q5 vs Gemmable)
 
-**Practical Use: LLMGauge wumbolabs-practical-use-v1**
+Practical Use — LLMGauge wumbolabs-practical-use-v1
 
 Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) · `gemma-4-12b-llamacpp-qat-q4-0`.
 
@@ -710,7 +710,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-06-21: Honesty ladder smoke (QAT Q4)
 
-**Specialized Test: honesty ladder**
+Specialized Test — honesty ladder
 
 Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) · `gemma-4-12b-llamacpp-qat-q4-0`.
 
@@ -775,7 +775,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-06-16: Early core-v1 + agent-backend-v1 scored runs (QAT Q4)
 
-**Benchmark Only: LLMGauge v0.16 era**
+Benchmark Only — LLMGauge v0.16 era
 
 Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) · `gemma-4-12b-llamacpp-qat-q4-0`.
 
@@ -923,7 +923,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/gemma-4-12b/events/gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-11
-- Acceptance basis (as recorded): Owner-accepted fresh second-family Model/Core baseline (model-baseline/2) plus its Advanced Reasoning ADVANCE decision (reasoning-advanced/1, three PASS), recorded in the accepted 2026-11-11 WELP v1.0 reconciliation report; the reasoning arm is additionally covered by the owner HUMAN_ACCEPTED Advanced Reasoning decision of 2026-11-11. Original negatives, budget-limited identities and partially complete performance coverage are retained unchanged.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner-accepted fresh second-family Model/Core baseline (model-baseline/2) plus its Advanced Reasoning ADVANCE decision (reasoning-advanced/1, three PASS), recorded in the accepted 2026-11-11 WELP v1.0 reconciliation report; the reasoning arm is additionally covered by the owner HUMAN_ACCEPTED Advanced Reasoning decision of 2026-11-11. Original negatives, budget-limited identities and partially complete performance coverage are retained unchanged.
 - Review source SHA-256: `ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4`
 
 | Section | Manifest SHA-256 |
@@ -937,7 +937,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-09`, event_id `gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09`, event_type `welp-recharacterization`, model_id `gemma-4-12b`, profile_id `gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09`
 - Export source pin: repository-cache WumboLabs/evaluations @ `a8e5cc762eb9b0c52c9de870264d943841c2c8be` path models/gemma-4-12b/events/gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09/website-publication.json sha256 `cbd7ca3d3a61de9b20b6ae70e59ea0d8048c5c9c1878ec2855af0e27d3cc871a`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
 
 </details>
 

@@ -55,9 +55,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:51"></span><span class="is-fail" style="flex-grow:4"></span></div>
 </div>
 
-2 performance workloads and 4 NOT_EVALUABLE outside the scored denominator.
-
-4 BUDGET_LIMITED.
+4 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#muse-glimmer-30b-r9700-hip-high-2026-11-17">2026-11-17 event</a></p>
 
@@ -96,7 +94,7 @@ Both 3K controlled checks and both Multi-Document checks passed; all four 4K/8K 
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="3" height="10"/><rect class="lab-bar-fail" x="3" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>3</b> PASS · <b>0</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads and 4 NOT_EVALUABLE outside the scored denominator.</p>
+<p class="lab-chart-note">4 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -117,8 +115,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-event-brief">
 <ul>
 <li><strong>Advanced Tool Use:</strong> 3 PASS · 3 recorded</li>
-<li><strong>Model/Core:</strong> 51 PASS · 4 FAIL · 55 scored. 2 performance workloads and 4 NOT_EVALUABLE outside the scored denominator.</li>
-<li class="evaluation-brief-note">4 BUDGET_LIMITED.</li>
+<li><strong>Model/Core:</strong> 51 PASS · 4 FAIL · 55 scored. 4 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Reliability 4 FAIL</li>
 <li class="evaluation-brief-note">Both 3K controlled checks and both Multi-Document checks passed; all four 4K/8K controlled checks were budget-limited. The 16,384-token configured capacity is not a validated useful-context default.</li>
 </ul>
@@ -166,7 +163,7 @@ Advancement: ADVANCE.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:51"></span><span class="is-fail" style="flex-grow:4"></span></div>
 </div>
 
-2 performance workloads and 4 NOT_EVALUABLE outside the scored denominator.
+4 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 53 PASS, 4 FAIL, 4 NOT_EVALUABLE.
 
@@ -296,7 +293,7 @@ The accompanying structured export, `website-publication.json`, retains all iden
 
 #### 2026-11-17: Muse Glimmer 30B: Model/Core and Advanced Tool Use
 
-**HUMAN_ACCEPTED independent sections; bounded simulator evidence**
+HUMAN_ACCEPTED independent sections; bounded simulator evidence
 
 Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, native always-on ATEM high effort · `muse-glimmer-30b-r9700-hip-not-configurable-2026-11-17`.
 
@@ -369,7 +366,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/844dcc6e47c6092b492af372985cf45f4923a0a9/models/muse-glimmer-30b/events/muse-glimmer-30b-r9700-hip-high-2026-11-17/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-18
-- Acceptance basis (as recorded): The owner reviewed and accepted the verified Model/Core baseline for this tested deployment, including original negative and budget-limited findings and the SCI-02 strict-extraction and SCI-03 lexical-check reporting limitations. Q02 originally passed with the prospective SCI-01 ordering correction. No general production readiness is certified. The owner separately accepted Advanced Tool Use as evidence of bounded tool execution through the frozen simulator, not autonomous Agentic readiness.
+- Historical acceptance basis (including publication scope at the time, not current site status): The owner reviewed and accepted the verified Model/Core baseline for this tested deployment, including original negative and budget-limited findings and the SCI-02 strict-extraction and SCI-03 lexical-check reporting limitations. Q02 originally passed with the prospective SCI-01 ordering correction. No general production readiness is certified. The owner separately accepted Advanced Tool Use as evidence of bounded tool execution through the frozen simulator, not autonomous Agentic readiness.
 - Review source SHA-256: `891b97683f05246b5c8321af0cb0b1e02ebe1218549229cda04f5abf835dbd3c`
 
 | Section | Manifest SHA-256 |
@@ -383,6 +380,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-17`, event_id `muse-glimmer-30b-r9700-hip-high-2026-11-17`, event_type `welp-recharacterization`, model_id `muse-glimmer-30b`, profile_id `muse-glimmer-30b-r9700-hip-not-configurable-2026-11-17`
 - Export source pin: repository-cache WumboLabs/evaluations @ `844dcc6e47c6092b492af372985cf45f4923a0a9` path models/muse-glimmer-30b/events/muse-glimmer-30b-r9700-hip-high-2026-11-17/website-publication.json sha256 `1161e60734aa56eee3ff53f6b37ad8544a106598952820108cf307171b1fe6cd`
 
-<p><small>Publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-18 UTC with private decision-source SHA-256 891b97683f05246b5c8321af0cb0b1e02ebe1218549229cda04f5abf835dbd3c. All accepted outcomes retained; Advanced Tool Use is limited to the frozen simulator.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-18 UTC with private decision-source SHA-256 891b97683f05246b5c8321af0cb0b1e02ebe1218549229cda04f5abf835dbd3c. All accepted outcomes retained; Advanced Tool Use is limited to the frozen simulator.</small></p>
 
 </details>

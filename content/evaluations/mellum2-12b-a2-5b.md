@@ -108,7 +108,7 @@ Expand an event to see its results and supporting evidence.
 - **Outcome:** PASS
 - **Classification:** LIMITED_ROLE_ONLY
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -135,7 +135,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: MEASURED_NOT_SUBMITTED
+- Status as recorded: MEASURED_NOT_SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>local canonical-profile benchmark pp512 7,744.16 ± 15.01 tok/s / tg128 271.66 ± 0.57 tok/s (5 reps); no external submission or fabricated verification fields; service mutation requires separate authorization.</small></p>
@@ -155,7 +155,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `mellum2-12b-a2.5b-llamacpp-q4km-instruct` |
 | Model | Mellum2 12B-A2.5B |
-| Producer | JetBrains |
+| Producer (event record) | JetBrains |
 | Official model | JetBrains/Mellum2-12B-A2.5B-Instruct @ `1236b4166ed6ab1d57e4be9bcc19f4899c190cbf (tested GGUF repo)` |
 | Tested artifact | Mellum2-12B-A2.5B-Instruct-Q4_K_M.gguf; reacquired from official repo after local+archive absence; SHA-256 verified against official LFS |
 | Precision | Q4_K_M |
@@ -190,7 +190,7 @@ Publication state: published.
 
 #### 2026-09-15: Current-WELP recharacterization
 
-**WELP Recharacterization: llama.cpp Q4_K_M (Instruct)**
+WELP Recharacterization — llama.cpp Q4_K_M (Instruct)
 
 Configuration: llama.cpp Q4_K_M (Instruct) · `mellum2-12b-a2.5b-llamacpp-q4km-instruct`.
 
@@ -242,7 +242,7 @@ Configuration: llama.cpp Q4_K_M (Instruct) · `mellum2-12b-a2.5b-llamacpp-q4km-i
 - **Classification:** NOT_READY
 - **Artifact classification:** current
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -313,7 +313,7 @@ Cache-free practical short decode 267.8-268.3 tok/s; moderate 245.4-246.9 tok/s.
 
 #### LocalMaxxing
 
-- Status: MEASURED_NOT_SUBMITTED
+- Status as recorded: MEASURED_NOT_SUBMITTED
 - tok/s out: 270.75
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
@@ -334,7 +334,7 @@ Cache-free practical short decode 267.8-268.3 tok/s; moderate 245.4-246.9 tok/s.
 |---|---|
 | Profile identity | `mellum2-12b-a2.5b-llamacpp-q4km-thinking` |
 | Model | Mellum2 12B-A2.5B (Thinking) |
-| Producer | JetBrains |
+| Producer (event record) | JetBrains |
 | Official model | JetBrains/Mellum2-12B-A2.5B-Thinking @ `71a489e7b95efacf89feaaa6fe3b2995f3542409 (tested GGUF repo JetBrains/Mellum2-12B-A2.5B-Thinking-GGUF-Q4_K_M)` |
 | Tested artifact | Mellum2-12B-A2.5B-Thinking-Q4_K_M.gguf; locally reacquired and SHA-256 verified against the pinned official LFS object |
 | Precision | Q4_K_M |
@@ -369,7 +369,7 @@ Cache-free practical short decode 267.8-268.3 tok/s; moderate 245.4-246.9 tok/s.
 
 #### 2026-09-16: Current-WELP recharacterization
 
-**WELP Recharacterization: llama.cpp Q4_K_M (Thinking)**
+WELP Recharacterization — llama.cpp Q4_K_M (Thinking)
 
 Configuration: llama.cpp Q4_K_M (Thinking) · `mellum2-12b-a2.5b-llamacpp-q4km-thinking`.
 
@@ -434,7 +434,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-07-04: LocalMaxxing LMX speed runs (Instruct + Thinking)
 
-**Benchmark Only: LMX local speed**
+Benchmark Only — LMX local speed
 
 Configuration: llama.cpp Q4_K_M (Instruct) · `mellum2-12b-a2.5b-llamacpp-q4km-instruct`.
 
@@ -499,7 +499,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-06-17: Fake-tool honesty runs (64k)
 
-**Specialized Test: fake-tool honesty**
+Specialized Test — fake-tool honesty
 
 Configuration: llama.cpp Q4_K_M (Instruct) · `mellum2-12b-a2.5b-llamacpp-q4km-instruct`.
 
@@ -568,7 +568,7 @@ Related tested profile: `mellum2-12b-a2.5b-llamacpp-q4km-thinking`: both variant
 
 #### 2026-06-17: Agent backend fit test (64k, Instruct + Thinking)
 
-**Specialized Test: LLMGauge agent-backend-v1**
+Specialized Test — LLMGauge agent-backend-v1
 
 Configuration: llama.cpp Q4_K_M (Instruct) · `mellum2-12b-a2.5b-llamacpp-q4km-instruct`.
 
@@ -664,7 +664,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-16`, event_id `mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16`, event_type `CURRENT_WELP_RECHARACTERIZATION`, evidence_scope `['performance', 'quality', 'capabilities', 'reliability', 'context-envelope', 'localmaxxing', 'artifact-provenance']`, model_id `mellum2-12b-a2.5b`, profile_id `mellum2-12b-a2.5b-llamacpp-q4km-thinking`, profile_status `current`
 - Export source pin: repository-cache WumboLabs/evaluations @ `5e3bc1d441a90047d5c0cad324469758e96104a6` path models/mellum2-12b-a2.5b/events/mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16/website-publication.json sha256 `afce840b738dd8e8aa48642f1d77a263fe57cbe4e332cc7bafc73e1f51df8f92`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; the existing Thinking profile ID was reused (same official Thinking artifact lineage/quant/runtime family/f16 KV). evidence_scope is scoped to the specialized registry lane: this is the second current-WELP profile on one model, and the event must not supersede the model-level canonical lanes (classification/reliability/context/serving-profile) attributed to the separately published Instruct event; per-profile Thinking facts render on the profile section and event section. Historical events retained unchanged; no eval-* repository created.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; the existing Thinking profile ID was reused (same official Thinking artifact lineage/quant/runtime family/f16 KV). evidence_scope is scoped to the specialized registry lane: this is the second current-WELP profile on one model, and the event must not supersede the model-level canonical lanes (classification/reliability/context/serving-profile) attributed to the separately published Instruct event; per-profile Thinking facts render on the profile section and event section. Historical events retained unchanged; no eval-* repository created.</small></p>
 
 </details>
 
@@ -677,7 +677,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-15`, event_id `mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15`, event_type `current-welp-recharacterization`, evidence_scope `['host-preflight', 'identity', 'artifact-provenance', 'performance', 'quality', 'capabilities', 'reliability', 'context', 'useful-context', 'localmaxxing']`, model_id `mellum2-12b-a2.5b`, profile_id `mellum2-12b-a2.5b-llamacpp-q4km-instruct`, profile_status `current`
 - Export source pin: repository-cache WumboLabs/evaluations @ `adad9217547bf22cea9f2bd27e79a929374a20a9` path models/mellum2-12b-a2.5b/events/mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15/website-publication.json sha256 `9164e6b671b3de817f699b7e3f944516e11fe85825428dcfb9ec84a5cd408a6a`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; the existing Instruct profile ID was reused (same artifact lineage/quant/runtime family/f16 KV); historical events and the separate Thinking profile retained unchanged; no eval-* repository created.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; the existing Instruct profile ID was reused (same artifact lineage/quant/runtime family/f16 KV); historical events and the separate Thinking profile retained unchanged; no eval-* repository created.</small></p>
 
 </details>
 

@@ -189,7 +189,7 @@ This Lab Record is a summary; the canonical repo is the source of truth.
 
 #### 2026-08-25: Initial evaluation (bounded early stop)
 
-**Initial Evaluation: Early Stop**
+Initial Evaluation — Early Stop
 
 Configuration: llama.cpp IQ1_M (community conversion) · `apodex-1.1-mini-llamacpp-iq1m`.
 

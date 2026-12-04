@@ -55,9 +55,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:54"></span><span class="is-fail" style="flex-grow:4"></span></div>
 </div>
 
-2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.
-
-1 BUDGET_LIMITED.
+1 budget-limited capability check outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#tess45-27b-r9700-hip-on-2026-11-17">2026-11-17 event</a></p>
 
@@ -96,7 +94,7 @@ All eight bounded Practical Context checks passed. The 16,384-token serving capa
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="3" height="10"/><rect class="lab-bar-fail" x="3" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>3</b> PASS · <b>0</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.</p>
+<p class="lab-chart-note">1 budget-limited capability check outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -117,8 +115,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-event-brief">
 <ul>
 <li><strong>Advanced Tool Use:</strong> 3 PASS · 3 recorded</li>
-<li><strong>Model/Core:</strong> 54 PASS · 4 FAIL · 58 scored. 2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.</li>
-<li class="evaluation-brief-note">1 BUDGET_LIMITED.</li>
+<li><strong>Model/Core:</strong> 54 PASS · 4 FAIL · 58 scored. 1 budget-limited capability check outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Instruction following 1 FAIL · Reasoning 1 FAIL · Reliability 2 FAIL</li>
 <li class="evaluation-brief-note">All eight bounded Practical Context checks passed. The 16,384-token serving capacity is configuration, not a validated useful-context default.</li>
 </ul>
@@ -167,7 +164,7 @@ Advancement: ADVANCE.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:54"></span><span class="is-fail" style="flex-grow:4"></span></div>
 </div>
 
-2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.
+1 budget-limited capability check outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 56 PASS, 4 FAIL, 1 NOT_EVALUABLE.
 
@@ -312,7 +309,7 @@ The accompanying `website-publication.json` in the central event directory retai
 
 #### 2026-11-17: Tess-4.5-27B: Model/Core and Advanced Tool Use
 
-**HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately**
+HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately
 
 Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON · `tess-4.5-27b-r9700-hip-on-2026-11-17`.
 
@@ -387,7 +384,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/tess-4.5-27b/events/tess45-27b-r9700-hip-on-2026-11-17/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-18
-- Acceptance basis (as recorded): Owner accepted the original Model/Core and Advanced Tool Use findings for this tested profile, including negative and budget-limited outcomes. Advanced Tool Use passed all three native-tool simulator tasks. The baseline retained unsupported assertions about a helper and a startup record, and a budget-limited task. These findings do not establish autonomy. SCI-01 Q02 remains recorded FAIL; only the unchanged answer under the pinned source oracle replays as PASS. Original totals are retained. SCI-02 exact extraction is ambiguous; SCI-03 lexical checks do not establish broad semantic failures. Tested artifact, reasoning mode and bounded context only; no general readiness certification.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner accepted the original Model/Core and Advanced Tool Use findings for this tested profile, including negative and budget-limited outcomes. Advanced Tool Use passed all three native-tool simulator tasks. The baseline retained unsupported assertions about a helper and a startup record, and a budget-limited task. These findings do not establish autonomy. SCI-01 Q02 remains recorded FAIL; only the unchanged answer under the pinned source oracle replays as PASS. Original totals are retained. SCI-02 exact extraction is ambiguous; SCI-03 lexical checks do not establish broad semantic failures. Tested artifact, reasoning mode and bounded context only; no general readiness certification.
 - Review source SHA-256: `bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4`
 
 | Section | Manifest SHA-256 |
@@ -401,6 +398,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-17`, event_id `tess45-27b-r9700-hip-on-2026-11-17`, event_type `welp-recharacterization`, model_id `tess-4.5-27b`, profile_id `tess-4.5-27b-r9700-hip-on-2026-11-17`
 - Export source pin: repository-cache WumboLabs/evaluations @ `5a8ecd7cafe5ff70c5f718620820d02f03be9ca5` path models/tess-4.5-27b/events/tess45-27b-r9700-hip-on-2026-11-17/website-publication.json sha256 `dd7e6f2e422a6822aea13632880bd2304efe0de59a42b21a33fdee823f1f2eb6`
 
-<p><small>Publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-18 UTC with private decision-source SHA-256 bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4. Original sections and outcomes retained; SCI-01 Q02 is an attributed interpretation, not a rescore. Event and registry pins remain distinct.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-18 UTC with private decision-source SHA-256 bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4. Original sections and outcomes retained; SCI-01 Q02 is an attributed interpretation, not a rescore. Event and registry pins remain distinct.</small></p>
 
 </details>

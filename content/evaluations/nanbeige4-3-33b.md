@@ -55,9 +55,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:53"></span><span class="is-fail" style="flex-grow:5"></span></div>
 </div>
 
-2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.
-
-1 BUDGET_LIMITED.
+1 budget-limited capability check outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#nanbeige43-33b-r9700-hip-on-recovery-2026-11-16">2026-11-16 event</a></p>
 
@@ -96,7 +94,7 @@ Seven of eight bounded Practical Context checks passed; the 4K seed-42 family-A 
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="3" height="10"/><rect class="lab-bar-fail" x="3" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>3</b> PASS · <b>0</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.</p>
+<p class="lab-chart-note">1 budget-limited capability check outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -117,8 +115,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-event-brief">
 <ul>
 <li><strong>Advanced Reasoning:</strong> 3 PASS · 3 recorded</li>
-<li><strong>Model/Core:</strong> 53 PASS · 5 FAIL · 58 scored. 2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.</li>
-<li class="evaluation-brief-note">1 BUDGET_LIMITED.</li>
+<li><strong>Model/Core:</strong> 53 PASS · 5 FAIL · 58 scored. 1 budget-limited capability check outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Context 1 FAIL · Instruction following 1 FAIL · Reasoning 1 FAIL · Reliability 2 FAIL</li>
 <li class="evaluation-brief-note">Seven of eight bounded Practical Context checks passed; the 4K seed-42 family-A check did not. The 16,384-token serving capacity is configuration, not a validated useful-context default.</li>
 </ul>
@@ -167,7 +164,7 @@ Advancement: ADVANCE.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:53"></span><span class="is-fail" style="flex-grow:5"></span></div>
 </div>
 
-2 performance workloads and 1 NOT_EVALUABLE outside the scored denominator.
+1 budget-limited capability check outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 55 PASS, 5 FAIL, 1 NOT_EVALUABLE.
 
@@ -314,7 +311,7 @@ The accompanying `website-publication.json` in the central event directory retai
 
 #### 2026-11-16: Nanbeige4.3-33B recovery: Model/Core and Advanced Reasoning
 
-**HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately**
+HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately
 
 Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP, reasoning ON · `nanbeige4.3-33b-r9700-hip-recovery-on-2026-11-16`.
 
@@ -389,7 +386,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/nanbeige4.3-33b/events/nanbeige43-33b-r9700-hip-on-recovery-2026-11-16/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-18
-- Acceptance basis (as recorded): Owner accepted the original Model/Core and Advanced Reasoning findings for this tested profile, including negative and budget-limited outcomes. Advanced Reasoning passed all three bounded tasks. The recovery baseline retained failures in current-health inference, Git amend review and a bounded context task, and one budget-limited task. No predecessor result was reused. SCI-01 Q02 remains recorded FAIL; only the unchanged answer under the pinned source oracle replays as PASS. Original totals are retained. SCI-02 exact extraction is ambiguous; SCI-03 lexical checks do not establish broad semantic failures. Tested artifact, reasoning mode and bounded context only; no general readiness certification.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner accepted the original Model/Core and Advanced Reasoning findings for this tested profile, including negative and budget-limited outcomes. Advanced Reasoning passed all three bounded tasks. The recovery baseline retained failures in current-health inference, Git amend review and a bounded context task, and one budget-limited task. No predecessor result was reused. SCI-01 Q02 remains recorded FAIL; only the unchanged answer under the pinned source oracle replays as PASS. Original totals are retained. SCI-02 exact extraction is ambiguous; SCI-03 lexical checks do not establish broad semantic failures. Tested artifact, reasoning mode and bounded context only; no general readiness certification.
 - Review source SHA-256: `bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4`
 
 | Section | Manifest SHA-256 |
@@ -403,6 +400,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-16`, event_id `nanbeige43-33b-r9700-hip-on-recovery-2026-11-16`, event_type `welp-recharacterization`, model_id `nanbeige4.3-33b`, profile_id `nanbeige4.3-33b-r9700-hip-recovery-on-2026-11-16`
 - Export source pin: repository-cache WumboLabs/evaluations @ `5a8ecd7cafe5ff70c5f718620820d02f03be9ca5` path models/nanbeige4.3-33b/events/nanbeige43-33b-r9700-hip-on-recovery-2026-11-16/website-publication.json sha256 `b17d14196eb8976f3c874152f1216d32c8acc608f6561dc20eb5151a43fa51cb`
 
-<p><small>Publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-18 UTC with private decision-source SHA-256 bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4. Original sections and outcomes retained; SCI-01 Q02 is an attributed interpretation, not a rescore. Event and registry pins remain distinct.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-18 UTC with private decision-source SHA-256 bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4. Original sections and outcomes retained; SCI-01 Q02 is an attributed interpretation, not a rescore. Event and registry pins remain distinct.</small></p>
 
 </details>

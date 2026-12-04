@@ -109,7 +109,7 @@ Expand an event to see its results and supporting evidence.
 - **Classification:** READY_WITH_GUARDRAILS
 - **Artifact classification:** current
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -136,7 +136,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: MEASURED_NOT_SUBMITTED
+- Status as recorded: MEASURED_NOT_SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>local canonical-profile benchmark pp512 2719.17 tok/s / tg128 65.95 tok/s (5 reps, KV q8_0, FA); historical 2026-07-05 record was never submitted and is not an exact stack match; submission requires separate human gate</small></p>
@@ -156,7 +156,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `qwen3-14b-llamacpp-q4km-q8kv` |
 | Model | Qwen3-14B |
-| Producer | Alibaba (Qwen team) |
+| Producer (event record) | Alibaba (Qwen team) |
 | Official model | Qwen/Qwen3-14B @ `unsloth/Qwen3-14B-GGUF lineage artifact (see artifact)` |
 | Tested artifact | Qwen3-14B-Q4_K_M.gguf (local canonical copy, downloaded 2026-05-08T22:13:02Z; byte fingerprint matches the central registry historical profile record) |
 | Precision | Q4_K_M |
@@ -191,7 +191,7 @@ Publication state: published.
 
 #### 2026-09-14: Current-WELP recharacterization
 
-**WELP Recharacterization: llama.cpp Q4_K_M q8_0 KV**
+WELP Recharacterization — llama.cpp Q4_K_M q8_0 KV
 
 Configuration: llama.cpp Q4_K_M q8_0 KV (unsloth artifact, native-max 32K surface) · `qwen3-14b-llamacpp-q4km-q8kv`.
 
@@ -256,7 +256,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-07-15: Fit-ladder success-fallback E2E (LLMGauge feature validation)
 
-**Specialized Test: fit ladder**
+Specialized Test — fit ladder
 
 Configuration: llama.cpp Q4_K_M (unsloth) · `qwen3-14b-llamacpp-q4km`.
 
@@ -321,7 +321,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-07-05: LMX speed run
 
-**Benchmark Only: LMX local speed**
+Benchmark Only — LMX local speed
 
 Configuration: llama.cpp Q4_K_M (unsloth) · `qwen3-14b-llamacpp-q4km`.
 
@@ -386,7 +386,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-05-07: Practical daily-driver evaluation (Ollama era, qwen3-14b-wumbo tag)
 
-**Practical Use: historical daily driver**
+Practical Use — historical daily driver
 
 Configuration: Ollama Q4_K_M (qwen3-14b-wumbo custom tag, historical daily driver) · `qwen3-14b-ollama-q4km-wumbo`.
 
@@ -489,7 +489,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-14`, event_id `qwen3-14b-rtx5070-welp-recharacterization-2026-09-14`, event_type `CURRENT_WELP_RECHARACTERIZATION`, evidence_scope `['performance', 'quality', 'capabilities', 'reasoning', 'coding', 'tools', 'reliability', 'context-envelope', 'localmaxxing-measured']`, model_id `qwen3-14b`, profile_decision_note `2026-09-15 closeout boundary decision: NEW current profile qwen3-14b-llamacpp-q4km-q8kv (q8_0 K/V cache at the native 32,768 maximum is material to the profile identity; the historical qwen3-14b-llamacpp-q4km descriptor records no cache/topology and remains unchanged/historical).`, profile_id `qwen3-14b-llamacpp-q4km-q8kv`, profile_status `current`
 - Export source pin: repository-cache WumboLabs/evaluations @ `2950a5eacd376c4df28b4bf33b96cae0b3db397a` path models/qwen3-14b/events/qwen3-14b-rtx5070-welp-recharacterization-2026-09-14/website-publication.json sha256 `bc102550a29106b0755f179fbb40fa71aa9d246b30eb934a0d4fd18b5a4136f1`
 
-<p><small>Publication provenance note (as recorded): First native event publication under the consolidated architecture; no legacy repository exists for this campaign.</small></p>
+<p><small>Historical publication provenance note (as recorded): First native event publication under the consolidated architecture; no legacy repository exists for this campaign.</small></p>
 
 </details>
 

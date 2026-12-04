@@ -221,7 +221,7 @@ This Lab Record is a summary; the canonical repo is the source of truth.
 
 #### 2026-08-27: Initial evaluation (full-lifecycle WELP campaign)
 
-**Initial Evaluation: Full Campaign (NOT_READY)**
+Initial Evaluation — Full Campaign (NOT_READY)
 
 Configuration: llama.cpp Q4_K_M · `ornith-1.5-9b-llamacpp-q4km`.
 
@@ -289,7 +289,7 @@ Measured on the WumboServer RTX 2060 SUPER hardware lane. It complements the can
 
 #### 2026-09-02: WumboServer RTX 2060S admission benchmark
 
-**Benchmark Only: WumboServer hardware lane**
+Benchmark Only — WumboServer hardware lane
 
 Configuration: llama.cpp Q4_K_M · `ornith-1.5-9b-llamacpp-q4km`.
 

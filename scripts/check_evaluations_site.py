@@ -661,6 +661,28 @@ def main() -> int:
         check(needle in lfm, f"LFM HelicopterBench summary or provenance missing {needle!r}")
     check('id="independently-captured-gameplay"><a href="https://github.com/' in lfm,
           "LFM legacy gameplay fragment must lead to the immutable export")
+    gameplay = "/media/evaluations/lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11/gameplay.mp4"
+    check(f'href="{gameplay}" download' in lfm and "<video" not in lfm,
+          "LFM verified footage must remain available without inline playback")
+    for slug, expected_texts in (
+            ("spark-x2-6-4b", ("9 budget-limited capability checks",
+                              "Performance: 1 of 2 workloads measured (not scored).",
+                              "Producer (model catalog)")),
+            ("gemma-4-12b", ("2 budget-limited capability checks",
+                            "Performance: 2 of 2 workloads measured (not scored)."))):
+        page = html(PUBLIC / "evaluations" / slug / "index.html")
+        for value in expected_texts:
+            check(value in page, f"{slug}: presentation regression missing {value!r}")
+        check("measured but not scored in the coverage record" not in page,
+              f"{slug}: mixed capability and performance count leaked into summary")
+    spark = html(PUBLIC / "evaluations" / "spark-x2-6-4b" / "index.html")
+    check("Website publication: published." in spark
+          and "Historical acceptance basis" in spark
+          and "Historical event note, not current publication status:" in spark
+          and "DEFERRED_BY_OWNER" not in spark.split("#### Section results")[0].split(
+              "<summary>Recorded verdict and review scope</summary>")[-1].split("</details>")[0],
+          "Spark: distinguish live publication from archived review")
+
     for slug, headings in (
             ("qwen35-9b", {"model-core-2": "Model/Core", "agent-workflows-3": "Agent Workflows"}),
             ("devstral-small-2-24b-instruct-2512", {"corrective-advanced-coding-2": "Corrective Advanced Coding"})):
@@ -1342,19 +1364,26 @@ def check_generated_event(label: str, entry: dict, export: dict,
             check(off < payload_off,
                   f"{label}: scientific results must precede the structured evidence")
 
-    # LocalMaxxing record
-    present(lmx.get("status"), "LocalMaxxing status", before_json=False)
-    present(lmx.get("canonical_context_tokens") and
-            f"{lmx['canonical_context_tokens']:,}", "LocalMaxxing canonical context",
-            before_json=False)
-    present(lmx.get("tok_s_out"), "LocalMaxxing tok/s out", before_json=False)
-    present(lmx.get("ttft_ms"), "LocalMaxxing TTFT", before_json=False)
-    present(lmx.get("submission_ref"), "LocalMaxxing submission reference",
-            before_json=False)
+    # Public submission evidence stays visible. Unsubmitted blocked records
+    # belong to a secondary disclosure; their data must still be available.
+    subordinate = lmx.get("status") == "BLOCKED" and not lmx.get("submission_ref")
+
+    def lmx_field(value, what):
+        if subordinate:
+            available(value, what)
+        else:
+            present(value, what, before_json=False)
+
+    lmx_field(lmx.get("status"), "LocalMaxxing status")
+    if isinstance(lmx.get("canonical_context_tokens"), int):
+        lmx_field(f"{lmx['canonical_context_tokens']:,}", "LocalMaxxing canonical context")
+    lmx_field(lmx.get("tok_s_out"), "LocalMaxxing tok/s out")
+    lmx_field(lmx.get("ttft_ms"), "LocalMaxxing TTFT")
+    lmx_field(lmx.get("submission_ref"), "LocalMaxxing submission reference")
     if lmx.get("verified_run") is not None:
-        present("YES" if lmx.get("verified_run") else "NO",
-                "LocalMaxxing verifiedRun", before_json=False)
-    present(lmx.get("note"), "LocalMaxxing note", before_json=False)
+        lmx_field("YES" if lmx["verified_run"] else "NO", "LocalMaxxing verifiedRun")
+    lmx_field(lmx.get("note"), "LocalMaxxing note")
+
 
 
 def check_section_counts(label, export, dom, lo, hi):
@@ -1377,6 +1406,7 @@ def check_section_counts(label, export, dom, lo, hi):
                   f"{label}: scored counts do not match the coverage denominator")
             if scored != measured:
                 check("outside the scored denominator" in text
+                      or bool(re.search(r"Performance: \d+ of \d+ workloads? measured \(not scored\)", text))
                       or f"{measured - scored} measured but not scored" in text,
                       f"{label}: measured but unscored checks not distinguished")
             if len(units) == scored and counts == Counter(PASS=passed, FAIL=failed):

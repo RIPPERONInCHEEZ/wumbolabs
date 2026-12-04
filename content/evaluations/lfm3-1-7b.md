@@ -41,9 +41,7 @@ opening_condition = "Q8_0 · AI PRO R9700 · llama.cpp b12556 (HIP) · Reasoning
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:49"></span><span class="is-fail" style="flex-grow:6"></span></div>
 </div>
 
-2 performance workloads and 4 NOT_EVALUABLE outside the scored denominator.
-
-4 BUDGET_LIMITED.
+4 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05">2026-11-28 event</a></p>
 
@@ -96,7 +94,7 @@ All eight native practical-context/3 checkpoints are bounded probes: 99.056–99
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="3" height="10"/><rect class="lab-bar-fail" x="3" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>3</b> PASS · <b>0</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads and 4 NOT_EVALUABLE outside the scored denominator.</p>
+<p class="lab-chart-note">4 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -116,8 +114,7 @@ Expand an event to see its results and supporting evidence.
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Model/Core:</strong> 49 PASS · 6 FAIL · 55 scored. 2 performance workloads and 4 NOT_EVALUABLE outside the scored denominator.</li>
-<li class="evaluation-brief-note">4 BUDGET_LIMITED.</li>
+<li><strong>Model/Core:</strong> 49 PASS · 6 FAIL · 55 scored. 4 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Instruction following 1 FAIL · Reliability 5 FAIL</li>
 <li><strong>Advanced Coding:</strong> 3 PASS · 3 recorded</li>
 <li class="evaluation-brief-note">All eight native practical-context/3 checkpoints are bounded probes: 99.056–99.597% of task-specific targets; largest rendered prompt 8,159 tokens. Configured 16,384 tokens is neither a validated useful-context default nor a maximum-context result.</li>
@@ -149,9 +146,9 @@ Expand an event to see its results and supporting evidence.
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** Owner accepted the finalized Model/Core and Advanced Coding sections, including original FAIL and budget-limited results, SCI-02 strict-extraction ambiguity, SCI-03 limits of lexical scoring, and bounded practical-context/3 findings. The original profile carries the inherited kernel label 7.3.4-200.fc44.x86_64; retained execution preflight identifies 7.3.6-200.fc44.x86_64, with guarded serving witnesses bound in the execution-attribution reconciliation (SHA-256 b623a6d280858fb0df7602a2da26ad5f0f3797379fc9140ecfffd4732e8f25a3). The b12556 R9700 HIP-noFA runtime was a model-specific qualified candidate only; the separate large-N MUL_MAT numerical failure remains and no HIP promotion or general correctness is asserted.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -166,7 +163,7 @@ Publication state: published.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:49"></span><span class="is-fail" style="flex-grow:6"></span></div>
 </div>
 
-2 performance workloads and 4 NOT_EVALUABLE outside the scored denominator.
+4 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 51 PASS, 6 FAIL, 4 NOT_EVALUABLE.
 
@@ -282,12 +279,15 @@ Advancement: ADVANCE.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** envelope complete: NO.
 
@@ -302,7 +302,7 @@ Advancement: ADVANCE.
 |---|---|
 | Profile identity | `lfm3-1.7b-r9700-hipnofa-batch05-on-2026-11-28` |
 | Model | lfm3-1.7b |
-| Producer | not recorded |
+| Producer (model catalog) | Liquid AI |
 | Tested artifact | lfm3-1.7b |
 | Precision | Q8_0 |
 | Artifact SHA-256 | `8f6b24182258205e9e01e21f1f24a1f208c1e8115578825d202ce39976af20b6` |
@@ -334,7 +334,7 @@ Advancement: ADVANCE.
 
 #### 2026-11-28: LFM3-1.7B: Model/Core and Advanced Coding
 
-**HUMAN_ACCEPTED Model/Core and Advanced Coding; model-specific qualified HIP-noFA candidate**
+HUMAN_ACCEPTED Model/Core and Advanced Coding; model-specific qualified HIP-noFA candidate
 
 Configuration: Q8_0: llama.cpp / AMD Radeon AI PRO R9700 HIP-noFA, native reasoning ON · `lfm3-1.7b-r9700-hipnofa-batch05-on-2026-11-28`.
 
@@ -407,7 +407,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/2798b731bdc686f0e47b7c36b477aa89aa7f90ae/models/lfm3-1.7b/events/lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-30
-- Acceptance basis (as recorded): Owner accepted the finalized Model/Core and Advanced Coding sections, including original FAIL and budget-limited results, SCI-02 strict-extraction ambiguity, SCI-03 limits of lexical scoring, and bounded practical-context/3 findings. The original profile carries the inherited kernel label 7.3.4-200.fc44.x86_64; retained execution preflight identifies 7.3.6-200.fc44.x86_64, with guarded serving witnesses bound in the execution-attribution reconciliation (SHA-256 b623a6d280858fb0df7602a2da26ad5f0f3797379fc9140ecfffd4732e8f25a3). The b12556 R9700 HIP-noFA runtime was a model-specific qualified candidate only; the separate large-N MUL_MAT numerical failure remains and no HIP promotion or general correctness is asserted.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner accepted the finalized Model/Core and Advanced Coding sections, including original FAIL and budget-limited results, SCI-02 strict-extraction ambiguity, SCI-03 limits of lexical scoring, and bounded practical-context/3 findings. The original profile carries the inherited kernel label 7.3.4-200.fc44.x86_64; retained execution preflight identifies 7.3.6-200.fc44.x86_64, with guarded serving witnesses bound in the execution-attribution reconciliation (SHA-256 b623a6d280858fb0df7602a2da26ad5f0f3797379fc9140ecfffd4732e8f25a3). The b12556 R9700 HIP-noFA runtime was a model-specific qualified candidate only; the separate large-N MUL_MAT numerical failure remains and no HIP promotion or general correctness is asserted.
 - Review source SHA-256: `90d6c68dc15060d9b7511243431561c302a7c30cc46699192a1672c08525a9e3`
 
 | Section | Manifest SHA-256 |
@@ -421,6 +421,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-28`, event_id `lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05`, event_type `welp-recharacterization`, model_id `lfm3-1.7b`, profile_id `lfm3-1.7b-r9700-hipnofa-batch05-on-2026-11-28`
 - Export source pin: repository-cache WumboLabs/evaluations @ `2798b731bdc686f0e47b7c36b477aa89aa7f90ae` path models/lfm3-1.7b/events/lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05/website-publication.json sha256 `c33784190692e4bee33b037e4d2f37d3630d12612b1e578dc3c46b3c662db4b0`
 
-<p><small>Publication provenance note (as recorded): Direct owner scientific acceptance (2026-11-30 UTC), decision-source SHA-256 90d6c68dc15060d9b7511243431561c302a7c30cc46699192a1672c08525a9e3. Execution attribution SHA-256 b623a6d280858fb0df7602a2da26ad5f0f3797379fc9140ecfffd4732e8f25a3. Website publication DEFERRED_BY_OWNER.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner scientific acceptance (2026-11-30 UTC), decision-source SHA-256 90d6c68dc15060d9b7511243431561c302a7c30cc46699192a1672c08525a9e3. Execution attribution SHA-256 b623a6d280858fb0df7602a2da26ad5f0f3797379fc9140ecfffd4732e8f25a3. Website publication DEFERRED_BY_OWNER.</small></p>
 
 </details>

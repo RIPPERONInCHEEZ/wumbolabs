@@ -118,7 +118,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-08-18: LLMGauge vendor-alignment battery (2B bf16)
 
-**Specialized Test: vendor alignment**
+Specialized Test — vendor alignment
 
 Configuration: vLLM BF16 vendor-alignment battery · `qwen3.8-2b-empero-vllm-bf16`.
 

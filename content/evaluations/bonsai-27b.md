@@ -114,7 +114,7 @@ no quality claim is made.
 
 #### 2026-07-14: LLMGauge v0.70 smoke runs (Q1_0 payload, unscored)
 
-**Specialized Test: unscored smoke**
+Specialized Test — unscored smoke
 
 Configuration: llama.cpp Q1_0 (unscored smoke payload) · `bonsai-27b-q1-0-llamacpp`.
 

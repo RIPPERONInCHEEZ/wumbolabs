@@ -41,9 +41,7 @@ opening_condition = "Q4_0 · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reason
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:51"></span><span class="is-fail" style="flex-grow:5"></span></div>
 </div>
 
-2 performance workloads and 3 NOT_EVALUABLE outside the scored denominator.
-
-3 BUDGET_LIMITED.
+3 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03">2026-12-03 event</a></p>
 
@@ -96,7 +94,7 @@ Eight bounded practical-context/3 probes; 99.137–99.731% of task-specific targ
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="3" height="10"/><rect class="lab-bar-fail" x="3" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>3</b> PASS · <b>0</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads and 3 NOT_EVALUABLE outside the scored denominator.</p>
+<p class="lab-chart-note">3 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -116,8 +114,7 @@ Expand an event to see its results and supporting evidence.
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Model/Core:</strong> 51 PASS · 5 FAIL · 56 scored. 2 performance workloads and 3 NOT_EVALUABLE outside the scored denominator.</li>
-<li class="evaluation-brief-note">3 BUDGET_LIMITED.</li>
+<li><strong>Model/Core:</strong> 51 PASS · 5 FAIL · 56 scored. 3 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Reliability 5 FAIL</li>
 <li><strong>Advanced Coding:</strong> 3 PASS · 3 recorded</li>
 <li class="evaluation-brief-note">Eight bounded practical-context/3 probes; 99.137–99.731% of task-specific targets, largest rendered prompt 8,170 tokens. Configured 16,384 is not a useful-context default or maximum.</li>
@@ -149,9 +146,9 @@ Expand an event to see its results and supporting evidence.
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** The owner reviewed the consolidated Batch 06 scientific report and accepted Model/Core and Advanced Coding for this exact deployment, including original failures, budget limits, measured performance, scientific caveats and artifact provenance limits. Central registry publication only; website publication is DEFERRED_BY_OWNER.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -166,7 +163,7 @@ Publication state: published.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:51"></span><span class="is-fail" style="flex-grow:5"></span></div>
 </div>
 
-2 performance workloads and 3 NOT_EVALUABLE outside the scored denominator.
+3 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 53 PASS, 5 FAIL, 3 NOT_EVALUABLE.
 
@@ -280,12 +277,15 @@ Advancement: ADVANCE.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** envelope complete: NO.
 
@@ -300,7 +300,7 @@ Advancement: ADVANCE.
 |---|---|
 | Profile identity | `nemotron-3.5-lightning-30b-a3b-r9700-vulkan-batch06-on-2026-12-03` |
 | Model | nemotron-3.5-lightning-30b-a3b |
-| Producer | not recorded |
+| Producer (model catalog) | NVIDIA |
 | Tested artifact | nemotron-3.5-lightning-30b-a3b |
 | Precision | Q4_0 |
 | Artifact SHA-256 | `b09a3de2c7459c63590e23f4ddc52670d12dc7c28fd834e71cb6c917423b133b` |
@@ -332,7 +332,7 @@ Advancement: ADVANCE.
 
 #### 2026-12-03: NVIDIA Nemotron 3.5 Lightning 30B-A3B: Model/Core and Advanced Coding
 
-**HUMAN_ACCEPTED: exact R9700 Vulkan deployment; website DEFERRED_BY_OWNER**
+Historical event note, not current publication status: HUMAN_ACCEPTED: exact R9700 Vulkan deployment; website DEFERRED_BY_OWNER
 
 Configuration: Q4_0: llama.cpp / AMD Radeon AI PRO R9700 / Vulkan, native reasoning ON · `nemotron-3.5-lightning-30b-a3b-r9700-vulkan-batch06-on-2026-12-03`.
 
@@ -405,7 +405,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/ad87adbd181ef3566004ad8d095f73c325142aa9/models/nemotron-3.5-lightning-30b-a3b/events/nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-12-04
-- Acceptance basis (as recorded): The owner reviewed the consolidated Batch 06 scientific report and accepted Model/Core and Advanced Coding for this exact deployment, including original failures, budget limits, measured performance, scientific caveats and artifact provenance limits. Central registry publication only; website publication is DEFERRED_BY_OWNER.
+- Historical acceptance basis (including publication scope at the time, not current site status): The owner reviewed the consolidated Batch 06 scientific report and accepted Model/Core and Advanced Coding for this exact deployment, including original failures, budget limits, measured performance, scientific caveats and artifact provenance limits. Central registry publication only; website publication is DEFERRED_BY_OWNER.
 - Review source SHA-256: `65ae627652dff98bf3413fe884641190d5bceac4d535df175e5b5de7e5682377`
 
 | Section | Manifest SHA-256 |
@@ -419,6 +419,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-12-03`, event_id `nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03`, event_type `welp-recharacterization`, model_id `nemotron-3.5-lightning-30b-a3b`, profile_id `nemotron-3.5-lightning-30b-a3b-r9700-vulkan-batch06-on-2026-12-03`
 - Export source pin: repository-cache WumboLabs/evaluations @ `ad87adbd181ef3566004ad8d095f73c325142aa9` path models/nemotron-3.5-lightning-30b-a3b/events/nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03/website-publication.json sha256 `ad158b9ca084833c9bb0cc5a6aeee73c80eb1da1e64a80dcb2c7e7806142bc66`
 
-<p><small>Publication provenance note (as recorded): Direct owner scientific acceptance (2026-12-04 UTC), decision-source SHA-256 65ae627652dff98bf3413fe884641190d5bceac4d535df175e5b5de7e5682377. Website publication DEFERRED_BY_OWNER.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner scientific acceptance (2026-12-04 UTC), decision-source SHA-256 65ae627652dff98bf3413fe884641190d5bceac4d535df175e5b5de7e5682377. Website publication DEFERRED_BY_OWNER.</small></p>
 
 </details>

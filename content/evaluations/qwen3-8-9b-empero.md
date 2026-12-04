@@ -108,7 +108,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-09-01: WumboServer RTX 2060S admission/boundary + LocalMaxxing (Q4/Q5/Q6)
 
-**Benchmark Only: WumboServer hardware lane**
+Benchmark Only — WumboServer hardware lane
 
 Configuration: llama.cpp Distill Q4_K_M/Q5_K_M/Q6_K (WumboServer RTX 2060S lane) · `qwen3.8-9b-empero-distill-llamacpp-q4q5q6-wumboserver`.
 
@@ -173,7 +173,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-08-18: LLMGauge vendor-alignment battery (9B Q8_0)
 
-**Specialized Test: vendor alignment**
+Specialized Test — vendor alignment
 
 Configuration: LLMGauge vendor-alignment battery Q8_0 · `qwen3.8-9b-empero-vendor-battery`.
 

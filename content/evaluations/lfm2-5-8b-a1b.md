@@ -61,7 +61,7 @@ Each finding belongs to its named configuration and date.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:43"></span><span class="is-fail" style="flex-grow:16"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#lfm25-8b-a1b-rtx5070-cuda-m2-2026-11-10">2026-11-10 event</a> · Q5_K_M · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning not configurable</p>
 
@@ -99,7 +99,7 @@ Each finding belongs to its named configuration and date.
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="2" height="10"/><rect class="lab-bar-fail" x="2" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>2</b> PASS · <b>1</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads outside the scored denominator.</p>
+<p class="lab-chart-note">Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -120,7 +120,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-event-brief">
 <ul>
 <li><strong>Advanced Reasoning:</strong> 2 PASS, 1 FAIL · 3 recorded</li>
-<li><strong>Model/Core:</strong> 43 PASS · 16 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
+<li><strong>Model/Core:</strong> 43 PASS · 16 FAIL · 59 scored. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Context 4 FAIL · Instruction following 2 FAIL · Reasoning 2 FAIL · Reliability 7 FAIL · Tool use 1 FAIL</li>
 </ul>
 </div>
@@ -150,9 +150,9 @@ Expand an event to see its results and supporting evidence.
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** Owner-accepted third-family Model/Core baseline (model-baseline/2) plus its Advanced Reasoning ADVANCE decision (reasoning-advanced/1: two PASS, one valid FAIL), recorded in the accepted 2026-11-11 WELP v1.0 reconciliation report; the reasoning arm is additionally covered by the owner HUMAN_ACCEPTED Advanced Reasoning decision of 2026-11-11. Negative findings are retained as first-class results and the configuration is never averaged with any other profile.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -192,7 +192,7 @@ Advancement: ADVANCE.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:43"></span><span class="is-fail" style="flex-grow:16"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 45 PASS, 16 FAIL.
 
@@ -294,12 +294,15 @@ Full inventory: 61 recorded · 45 PASS, 16 FAIL.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
@@ -314,7 +317,7 @@ Full inventory: 61 recorded · 45 PASS, 16 FAIL.
 |---|---|
 | Profile identity | `lfm2.5-8b-a1b-rtx5070-cuda-not-configurable-2026-11-10` |
 | Model | lfm2.5-8b-a1b |
-| Producer | not recorded |
+| Producer (model catalog) | Liquid AI |
 | Tested artifact | lfm2.5-8b-a1b |
 | Precision | Q5_K_M |
 | Artifact SHA-256 | `eb8bd10148ea21e195502d6d6a205983ba40815302068ce72eb160684df92b3e` |
@@ -346,7 +349,7 @@ Full inventory: 61 recorded · 45 PASS, 16 FAIL.
 
 #### 2026-11-10: LFM2.5-8B-A1B Model/Core baseline + advanced reasoning (RTX 5070 CUDA)
 
-**WELP v1.0 third-family baseline and reasoning arm**
+WELP v1.0 third-family baseline and reasoning arm
 
 Configuration: Q5_K_M (official LiquidAI GGUF): LiquidAI official Q5_K_M GGUF, llama.cpp CUDA on RTX 5070, reasoning not configurable, publisher sampler · `lfm2.5-8b-a1b-rtx5070-cuda-not-configurable-2026-11-10`.
 
@@ -397,9 +400,9 @@ Configuration: Q5_K_M (official LiquidAI GGUF): LiquidAI official Q5_K_M GGUF, l
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** Owner explicitly recorded HUMAN_ACCEPTED for the authentic objective HelicopterBench /2 result on 2026-11-11: one LFM generation, 19/90 raw, 21.1/100 normalized, PARTIAL, no visual score. The historical /1 record (34/90) stays distinct and unchanged; nothing was regenerated, repaired or rescored, and no favorable reclassification is implied.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -464,16 +467,21 @@ Advancement: ADVANCE.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
 
+</details>
+
 **Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
 <p class="evaluation-export" id="independently-captured-gameplay"><a href="https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11/website-publication.json">Structured evidence (JSON)</a>: published export with recorded findings and provenance.</p>
+
+<p class="evaluation-export"><a href="/media/evaluations/lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11/gameplay.mp4" download>Download the independently captured gameplay (MP4)</a>. Supplementary evidence for this event.</p>
 
 <details class="lab-findings-configs">
 <summary>Full tested identity, runtime and context details (exact hashes, versions and configuration)</summary>
@@ -484,7 +492,7 @@ Advancement: ADVANCE.
 |---|---|
 | Profile identity | `lfm2.5-8b-a1b-rtx5070-cuda-heli-not-configurable-2026-11-11` |
 | Model | lfm2.5-8b-a1b |
-| Producer | not recorded |
+| Producer (model catalog) | Liquid AI |
 | Tested artifact | lfm2.5-8b-a1b |
 | Precision | Q5_K_M |
 | Artifact SHA-256 | `eb8bd10148ea21e195502d6d6a205983ba40815302068ce72eb160684df92b3e` |
@@ -516,7 +524,7 @@ Advancement: ADVANCE.
 
 #### 2026-11-11: LFM2.5-8B-A1B HelicopterBench /2 one-shot objective result
 
-**WELP v1.0 authentic objective HelicopterBench /2**
+WELP v1.0 authentic objective HelicopterBench /2
 
 Configuration: Q5_K_M (official LiquidAI GGUF): LiquidAI official Q5_K_M GGUF, llama.cpp CUDA on RTX 5070, reasoning not configurable (HelicopterBench /2 one-shot surface) · `lfm2.5-8b-a1b-rtx5070-cuda-heli-not-configurable-2026-11-11`.
 
@@ -569,7 +577,7 @@ Configuration: Q5_K_M (official LiquidAI GGUF): LiquidAI official Q5_K_M GGUF, l
 - **Methodology snapshot:** welp-next-snapshot-2026-09-24-review-and-setup-hardening (WELP commit c7b5c92b1f22f5b34d65d688e517d7812df0c37c, DRAFT / NOT v1.0)
 - **Classification contract:** welp-final-classification-0.4.0-draft
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -629,7 +637,7 @@ Preregistered CV dispersion trigger did not fire; LLMGauge import correctly NON_
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Canonical context: 32,768 tokens
 - tok/s out: 349.5106872
 - TTFT: 68.30164580314886 ms
@@ -654,7 +662,7 @@ Preregistered CV dispersion trigger did not fire; LLMGauge import correctly NON_
 |---|---|
 | Profile identity | `lfm25-8b-a1b-q6-k-llamacpp-b10999-rtx5070-deployment` |
 | Model | LFM2.5-8B-A1B |
-| Producer | Liquid AI |
+| Producer (event record) | Liquid AI |
 | Official model | LiquidAI/LFM2.5-8B-A1B @ `5dd22602c2e9f6a097b1de4c4efe0658b605015c` |
 | Tested artifact | LFM2.5-8B-A1B-Q6_K.gguf; 6,959,787,232 bytes; SHA-256 verified exact official LFS identity |
 | Precision | Q6_K (official publisher GGUF) |
@@ -691,7 +699,7 @@ Preregistered CV dispersion trigger did not fire; LLMGauge import correctly NON_
 
 #### 2026-09-24: Blinded tie-break adjudication and calibration sanity completion of the hardening-validation event (official Q6_K, upstream llama.cpp b10999)
 
-**WELP Review Adjudication: Liquid AI LFM2.5-8B-A1B (reasoning-on)**
+WELP Review Adjudication — Liquid AI LFM2.5-8B-A1B (reasoning-on)
 
 Configuration: llama.cpp upstream official Q6_K (reasoning-on, publisher sampler) · `lfm25-8b-a1b-q6-k-llamacpp-b10999-rtx5070-deployment`.
 
@@ -743,7 +751,7 @@ Configuration: llama.cpp upstream official Q6_K (reasoning-on, publisher sampler
 - **Classification:** NOT_READY
 - **Artifact classification:** current
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -802,7 +810,7 @@ All timing arms DISABLED_UNCACHED: --cache-ram 0 --no-cache-prompt --slot-prompt
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Canonical context: 32,768 tokens
 - tok/s out: 349.5106872
 - TTFT: 68.30164580314886 ms
@@ -827,7 +835,7 @@ All timing arms DISABLED_UNCACHED: --cache-ram 0 --no-cache-prompt --slot-prompt
 |---|---|
 | Profile identity | `lfm25-8b-a1b-q6-k-llamacpp-b10999-rtx5070-deployment` |
 | Model | LFM2.5-8B-A1B |
-| Producer | Liquid AI |
+| Producer (event record) | Liquid AI |
 | Official model | LiquidAI/LFM2.5-8B-A1B @ `5dd22602c2e9f6a097b1de4c4efe0658b605015c` |
 | Tested artifact | LFM2.5-8B-A1B-Q6_K.gguf; 6,959,787,232 bytes; SHA-256 verified exact official LFS identity |
 | Precision | Q6_K (official publisher GGUF) |
@@ -863,7 +871,7 @@ All timing arms DISABLED_UNCACHED: --cache-ram 0 --no-cache-prompt --slot-prompt
 
 #### 2026-09-23: Prospective retest with reliability-class calibration and proven uncached timing (official Q6_K, upstream llama.cpp b10999)
 
-**WELP Prospective Retest: Liquid AI LFM2.5-8B-A1B (reasoning-on)**
+WELP Prospective Retest — Liquid AI LFM2.5-8B-A1B (reasoning-on)
 
 Configuration: llama.cpp upstream official Q6_K (reasoning-on, publisher sampler) · `lfm25-8b-a1b-q6-k-llamacpp-b10999-rtx5070-deployment`.
 
@@ -1008,7 +1016,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-11
-- Acceptance basis (as recorded): Owner explicitly recorded HUMAN_ACCEPTED for the authentic objective HelicopterBench /2 result on 2026-11-11: one LFM generation, 19/90 raw, 21.1/100 normalized, PARTIAL, no visual score. The historical /1 record (34/90) stays distinct and unchanged; nothing was regenerated, repaired or rescored, and no favorable reclassification is implied.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner explicitly recorded HUMAN_ACCEPTED for the authentic objective HelicopterBench /2 result on 2026-11-11: one LFM generation, 19/90 raw, 21.1/100 normalized, PARTIAL, no visual score. The historical /1 record (34/90) stays distinct and unchanged; nothing was regenerated, repaired or rescored, and no favorable reclassification is implied.
 - Review source SHA-256: `ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4`
 
 | Section | Manifest SHA-256 |
@@ -1021,7 +1029,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-11`, event_id `lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11`, event_type `welp-recharacterization`, model_id `lfm2.5-8b-a1b`, profile_id `lfm2.5-8b-a1b-rtx5070-cuda-heli-not-configurable-2026-11-11`
 - Export source pin: repository-cache WumboLabs/evaluations @ `a8e5cc762eb9b0c52c9de870264d943841c2c8be` path models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11/website-publication.json sha256 `010533924d0c9a7af4c44499cc1ebe231fb3512b1791e884b30d465060823e54`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
 
 </details>
 
@@ -1033,7 +1041,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-cuda-m2-2026-11-10/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-11
-- Acceptance basis (as recorded): Owner-accepted third-family Model/Core baseline (model-baseline/2) plus its Advanced Reasoning ADVANCE decision (reasoning-advanced/1: two PASS, one valid FAIL), recorded in the accepted 2026-11-11 WELP v1.0 reconciliation report; the reasoning arm is additionally covered by the owner HUMAN_ACCEPTED Advanced Reasoning decision of 2026-11-11. Negative findings are retained as first-class results and the configuration is never averaged with any other profile.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner-accepted third-family Model/Core baseline (model-baseline/2) plus its Advanced Reasoning ADVANCE decision (reasoning-advanced/1: two PASS, one valid FAIL), recorded in the accepted 2026-11-11 WELP v1.0 reconciliation report; the reasoning arm is additionally covered by the owner HUMAN_ACCEPTED Advanced Reasoning decision of 2026-11-11. Negative findings are retained as first-class results and the configuration is never averaged with any other profile.
 - Review source SHA-256: `ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4`
 
 | Section | Manifest SHA-256 |
@@ -1047,7 +1055,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-10`, event_id `lfm25-8b-a1b-rtx5070-cuda-m2-2026-11-10`, event_type `welp-recharacterization`, model_id `lfm2.5-8b-a1b`, profile_id `lfm2.5-8b-a1b-rtx5070-cuda-not-configurable-2026-11-10`
 - Export source pin: repository-cache WumboLabs/evaluations @ `a8e5cc762eb9b0c52c9de870264d943841c2c8be` path models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-cuda-m2-2026-11-10/website-publication.json sha256 `be7a478ca41736201401584267b101e27b93cce2359739040486f6ecb7a23d9f`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
 
 </details>
 
@@ -1065,7 +1073,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-24`, event_id `lfm25-8b-a1b-rtx5070-welp-adjudication-20260924`, event_type `welp-recharacterization`, model_id `lfm2.5-8b-a1b`, predecessor_event `lfm25-8b-a1b-rtx5070-welp-20260923`, profile_id `lfm25-8b-a1b-q6-k-llamacpp-b10999-rtx5070-deployment`, profile_status `current`
 - Export source pin: repository-cache WumboLabs/evaluations @ `8087803f58258efbbadf4551fc84cbeeeff795b0` path models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-welp-adjudication-20260924/website-publication.json sha256 `2853078c539c751ca6de068ec6588e688bae8aa7d8aa0eaee01eb19ca43df54c`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP linked completion event under the consolidated architecture. Predecessor published event and the unpublished hardening-validation campaign are preserved unchanged; 162 raw evidence files reused byte-identically (size + SHA-256 verified).</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP linked completion event under the consolidated architecture. Predecessor published event and the unpublished hardening-validation campaign are preserved unchanged; 162 raw evidence files reused byte-identically (size + SHA-256 verified).</small></p>
 
 </details>
 
@@ -1078,6 +1086,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-23`, event_id `lfm25-8b-a1b-rtx5070-welp-20260923`, event_type `recharacterization`, evidence_scope `['performance', 'reliability', 'quality', 'real-work', 'context', 'localmaxxing', 'model-classification']`, model_id `lfm2.5-8b-a1b`, profile_id `lfm25-8b-a1b-q6-k-llamacpp-b10999-rtx5070-deployment`, profile_status `current`
 - Export source pin: repository-cache WumboLabs/evaluations @ `aacb4521a566f42974c5703c7c58be9dd759cafe` path models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-welp-20260923/website-publication.json sha256 `7650c3ec23302eb186340eed315dc13d37ca1051dbec66a88f498ae5dbf3ccd2`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; no eval-* repository. Campaign measurement snapshot welp-next-snapshot-2026-09-23-profile-identity-clarification (WELP commit 2a3bdbb283158e863d3e38125fffa7d1e205fbec, DRAFT - NOT v1.0); classification contract welp-final-classification-0.3.1-draft. Third linked event: characterization 2026-09-22 (BLOCKED, fixture-limited) and prospective 2026-09-23 (BLOCKED, short-class calibration stop) retained unchanged and unpublished.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; no eval-* repository. Campaign measurement snapshot welp-next-snapshot-2026-09-23-profile-identity-clarification (WELP commit 2a3bdbb283158e863d3e38125fffa7d1e205fbec, DRAFT - NOT v1.0); classification contract welp-final-classification-0.3.1-draft. Third linked event: characterization 2026-09-22 (BLOCKED, fixture-limited) and prospective 2026-09-23 (BLOCKED, short-class calibration stop) retained unchanged and unpublished.</small></p>
 
 </details>

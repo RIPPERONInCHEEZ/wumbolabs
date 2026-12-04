@@ -377,7 +377,55 @@ def outcome_panel(counts: Counter[str], denominator: str) -> list[str]:
     ]
 
 
+def separated_baseline_coverage(section, units):
+    """Identify observed performance workloads without counting them as capabilities."""
+    if section.get("section") != "baseline" or not (coverage := scored_coverage(section)):
+        return None
+    performance_ids = {o.get("unit_id") for o in section.get("performance_observations") or []
+                       if o.get("unit_id")}
+    performance = [u for u in units if u.get("unit_id") in performance_ids]
+    capability = [u for u in units if u.get("unit_id") not in performance_ids]
+    rows = section["coverage"]["categories"]
+    perf_row = rows.get("performance") or {}
+    measured = perf_row.get("measured")
+    if not performance or {u["unit_id"] for u in performance} != performance_ids \
+            or len(performance) != len(performance_ids) \
+            or perf_row.get("scored") != 0 or type(measured) is not int \
+            or not 0 <= measured <= len(performance):
+        return None
+    outcomes = Counter(u.get("scoring") for u in capability)
+    if set(outcomes) - {"SCORED_PASS", "SCORED_FAIL", "NOT_SCOREABLE"} \
+            or (outcomes["SCORED_PASS"], outcomes["SCORED_FAIL"]) != coverage[:2] \
+            or outcomes["NOT_SCOREABLE"] + measured != coverage[3]:
+        return None
+    # Coverage's legacy performance row is not the timing inventory: some
+    # accepted rows have recorded timings even when that row says measured=0.
+    timed = set()
+    for obs in section.get("performance_observations") or []:
+        timings = obs.get("timings") or {}
+        rates = timings.get("tokens_per_second") or {}
+        native = timings.get("native_timings") or {}
+        if any(measurement(v) for v in (timings.get("ttft_seconds"),
+                                       rates.get("generation"), native.get("prompt_per_second"))):
+            if obs.get("unit_id") in performance_ids:
+                timed.add(obs["unit_id"])
+    return capability, len(timed), len(performance)
+
+
 def outside_scored(section: dict[str, Any], units, unscored: int) -> str:
+    if split := separated_baseline_coverage(section, units):
+        capability, measured, workloads = split
+        limits = [u for u in capability if u.get("scoring") == "NOT_SCOREABLE"]
+        budget = sum((u.get("reason") or u.get("exclusion_reason")) == "BUDGET_LIMITED"
+                     for u in limits)
+        notes = []
+        if budget:
+            notes.append(f"{budget} budget-limited capability {'check' if budget == 1 else 'checks'}")
+        if other := len(limits) - budget:
+            notes.append(f"{other} other unscored capability {'check' if other == 1 else 'checks'}")
+        scope = (" and ".join(notes) + " outside the scored denominator. ") if notes else ""
+        label = "workload" if workloads == 1 else "workloads"
+        return f"{scope}Performance: {measured} of {workloads} {label} measured (not scored)."
     if not unscored:
         return ""
     category = section["coverage"]["categories"].get("performance") or {}
@@ -723,9 +771,16 @@ def structured_evidence(entry: dict[str, Any], export: dict[str, Any]) -> list[s
         legacy_anchor = (' id="independently-captured-gameplay"'
                          if entry["event_id"] == "lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11"
                          else "")
-        return [f'<p class="evaluation-export"{legacy_anchor}><a href="{escape(url)}">'
-                'Structured evidence (JSON)</a>: published export with recorded findings '
-                'and provenance.</p>']
+        lines = [f'<p class="evaluation-export"{legacy_anchor}><a href="{escape(url)}">'
+                 'Structured evidence (JSON)</a>: published export with recorded findings '
+                 'and provenance.</p>']
+        if media := export.get("gameplay_media"):
+            # The sync validates the event, profile, artifact, URL and asset hash.
+            # Keep the footage download-only; there is no embedded player.
+            lines.extend(["", f'<p class="evaluation-export"><a href="{escape(media["url"])}" download>'
+                          'Download the independently captured gameplay (MP4)</a>. '
+                          'Supplementary evidence for this event.</p>'])
+        return lines
     # Preserve section data when there is no public immutable export to link.
     sections = export.get("welp_sections")
     if not sections:
@@ -861,7 +916,11 @@ def failure_categories(section):
 
 
 def unit_limits(section):
-    reasons = Counter((u.get("reason") or u.get("exclusion_reason")) for u in section.get("units", [])
+    units = section.get("units") or []
+    if split := separated_baseline_coverage(section, units):
+        units = [u for u in split[0] if (u.get("reason") or u.get("exclusion_reason"))
+                 != "BUDGET_LIMITED"]
+    reasons = Counter((u.get("reason") or u.get("exclusion_reason")) for u in units
                       if u.get("outcome") != "PASS")
     text = [f"{n} {reason}" for reason, n in reasons.items() if reason]
     # These are readable benchmark task names, not categories inferred from IDs.
@@ -999,9 +1058,10 @@ def section_results(export, entry, fmt, opening_chart):
 
 def review_scope_lines(export):
     acceptance = export.get("scientific_acceptance") or {}
-    basis = acceptance.get("basis")
-    if basis:
-        return [f"**Scientific review scope ({acceptance['decision']}):** {basis}", ""]
+    if acceptance.get("decision") == "HUMAN_ACCEPTED":
+        return ["**Scientific review:** Accepted for the recorded sections on this tested "
+                "configuration. The original review and its publication decision at the time "
+                "are preserved under Technical evidence.", ""]
     return []
 
 
@@ -1070,7 +1130,9 @@ def _event_header(entry, export, label, context_summary, narrative):
 
 def event_metadata(entry, full_profile_name, fmt):
     body = [f'#### {entry["event_date"]}: {fmt(entry.get("event_title"))}', "",
-            f'**{fmt(entry.get("event_kicker"))}**', "",
+            *([("Historical event note, not current publication status: "
+                if "DEFERRED_BY_OWNER" in entry["event_kicker"] else "") + fmt(entry["event_kicker"]), ""]
+              if entry.get("event_kicker") else []),
             f'Configuration: {full_profile_name} · `{entry["profile_id"]}`.', ""]
     for key, label in (("evidence_maturity", "Evidence maturity"), ("welp_status", "Recorded status")):
         if entry.get(key):
@@ -1086,10 +1148,11 @@ def event_metadata(entry, full_profile_name, fmt):
 
 
 def event_section_lines(entry, export, label, full_profile_name, fmt, narrative_body=None,
-                        context_summary="", opening_chart=None, supplementary=None):
+                        context_summary="", opening_chart=None, supplementary=None,
+                        model_producer=None):
     export = export or {}
     header = _event_header(entry, export, label, context_summary, narrative_body)
-    body = event_results(entry, export, narrative_body, fmt, opening_chart)
+    body = event_results(entry, export, narrative_body, fmt, opening_chart, model_producer)
     if supplementary:
         report_url = (entry.get("canonical_evidence") or {}).get("url", "")
         selected = []
@@ -1106,7 +1169,7 @@ def event_section_lines(entry, export, label, full_profile_name, fmt, narrative_
             "", '</article>', ""]
 
 
-def event_results(entry, export, narrative_body, fmt, opening_chart):
+def event_results(entry, export, narrative_body, fmt, opening_chart, model_producer=None):
     """Render an event without replacing its authored or structured evidence."""
     lines: list[str] = []
     measurement_id = entry["event_id"] + "-measurements"
@@ -1135,7 +1198,9 @@ def event_results(entry, export, narrative_body, fmt, opening_chart):
     welp = export.get("welp") or {}
     quality = export.get("quality") or {}
     lmx = export.get("localmaxxing") or {}
-    pending = (export.get("canonical_evidence") or {}).get("state") == "PENDING_HUMAN_GATE"
+    published = entry.get("publication_state") == "published"
+    pending = (not published and
+               (export.get("canonical_evidence") or {}).get("state") == "PENDING_HUMAN_GATE")
     date = entry.get("record_date") or export.get("publication_date") or ""
 
     if pending:
@@ -1157,8 +1222,11 @@ def event_results(entry, export, narrative_body, fmt, opening_chart):
                        ("snapshot", "Methodology snapshot"), ("contract", "Classification contract")):
         if welp.get(key):
             verdict.append(f"- **{label}:** {welp[key]}")
-    verdict.extend(["", f"Publication state: {'evidence pending human gate' if pending else 'published'}.",
-                    "", *review_scope_lines(export)])
+    if published:
+        verdict.extend(["", "Website publication: published."])
+    elif pending:
+        verdict.extend(["", "Website publication: evidence pending review."])
+    verdict.extend(["", *review_scope_lines(export)])
     lines.extend([*details_block("Recorded verdict and review scope", verdict), ""])
 
     lines.extend(section_results(export, entry, fmt, opening_chart))
@@ -1181,19 +1249,21 @@ def event_results(entry, export, narrative_body, fmt, opening_chart):
     lines.append("")
 
     if lmx:
-        lines.extend(["#### LocalMaxxing", "",
-                      f'- Status: {fmt(lmx.get("status"))}'])
+        lmx_lines = [f'- Status as recorded: {fmt(lmx.get("status"))}']
         if isinstance(lmx.get("canonical_context_tokens"), int):
-            lines.append(f'- Canonical context: {lmx["canonical_context_tokens"]:,} tokens')
+            lmx_lines.append(f'- Canonical context: {lmx["canonical_context_tokens"]:,} tokens')
         if lmx.get("tok_s_out") is not None:
-            lines.append(f"- tok/s out: {_num(lmx['tok_s_out'])}")
+            lmx_lines.append(f"- tok/s out: {_num(lmx['tok_s_out'])}")
         if isinstance(lmx.get("ttft_ms"), (int, float)):
-            lines.append(f"- TTFT: {_num(lmx['ttft_ms'])} ms")
-        lines.append(f'- Submission reference: {fmt(lmx.get("submission_ref"))}')
-        lines.append(f'- verifiedRun: {fmt(lmx.get("verified_run"), "null (not claimed)")}')
+            lmx_lines.append(f"- TTFT: {_num(lmx['ttft_ms'])} ms")
+        lmx_lines.append(f'- Submission reference: {fmt(lmx.get("submission_ref"))}')
+        lmx_lines.append(f'- verifiedRun: {fmt(lmx.get("verified_run"), "null (not claimed)")}')
         if lmx.get("note"):
-            lines.append(f"<p><small>{lmx['note']}</small></p>")
-        lines.append("")
+            lmx_lines.append(f"<p><small>{lmx['note']}</small></p>")
+        if lmx.get("status") == "BLOCKED" and not lmx.get("submission_ref"):
+            lines.extend([*details_block("LocalMaxxing record (as recorded)", lmx_lines), ""])
+        else:
+            lines.extend(["#### LocalMaxxing", "", *lmx_lines, ""])
 
     # Keep practical and model-card boundaries distinct from measurements.
     attribution: list[str] = []
@@ -1228,7 +1298,9 @@ def event_results(entry, export, narrative_body, fmt, opening_chart):
         "| Field | Value |", "|---|---|",
         f'| Profile identity | `{entry["profile_id"]}` |',
         f'| Model | {fmt(model.get("display_name"))} |',
-        f'| Producer | {fmt(model.get("producer"))} |',
+        (f'| Producer (event record) | {fmt(model["producer"])} |' if model.get("producer")
+         else f'| Producer (model catalog) | {fmt(model_producer)} |' if model_producer
+         else '| Producer (event record) | Not recorded |'),
     ]
     if model.get("official_id"):
         detail.append(f'| Official model | {model["official_id"]}'
@@ -1474,7 +1546,8 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
             fmt(profile_names.get(entry["profile_id"]), default=entry["profile_id"]),
             fmt, narrative_body=narratives.get(eid),
             context_summary=single_context if entry == ctx_event else "",
-            opening_chart=opening_chart, supplementary=supplements.get(eid)))
+            opening_chart=opening_chart, supplementary=supplements.get(eid),
+            model_producer=model.get("vendor")))
     lines.extend(['</div>', ""])
 
     # ---- source-attributed limitations; no empty boilerplate section ----
@@ -1624,7 +1697,8 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
                             + (f", reviewed {acceptance['reviewed_at']}"
                                if acceptance.get("reviewed_at") else ""))
             if acceptance.get("basis"):
-                body.append(f"- Acceptance basis (as recorded): {acceptance['basis']}")
+                body.append("- Historical acceptance basis (including publication scope at the time, "
+                            f"not current site status): {acceptance['basis']}")
             if acceptance.get("review_source_sha256"):
                 body.append(f"- Review source SHA-256: "
                             f"`{acceptance['review_source_sha256']}`")
@@ -1660,7 +1734,7 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
             note = (entry.get("publication_provenance") or {}).get("note")
             if note:
                 body.append("")
-                body.append(f"<p><small>Publication provenance note (as recorded): "
+                body.append(f"<p><small>Historical publication provenance note (as recorded): "
                             f"{chart_text(note)}</small></p>")
         if body:
             lines.extend(details_block(

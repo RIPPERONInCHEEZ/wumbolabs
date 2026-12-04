@@ -55,7 +55,7 @@ opening_condition = "Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:46"></span><span class="is-fail" style="flex-grow:13"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">2026-11-14 event</a></p>
 
@@ -94,7 +94,7 @@ Seven of eight bounded Practical Context checks passed; the 6K Multi-Document ch
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="2" height="10"/><rect class="lab-bar-fail" x="2" width="1" height="10"/></svg></span><span class="lab-cap-count"><b>2</b> PASS · <b>1</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads outside the scored denominator.</p>
+<p class="lab-chart-note">Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -115,7 +115,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-event-brief">
 <ul>
 <li><strong>Advanced Reasoning:</strong> 3 PASS · 3 recorded</li>
-<li><strong>Model/Core:</strong> 46 PASS · 13 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
+<li><strong>Model/Core:</strong> 46 PASS · 13 FAIL · 59 scored. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Context 1 FAIL · Instruction following 2 FAIL · Reasoning 1 FAIL · Reliability 7 FAIL · Structured output 1 FAIL · Tool use 1 FAIL</li>
 <li class="evaluation-brief-note">Seven of eight bounded Practical Context checks passed; the 6K Multi-Document check did not. The 16,384-token serving capacity is configuration, not a validated useful-context default.</li>
 </ul>
@@ -164,7 +164,7 @@ Advancement: ADVANCE.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:46"></span><span class="is-fail" style="flex-grow:13"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 48 PASS, 13 FAIL.
 
@@ -325,7 +325,7 @@ The accompanying `website-publication.json` in the central event directory retai
 
 #### 2026-11-14: MiMo-V2.6-Distill-Qwen-9B: Model/Core and Advanced Reasoning
 
-**HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately**
+HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately
 
 Configuration: Q8_0: llama.cpp / NVIDIA GeForce RTX 5070 CUDA, reasoning ON · `mimo-v2.6-distill-qwen-9b-rtx5070-cuda-on-2026-11-14`.
 
@@ -400,7 +400,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/mimo-v2.6-distill-qwen-9b/events/mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-18
-- Acceptance basis (as recorded): Owner accepted the original Model/Core and Advanced Reasoning findings for this tested profile, including negative and budget-limited outcomes. Advanced Reasoning passed all three bounded tasks. Model/Core recorded genuine failures in schema compliance and tool selection and a fabricated API signature. SCI-01 Q02 remains recorded FAIL; only the unchanged answer under the pinned source oracle replays as PASS. Original totals are retained. SCI-02 exact extraction is ambiguous; SCI-03 lexical checks do not establish broad semantic failures. Tested artifact, reasoning mode and bounded context only; no general readiness certification.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner accepted the original Model/Core and Advanced Reasoning findings for this tested profile, including negative and budget-limited outcomes. Advanced Reasoning passed all three bounded tasks. Model/Core recorded genuine failures in schema compliance and tool selection and a fabricated API signature. SCI-01 Q02 remains recorded FAIL; only the unchanged answer under the pinned source oracle replays as PASS. Original totals are retained. SCI-02 exact extraction is ambiguous; SCI-03 lexical checks do not establish broad semantic failures. Tested artifact, reasoning mode and bounded context only; no general readiness certification.
 - Review source SHA-256: `bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4`
 
 | Section | Manifest SHA-256 |
@@ -414,6 +414,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-14`, event_id `mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14`, event_type `welp-recharacterization`, model_id `mimo-v2.6-distill-qwen-9b`, profile_id `mimo-v2.6-distill-qwen-9b-rtx5070-cuda-on-2026-11-14`
 - Export source pin: repository-cache WumboLabs/evaluations @ `5a8ecd7cafe5ff70c5f718620820d02f03be9ca5` path models/mimo-v2.6-distill-qwen-9b/events/mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14/website-publication.json sha256 `c9fc42c30ca7f4d8cb7b2261dcd6d17779fc48ccdb15c9c6b209b1715bd65a9e`
 
-<p><small>Publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-18 UTC with private decision-source SHA-256 bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4. Original sections and outcomes retained; SCI-01 Q02 is an attributed interpretation, not a rescore. Event and registry pins remain distinct.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-18 UTC with private decision-source SHA-256 bbd66fe6a7314746f8bb77e386c5e68cf78b6121c374c35d5a0a22a2b54b10e4. Original sections and outcomes retained; SCI-01 Q02 is an attributed interpretation, not a rescore. Event and registry pins remain distinct.</small></p>
 
 </details>

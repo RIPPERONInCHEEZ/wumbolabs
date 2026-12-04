@@ -108,7 +108,7 @@ Expand an event to see its results and supporting evidence.
 - **Outcome:** PASS
 - **Classification:** LIMITED_ROLE_ONLY
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -135,7 +135,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: MEASURED_NOT_SUBMITTED
+- Status as recorded: MEASURED_NOT_SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>local canonical-profile benchmark pp512 3571.96 ± 151.06 tok/s / tg128 157.62 ± 0.43 tok/s; no external submission or fabricated verification fields; service mutation requires separate authorization.</small></p>
@@ -155,7 +155,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `qwen3.6-35b-a3b-llamacpp-ud-iq2-m-q8kv` |
 | Model | Qwen3.6-35B-A3B |
-| Producer | Alibaba Qwen team |
+| Producer (event record) | Alibaba Qwen team |
 | Official model | Qwen/Qwen3.6-35B-A3B @ `995ad96eacd98c81ed38be0c5b274b04031597b0` |
 | Tested artifact | UD-IQ2_M local GGUF; SHA-256 verified |
 | Precision | UD-IQ2_M |
@@ -190,7 +190,7 @@ Publication state: published.
 
 #### 2026-09-15: Current-WELP recharacterization
 
-**WELP Recharacterization: llama.cpp UD-IQ2_M q8_0 KV**
+WELP Recharacterization — llama.cpp UD-IQ2_M q8_0 KV
 
 Configuration: llama.cpp UD-IQ2_M q8_0 KV (32K text-generation profile) · `qwen3.6-35b-a3b-llamacpp-ud-iq2-m-q8kv`.
 
@@ -255,7 +255,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-07-22: LLMGauge v0.71 practical re-run
 
-**Benchmark Only: tool-version re-run**
+Benchmark Only — tool-version re-run
 
 Configuration: llama.cpp Unsloth UD-IQ2_M · `qwen3.6-35b-a3b-llamacpp-ud-iq2-m`.
 
@@ -320,7 +320,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-07-15: Fit-ladder E2E (LLMGauge feature validation)
 
-**Specialized Test: fit ladder**
+Specialized Test — fit ladder
 
 Configuration: llama.cpp Unsloth UD-IQ2_M · `qwen3.6-35b-a3b-llamacpp-ud-iq2-m`.
 
@@ -407,7 +407,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-15`, event_id `qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15`, event_type `current-welp-recharacterization`, evidence_scope `['host-preflight', 'identity', 'artifact-provenance', 'performance', 'quality', 'capabilities', 'reliability', 'context', 'useful-context']`, model_id `qwen3.6-35b-a3b`, profile_id `qwen3.6-35b-a3b-llamacpp-ud-iq2-m-q8kv`, profile_status `current`
 - Export source pin: repository-cache WumboLabs/evaluations @ `3e9292e40ce307e58219d0b962f4c9a9360a73cd` path models/qwen3.6-35b-a3b/events/qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15/website-publication.json sha256 `fd1553a960b207f9ccee8d80e0bb6b116c3af6331dd590acfda08896737e7d30`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; historical profile/events retained and no eval-* repository created.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; historical profile/events retained and no eval-* repository created.</small></p>
 
 </details>
 

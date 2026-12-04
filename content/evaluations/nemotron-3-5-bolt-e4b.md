@@ -55,7 +55,7 @@ opening_condition = "Q4_K_M · RTX 5070 · llama.cpp b12556 (CUDA) · Reasoning 
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:46"></span><span class="is-fail" style="flex-grow:13"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#nemotron35-bolt-e4b-rtx5070-cuda-off-2026-11-27">2026-11-27 event</a></p>
 
@@ -94,7 +94,7 @@ All six controlled Family A context checks and both Multi-Document checks passed
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="3" height="10"/><rect class="lab-bar-fail" x="3" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>3</b> PASS · <b>0</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads outside the scored denominator.</p>
+<p class="lab-chart-note">Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -115,7 +115,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-event-brief">
 <ul>
 <li><strong>Advanced Tool Use:</strong> 3 PASS · 3 recorded</li>
-<li><strong>Model/Core:</strong> 46 PASS · 13 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
+<li><strong>Model/Core:</strong> 46 PASS · 13 FAIL · 59 scored. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Coding 1 FAIL · Reasoning 4 FAIL · Reliability 8 FAIL</li>
 <li class="evaluation-brief-note">All six controlled Family A context checks and both Multi-Document checks passed. The 16,384-token configured capacity is not a validated useful-context default.</li>
 </ul>
@@ -163,7 +163,7 @@ Advancement: ADVANCE.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:46"></span><span class="is-fail" style="flex-grow:13"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 48 PASS, 13 FAIL.
 
@@ -300,7 +300,7 @@ The accompanying structured export, `website-publication.json`, retains every or
 
 #### 2026-11-27: Nemotron 3.5 Bolt E4B: Model/Core and Advanced Tool Use
 
-**HUMAN_ACCEPTED baseline and Advanced Tool Use; frozen-simulator specialist result**
+HUMAN_ACCEPTED baseline and Advanced Tool Use; frozen-simulator specialist result
 
 Configuration: Q4_K_M: llama.cpp / NVIDIA GeForce RTX 5070 CUDA, reasoning OFF (thinking disabled) · `nemotron-3.5-bolt-e4b-rtx5070-cuda-off-2026-11-27`.
 
@@ -373,7 +373,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/d6aa6cecea86ed619d04927bc8017ae0ebded296/models/nemotron-3.5-bolt-e4b/events/nemotron35-bolt-e4b-rtx5070-cuda-off-2026-11-27/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-28
-- Acceptance basis (as recorded): Direct owner scientific acceptance delivered 2026-11-28T12:58:44Z (UTC date 2026-11-28). HUMAN_ACCEPTED scope, this campaign only: the Model/Core baseline (model-baseline/2; 61 identities, 48 PASS, 13 FAIL, none budget-limited; all six controlled Family A context checks and both Multi-Document checks passed) and the Advanced Tool Use section (tool-use-advanced/1; three units, three PASS in the frozen simulator; bounded native tool execution, not general autonomous Agentic capability), on the RTX 5070 CUDA llama.cpp b12556 deployment with the native reasoning arm OFF. Independent scientific review retained FAIL outcomes for unsafe uncoordinated-history-replacement advice; those negatives remain published unchanged. No campaign-specific reconciliation applies to this campaign; the two Batch 04 reconciliations explicitly accepted by the same owner decision concern the Qwen/Nanbeige provenance record (da7e6ab7b983a0b02e9857d3ef3d293bed3ede92eb64e30c62450c1db158a138) and the Devstral blinded-review record (4e3715b1b5f508ab13b639923a6e916f7bca2a0760b3a77d12e9410a4d017384). Original negative results and deployment-attributed observations are retained. These are WELP unit outcomes, not a composite model score, and not general model production readiness.
+- Historical acceptance basis (including publication scope at the time, not current site status): Direct owner scientific acceptance delivered 2026-11-28T12:58:44Z (UTC date 2026-11-28). HUMAN_ACCEPTED scope, this campaign only: the Model/Core baseline (model-baseline/2; 61 identities, 48 PASS, 13 FAIL, none budget-limited; all six controlled Family A context checks and both Multi-Document checks passed) and the Advanced Tool Use section (tool-use-advanced/1; three units, three PASS in the frozen simulator; bounded native tool execution, not general autonomous Agentic capability), on the RTX 5070 CUDA llama.cpp b12556 deployment with the native reasoning arm OFF. Independent scientific review retained FAIL outcomes for unsafe uncoordinated-history-replacement advice; those negatives remain published unchanged. No campaign-specific reconciliation applies to this campaign; the two Batch 04 reconciliations explicitly accepted by the same owner decision concern the Qwen/Nanbeige provenance record (da7e6ab7b983a0b02e9857d3ef3d293bed3ede92eb64e30c62450c1db158a138) and the Devstral blinded-review record (4e3715b1b5f508ab13b639923a6e916f7bca2a0760b3a77d12e9410a4d017384). Original negative results and deployment-attributed observations are retained. These are WELP unit outcomes, not a composite model score, and not general model production readiness.
 - Review source SHA-256: `a76ccf29e6db88c0f415676f121d0438002bdb6511ebd37b5f6af9c5324105a2`
 
 | Section | Manifest SHA-256 |
@@ -387,6 +387,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-27`, event_id `nemotron35-bolt-e4b-rtx5070-cuda-off-2026-11-27`, event_type `welp-recharacterization`, model_id `nemotron-3.5-bolt-e4b`, profile_id `nemotron-3.5-bolt-e4b-rtx5070-cuda-off-2026-11-27`
 - Export source pin: repository-cache WumboLabs/evaluations @ `92906a38562272c0824bdd4a5e7118811d7a5b9b` path models/nemotron-3.5-bolt-e4b/events/nemotron35-bolt-e4b-rtx5070-cuda-off-2026-11-27/website-publication.json sha256 `f886e8a081876dd57c12744c8e20300f7a36d2b78b6f221ef3810b8636cc5d1c`
 
-<p><small>Publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-28 UTC with private decision-source SHA-256 a76ccf29e6db88c0f415676f121d0438002bdb6511ebd37b5f6af9c5324105a2. All accepted outcomes retained; the two Batch 04 reconciliations are explicitly accepted and disclosed with their limitations; no execution-time source hash is claimed.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-28 UTC with private decision-source SHA-256 a76ccf29e6db88c0f415676f121d0438002bdb6511ebd37b5f6af9c5324105a2. All accepted outcomes retained; the two Batch 04 reconciliations are explicitly accepted and disclosed with their limitations; no execution-time source hash is claimed.</small></p>
 
 </details>

@@ -95,7 +95,7 @@ Expand an event to see its results and supporting evidence.
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -105,7 +105,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>canonical practical profile Q8_0 llama.cpp; the benchmark workload is reasoning-state invariant</small></p>
@@ -121,7 +121,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on` |
 | Model | NeoHorse-1-9B |
-| Producer | not recorded |
+| Producer (model catalog) | TokenRhythm |
 | Tested artifact | not recorded |
 | Precision | not recorded |
 | Campaign | `neohorse-1-9b-rtx5070-welp-reasoning-on-2026-09-25` |
@@ -154,7 +154,7 @@ Publication state: published.
 
 #### 2026-09-25: First fresh-model WELP campaign under the model-agentic snapshot: full Model science of the publisher-default Reasoning On profile; case C measured (Reasoning Off sibling required)
 
-**WELP Fresh-Model Characterization: NeoHorse-1-9B (Reasoning On, publisher default)**
+WELP Fresh-Model Characterization — NeoHorse-1-9B (Reasoning On, publisher default)
 
 Configuration: llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on`.
 
@@ -204,7 +204,7 @@ Configuration: llama.cpp official Q8_0 (Reasoning On = publisher default, deploy
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -214,7 +214,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>canonical practical profile Q8_0 llama.cpp; the benchmark workload is reasoning-state invariant</small></p>
@@ -230,7 +230,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off` |
 | Model | NeoHorse-1-9B |
-| Producer | not recorded |
+| Producer (model catalog) | TokenRhythm |
 | Tested artifact | not recorded |
 | Precision | not recorded |
 | Campaign | `neohorse-1-9b-rtx5070-welp-reasoning-off-2026-09-25` |
@@ -263,7 +263,7 @@ Publication state: published.
 
 #### 2026-09-25: Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model
 
-**WELP Reasoning-Profile Characterization: NeoHorse-1-9B (Reasoning Off, supported alternate)**
+WELP Reasoning-Profile Characterization — NeoHorse-1-9B (Reasoning Off, supported alternate)
 
 Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off`.
 
@@ -313,7 +313,7 @@ Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) 
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -323,7 +323,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>canonical practical profile Q8_0 llama.cpp; the benchmark workload is reasoning-state invariant</small></p>
@@ -339,7 +339,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on` |
 | Model | NeoHorse-1-9B |
-| Producer | not recorded |
+| Producer (model catalog) | TokenRhythm |
 | Tested artifact | not recorded |
 | Precision | not recorded |
 | Campaign | `neohorse-1-9b-rtx5070-welp-agentic-2026-09-25` |
@@ -372,7 +372,7 @@ Publication state: published.
 
 #### 2026-09-25: First fresh-model WELP Agentic event: dual-adapter qualification, three required task classes with two scored (1 PASS / 1 FAIL) and the system class INTEGRATION_BLOCKED by a deterministic frozen-harness defect
 
-**WELP Agentic: NeoHorse-1-9B (publisher-default profile, native tool calls)**
+WELP Agentic — NeoHorse-1-9B (publisher-default profile, native tool calls)
 
 Configuration: llama.cpp official Q8_0 (Reasoning On = publisher default, deployment sampler, 32K) · `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on`.
 
@@ -450,7 +450,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-25`, event_id `neohorse-1-9b-rtx5070-welp-reasoning-on-20260925`, event_type `follow-up`, evidence_maturity `CURRENT_WELP`, model_id `neohorse-1-9b`, profile_id `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on`
 - Export source pin: repository-cache WumboLabs/evaluations @ `f551e9cc0b00afd5eb8a3bde81ed6f52a12e4e0b` path models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-on-20260925/website-publication.json sha256 `bf4c0f6ad8cb6cef9ea8305576be59f339a466316e15a63a3a18dc61adb6b990`
 
-<p><small>Publication provenance note (as recorded): Native publication of a first fresh-model WELP campaign group under snapshot welp-next-snapshot-2026-09-25-model-agentic; campaign REPORT.md is the primary scientific report; working/raw science retained in local research/model-evaluations/.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native publication of a first fresh-model WELP campaign group under snapshot welp-next-snapshot-2026-09-25-model-agentic; campaign REPORT.md is the primary scientific report; working/raw science retained in local research/model-evaluations/.</small></p>
 
 </details>
 
@@ -463,7 +463,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-25`, event_id `neohorse-1-9b-rtx5070-welp-reasoning-off-20260925`, event_type `follow-up`, evidence_maturity `CURRENT_WELP`, model_id `neohorse-1-9b`, profile_id `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off`
 - Export source pin: repository-cache WumboLabs/evaluations @ `9ecf4f8bd1eed70df5047c64cbe6b1a1b779d1bc` path models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-off-20260925/website-publication.json sha256 `d165d684caa696d516a2b506a0e9c9a8b26ae8ca0a8348918754f6244b5372a3`
 
-<p><small>Publication provenance note (as recorded): Native publication of a first fresh-model WELP campaign group under snapshot welp-next-snapshot-2026-09-25-model-agentic; campaign REPORT.md is the primary scientific report; working/raw science retained in local research/model-evaluations/.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native publication of a first fresh-model WELP campaign group under snapshot welp-next-snapshot-2026-09-25-model-agentic; campaign REPORT.md is the primary scientific report; working/raw science retained in local research/model-evaluations/.</small></p>
 
 </details>
 
@@ -476,6 +476,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-25`, event_id `neohorse-1-9b-rtx5070-welp-agentic-20260925`, event_type `follow-up`, evidence_maturity `CURRENT_WELP`, model_id `neohorse-1-9b`, profile_id `neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on`
 - Export source pin: repository-cache WumboLabs/evaluations @ `f551e9cc0b00afd5eb8a3bde81ed6f52a12e4e0b` path models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-agentic-20260925/website-publication.json sha256 `624e4a0197a587ea3c1766901e630d8bb0da337407addc5e798fdf99e0b8e796`
 
-<p><small>Publication provenance note (as recorded): Native publication of a first fresh-model WELP campaign group under snapshot welp-next-snapshot-2026-09-25-model-agentic; campaign REPORT.md is the primary scientific report; working/raw science retained in local research/model-evaluations/.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native publication of a first fresh-model WELP campaign group under snapshot welp-next-snapshot-2026-09-25-model-agentic; campaign REPORT.md is the primary scientific report; working/raw science retained in local research/model-evaluations/.</small></p>
 
 </details>

@@ -13,8 +13,12 @@
     const target = document.getElementById(id);
     if (!model.contains(target)) return null;
 
+    // Event permalinks point to the article, not a child of the disclosure.
+    // Reveal only that article's Results and evidence, not sibling events.
     let opened = false;
-    for (let details = target.closest('details'); details;
+    const eventResults = target.matches('article.evaluation-event')
+      ? target.querySelector(':scope > details.evaluation-event-data') : null;
+    for (let details = eventResults || target.closest('details'); details;
       details = details.parentElement?.closest('details')) {
       if (!details.open) {
         details.open = true;

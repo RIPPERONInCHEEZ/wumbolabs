@@ -55,9 +55,7 @@ opening_condition = "Q4_K_M · RTX 5070 · llama.cpp b12556 (CUDA) · Reasoning 
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:46"></span><span class="is-fail" style="flex-grow:4"></span></div>
 </div>
 
-10 measured but not scored in the coverage record.
-
-10 BUDGET_LIMITED.
+9 budget-limited capability checks outside the scored denominator. Performance: 1 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28">2026-11-28 event</a></p>
 
@@ -99,8 +97,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-event-brief">
 <ul>
 <li><strong>Advanced Reasoning:</strong> 3 PASS · 3 recorded</li>
-<li><strong>Model/Core:</strong> 46 PASS · 4 FAIL · 50 scored. 10 measured but not scored in the coverage record.</li>
-<li class="evaluation-brief-note">10 BUDGET_LIMITED.</li>
+<li><strong>Model/Core:</strong> 46 PASS · 4 FAIL · 50 scored. 9 budget-limited capability checks outside the scored denominator. Performance: 1 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Reasoning 1 FAIL · Reliability 3 FAIL</li>
 <li class="evaluation-brief-note">Eight bounded practical-context/3 probes; 99.040–99.683% of task-specific targets, largest rendered prompt 8,166 tokens. Configured 16,384 is not a useful-context default or maximum.</li>
 </ul>
@@ -131,9 +128,9 @@ Expand an event to see its results and supporting evidence.
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** I accept the finalized and independently reviewed Model/Core findings under model-baseline/2 as PARTIALLY_COMPLETE and separately accept the finalized Advanced Reasoning findings under reasoning-advanced/1 for the exact manifests and profile bound below. Preserve the original observations, outcomes, unavailable measurements and interpretation limits without regrading. I authorize publication of one public-safe Spark event for these two sections in the WumboLabs/evaluations central registry only. Website publication remains DEFERRED_BY_OWNER; no website pin change, synchronization, page or chart generation, or deployment is authorized.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -164,7 +161,7 @@ Advancement: ADVANCE.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:46"></span><span class="is-fail" style="flex-grow:4"></span></div>
 </div>
 
-10 measured but not scored in the coverage record.
+9 budget-limited capability checks outside the scored denominator. Performance: 1 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 47 PASS, 4 FAIL, 10 NOT_EVALUABLE.
 
@@ -268,12 +265,15 @@ Full inventory: 61 recorded · 47 PASS, 4 FAIL, 10 NOT_EVALUABLE.
 - Supported conclusions: For the tested Spark-X2.6-4B Q4_K_M deployment on RTX 5070 CUDA with qualified llama.cpp b12556, native reasoning ON, one slot and 16,384 configured tokens, Model/Core resolved 59 of 59 capability identities: 46 PASS, 4 FAIL and 9 NOT_EVALUABLE/BUDGET_LIMITED. Both performance workload identities resolved, but only one was fully measured. Retain all three measured perf-substantial repeats under their original conditions and the original interrupted attempt. Retain the bounded practical-context/3 findings, including the largest rendered prompt of 8,166 tokens. Advanced Reasoning independently passed 3 of 3 tasks covering constraints, grounded evidence and revised-condition reasoning; those results do not fill the Model/Core performance gap.
 - Not established: The record does not establish complete performance coverage, perf-short completion latency or speed, zero generated tokens, zero throughput, model incapacity, or a confirmed model, runtime or transport defect. Deadline elapsed time is not completed-request latency. The configured context capacity is not demonstrated useful context at that capacity, a validated practical default, or a native or extended maximum. Retain the SCI-02 strict-extraction ambiguity and the SCI-03 lexical-scoring limitation without changing the original scores or generalizing the affected FAILs beyond their checks. The findings do not establish general reasoning mastery, Agentic readiness, production suitability, or transfer to another deployment.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** envelope complete: NO.
 
@@ -288,7 +288,7 @@ Full inventory: 61 recorded · 47 PASS, 4 FAIL, 10 NOT_EVALUABLE.
 |---|---|
 | Profile identity | `spark-x2.6-4b-rtx5070-cuda-batch05-on-2026-11-28` |
 | Model | spark-x2.6-4b |
-| Producer | not recorded |
+| Producer (model catalog) | XHToken (SparkLLM Team, iFlytek) |
 | Tested artifact | spark-x2.6-4b |
 | Precision | Q4_K_M |
 | Artifact SHA-256 | `91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9` |
@@ -320,7 +320,7 @@ Full inventory: 61 recorded · 47 PASS, 4 FAIL, 10 NOT_EVALUABLE.
 
 #### 2026-11-28: Spark-X2.6-4B: partial Model/Core and Advanced Reasoning
 
-**HUMAN_ACCEPTED partial Core and separate Advanced Reasoning; website DEFERRED_BY_OWNER**
+Historical event note, not current publication status: HUMAN_ACCEPTED partial Core and separate Advanced Reasoning; website DEFERRED_BY_OWNER
 
 Configuration: Q4_K_M: llama.cpp / NVIDIA GeForce RTX 5070 / CUDA, native reasoning ON · `spark-x2.6-4b-rtx5070-cuda-batch05-on-2026-11-28`.
 
@@ -398,7 +398,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/67e3384e27a3ae8de36222172c9e34ac697e0568/models/spark-x2.6-4b/events/spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-12-04
-- Acceptance basis (as recorded): I accept the finalized and independently reviewed Model/Core findings under model-baseline/2 as PARTIALLY_COMPLETE and separately accept the finalized Advanced Reasoning findings under reasoning-advanced/1 for the exact manifests and profile bound below. Preserve the original observations, outcomes, unavailable measurements and interpretation limits without regrading. I authorize publication of one public-safe Spark event for these two sections in the WumboLabs/evaluations central registry only. Website publication remains DEFERRED_BY_OWNER; no website pin change, synchronization, page or chart generation, or deployment is authorized.
+- Historical acceptance basis (including publication scope at the time, not current site status): I accept the finalized and independently reviewed Model/Core findings under model-baseline/2 as PARTIALLY_COMPLETE and separately accept the finalized Advanced Reasoning findings under reasoning-advanced/1 for the exact manifests and profile bound below. Preserve the original observations, outcomes, unavailable measurements and interpretation limits without regrading. I authorize publication of one public-safe Spark event for these two sections in the WumboLabs/evaluations central registry only. Website publication remains DEFERRED_BY_OWNER; no website pin change, synchronization, page or chart generation, or deployment is authorized.
 - Review source SHA-256: `bc16b01e3d481f21dbd9e0e8b79daeeb99f80bb67b4f790c71849531830c17e6`
 
 | Section | Manifest SHA-256 |
@@ -412,6 +412,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-28`, event_id `spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28`, event_type `welp-recharacterization`, model_id `spark-x2.6-4b`, profile_id `spark-x2.6-4b-rtx5070-cuda-batch05-on-2026-11-28`
 - Export source pin: repository-cache WumboLabs/evaluations @ `67e3384e27a3ae8de36222172c9e34ac697e0568` path models/spark-x2.6-4b/events/spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28/website-publication.json sha256 `4078c5fb089eac3469b19d01a1fda1c7e6ec9537710cf176c9977db3ed6c3a6b`
 
-<p><small>Publication provenance note (as recorded): Direct owner structured scientific acceptance (2026-12-04 UTC), decision-source SHA-256 bc16b01e3d481f21dbd9e0e8b79daeeb99f80bb67b4f790c71849531830c17e6. Core PARTIALLY_COMPLETE; website publication DEFERRED_BY_OWNER.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner structured scientific acceptance (2026-12-04 UTC), decision-source SHA-256 bc16b01e3d481f21dbd9e0e8b79daeeb99f80bb67b4f790c71849531830c17e6. Core PARTIALLY_COMPLETE; website publication DEFERRED_BY_OWNER.</small></p>
 
 </details>

@@ -249,7 +249,7 @@ Full reproduction instructions, manifests, and checksums are published in the ca
 
 #### 2026-08-21: Initial evaluation (deep evaluation, historical llama.cpp)
 
-**Initial Evaluation: Historical llama.cpp**
+Initial Evaluation — Historical llama.cpp
 
 Configuration: Historical llama.cpp (Unsloth UD-Q2_K_XL GGUF) · `qwen38-27b-llamacpp-ud-q2-k-xl`.
 
@@ -300,7 +300,7 @@ Configuration: Historical llama.cpp (Unsloth UD-Q2_K_XL GGUF) · `qwen38-27b-lla
 - **Outcome:** PASS: QWEN38_27B_CONTEXT_ENVELOPE_COMPLETED
 - **Classification:** MODEL-CARD CONTEXT ENVELOPE COMPLETE at the inherited guarded deployment classification; practical default unchanged
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -352,7 +352,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Canonical context: 65,536 tokens
 - tok/s out: 75.4
 - TTFT: 71.35 ms
@@ -377,7 +377,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `qwen38-27b-exl3-h1` |
 | Model | Qwen3.8-27B |
-| Producer | Alibaba (Qwen team); EXL3 quant by turboderp |
+| Producer (event record) | Alibaba (Qwen team); EXL3 quant by turboderp |
 | Official model | Qwen/Qwen3.8-27B @ `card lastModified 2026-08-14 (native 262,144; YaRN factor 4.0 advertised to 1,000,000)` |
 | Tested artifact | Qwen3.8-27B-SC_2.20bpw_H3_V3 (EXL3) |
 | Precision | 2.20 bpw EXL3; q4 target KV; q4 draft KV; MTP width 1 |
@@ -412,7 +412,7 @@ Publication state: published.
 
 #### 2026-09-12: Context envelope completion
 
-**Context Envelope: ExLlamaV3 H1**
+Context Envelope — ExLlamaV3 H1
 
 Configuration: ExLlamaV3 H1 (SC_2.20bpw_H3_V3) · `qwen38-27b-exl3-h1`.
 
@@ -464,7 +464,7 @@ Configuration: ExLlamaV3 H1 (SC_2.20bpw_H3_V3) · `qwen38-27b-exl3-h1`.
 - **Classification:** CURRENT_CANONICAL_PROFILE: engine/history promotion validation, not a new model classification; the historical deep-evaluation role findings remain those of their tested stack
 - **Artifact classification:** Current canonical Qwen3.8 serving surface (exact artifact/runtime/geometry scope only)
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -525,7 +525,7 @@ E18H arm-B (H1) frozen 3,514-token prompt, five cold repetitions after warmup, m
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Canonical context: 65,536 tokens
 - tok/s out: 75.4
 - TTFT: 71.35 ms
@@ -550,7 +550,7 @@ E18H arm-B (H1) frozen 3,514-token prompt, five cold repetitions after warmup, m
 |---|---|
 | Profile identity | `qwen38-27b-exl3-h1` |
 | Model | Qwen3.8-27B (current H1 profile) |
-| Producer | Alibaba (Qwen team); EXL3 quant by turboderp |
+| Producer (event record) | Alibaba (Qwen team); EXL3 quant by turboderp |
 | Tested artifact | Qwen3.8-27B-SC_2.20bpw_H3_V3 (EXL3) |
 | Precision | 2.20 bpw EXL3; q4 target KV; q4 draft KV |
 | Campaign | `qwen38-27b-h1-canonical-profile (E18H candidate validation 2026-09-08 + E18I canonical promotion 2026-09-09)` |
@@ -584,7 +584,7 @@ E18H arm-B (H1) frozen 3,514-token prompt, five cold repetitions after warmup, m
 
 #### 2026-09-09: H1 deployment / canonical promotion
 
-**H1 Canonical Promotion: ExLlamaV3**
+H1 Canonical Promotion — ExLlamaV3
 
 Configuration: ExLlamaV3 H1 (SC_2.20bpw_H3_V3) · `qwen38-27b-exl3-h1`.
 
@@ -653,7 +653,7 @@ profile for this model is the ExLlamaV3 H1 surface, represented by its own event
 
 #### 2026-08-20: llama.cpp quant/variant showdown runs (LLMGauge era)
 
-**Profile Optimization: llama.cpp quant selection**
+Profile Optimization — llama.cpp quant selection
 
 Configuration: Historical llama.cpp (Unsloth UD-Q2_K_XL GGUF) · `qwen38-27b-llamacpp-ud-q2-k-xl`.
 

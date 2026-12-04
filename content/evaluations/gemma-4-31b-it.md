@@ -41,7 +41,7 @@ opening_condition = "Q5_K_M · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reas
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:47"></span><span class="is-fail" style="flex-grow:12"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#gemma-4-31b-it-r9700-vulkan-off-2026-11-27">2026-11-27 event</a></p>
 
@@ -94,7 +94,7 @@ All six controlled Family A context checks passed; both Multi-Document checks fa
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="1" height="10"/><rect class="lab-bar-fail" x="1" width="2" height="10"/></svg></span><span class="lab-cap-count"><b>1</b> PASS · <b>2</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads outside the scored denominator.</p>
+<p class="lab-chart-note">Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -114,7 +114,7 @@ Expand an event to see its results and supporting evidence.
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Model/Core:</strong> 47 PASS · 12 FAIL · 59 scored. 2 performance workloads outside the scored denominator.</li>
+<li><strong>Model/Core:</strong> 47 PASS · 12 FAIL · 59 scored. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Context 2 FAIL · Instruction following 1 FAIL · Reasoning 2 FAIL · Reliability 3 FAIL · Structured output 2 FAIL · Tool use 2 FAIL</li>
 <li><strong>Corrective Advanced Coding:</strong> 3 PASS · 3 recorded</li>
 <li class="evaluation-brief-note">All six controlled Family A context checks passed; both Multi-Document checks failed. The 16,384-token configured capacity is not a validated useful-context default.</li>
@@ -147,7 +147,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:47"></span><span class="is-fail" style="flex-grow:12"></span></div>
 </div>
 
-2 performance workloads outside the scored denominator.
+Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 49 PASS, 12 FAIL.
 
@@ -301,7 +301,7 @@ The accompanying structured export, `website-publication.json`, retains every or
 
 #### 2026-11-27: Gemma 4 31B IT: Model/Core and corrective Advanced Coding
 
-**HUMAN_ACCEPTED baseline and corrective Advanced Coding; model-specific Vulkan FlashAttention-on deployment**
+HUMAN_ACCEPTED baseline and corrective Advanced Coding; model-specific Vulkan FlashAttention-on deployment
 
 Configuration: Q5_K_M: llama.cpp / AMD Radeon AI PRO R9700 Vulkan, reasoning OFF (thinking disabled), FlashAttention on (model-specific) · `gemma-4-31b-it-r9700-vulkan-off-2026-11-27`.
 
@@ -374,7 +374,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/d6aa6cecea86ed619d04927bc8017ae0ebded296/models/gemma-4-31b-it/events/gemma-4-31b-it-r9700-vulkan-off-2026-11-27/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-28
-- Acceptance basis (as recorded): Direct owner scientific acceptance delivered 2026-11-28T12:58:44Z (UTC date 2026-11-28). HUMAN_ACCEPTED scope, this campaign only: the Model/Core baseline (model-baseline/2; 61 identities, 49 PASS, 12 FAIL, none budget-limited; all six controlled Family A context checks passed while both Multi-Document checks failed) and the corrective Advanced Coding section coding-advanced/2 (three units, three PASS, offline replay verified), on the model-specific qualified R9700 Vulkan llama.cpp b12556 deployment with the native reasoning arm OFF and FlashAttention on. That FlashAttention-on result is tied to this separately admitted model deployment; it is not a general FlashAttention kernel qualification and must not be generalized. No campaign-specific reconciliation applies to this campaign; the two Batch 04 reconciliations explicitly accepted by the same owner decision concern the Qwen/Nanbeige provenance record (da7e6ab7b983a0b02e9857d3ef3d293bed3ede92eb64e30c62450c1db158a138) and the Devstral blinded-review record (4e3715b1b5f508ab13b639923a6e916f7bca2a0760b3a77d12e9410a4d017384). Original negative results and deployment-attributed observations are retained. These are WELP unit outcomes, not a composite model score, and not general model production readiness.
+- Historical acceptance basis (including publication scope at the time, not current site status): Direct owner scientific acceptance delivered 2026-11-28T12:58:44Z (UTC date 2026-11-28). HUMAN_ACCEPTED scope, this campaign only: the Model/Core baseline (model-baseline/2; 61 identities, 49 PASS, 12 FAIL, none budget-limited; all six controlled Family A context checks passed while both Multi-Document checks failed) and the corrective Advanced Coding section coding-advanced/2 (three units, three PASS, offline replay verified), on the model-specific qualified R9700 Vulkan llama.cpp b12556 deployment with the native reasoning arm OFF and FlashAttention on. That FlashAttention-on result is tied to this separately admitted model deployment; it is not a general FlashAttention kernel qualification and must not be generalized. No campaign-specific reconciliation applies to this campaign; the two Batch 04 reconciliations explicitly accepted by the same owner decision concern the Qwen/Nanbeige provenance record (da7e6ab7b983a0b02e9857d3ef3d293bed3ede92eb64e30c62450c1db158a138) and the Devstral blinded-review record (4e3715b1b5f508ab13b639923a6e916f7bca2a0760b3a77d12e9410a4d017384). Original negative results and deployment-attributed observations are retained. These are WELP unit outcomes, not a composite model score, and not general model production readiness.
 - Review source SHA-256: `a76ccf29e6db88c0f415676f121d0438002bdb6511ebd37b5f6af9c5324105a2`
 
 | Section | Manifest SHA-256 |
@@ -388,6 +388,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-27`, event_id `gemma-4-31b-it-r9700-vulkan-off-2026-11-27`, event_type `welp-recharacterization`, model_id `gemma-4-31b-it`, profile_id `gemma-4-31b-it-r9700-vulkan-off-2026-11-27`
 - Export source pin: repository-cache WumboLabs/evaluations @ `92906a38562272c0824bdd4a5e7118811d7a5b9b` path models/gemma-4-31b-it/events/gemma-4-31b-it-r9700-vulkan-off-2026-11-27/website-publication.json sha256 `65ac9fff712b6b4d87426c784fbb464ba57ffb6b9af9064f335f663a1a931bb5`
 
-<p><small>Publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-28 UTC with private decision-source SHA-256 a76ccf29e6db88c0f415676f121d0438002bdb6511ebd37b5f6af9c5324105a2. All accepted outcomes retained; the two Batch 04 reconciliations are explicitly accepted and disclosed with their limitations; no execution-time source hash is claimed.</small></p>
+<p><small>Historical publication provenance note (as recorded): Direct owner scientific acceptance 2026-11-28 UTC with private decision-source SHA-256 a76ccf29e6db88c0f415676f121d0438002bdb6511ebd37b5f6af9c5324105a2. All accepted outcomes retained; the two Batch 04 reconciliations are explicitly accepted and disclosed with their limitations; no execution-time source hash is claimed.</small></p>
 
 </details>

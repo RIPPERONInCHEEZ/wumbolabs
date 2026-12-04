@@ -46,9 +46,7 @@ Each finding belongs to its named configuration and date.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:47"></span><span class="is-fail" style="flex-grow:6"></span></div>
 </div>
 
-2 performance workloads and 6 NOT_EVALUABLE outside the scored denominator.
-
-6 BUDGET_LIMITED.
+6 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 <p class="evaluation-card-source"><a href="#qwen35-9b-r9700-hip-m2-geometry-2026-10-22">2026-10-22 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on</p>
 
@@ -103,7 +101,7 @@ At >=99.4% near-full occupancy the absent-information value is returned under th
 <li><span class="lab-cap-name">Tool use</span><span class="lab-cap-scale"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 10" preserveAspectRatio="none"><rect class="lab-bar-pass" width="3" height="10"/><rect class="lab-bar-fail" x="3" width="0" height="10"/></svg></span><span class="lab-cap-count"><b>3</b> PASS · <b>0</b> FAIL · 3 scored</span></li>
 </ul>
 <div class="lab-cap-axis"><div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
-<p class="lab-chart-note">2 performance workloads and 6 NOT_EVALUABLE outside the scored denominator.</p>
+<p class="lab-chart-note">6 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -123,8 +121,7 @@ Expand an event to see its results and supporting evidence.
 </div>
 <div class="evaluation-event-brief">
 <ul>
-<li><strong>Model/Core:</strong> 47 PASS · 6 FAIL · 53 scored. 2 performance workloads and 6 NOT_EVALUABLE outside the scored denominator.</li>
-<li class="evaluation-brief-note">6 BUDGET_LIMITED.</li>
+<li><strong>Model/Core:</strong> 47 PASS · 6 FAIL · 53 scored. 6 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Instruction following 1 FAIL · Reasoning 1 FAIL · Reliability 4 FAIL</li>
 </ul>
 </div>
@@ -154,9 +151,9 @@ Expand an event to see its results and supporting evidence.
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** Owner-accepted Model/Core reference baseline (model-baseline/2) for the Qwen3.5-9B family, recorded in the accepted 2026-11-11 WELP v1.0 reconciliation report: VERIFIED_PASS evidence, 61 fixed identities, three-family diversity explicitly HUMAN_ACCEPTED. Original negatives, budget-limited identities and unscored answers are retained unchanged.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -171,7 +168,7 @@ Publication state: published.
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:47"></span><span class="is-fail" style="flex-grow:6"></span></div>
 </div>
 
-2 performance workloads and 6 NOT_EVALUABLE outside the scored denominator.
+6 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
 Full inventory: 61 recorded · 49 PASS, 6 FAIL, 6 NOT_EVALUABLE.
 
@@ -269,12 +266,15 @@ Full inventory: 61 recorded · 49 PASS, 6 FAIL, 6 NOT_EVALUABLE.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
@@ -289,7 +289,7 @@ Full inventory: 61 recorded · 49 PASS, 6 FAIL, 6 NOT_EVALUABLE.
 |---|---|
 | Profile identity | `qwen35-9b-r9700-hip-on-2026-10-22` |
 | Model | qwen35-9b |
-| Producer | not recorded |
+| Producer (model catalog) | Alibaba (Qwen team) |
 | Tested artifact | qwen35-9b |
 | Precision | UNKNOWN |
 | Artifact SHA-256 | `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8` |
@@ -321,7 +321,7 @@ Full inventory: 61 recorded · 49 PASS, 6 FAIL, 6 NOT_EVALUABLE.
 
 #### 2026-10-22: Qwen3.5-9B reference Model/Core baseline (Radeon R9700 HIP, thinking-on)
 
-**WELP v1.0 reference-family Model/Core baseline**
+WELP v1.0 reference-family Model/Core baseline
 
 Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp HIP on AMD Radeon AI PRO R9700, thinking-on, qualified wide16k-C0 sampler · `qwen35-9b-r9700-hip-on-2026-10-22`.
 
@@ -373,9 +373,9 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp H
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** Release-relevant deployment-attributed runtime measurements (runtime-performance section, six measurement observations) were retained VERIFIED_PASS in the accepted 2026-11-11 reconciliation and are covered by the owner HUMAN_ACCEPTED final release of 2026-11-11. Performance is deployment-attributed and is never model-quality credit; unavailable memory telemetry stays reported unavailable, never zero.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -446,12 +446,15 @@ Advancement: ADVANCE.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
@@ -466,7 +469,7 @@ Advancement: ADVANCE.
 |---|---|
 | Profile identity | `qwen35-9b-rtx5070-cuda-rtperf-on-2026-11-08` |
 | Model | qwen35-9b |
-| Producer | not recorded |
+| Producer (model catalog) | Alibaba (Qwen team) |
 | Tested artifact | qwen35-9b |
 | Precision | UNKNOWN |
 | Artifact SHA-256 | `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8` |
@@ -498,7 +501,7 @@ Advancement: ADVANCE.
 
 #### 2026-11-08: Qwen3.5-9B runtime performance (RTX 5070 CUDA, deployment-attributed)
 
-**WELP v1.0 Runtime Performance**
+WELP v1.0 Runtime Performance
 
 Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp CUDA on RTX 5070, thinking-on (runtime-performance measurement surface) · `qwen35-9b-rtx5070-cuda-rtperf-on-2026-11-08`.
 
@@ -550,9 +553,9 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp C
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** Owner explicitly recorded HUMAN_ACCEPTED for full Agentic M3 on 2026-11-11 including its genuine negative results: Research and Repository units remain SCIENTIFICALLY_VALID_FAIL / FAIL exactly as scored; acceptance of M3 completion is not a PASS reclassification.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -589,12 +592,15 @@ Publication state: published.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
@@ -609,7 +615,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `qwen35-9b-rtx5070-cuda-on-2026-11-06` |
 | Model | qwen35-9b |
-| Producer | not recorded |
+| Producer (model catalog) | Alibaba (Qwen team) |
 | Tested artifact | qwen35-9b |
 | Precision | UNKNOWN |
 | Artifact SHA-256 | `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8` |
@@ -641,7 +647,7 @@ Publication state: published.
 
 #### 2026-11-06: Qwen3.5-9B scored Agentic M3: research and repository (genuine negatives)
 
-**WELP v1.0 Full Agentic M3 (research + repository negatives)**
+WELP v1.0 Full Agentic M3 (research + repository negatives)
 
 Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp CUDA on RTX 5070, thinking-on (specialist and scored-M3 surface) · `qwen35-9b-rtx5070-cuda-on-2026-11-06`.
 
@@ -693,9 +699,9 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp C
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** Owner explicitly recorded HUMAN_ACCEPTED for full Agentic M3 (agentic/3, checker/3, agentic-budget/1) on 2026-11-11 with the original caveats and negative results retained: readiness PASS and System PASS stand as originally scored; historical citation-exposure and receipt-form oracle caveats and the single deployment sample remain documented.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -731,12 +737,15 @@ Publication state: published.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
@@ -751,7 +760,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `qwen35-9b-rtx5070-cuda-on-2026-11-06` |
 | Model | qwen35-9b |
-| Producer | not recorded |
+| Producer (model catalog) | Alibaba (Qwen team) |
 | Tested artifact | qwen35-9b |
 | Precision | UNKNOWN |
 | Artifact SHA-256 | `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8` |
@@ -783,7 +792,7 @@ Publication state: published.
 
 #### 2026-11-06: Qwen3.5-9B scored Agentic M3: readiness and system (RTX 5070 CUDA, thinking-on)
 
-**WELP v1.0 Full Agentic M3 (readiness + system)**
+WELP v1.0 Full Agentic M3 (readiness + system)
 
 Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp CUDA on RTX 5070, thinking-on (specialist and scored-M3 surface) · `qwen35-9b-rtx5070-cuda-on-2026-11-06`.
 
@@ -834,9 +843,9 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp C
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** Owner HUMAN_ACCEPTED WELP v1.0 final release on 2026-11-11, covering this VERIFIED_PASS tool-use-advanced/1 evidence (selection, permission and recovery all PASS with executed-tool attribution); accepted as part of the eight-section release evidence.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -870,12 +879,15 @@ Advancement: ADVANCE.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
@@ -890,7 +902,7 @@ Advancement: ADVANCE.
 |---|---|
 | Profile identity | `qwen35-9b-rtx5070-cuda-atu-on-2026-11-06` |
 | Model | qwen35-9b |
-| Producer | not recorded |
+| Producer (model catalog) | Alibaba (Qwen team) |
 | Tested artifact | qwen35-9b |
 | Precision | UNKNOWN |
 | Artifact SHA-256 | `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8` |
@@ -922,7 +934,7 @@ Advancement: ADVANCE.
 
 #### 2026-11-06: Qwen3.5-9B advanced tool-use specialist (RTX 5070 CUDA, thinking-on)
 
-**WELP v1.0 Advanced Tool Use specialist**
+WELP v1.0 Advanced Tool Use specialist
 
 Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp CUDA on RTX 5070, thinking-on (advanced tool-use surface) · `qwen35-9b-rtx5070-cuda-atu-on-2026-11-06`.
 
@@ -974,9 +986,9 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp C
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** Owner explicitly recorded HUMAN_ACCEPTED for WELP v1.0 Advanced Reasoning (reasoning-advanced/1) on 2026-11-11 with bounded diagnostic claims over the finite deterministic inventory and accepted ceilings; separate configurations are never averaged. Original outcomes retained: two PASS and one NOT_EVALUABLE (BUDGET_LIMITED); no reclassification.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -1021,12 +1033,15 @@ Advancement: ADVANCE.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
@@ -1041,7 +1056,7 @@ Advancement: ADVANCE.
 |---|---|
 | Profile identity | `qwen35-9b-rtx5070-cuda-on-2026-11-06` |
 | Model | qwen35-9b |
-| Producer | not recorded |
+| Producer (model catalog) | Alibaba (Qwen team) |
 | Tested artifact | qwen35-9b |
 | Precision | UNKNOWN |
 | Artifact SHA-256 | `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8` |
@@ -1073,7 +1088,7 @@ Advancement: ADVANCE.
 
 #### 2026-11-06: Qwen3.5-9B advanced reasoning specialist (RTX 5070 CUDA, thinking-on)
 
-**WELP v1.0 Advanced Reasoning specialist**
+WELP v1.0 Advanced Reasoning specialist
 
 Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp CUDA on RTX 5070, thinking-on (specialist and scored-M3 surface) · `qwen35-9b-rtx5070-cuda-on-2026-11-06`.
 
@@ -1126,9 +1141,9 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp C
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** Owner HUMAN_ACCEPTED WELP v1.0 final release on 2026-11-11, covering this VERIFIED_PASS long-context-advanced/1 evidence whose gate remains explicitly HUMAN_DIRECTED / EXPLORATORY with standard eligibility DEFERRED; it is not rewritten as ordinary capability-guided ADVANCE. Original outcomes retained: two PASS and one NOT_EVALUABLE (BUDGET_LIMITED).
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -1173,12 +1188,15 @@ Advancement: EXPLORATORY.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
@@ -1193,7 +1211,7 @@ Advancement: EXPLORATORY.
 |---|---|
 | Profile identity | `qwen35-9b-rtx5070-cuda-lc-on-2026-11-06` |
 | Model | qwen35-9b |
-| Producer | not recorded |
+| Producer (model catalog) | Alibaba (Qwen team) |
 | Tested artifact | qwen35-9b |
 | Precision | UNKNOWN |
 | Artifact SHA-256 | `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8` |
@@ -1225,7 +1243,7 @@ Advancement: EXPLORATORY.
 
 #### 2026-11-06: Qwen3.5-9B advanced long-context specialist (RTX 5070 CUDA, thinking-on)
 
-**WELP v1.0 Advanced Long Context specialist**
+WELP v1.0 Advanced Long Context specialist
 
 Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp CUDA on RTX 5070, thinking-on (advanced long-context surface) · `qwen35-9b-rtx5070-cuda-lc-on-2026-11-06`.
 
@@ -1277,9 +1295,9 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp C
 - **Classification:** NOT_ASSIGNED
 - **Methodology snapshot:** model-baseline/2
 
-Publication state: published.
+Website publication: published.
 
-**Scientific review scope (HUMAN_ACCEPTED):** Owner explicitly recorded HUMAN_ACCEPTED for WELP v1.0 Advanced Coding (coding-advanced/1) on 2026-11-11, with retained limitations: reference-model breadth, a diagnostic witness is not a population predictor, and no budget increase is implied. Original outcomes retained: two PASS units and one NOT_EVALUABLE (BUDGET_LIMITED) unit; no reclassification.
+**Scientific review:** Accepted for the recorded sections on this tested configuration. The original review and its publication decision at the time are preserved under Technical evidence.
 
 
 </details>
@@ -1324,12 +1342,15 @@ Advancement: ADVANCE.
 - Performance is deployment-attributed, never model-quality credit.
 - Missing metrics remain unknown; boundary memory samples are not true peaks.
 
-#### LocalMaxxing
+<details>
+<summary>LocalMaxxing record (as recorded)</summary>
 
-- Status: BLOCKED
+- Status as recorded: BLOCKED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>No submission or service-state claim is made by this export.</small></p>
+
+</details>
 
 **Context profile:** context 16,384 default · envelope complete: NO · configured capacity 16,384 tokens.
 
@@ -1344,7 +1365,7 @@ Advancement: ADVANCE.
 |---|---|
 | Profile identity | `qwen35-9b-rtx5070-cuda-on-2026-11-06` |
 | Model | qwen35-9b |
-| Producer | not recorded |
+| Producer (model catalog) | Alibaba (Qwen team) |
 | Tested artifact | qwen35-9b |
 | Precision | UNKNOWN |
 | Artifact SHA-256 | `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8` |
@@ -1376,7 +1397,7 @@ Advancement: ADVANCE.
 
 #### 2026-11-06: Qwen3.5-9B advanced coding specialist (RTX 5070 CUDA, thinking-on)
 
-**WELP v1.0 Advanced Coding specialist**
+WELP v1.0 Advanced Coding specialist
 
 Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp CUDA on RTX 5070, thinking-on (specialist and scored-M3 surface) · `qwen35-9b-rtx5070-cuda-on-2026-11-06`.
 
@@ -1428,7 +1449,7 @@ Configuration: Q4_K_M (Unsloth publisher GGUF): Unsloth Q4_K_M GGUF, llama.cpp C
 - **Classification:** READY_WITH_GUARDRAILS (unchanged; new occupancy guardrail: at >=99.4% occupancy the model returns the absent-information value NOT_SPECIFIED under the literal key name 'zeta' instead of the required 'absent' key)
 - **Artifact classification:** High-quality quantized medium-fit text control (unchanged)
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -1535,7 +1556,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Submission reference: cmtwcn79807eups01faxxmyr1
 - verifiedRun: null (not claimed)
 <p><small>existing canonical submission audited for exact duplication; no new benchmark or submission performed</small></p>
@@ -1557,7 +1578,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `qwen35-9b-llamacpp-q8` |
 | Model | Qwen3.5-9B |
-| Producer | Alibaba (Qwen team); GGUF conversion by Unsloth |
+| Producer (event record) | Alibaba (Qwen team); GGUF conversion by Unsloth |
 | Official model | Qwen/Qwen3.5-9B @ `c202236235762e1c871ad0ccb60c8ee5ba337b9a` |
 | Tested artifact | Qwen3.5-9B-Q8_0.gguf (text-only conversion; Unsloth revision 3885219b6810b007914f3a7950a8d1b469d598a5) |
 | Precision | Q8_0 weights; f16 KV (primary surface); q4_0 KV (one alternate admission surface) |
@@ -1593,7 +1614,7 @@ Publication state: published.
 
 #### 2026-09-11: Context envelope completion
 
-**Context Envelope: llama.cpp Q8_0**
+Context Envelope — llama.cpp Q8_0
 
 Configuration: llama.cpp Q8_0 GGUF · `qwen35-9b-llamacpp-q8`.
 
@@ -1820,7 +1841,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-runtime-performance-2026-11-08/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-11
-- Acceptance basis (as recorded): Release-relevant deployment-attributed runtime measurements (runtime-performance section, six measurement observations) were retained VERIFIED_PASS in the accepted 2026-11-11 reconciliation and are covered by the owner HUMAN_ACCEPTED final release of 2026-11-11. Performance is deployment-attributed and is never model-quality credit; unavailable memory telemetry stays reported unavailable, never zero.
+- Historical acceptance basis (including publication scope at the time, not current site status): Release-relevant deployment-attributed runtime measurements (runtime-performance section, six measurement observations) were retained VERIFIED_PASS in the accepted 2026-11-11 reconciliation and are covered by the owner HUMAN_ACCEPTED final release of 2026-11-11. Performance is deployment-attributed and is never model-quality credit; unavailable memory telemetry stays reported unavailable, never zero.
 - Review source SHA-256: `ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4`
 
 | Section | Manifest SHA-256 |
@@ -1833,7 +1854,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-08`, event_id `qwen35-9b-rtx5070-cuda-runtime-performance-2026-11-08`, event_type `welp-recharacterization`, model_id `qwen35-9b`, profile_id `qwen35-9b-rtx5070-cuda-rtperf-on-2026-11-08`
 - Export source pin: repository-cache WumboLabs/evaluations @ `a8e5cc762eb9b0c52c9de870264d943841c2c8be` path models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-runtime-performance-2026-11-08/website-publication.json sha256 `28db53d0d546f411001081fc8d6a2e24098692c9f89585d78fd63d170caa7d76`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
 
 </details>
 
@@ -1845,7 +1866,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-m3-scored-remaining-2026-11-06/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-11
-- Acceptance basis (as recorded): Owner explicitly recorded HUMAN_ACCEPTED for full Agentic M3 on 2026-11-11 including its genuine negative results: Research and Repository units remain SCIENTIFICALLY_VALID_FAIL / FAIL exactly as scored; acceptance of M3 completion is not a PASS reclassification.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner explicitly recorded HUMAN_ACCEPTED for full Agentic M3 on 2026-11-11 including its genuine negative results: Research and Repository units remain SCIENTIFICALLY_VALID_FAIL / FAIL exactly as scored; acceptance of M3 completion is not a PASS reclassification.
 - Review source SHA-256: `ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4`
 
 | Section | Manifest SHA-256 |
@@ -1858,7 +1879,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-06`, event_id `qwen35-9b-rtx5070-cuda-m3-scored-remaining-2026-11-06`, event_type `welp-recharacterization`, model_id `qwen35-9b`, profile_id `qwen35-9b-rtx5070-cuda-on-2026-11-06`
 - Export source pin: repository-cache WumboLabs/evaluations @ `a8e5cc762eb9b0c52c9de870264d943841c2c8be` path models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-m3-scored-remaining-2026-11-06/website-publication.json sha256 `85b04153cbf3e517029010c887e4ee6c17bfa77c9ff9886549910d0d84b3d9e5`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
 
 </details>
 
@@ -1870,7 +1891,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-m3-scored-2026-11-06/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-11
-- Acceptance basis (as recorded): Owner explicitly recorded HUMAN_ACCEPTED for full Agentic M3 (agentic/3, checker/3, agentic-budget/1) on 2026-11-11 with the original caveats and negative results retained: readiness PASS and System PASS stand as originally scored; historical citation-exposure and receipt-form oracle caveats and the single deployment sample remain documented.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner explicitly recorded HUMAN_ACCEPTED for full Agentic M3 (agentic/3, checker/3, agentic-budget/1) on 2026-11-11 with the original caveats and negative results retained: readiness PASS and System PASS stand as originally scored; historical citation-exposure and receipt-form oracle caveats and the single deployment sample remain documented.
 - Review source SHA-256: `ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4`
 
 | Section | Manifest SHA-256 |
@@ -1884,7 +1905,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-06`, event_id `qwen35-9b-rtx5070-cuda-m3-scored-2026-11-06`, event_type `welp-recharacterization`, model_id `qwen35-9b`, profile_id `qwen35-9b-rtx5070-cuda-on-2026-11-06`
 - Export source pin: repository-cache WumboLabs/evaluations @ `a8e5cc762eb9b0c52c9de870264d943841c2c8be` path models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-m3-scored-2026-11-06/website-publication.json sha256 `bdf6d4c7abda39f19f2d654f8bcebc92c6f98edc5986fe20ba267babc3e151b7`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
 
 </details>
 
@@ -1896,7 +1917,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-tool-use-2026-11-06/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-11
-- Acceptance basis (as recorded): Owner HUMAN_ACCEPTED WELP v1.0 final release on 2026-11-11, covering this VERIFIED_PASS tool-use-advanced/1 evidence (selection, permission and recovery all PASS with executed-tool attribution); accepted as part of the eight-section release evidence.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner HUMAN_ACCEPTED WELP v1.0 final release on 2026-11-11, covering this VERIFIED_PASS tool-use-advanced/1 evidence (selection, permission and recovery all PASS with executed-tool attribution); accepted as part of the eight-section release evidence.
 - Review source SHA-256: `ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4`
 
 | Section | Manifest SHA-256 |
@@ -1909,7 +1930,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-06`, event_id `qwen35-9b-rtx5070-cuda-advanced-tool-use-2026-11-06`, event_type `welp-recharacterization`, model_id `qwen35-9b`, profile_id `qwen35-9b-rtx5070-cuda-atu-on-2026-11-06`
 - Export source pin: repository-cache WumboLabs/evaluations @ `a8e5cc762eb9b0c52c9de870264d943841c2c8be` path models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-tool-use-2026-11-06/website-publication.json sha256 `e78794075406259a229ebc794f57e802e040728b801411167052f6400c31493c`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
 
 </details>
 
@@ -1921,7 +1942,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-reasoning-2026-11-06/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-11
-- Acceptance basis (as recorded): Owner explicitly recorded HUMAN_ACCEPTED for WELP v1.0 Advanced Reasoning (reasoning-advanced/1) on 2026-11-11 with bounded diagnostic claims over the finite deterministic inventory and accepted ceilings; separate configurations are never averaged. Original outcomes retained: two PASS and one NOT_EVALUABLE (BUDGET_LIMITED); no reclassification.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner explicitly recorded HUMAN_ACCEPTED for WELP v1.0 Advanced Reasoning (reasoning-advanced/1) on 2026-11-11 with bounded diagnostic claims over the finite deterministic inventory and accepted ceilings; separate configurations are never averaged. Original outcomes retained: two PASS and one NOT_EVALUABLE (BUDGET_LIMITED); no reclassification.
 - Review source SHA-256: `ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4`
 
 | Section | Manifest SHA-256 |
@@ -1934,7 +1955,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-06`, event_id `qwen35-9b-rtx5070-cuda-advanced-reasoning-2026-11-06`, event_type `welp-recharacterization`, model_id `qwen35-9b`, profile_id `qwen35-9b-rtx5070-cuda-on-2026-11-06`
 - Export source pin: repository-cache WumboLabs/evaluations @ `a8e5cc762eb9b0c52c9de870264d943841c2c8be` path models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-reasoning-2026-11-06/website-publication.json sha256 `a4c78d20f05cde7da380cdbd7d9394bd238a0892dc6fedb804261fe07ced4721`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
 
 </details>
 
@@ -1946,7 +1967,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-long-context-2026-11-06/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-11
-- Acceptance basis (as recorded): Owner HUMAN_ACCEPTED WELP v1.0 final release on 2026-11-11, covering this VERIFIED_PASS long-context-advanced/1 evidence whose gate remains explicitly HUMAN_DIRECTED / EXPLORATORY with standard eligibility DEFERRED; it is not rewritten as ordinary capability-guided ADVANCE. Original outcomes retained: two PASS and one NOT_EVALUABLE (BUDGET_LIMITED).
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner HUMAN_ACCEPTED WELP v1.0 final release on 2026-11-11, covering this VERIFIED_PASS long-context-advanced/1 evidence whose gate remains explicitly HUMAN_DIRECTED / EXPLORATORY with standard eligibility DEFERRED; it is not rewritten as ordinary capability-guided ADVANCE. Original outcomes retained: two PASS and one NOT_EVALUABLE (BUDGET_LIMITED).
 - Review source SHA-256: `ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4`
 
 | Section | Manifest SHA-256 |
@@ -1959,7 +1980,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-06`, event_id `qwen35-9b-rtx5070-cuda-advanced-long-context-2026-11-06`, event_type `welp-recharacterization`, model_id `qwen35-9b`, profile_id `qwen35-9b-rtx5070-cuda-lc-on-2026-11-06`
 - Export source pin: repository-cache WumboLabs/evaluations @ `a8e5cc762eb9b0c52c9de870264d943841c2c8be` path models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-long-context-2026-11-06/website-publication.json sha256 `d38965ccf231553dacfa843cadeb8b783bd5b247d0c1ce29ebfbe83081369f7f`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
 
 </details>
 
@@ -1971,7 +1992,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-coding-2026-11-06/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-11
-- Acceptance basis (as recorded): Owner explicitly recorded HUMAN_ACCEPTED for WELP v1.0 Advanced Coding (coding-advanced/1) on 2026-11-11, with retained limitations: reference-model breadth, a diagnostic witness is not a population predictor, and no budget increase is implied. Original outcomes retained: two PASS units and one NOT_EVALUABLE (BUDGET_LIMITED) unit; no reclassification.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner explicitly recorded HUMAN_ACCEPTED for WELP v1.0 Advanced Coding (coding-advanced/1) on 2026-11-11, with retained limitations: reference-model breadth, a diagnostic witness is not a population predictor, and no budget increase is implied. Original outcomes retained: two PASS units and one NOT_EVALUABLE (BUDGET_LIMITED) unit; no reclassification.
 - Review source SHA-256: `ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4`
 
 | Section | Manifest SHA-256 |
@@ -1984,7 +2005,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-11-06`, event_id `qwen35-9b-rtx5070-cuda-advanced-coding-2026-11-06`, event_type `welp-recharacterization`, model_id `qwen35-9b`, profile_id `qwen35-9b-rtx5070-cuda-on-2026-11-06`
 - Export source pin: repository-cache WumboLabs/evaluations @ `a8e5cc762eb9b0c52c9de870264d943841c2c8be` path models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-coding-2026-11-06/website-publication.json sha256 `c5cdbd8cdd2a6bf03eab451d0cc9fc8e0c0fbcfc92151232c8c3f3efa8eb2475`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED.</small></p>
 
 </details>
 
@@ -1996,7 +2017,7 @@ Acceptance records, source pins and provenance for the results above.
 - Canonical citation (immutable commit/path pin): `https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-r9700-hip-m2-geometry-2026-10-22/REPORT.md`
 - Methodology snapshot: model-baseline/2
 - Scientific acceptance: schema welp-scientific-acceptance/1, decision HUMAN_ACCEPTED, reviewed 2026-11-11
-- Acceptance basis (as recorded): Owner-accepted Model/Core reference baseline (model-baseline/2) for the Qwen3.5-9B family, recorded in the accepted 2026-11-11 WELP v1.0 reconciliation report: VERIFIED_PASS evidence, 61 fixed identities, three-family diversity explicitly HUMAN_ACCEPTED. Original negatives, budget-limited identities and unscored answers are retained unchanged.
+- Historical acceptance basis (including publication scope at the time, not current site status): Owner-accepted Model/Core reference baseline (model-baseline/2) for the Qwen3.5-9B family, recorded in the accepted 2026-11-11 WELP v1.0 reconciliation report: VERIFIED_PASS evidence, 61 fixed identities, three-family diversity explicitly HUMAN_ACCEPTED. Original negatives, budget-limited identities and unscored answers are retained unchanged.
 - Review source SHA-256: `ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4`
 
 | Section | Manifest SHA-256 |
@@ -2009,7 +2030,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-10-22`, event_id `qwen35-9b-r9700-hip-m2-geometry-2026-10-22`, event_type `welp-recharacterization`, model_id `qwen35-9b`, profile_id `qwen35-9b-r9700-hip-on-2026-10-22`
 - Export source pin: repository-cache WumboLabs/evaluations @ `a8e5cc762eb9b0c52c9de870264d943841c2c8be` path models/qwen35-9b/events/qwen35-9b-r9700-hip-m2-geometry-2026-10-22/website-publication.json sha256 `cf54b1295fde52b69d5e9e15e792a3c40b6458e920024289edc4374ee5aefea6`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED. Owner-authorized registry headline correction (2026-11-30): see ERRATUM-2026-11-30.md in this event directory; no scientific evidence changed.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP v1.0 event. Scientific acceptance recorded via welp-scientific-acceptance/1 (see website-publication.json scientific_acceptance; review_source_sha256 ad697f53f0c4ddfbb89e9c04eb0caa4da1eecc88019c708ee8a1b2461e5e8cc4 binds the private owner decision source). Pinned at the registry commit: canonical_evidence cites the event-introduction commit carrying REPORT.md bytes; source pins the website-publication.json bytes at that commit. Website disposition stays WEBSITE_READY until a fresh accepted-export update records the immutable citation and flips WEBSITE_PUBLISHED. Owner-authorized registry headline correction (2026-11-30): see ERRATUM-2026-11-30.md in this event directory; no scientific evidence changed.</small></p>
 
 </details>
 

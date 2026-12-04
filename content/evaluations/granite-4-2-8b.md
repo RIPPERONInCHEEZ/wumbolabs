@@ -94,7 +94,7 @@ Expand an event to see its results and supporting evidence.
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -104,7 +104,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>SUBMITTED/NEW, service record cmug9qe0i0d5wlq01lep45uua (APPROVED, verifiedRun false)</small></p>
@@ -120,7 +120,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `granite-4.2-8b-q4-k-m-llamacpp-b10999-rtx5070-deployment` |
 | Model | Granite 4.2 8B |
-| Producer | not recorded |
+| Producer (model catalog) | IBM (ibm-granite) |
 | Tested artifact | not recorded |
 | Precision | not recorded |
 | Artifact SHA-256 | `16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311` |
@@ -154,7 +154,7 @@ Publication state: published.
 
 #### 2026-09-24: First published evaluation via linked completion of the methodology-repair predecessor (official Q4_K_M, upstream llama.cpp b10999)
 
-**WELP Initial Evaluation: IBM Granite 4.2 8B (reasoning-on)**
+WELP Initial Evaluation — IBM Granite 4.2 8B (reasoning-on)
 
 Configuration: llama.cpp official Q4_K_M (reasoning-on, deployment sampler, 32K) · `granite-4.2-8b-q4-k-m-llamacpp-b10999-rtx5070-deployment`.
 
@@ -217,6 +217,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-24`, event_id `granite-42-8b-rtx5070-welp-context-completion-20260924`, event_type `initial-evaluation`, model_id `granite-4.2-8b`, predecessor_campaign `granite-4.2-8b-rtx5070-welp-characterization-2026-09-24`, profile_id `granite-4.2-8b-q4-k-m-llamacpp-b10999-rtx5070-deployment`, profile_status `current`
 - Export source pin: repository-cache WumboLabs/evaluations @ `250afdf042677d8c6dc19275c357ad0f5a2b870a` path models/granite-4.2-8b/events/granite-42-8b-rtx5070-welp-context-completion-20260924/website-publication.json sha256 `978d09e20e166ff7ecec559a1b10a5a7d3de10292aa663ac3e6ce6e018cced1b`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP linked completion event under the consolidated architecture. The retained COMPLETE_WITH_GAPS predecessor campaign is preserved unchanged and unpublished; every raw evidence file is reused byte-identically (size + SHA-256 verified); only the answerless context cell&#x27;s disposition/outcome is re-derived from original raw bytes under welp-context 0.3.0-draft.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP linked completion event under the consolidated architecture. The retained COMPLETE_WITH_GAPS predecessor campaign is preserved unchanged and unpublished; every raw evidence file is reused byte-identically (size + SHA-256 verified); only the answerless context cell&#x27;s disposition/outcome is re-derived from original raw bytes under welp-context 0.3.0-draft.</small></p>
 
 </details>

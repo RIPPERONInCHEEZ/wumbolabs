@@ -108,7 +108,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-07-15: vLLM fingerprint live smoke
 
-**Specialized Test: runtime fingerprint**
+Specialized Test — runtime fingerprint
 
 Configuration: vLLM BF16 (cross-runtime lane) · `qwen2.5-3b-vllm-bf16`.
 
@@ -173,7 +173,7 @@ proof. Values are attributed to the tested artifact, runtime, hardware, suite, a
 
 #### 2026-07-15: Cross-runtime comparison: llama.cpp F16 vs vLLM BF16
 
-**Benchmark Only: cross-runtime methodology lane**
+Benchmark Only — cross-runtime methodology lane
 
 Configuration: llama.cpp F16 (comparison reference) · `qwen2.5-3b-llamacpp-f16`.
 

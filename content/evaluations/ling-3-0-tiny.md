@@ -95,7 +95,7 @@ Expand an event to see its results and supporting evidence.
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -105,7 +105,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>the engine-native llama-bench record does not exercise the reasoning control, so both reasoning profiles share this record</small></p>
@@ -121,7 +121,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment` |
 | Model | Ling 3.0 Tiny |
-| Producer | not recorded |
+| Producer (model catalog) | inclusionAI (Ant Group) |
 | Tested artifact | not recorded |
 | Precision | not recorded |
 | Artifact SHA-256 | `9299a9e5cbc540597619e252a41fd671faa4e84e619e3cea816542c84e19f0d6` |
@@ -155,7 +155,7 @@ Publication state: published.
 
 #### 2026-09-25: Reasoning On classification re-derived under the 2026-09-25 reasoning-profiles snapshot from retained hash-bound evidence (no new inference)
 
-**WELP Reasoning-Profile Re-derivation: Ling 3.0 Tiny (Reasoning On, publisher default)**
+WELP Reasoning-Profile Re-derivation — Ling 3.0 Tiny (Reasoning On, publisher default)
 
 Configuration: llama.cpp official Q8_0 (reasoning-on, deployment sampler, 32K) · `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment`.
 
@@ -205,7 +205,7 @@ Configuration: llama.cpp official Q8_0 (reasoning-on, deployment sampler, 32K) �
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -215,7 +215,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>this profile's own bench re-measurement; consistent with the existing service record (benchmark does not exercise the reasoning control; no duplicate submitted)</small></p>
@@ -231,7 +231,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off` |
 | Model | Ling 3.0 Tiny |
-| Producer | not recorded |
+| Producer (model catalog) | inclusionAI (Ant Group) |
 | Tested artifact | not recorded |
 | Precision | not recorded |
 | Artifact SHA-256 | `9299a9e5cbc540597619e252a41fd671faa4e84e619e3cea816542c84e19f0d6` |
@@ -265,7 +265,7 @@ Publication state: published.
 
 #### 2026-09-25: Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model
 
-**WELP Reasoning-Profile Characterization: Ling 3.0 Tiny (Reasoning Off, supported alternate)**
+WELP Reasoning-Profile Characterization — Ling 3.0 Tiny (Reasoning Off, supported alternate)
 
 Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off`.
 
@@ -315,7 +315,7 @@ Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) 
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -325,7 +325,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 <p><small>this profile's own bench re-measurement; consistent with the existing service record (benchmark does not exercise the reasoning control; no duplicate submitted)</small></p>
@@ -341,7 +341,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off` |
 | Model | Ling 3.0 Tiny |
-| Producer | not recorded |
+| Producer (model catalog) | inclusionAI (Ant Group) |
 | Tested artifact | not recorded |
 | Precision | not recorded |
 | Artifact SHA-256 | `9299a9e5cbc540597619e252a41fd671faa4e84e619e3cea816542c84e19f0d6` |
@@ -375,7 +375,7 @@ Publication state: published.
 
 #### 2026-09-25: First WELP Agentic section execution: three bounded tool tasks through the pinned harness in a disposable offline sandbox; methodology-validation event on a known model
 
-**WELP Agentic: Ling 3.0 Tiny (Reasoning Off; methodology validation)**
+WELP Agentic — Ling 3.0 Tiny (Reasoning Off; methodology validation)
 
 Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) · `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off`.
 
@@ -425,7 +425,7 @@ Configuration: llama.cpp official Q8_0 (Reasoning Off, deployment sampler, 32K) 
 - **Outcome:** COMPLETE_PASS
 - **Classification:** not recorded
 
-Publication state: published.
+Website publication: published.
 
 
 </details>
@@ -435,7 +435,7 @@ Publication state: published.
 
 #### LocalMaxxing
 
-- Status: SUBMITTED
+- Status as recorded: SUBMITTED
 - Submission reference: not recorded
 - verifiedRun: null (not claimed)
 
@@ -450,7 +450,7 @@ Publication state: published.
 |---|---|
 | Profile identity | `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment` |
 | Model | Ling 3.0 Tiny |
-| Producer | not recorded |
+| Producer (model catalog) | inclusionAI (Ant Group) |
 | Tested artifact | not recorded |
 | Precision | not recorded |
 | Artifact SHA-256 | `9299a9e5cbc540597619e252a41fd671faa4e84e619e3cea816542c84e19f0d6` |
@@ -484,7 +484,7 @@ Publication state: published.
 
 #### 2026-09-24: Second WELP stabilization-cohort campaign: hybrid-attention MoE characterized end-to-end on the pinned runtime (official Q8_0)
 
-**WELP Initial Evaluation: inclusionAI Ling 3.0 Tiny (reasoning-on)**
+WELP Initial Evaluation — inclusionAI Ling 3.0 Tiny (reasoning-on)
 
 Configuration: llama.cpp official Q8_0 (reasoning-on, deployment sampler, 32K) · `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment`.
 
@@ -564,7 +564,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-25`, event_id `ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925`, event_type `follow-up`, evidence_scope `['reliability', 'context', 'capabilities', 'performance', 'localmaxxing', 'model-classification']`, model_id `ling-3.0-tiny`, profile_id `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment`, profile_status `current`, related_profile_ids `['ling-3-0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off']`
 - Export source pin: repository-cache WumboLabs/evaluations @ `c41e09b5909f633e3d9093747398e162e17a50c4` path models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925/website-publication.json sha256 `84a8a7153682ff4d311ffc082b04758ddae1662a73983164c309b14dfb74f2e3`
 
-<p><small>Publication provenance note (as recorded): Reuse/re-derivation event under welp-reasoning-topology-0.1.0-draft: full migration matrix (REUSE/RE-DERIVED/INCOMPARABLE) in the campaign&#x27;s REUSE-MIGRATION.md; the source event stays immutable. Executed under snapshot welp-next-snapshot-2026-09-25-reasoning-profiles (WELP commit 193cb645c81440cc1232447f3ebc32a8197a7f3e, DRAFT - NOT v1.0).</small></p>
+<p><small>Historical publication provenance note (as recorded): Reuse/re-derivation event under welp-reasoning-topology-0.1.0-draft: full migration matrix (REUSE/RE-DERIVED/INCOMPARABLE) in the campaign&#x27;s REUSE-MIGRATION.md; the source event stays immutable. Executed under snapshot welp-next-snapshot-2026-09-25-reasoning-profiles (WELP commit 193cb645c81440cc1232447f3ebc32a8197a7f3e, DRAFT - NOT v1.0).</small></p>
 
 </details>
 
@@ -577,7 +577,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-25`, event_id `ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925`, event_type `follow-up`, evidence_scope `['reliability', 'context', 'capabilities', 'performance', 'localmaxxing', 'model-classification']`, model_id `ling-3.0-tiny`, profile_id `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off`, profile_status `current-alternate`, related_profile_ids `['ling-3-0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment']`
 - Export source pin: repository-cache WumboLabs/evaluations @ `c41e09b5909f633e3d9093747398e162e17a50c4` path models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925/website-publication.json sha256 `5a5374c9e13a9ca7fcc89e7e8bbf48be18d7d5933f42685988b1f309192959a3`
 
-<p><small>Publication provenance note (as recorded): Full independent WELP profile campaign under welp-next-snapshot-2026-09-25-reasoning-profiles (WELP commit 193cb645c81440cc1232447f3ebc32a8197a7f3e, DRAFT - NOT v1.0); artifact restored from the verified canonical archive with SHA-256 re-verification; LocalMaxxing VERIFIED_EXISTING (the llama-bench record does not exercise the reasoning control).</small></p>
+<p><small>Historical publication provenance note (as recorded): Full independent WELP profile campaign under welp-next-snapshot-2026-09-25-reasoning-profiles (WELP commit 193cb645c81440cc1232447f3ebc32a8197a7f3e, DRAFT - NOT v1.0); artifact restored from the verified canonical archive with SHA-256 re-verification; LocalMaxxing VERIFIED_EXISTING (the llama-bench record does not exercise the reasoning control).</small></p>
 
 </details>
 
@@ -590,7 +590,7 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-25`, event_id `ling-3-0-tiny-rtx5070-welp-agentic-20260925`, event_type `welp-agentic-methodology-validation`, evidence_scope `['agentic-task-outcomes', 'agentic-methodology-validation']`, model_id `ling-3.0-tiny`, profile_id `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off`, profile_status `current-alternate`
 - Export source pin: repository-cache WumboLabs/evaluations @ `0382fc7dd89fd403869fa3d81830adc15233da7b` path models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-agentic-20260925/website-publication.json sha256 `5044e15ea13bbfc65819cac929429e7357b2ce43f8bff52dba2ee8f32f049ce6`
 
-<p><small>Publication provenance note (as recorded): METHODOLOGY_VALIDATION event under welp-next-snapshot-2026-09-25-model-agentic (WELP commit 5f611de36e44a2d06fa41acd75aa62dcf66c0edb, DRAFT - NOT v1.0). Agentic verdict reported independently of the Model verdict; never averaged.</small></p>
+<p><small>Historical publication provenance note (as recorded): METHODOLOGY_VALIDATION event under welp-next-snapshot-2026-09-25-model-agentic (WELP commit 5f611de36e44a2d06fa41acd75aa62dcf66c0edb, DRAFT - NOT v1.0). Agentic verdict reported independently of the Model verdict; never averaged.</small></p>
 
 </details>
 
@@ -603,6 +603,6 @@ Acceptance records, source pins and provenance for the results above.
 - Export identity: event_date `2026-09-24`, event_id `ling-3-0-tiny-rtx5070-welp-characterization-20260924`, event_type `initial-evaluation`, model_id `ling-3.0-tiny`, profile_id `ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment`, profile_status `current`
 - Export source pin: repository-cache WumboLabs/evaluations @ `719810861ab6d02136ea68fdd5d5e4e34e3e4ddb` path models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-characterization-20260924/website-publication.json sha256 `128e900f0a2f3965b0833ad30c7ec5f5654a82b07e3a3cea9571ba2ca0f83871`
 
-<p><small>Publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; the campaign completed on the success branch with zero methodology defects (WELP stabilization campaign CLEAN, clean-count 2). Executed under snapshot welp-next-snapshot-2026-09-24-context-outcome-repair (WELP commit ead28bde1ea9bce20cec6b3930125016068a8bbc, DRAFT - NOT v1.0); classification contract welp-final-classification-0.4.0-draft; verdict NOT_READY (R-C3) with campaign execution COMPLETE_PASS.</small></p>
+<p><small>Historical publication provenance note (as recorded): Native current-WELP event under the consolidated architecture; the campaign completed on the success branch with zero methodology defects (WELP stabilization campaign CLEAN, clean-count 2). Executed under snapshot welp-next-snapshot-2026-09-24-context-outcome-repair (WELP commit ead28bde1ea9bce20cec6b3930125016068a8bbc, DRAFT - NOT v1.0); classification contract welp-final-classification-0.4.0-draft; verdict NOT_READY (R-C3) with campaign execution COMPLETE_PASS.</small></p>
 
 </details>
