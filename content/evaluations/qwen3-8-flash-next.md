@@ -543,7 +543,7 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): seed 42, temperature 1.0, top_k 20, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 196,608 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/1c679de75e465369273d984a5f0d114d17c2b4d5/models/qwen3.8-flash-next/profiles/qwen3.8-flash-next-strata-r9700-hip-v11-on-2026-11-11/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/2186598448872fad02adf0c04a7940336c517e57/models/qwen3.8-flash-next/profiles/qwen3.8-flash-next-strata-r9700-hip-v11-on-2026-11-11/profile.json)
 
 Events on this configuration:
 
@@ -559,7 +559,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/1c679de75e465369273d984a5f0d114d17c2b4d5/models/qwen3.8-flash-next)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/2186598448872fad02adf0c04a7940336c517e57/models/qwen3.8-flash-next)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-11-11 Advanced Tool Use + Model/Core + Runtime Performance</summary>

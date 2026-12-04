@@ -2,7 +2,7 @@
 title = "Qwen4-35B-A3B"
 description = "Tested configurations, results, and original evidence for Qwen4-35B-A3B."
 template = "lab_model.html"
-weight = 5
+weight = 7
 
 [extra]
 kind = "model"
@@ -12,9 +12,8 @@ findings_first = true
 catalog_artifact = "GGUF · UD-IQ4_XS"
 catalog_profile_id = "qwen4-35b-a3b-r9700-vulkan-b12969-batch07-on-2026-12-03"
 profile_count = 1
-event_count = 1
-latest_evidence_date = 2026-12-03
-opening_condition = "UD-IQ4_XS · AI PRO R9700 · llama.cpp b12969 (Vulkan) · Reasoning on"
+event_count = 2
+latest_evidence_date = 2026-12-04
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
@@ -43,7 +42,7 @@ opening_condition = "UD-IQ4_XS · AI PRO R9700 · llama.cpp b12969 (Vulkan) · R
 
 Performance: 2 of 2 workloads measured (not scored).
 
-<p class="evaluation-card-source"><a href="#qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03">2026-12-03 event</a></p>
+<p class="evaluation-card-source"><a href="#qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03">2026-12-03 event</a> · UD-IQ4_XS · AI PRO R9700 · llama.cpp b12969 (Vulkan) · Reasoning on</p>
 
 </article>
 
@@ -57,25 +56,11 @@ Performance: 2 of 2 workloads measured (not scored).
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
 </div>
 
-<p class="evaluation-card-source"><a href="#qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03">2026-12-03 event</a></p>
-
-</article>
-
-<article class="evaluation-finding">
-
-### Context
-
-**16,384 tokens configured**
-
-7/8 Practical Context probes passed (practical-context/3). Measured 99.170–99.658% of task-specific prompt targets; largest rendered prompt 8,164 tokens. Configured 16,384 is not a useful-context default or maximum.
-
-<p class="evaluation-card-source"><a href="#qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03">2026-12-03 event</a></p>
+<p class="evaluation-card-source"><a href="#qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03">2026-12-03 event</a> · UD-IQ4_XS · AI PRO R9700 · llama.cpp b12969 (Vulkan) · Reasoning on</p>
 
 </article>
 
 </div>
-
-[Jump to measurements](#qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03-measurements)
 
 
 
@@ -117,7 +102,6 @@ Expand an event to see its results and supporting evidence.
 <li><strong>Model/Core:</strong> 50 PASS · 9 FAIL · 59 scored. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Context 1 FAIL · Instruction following 1 FAIL · Reasoning 2 FAIL · Reliability 5 FAIL</li>
 <li><strong>Advanced Coding:</strong> 3 PASS · 3 recorded</li>
-<li class="evaluation-brief-note">7/8 Practical Context probes passed (practical-context/3). Measured 99.170–99.658% of task-specific prompt targets; largest rendered prompt 8,164 tokens. Configured 16,384 is not a useful-context default or maximum.</li>
 </ul>
 </div>
 <div class="evaluation-event-links">
@@ -390,6 +374,83 @@ Configuration: UD-IQ4_XS: llama.cpp / AMD Radeon AI PRO R9700 / Vulkan, reasonin
 
 </article>
 
+<article class="evaluation-event" id="qwen4-35b-a3b-localmaxxing-2026-12-04">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-12-04">2026-12-04</time>
+<h3><a href="#qwen4-35b-a3b-localmaxxing-2026-12-04">Dedicated LocalMaxxing speed benchmark</a></h3>
+<p class="evaluation-condition">UD-IQ4_XS · AI PRO R9700 · llama.cpp (Vulkan) b12969</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>95.62 tok/s native generation on AMD Radeon AI PRO R9700 / Vulkan (UD-IQ4_XS); LocalMaxxing approved and verified.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/qwen4-35b-a3b/events/qwen4-35b-a3b-localmaxxing-2026-12-04/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="publication-citation" id="qwen4-35b-a3b-localmaxxing-2026-12-04-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Dedicated LocalMaxxing speed benchmark (2026-12-04). Event: qwen4-35b-a3b-localmaxxing-2026-12-04. Configuration: qwen4-35b-a3b-r9700-vulkan-b12969-batch07-on-2026-12-03. Original evidence: https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/qwen4-35b-a3b/events/qwen4-35b-a3b-localmaxxing-2026-12-04/REPORT.md.</p>
+<p><a href="#qwen4-35b-a3b-localmaxxing-2026-12-04" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
+
+##### Dedicated LocalMaxxing speed benchmark
+
+[View the public LocalMaxxing run](https://www.localmaxxing.com/en/models/unsloth/Qwen4-35B-A3B-GGUF?run=cmx992mqz01ebmf01vwpb92kh) (`cmx992mqz01ebmf01vwpb92kh`). Service status: **APPROVED**; verified run: **yes**.
+
+| Measurement | Value |
+|---|---:|
+| Native generation | 95.62 tok/s |
+| Native prefill | 1061.13 tok/s |
+| Client time to first token | 226.37 ms |
+| Prompt / completion | 239 / 1024 tokens |
+| Configured context capacity | 16,384 tokens |
+
+###### Tested deployment
+
+- Accelerator: AMD Radeon AI PRO R9700; one benchmark GPU.
+- Runtime: llama.cpp `b12969-74e7f44650e264c311e777cd894e24f9847dc050`; native backend: Vulkan. Official b12969 Ubuntu x64 Vulkan release; isolated Qwen4; Mesa RADV 26.2.8.
+- Model artifact: unsloth/Qwen4-35B-A3B-GGUF; revision 0813a7b787906bca5b033be7a99fc952497374c5; GGUF UD-IQ4_XS; 20,516,282,464 bytes, SHA-256 513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c; 11,520,258,240 bytes, SHA-256 419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4.
+- Native reasoning: on (high native default, thinking preserved; CPU-mapped n-gram table).
+
+###### Measurement scope
+
+LocalMaxxing canonical `code-v1`, temperature 0, one slot, two warmups and five timed requests. No prompt reuse was recorded; each request used a fresh nonce. Decode is the median timed observation; prefill and TTFT come from that same observation. Completion counts include native reasoning, with no separately measured reasoning-token breakdown. TTFT ends at the first streamed reasoning or content delta.
+
+This is a **dedicated LocalMaxxing benchmark**, not a WELP performance observation, scientific score, context validation, or serving recommendation.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-12-04: Dedicated LocalMaxxing speed benchmark
+
+Benchmark Only: LocalMaxxing
+
+Configuration: UD-IQ4_XS: llama.cpp / AMD Radeon AI PRO R9700 / Vulkan, reasoning ON, native high default · `qwen4-35b-a3b-r9700-vulkan-b12969-batch07-on-2026-12-03`.
+
+- Evidence maturity: BENCHMARK_ONLY
+- Recorded status: BENCHMARK_ONLY (LocalMaxxing; not WELP)
+
+</details>
+
+
+</details>
+
+</article>
+
 </div>
 
 <a id="limitations"></a>
@@ -409,7 +470,7 @@ Expand a configuration to see its settings and related events.
 <div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>UD-IQ4_XS: llama.cpp / AMD Radeon AI PRO R9700 / Vulkan, reasoning ON, native high default<small>GGUF · UD-IQ4_XS · llama.cpp b12969 (Vulkan) · AI PRO R9700 · 16,384-token configured capacity · reasoning ON · 1 event</small></summary>
+<summary>UD-IQ4_XS: llama.cpp / AMD Radeon AI PRO R9700 / Vulkan, reasoning ON, native high default<small>GGUF · UD-IQ4_XS · llama.cpp b12969 (Vulkan) · AI PRO R9700 · 16,384-token configured capacity · reasoning ON · 2 events</small></summary>
 
 - Full profile name: UD-IQ4_XS: llama.cpp / AMD Radeon AI PRO R9700 / Vulkan, reasoning ON, native high default.
 - Profile identity: `qwen4-35b-a3b-r9700-vulkan-b12969-batch07-on-2026-12-03`.
@@ -423,10 +484,11 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 1.0, top_k 20, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/1c679de75e465369273d984a5f0d114d17c2b4d5/models/qwen4-35b-a3b/profiles/qwen4-35b-a3b-r9700-vulkan-b12969-batch07-on-2026-12-03/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/2186598448872fad02adf0c04a7940336c517e57/models/qwen4-35b-a3b/profiles/qwen4-35b-a3b-r9700-vulkan-b12969-batch07-on-2026-12-03/profile.json)
 
 Events on this configuration:
 
+- [Dedicated LocalMaxxing speed benchmark (2026-12-04)](/evaluations/qwen4-35b-a3b#qwen4-35b-a3b-localmaxxing-2026-12-04); status: BENCHMARK_ONLY (LocalMaxxing; not WELP)
 - [Qwen4-35B-A3B: Model/Core and Advanced Coding (2026-12-03)](/evaluations/qwen4-35b-a3b#qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03); status: NOT_ASSIGNED
 
 </details>
@@ -439,7 +501,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/1c679de75e465369273d984a5f0d114d17c2b4d5/models/qwen4-35b-a3b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/2186598448872fad02adf0c04a7940336c517e57/models/qwen4-35b-a3b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-12-03 Model/Core + Advanced Coding</summary>

@@ -146,7 +146,7 @@ Expand a configuration to see its settings and related events.
 - Status: specialized.
 - Artifact (as recorded): Upstream identity unresolved; retained public evidence describes a 3,803,452,480-byte Q1_0 artifact fingerprint.
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/1c679de75e465369273d984a5f0d114d17c2b4d5/models/bonsai-27b/profiles/bonsai-27b-q1-0-llamacpp/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/2186598448872fad02adf0c04a7940336c517e57/models/bonsai-27b/profiles/bonsai-27b-q1-0-llamacpp/profile.json)
 
 Events on this configuration:
 
@@ -162,7 +162,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/1c679de75e465369273d984a5f0d114d17c2b4d5/models/bonsai-27b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/2186598448872fad02adf0c04a7940336c517e57/models/bonsai-27b)
 
 ### Legacy provenance
 

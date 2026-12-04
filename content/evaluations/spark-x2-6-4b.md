@@ -2,19 +2,18 @@
 title = "Spark-X2.6-4B"
 description = "Tested configurations, results, and original evidence for Spark-X2.6-4B."
 template = "lab_model.html"
-weight = 10
+weight = 9
 
 [extra]
 kind = "model"
 model_id = "spark-x2.6-4b"
 vendor = "XHToken (SparkLLM Team, iFlytek)"
 findings_first = true
-catalog_artifact = "GGUF · Q4_K_M"
-catalog_profile_id = "spark-x2.6-4b-rtx5070-cuda-batch05-on-2026-11-28"
-profile_count = 1
-event_count = 1
-latest_evidence_date = 2026-11-28
-opening_condition = "Q4_K_M · RTX 5070 · llama.cpp b12556 (CUDA) · Reasoning on"
+catalog_artifact = "Q4_K_M"
+catalog_profile_id = "spark-x2.6-4b-rtx5070-cuda-localmaxxing-2026-12-04"
+profile_count = 2
+event_count = 2
+latest_evidence_date = 2026-12-04
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
@@ -29,6 +28,8 @@ opening_condition = "Q4_K_M · RTX 5070 · llama.cpp b12556 (CUDA) · Reasoning 
 
 ## At a glance
 
+Each finding belongs to its named configuration and date.
+
 <div class="evaluation-findings">
 
 <article class="evaluation-finding">
@@ -41,7 +42,7 @@ opening_condition = "Q4_K_M · RTX 5070 · llama.cpp b12556 (CUDA) · Reasoning 
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
 </div>
 
-<p class="evaluation-card-source"><a href="#spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28">2026-11-28 event</a></p>
+<p class="evaluation-card-source"><a href="#spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28">2026-11-28 event</a> · Q4_K_M · RTX 5070 · llama.cpp b12556 (CUDA) · Reasoning on</p>
 
 </article>
 
@@ -57,25 +58,11 @@ opening_condition = "Q4_K_M · RTX 5070 · llama.cpp b12556 (CUDA) · Reasoning 
 
 9 budget-limited capability checks outside the scored denominator. Performance: 1 of 2 workloads measured (not scored).
 
-<p class="evaluation-card-source"><a href="#spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28">2026-11-28 event</a></p>
-
-</article>
-
-<article class="evaluation-finding">
-
-### Context
-
-**16,384 tokens configured**
-
-Eight bounded practical-context/3 probes; 99.040–99.683% of task-specific targets, largest rendered prompt 8,166 tokens. Configured 16,384 is not a useful-context default or maximum.
-
-<p class="evaluation-card-source"><a href="#spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28">2026-11-28 event</a></p>
+<p class="evaluation-card-source"><a href="#spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28">2026-11-28 event</a> · Q4_K_M · RTX 5070 · llama.cpp b12556 (CUDA) · Reasoning on</p>
 
 </article>
 
 </div>
-
-[Jump to measurements](#spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28-measurements)
 
 
 
@@ -99,7 +86,6 @@ Expand an event to see its results and supporting evidence.
 <li><strong>Advanced Reasoning:</strong> 3 PASS · 3 recorded</li>
 <li><strong>Model/Core:</strong> 46 PASS · 4 FAIL · 50 scored. 9 budget-limited capability checks outside the scored denominator. Performance: 1 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Reasoning 1 FAIL · Reliability 3 FAIL</li>
-<li class="evaluation-brief-note">Eight bounded practical-context/3 probes; 99.040–99.683% of task-specific targets, largest rendered prompt 8,166 tokens. Configured 16,384 is not a useful-context default or maximum.</li>
 </ul>
 </div>
 <div class="evaluation-event-links">
@@ -334,6 +320,83 @@ Configuration: Q4_K_M: llama.cpp / NVIDIA GeForce RTX 5070 / CUDA, native reason
 
 </article>
 
+<article class="evaluation-event" id="spark-x2-6-4b-localmaxxing-2026-12-04">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-12-04">2026-12-04</time>
+<h3><a href="#spark-x2-6-4b-localmaxxing-2026-12-04">Dedicated LocalMaxxing speed benchmark</a></h3>
+<p class="evaluation-condition">Q4_K_M · RTX 5070 · llama.cpp (CUDA) b12556</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>105.56 tok/s native generation on NVIDIA GeForce RTX 5070 / CUDA (Q4_K_M); LocalMaxxing approved and verified.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/spark-x2.6-4b/events/spark-x2-6-4b-localmaxxing-2026-12-04/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="publication-citation" id="spark-x2-6-4b-localmaxxing-2026-12-04-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Dedicated LocalMaxxing speed benchmark (2026-12-04). Event: spark-x2-6-4b-localmaxxing-2026-12-04. Configuration: spark-x2.6-4b-rtx5070-cuda-localmaxxing-2026-12-04. Original evidence: https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/spark-x2.6-4b/events/spark-x2-6-4b-localmaxxing-2026-12-04/REPORT.md.</p>
+<p><a href="#spark-x2-6-4b-localmaxxing-2026-12-04" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
+
+##### Dedicated LocalMaxxing speed benchmark
+
+[View the public LocalMaxxing run](https://www.localmaxxing.com/en/models/XHToken/Spark-X2.6-4B-GGUF?run=cmx9dehk401gfmf017gup43v3) (`cmx9dehk401gfmf017gup43v3`). Service status: **APPROVED**; verified run: **yes**.
+
+| Measurement | Value |
+|---|---:|
+| Native generation | 105.56 tok/s |
+| Native prefill | 3703.99 tok/s |
+| Client time to first token | 83.22 ms |
+| Prompt / completion | 292 / 1024 tokens |
+| Configured context capacity | 16,384 tokens |
+
+###### Tested deployment
+
+- Accelerator: NVIDIA GeForce RTX 5070; one benchmark GPU.
+- Runtime: llama.cpp `b12556-50518b64c6f2191a116d2760042f106c4b3387d7`; native backend: CUDA. CUDA 12.8.1, native SM120a Release, NVIDIA driver 595.112.07; b12556 candidate; FlashAttention off.
+- Model artifact: XHToken/Spark-X2.6-4B-GGUF; revision 9d716770ac7477776de5f891f70cdf98b003a5cd; GGUF Q4_K_M; 3543441312 bytes; sha256 91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9.
+- Native reasoning: on (high; FlashAttention off).
+
+###### Measurement scope
+
+LocalMaxxing canonical `code-v1`, temperature 0, one slot, two warmups and five timed requests. No prompt reuse was recorded; each request used a fresh nonce. Decode is the median timed observation; prefill and TTFT come from that same observation. Completion counts include native reasoning, with no separately measured reasoning-token breakdown. TTFT ends at the first streamed reasoning or content delta.
+
+This is a **dedicated LocalMaxxing benchmark**, not a WELP performance observation, scientific score, context validation, or serving recommendation. Spark’s accepted WELP Model/Core result remains **PARTIALLY_COMPLETE**: one of two WELP performance workloads was measured. The RTX 5070 was explicitly selected; the monitoring samples showed a secondary 90 MiB process allocation on the RTX 2060 SUPER at 0% sampled utilization.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-12-04: Dedicated LocalMaxxing speed benchmark
+
+Benchmark Only: LocalMaxxing
+
+Configuration: Q4_K_M: llama.cpp / RTX 5070 CUDA, dedicated LocalMaxxing · `spark-x2.6-4b-rtx5070-cuda-localmaxxing-2026-12-04`.
+
+- Evidence maturity: BENCHMARK_ONLY
+- Recorded status: BENCHMARK_ONLY (LocalMaxxing; not WELP)
+
+</details>
+
+
+</details>
+
+</article>
+
 </div>
 
 <a id="limitations"></a>
@@ -372,11 +435,28 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 1.0, top_k 0, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/1c679de75e465369273d984a5f0d114d17c2b4d5/models/spark-x2.6-4b/profiles/spark-x2.6-4b-rtx5070-cuda-batch05-on-2026-11-28/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/2186598448872fad02adf0c04a7940336c517e57/models/spark-x2.6-4b/profiles/spark-x2.6-4b-rtx5070-cuda-batch05-on-2026-11-28/profile.json)
 
 Events on this configuration:
 
 - [Spark-X2.6-4B: partial Model/Core and Advanced Reasoning (2026-11-28)](/evaluations/spark-x2-6-4b#spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28); status: NOT_ASSIGNED
+
+</details>
+
+<details class="lab-findings-configs">
+<summary>Q4_K_M: llama.cpp / RTX 5070 CUDA, dedicated LocalMaxxing<small>Q4_K_M · llama.cpp (CUDA) b12556 · RTX 5070 · 1 event</small></summary>
+
+- Full profile name: Q4_K_M: llama.cpp / RTX 5070 CUDA, dedicated LocalMaxxing.
+- Profile identity: `spark-x2.6-4b-rtx5070-cuda-localmaxxing-2026-12-04`.
+- Status: specialized.
+- Deployment topology (as recorded): Native reasoning on (high); FlashAttention off; one slot; 16384 configured tokens; NVIDIA 595.112.07; dedicated LocalMaxxing benchmark, not a serving recommendation.
+- Artifact (as recorded): XHToken/Spark-X2.6-4B-GGUF; revision 9d716770ac7477776de5f891f70cdf98b003a5cd; GGUF Q4_K_M; 3543441312 bytes; sha256 91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9
+- Runtime (as recorded): llama.cpp (CUDA) b12556-50518b64c6f2191a116d2760042f106c4b3387d7.
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/2186598448872fad02adf0c04a7940336c517e57/models/spark-x2.6-4b/profiles/spark-x2.6-4b-rtx5070-cuda-localmaxxing-2026-12-04/profile.json)
+
+Events on this configuration:
+
+- [Dedicated LocalMaxxing speed benchmark (2026-12-04)](/evaluations/spark-x2-6-4b#spark-x2-6-4b-localmaxxing-2026-12-04); status: BENCHMARK_ONLY (LocalMaxxing; not WELP)
 
 </details>
 
@@ -388,7 +468,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/1c679de75e465369273d984a5f0d114d17c2b4d5/models/spark-x2.6-4b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/2186598448872fad02adf0c04a7940336c517e57/models/spark-x2.6-4b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-11-28 Advanced Reasoning + Model/Core</summary>

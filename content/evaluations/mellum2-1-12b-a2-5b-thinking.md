@@ -2,7 +2,7 @@
 title = "Mellum2.1-12B-A2.5B-Thinking"
 description = "Tested configurations, results, and original evidence for Mellum2.1-12B-A2.5B-Thinking."
 template = "lab_model.html"
-weight = 9
+weight = 5
 
 [extra]
 kind = "model"
@@ -12,9 +12,8 @@ findings_first = true
 catalog_artifact = "GGUF · Q4_K_M"
 catalog_profile_id = "mellum2.1-12b-a2.5b-thinking-r9700-hipnofa-batch05-on-2026-11-28"
 profile_count = 1
-event_count = 1
-latest_evidence_date = 2026-11-28
-opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b12556 (HIP) · Reasoning on"
+event_count = 2
+latest_evidence_date = 2026-12-04
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
@@ -43,7 +42,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b12556 (HIP) · Reasoni
 
 2 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
-<p class="evaluation-card-source"><a href="#mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05">2026-11-28 event</a></p>
+<p class="evaluation-card-source"><a href="#mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05">2026-11-28 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b12556 (HIP) · Reasoning on</p>
 
 </article>
 
@@ -57,25 +56,11 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b12556 (HIP) · Reasoni
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
 </div>
 
-<p class="evaluation-card-source"><a href="#mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05">2026-11-28 event</a></p>
-
-</article>
-
-<article class="evaluation-finding">
-
-### Context
-
-**16,384 tokens configured**
-
-All eight native practical-context/3 checkpoints are bounded probes: 99.109–99.744% of task-specific targets; largest rendered prompt 8,171 tokens. Configured 16,384 tokens is neither a validated useful-context default nor a maximum-context result.
-
-<p class="evaluation-card-source"><a href="#mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05">2026-11-28 event</a></p>
+<p class="evaluation-card-source"><a href="#mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05">2026-11-28 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b12556 (HIP) · Reasoning on</p>
 
 </article>
 
 </div>
-
-[Jump to measurements](#mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05-measurements)
 
 
 
@@ -117,7 +102,6 @@ Expand an event to see its results and supporting evidence.
 <li><strong>Model/Core:</strong> 49 PASS · 8 FAIL · 57 scored. 2 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Reasoning 1 FAIL · Reliability 6 FAIL · Tool use 1 FAIL</li>
 <li><strong>Advanced Coding:</strong> 3 PASS · 3 recorded</li>
-<li class="evaluation-brief-note">All eight native practical-context/3 checkpoints are bounded probes: 99.109–99.744% of task-specific targets; largest rendered prompt 8,171 tokens. Configured 16,384 tokens is neither a validated useful-context default nor a maximum-context result.</li>
 </ul>
 </div>
 <div class="evaluation-event-links">
@@ -348,6 +332,83 @@ Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP-noFA, native reas
 
 </article>
 
+<article class="evaluation-event" id="mellum2-1-12b-a2-5b-thinking-localmaxxing-2026-12-04">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-12-04">2026-12-04</time>
+<h3><a href="#mellum2-1-12b-a2-5b-thinking-localmaxxing-2026-12-04">Dedicated LocalMaxxing speed benchmark</a></h3>
+<p class="evaluation-condition">Q4_K_M · AI PRO R9700 · llama.cpp (HIP-noFA) b12556</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>130.83 tok/s native generation on AMD Radeon AI PRO R9700 / HIP-noFA (Q4_K_M); LocalMaxxing approved and verified.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/mellum2.1-12b-a2.5b-thinking/events/mellum2-1-12b-a2-5b-thinking-localmaxxing-2026-12-04/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="publication-citation" id="mellum2-1-12b-a2-5b-thinking-localmaxxing-2026-12-04-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Dedicated LocalMaxxing speed benchmark (2026-12-04). Event: mellum2-1-12b-a2-5b-thinking-localmaxxing-2026-12-04. Configuration: mellum2.1-12b-a2.5b-thinking-r9700-hipnofa-batch05-on-2026-11-28. Original evidence: https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/mellum2.1-12b-a2.5b-thinking/events/mellum2-1-12b-a2-5b-thinking-localmaxxing-2026-12-04/REPORT.md.</p>
+<p><a href="#mellum2-1-12b-a2-5b-thinking-localmaxxing-2026-12-04" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
+
+##### Dedicated LocalMaxxing speed benchmark
+
+[View the public LocalMaxxing run](https://www.localmaxxing.com/en/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF?run=cmx99w8y001fmmf01dwf6eplr) (`cmx99w8y001fmmf01dwf6eplr`). Service status: **APPROVED**; verified run: **yes**.
+
+| Measurement | Value |
+|---|---:|
+| Native generation | 130.83 tok/s |
+| Native prefill | 533.76 tok/s |
+| Client time to first token | 444.52 ms |
+| Prompt / completion | 228 / 1024 tokens |
+| Configured context capacity | 16,384 tokens |
+
+###### Tested deployment
+
+- Accelerator: AMD Radeon AI PRO R9700; one benchmark GPU.
+- Runtime: llama.cpp `b12556-50518b64c6f2191a116d2760042f106c4b3387d7`; native backend: HIP (LocalMaxxing enumeration: `rocm`). b12556 Release, GGML_HIP=ON, GGML_CUDA_FA=OFF, ROCm 7.1.1 (service backend: rocm; native backend: HIP).
+- Model artifact: JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF; revision 42f68c5f53975b7b88bd6dca61161ae88dc3c149; GGUF Q4_K_M; sha256 ecc4d5b8107fc219e23c494b2d107552137637b6c6002ee713e0ba8af7fa2755.
+- Native reasoning: on (FlashAttention off; model-specific HIP candidate only).
+
+###### Measurement scope
+
+LocalMaxxing canonical `code-v1`, temperature 0, one slot, two warmups and five timed requests. No prompt reuse was recorded; each request used a fresh nonce. Decode is the median timed observation; prefill and TTFT come from that same observation. Completion counts include native reasoning, with no separately measured reasoning-token breakdown. TTFT ends at the first streamed reasoning or content delta.
+
+This is a **dedicated LocalMaxxing benchmark**, not a WELP performance observation, scientific score, context validation, or serving recommendation.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-12-04: Dedicated LocalMaxxing speed benchmark
+
+Benchmark Only: LocalMaxxing
+
+Configuration: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP-noFA, native reasoning ON · `mellum2.1-12b-a2.5b-thinking-r9700-hipnofa-batch05-on-2026-11-28`.
+
+- Evidence maturity: BENCHMARK_ONLY
+- Recorded status: BENCHMARK_ONLY (LocalMaxxing; not WELP)
+
+</details>
+
+
+</details>
+
+</article>
+
 </div>
 
 <a id="limitations"></a>
@@ -367,7 +428,7 @@ Expand a configuration to see its settings and related events.
 <div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP-noFA, native reasoning ON<small>GGUF · Q4_K_M · llama.cpp b12556 (HIP) · AI PRO R9700 · 16,384-token configured capacity · reasoning ON · 1 event</small></summary>
+<summary>Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP-noFA, native reasoning ON<small>GGUF · Q4_K_M · llama.cpp b12556 (HIP) · AI PRO R9700 · 16,384-token configured capacity · reasoning ON · 2 events</small></summary>
 
 - Full profile name: Q4_K_M: llama.cpp / AMD Radeon AI PRO R9700 HIP-noFA, native reasoning ON.
 - Profile identity: `mellum2.1-12b-a2.5b-thinking-r9700-hipnofa-batch05-on-2026-11-28`.
@@ -381,10 +442,11 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 0.6, top_k 20, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/1c679de75e465369273d984a5f0d114d17c2b4d5/models/mellum2.1-12b-a2.5b-thinking/profiles/mellum2.1-12b-a2.5b-thinking-r9700-hipnofa-batch05-on-2026-11-28/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/2186598448872fad02adf0c04a7940336c517e57/models/mellum2.1-12b-a2.5b-thinking/profiles/mellum2.1-12b-a2.5b-thinking-r9700-hipnofa-batch05-on-2026-11-28/profile.json)
 
 Events on this configuration:
 
+- [Dedicated LocalMaxxing speed benchmark (2026-12-04)](/evaluations/mellum2-1-12b-a2-5b-thinking#mellum2-1-12b-a2-5b-thinking-localmaxxing-2026-12-04); status: BENCHMARK_ONLY (LocalMaxxing; not WELP)
 - [Mellum2.1-12B-A2.5B-Thinking: Model/Core and Advanced Coding (2026-11-28)](/evaluations/mellum2-1-12b-a2-5b-thinking#mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05); status: NOT_ASSIGNED
 
 </details>
@@ -397,7 +459,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/1c679de75e465369273d984a5f0d114d17c2b4d5/models/mellum2.1-12b-a2.5b-thinking)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/2186598448872fad02adf0c04a7940336c517e57/models/mellum2.1-12b-a2.5b-thinking)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-11-28 Model/Core + Advanced Coding</summary>

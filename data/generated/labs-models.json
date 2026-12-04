@@ -8,8 +8,8 @@
       "page": "/evaluations/arete-27b/",
       "classification": null,
       "profile_count": 1,
-      "event_count": 1,
-      "latest_evidence_date": "2026-12-03"
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-04"
     },
     {
       "model_id": "daisyrose-27b",
@@ -17,8 +17,8 @@
       "page": "/evaluations/daisyrose-27b/",
       "classification": null,
       "profile_count": 1,
-      "event_count": 1,
-      "latest_evidence_date": "2026-12-03"
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-04"
     },
     {
       "model_id": "glm-4.7-flash",
@@ -26,44 +26,8 @@
       "page": "/evaluations/glm-4-7-flash/",
       "classification": null,
       "profile_count": 1,
-      "event_count": 1,
-      "latest_evidence_date": "2026-12-03"
-    },
-    {
-      "model_id": "nemotron-3.5-lightning-30b-a3b",
-      "display_name": "NVIDIA Nemotron 3.5 Lightning 30B-A3B",
-      "page": "/evaluations/nemotron-3-5-lightning-30b-a3b/",
-      "classification": null,
-      "profile_count": 1,
-      "event_count": 1,
-      "latest_evidence_date": "2026-12-03"
-    },
-    {
-      "model_id": "qwen4-35b-a3b",
-      "display_name": "Qwen4-35B-A3B",
-      "page": "/evaluations/qwen4-35b-a3b/",
-      "classification": null,
-      "profile_count": 1,
-      "event_count": 1,
-      "latest_evidence_date": "2026-12-03"
-    },
-    {
-      "model_id": "flint-v1.1",
-      "display_name": "Recursive Flint v1.1",
-      "page": "/evaluations/flint-v1-1/",
-      "classification": null,
-      "profile_count": 1,
-      "event_count": 1,
-      "latest_evidence_date": "2026-12-03"
-    },
-    {
-      "model_id": "ternary-bonsai-2.5-27b",
-      "display_name": "Ternary Bonsai 2.5 27B",
-      "page": "/evaluations/ternary-bonsai-2-5-27b/",
-      "classification": null,
-      "profile_count": 1,
-      "event_count": 1,
-      "latest_evidence_date": "2026-12-03"
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-04"
     },
     {
       "model_id": "lfm3-1.7b",
@@ -71,8 +35,8 @@
       "page": "/evaluations/lfm3-1-7b/",
       "classification": null,
       "profile_count": 1,
-      "event_count": 1,
-      "latest_evidence_date": "2026-11-28"
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-04"
     },
     {
       "model_id": "mellum2.1-12b-a2.5b-thinking",
@@ -80,17 +44,53 @@
       "page": "/evaluations/mellum2-1-12b-a2-5b-thinking/",
       "classification": null,
       "profile_count": 1,
-      "event_count": 1,
-      "latest_evidence_date": "2026-11-28"
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-04"
+    },
+    {
+      "model_id": "nemotron-3.5-lightning-30b-a3b",
+      "display_name": "NVIDIA Nemotron 3.5 Lightning 30B-A3B",
+      "page": "/evaluations/nemotron-3-5-lightning-30b-a3b/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-04"
+    },
+    {
+      "model_id": "qwen4-35b-a3b",
+      "display_name": "Qwen4-35B-A3B",
+      "page": "/evaluations/qwen4-35b-a3b/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-04"
+    },
+    {
+      "model_id": "flint-v1.1",
+      "display_name": "Recursive Flint v1.1",
+      "page": "/evaluations/flint-v1-1/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-04"
     },
     {
       "model_id": "spark-x2.6-4b",
       "display_name": "Spark-X2.6-4B",
       "page": "/evaluations/spark-x2-6-4b/",
       "classification": null,
+      "profile_count": 2,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-04"
+    },
+    {
+      "model_id": "ternary-bonsai-2.5-27b",
+      "display_name": "Ternary Bonsai 2.5 27B",
+      "page": "/evaluations/ternary-bonsai-2-5-27b/",
+      "classification": null,
       "profile_count": 1,
-      "event_count": 1,
-      "latest_evidence_date": "2026-11-28"
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-04"
     },
     {
       "model_id": "devstral-small-2-24b-instruct-2512",

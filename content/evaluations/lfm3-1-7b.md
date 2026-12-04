@@ -2,7 +2,7 @@
 title = "LFM3-1.7B"
 description = "Tested configurations, results, and original evidence for LFM3-1.7B."
 template = "lab_model.html"
-weight = 8
+weight = 4
 
 [extra]
 kind = "model"
@@ -12,9 +12,8 @@ findings_first = true
 catalog_artifact = "GGUF · Q8_0"
 catalog_profile_id = "lfm3-1.7b-r9700-hipnofa-batch05-on-2026-11-28"
 profile_count = 1
-event_count = 1
-latest_evidence_date = 2026-11-28
-opening_condition = "Q8_0 · AI PRO R9700 · llama.cpp b12556 (HIP) · Reasoning on"
+event_count = 2
+latest_evidence_date = 2026-12-04
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
@@ -43,7 +42,7 @@ opening_condition = "Q8_0 · AI PRO R9700 · llama.cpp b12556 (HIP) · Reasoning
 
 4 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
-<p class="evaluation-card-source"><a href="#lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05">2026-11-28 event</a></p>
+<p class="evaluation-card-source"><a href="#lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05">2026-11-28 event</a> · Q8_0 · AI PRO R9700 · llama.cpp b12556 (HIP) · Reasoning on</p>
 
 </article>
 
@@ -57,25 +56,11 @@ opening_condition = "Q8_0 · AI PRO R9700 · llama.cpp b12556 (HIP) · Reasoning
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
 </div>
 
-<p class="evaluation-card-source"><a href="#lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05">2026-11-28 event</a></p>
-
-</article>
-
-<article class="evaluation-finding">
-
-### Context
-
-**16,384 tokens configured**
-
-All eight native practical-context/3 checkpoints are bounded probes: 99.056–99.597% of task-specific targets; largest rendered prompt 8,159 tokens. Configured 16,384 tokens is neither a validated useful-context default nor a maximum-context result.
-
-<p class="evaluation-card-source"><a href="#lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05">2026-11-28 event</a></p>
+<p class="evaluation-card-source"><a href="#lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05">2026-11-28 event</a> · Q8_0 · AI PRO R9700 · llama.cpp b12556 (HIP) · Reasoning on</p>
 
 </article>
 
 </div>
-
-[Jump to measurements](#lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05-measurements)
 
 
 
@@ -117,7 +102,6 @@ Expand an event to see its results and supporting evidence.
 <li><strong>Model/Core:</strong> 49 PASS · 6 FAIL · 55 scored. 4 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</li>
 <li class="evaluation-brief-note">Instruction following 1 FAIL · Reliability 5 FAIL</li>
 <li><strong>Advanced Coding:</strong> 3 PASS · 3 recorded</li>
-<li class="evaluation-brief-note">All eight native practical-context/3 checkpoints are bounded probes: 99.056–99.597% of task-specific targets; largest rendered prompt 8,159 tokens. Configured 16,384 tokens is neither a validated useful-context default nor a maximum-context result.</li>
 </ul>
 </div>
 <div class="evaluation-event-links">
@@ -348,6 +332,83 @@ Configuration: Q8_0: llama.cpp / AMD Radeon AI PRO R9700 HIP-noFA, native reason
 
 </article>
 
+<article class="evaluation-event" id="lfm3-1-7b-localmaxxing-2026-12-04">
+<div class="evaluation-event-summary">
+<div class="evaluation-event-identity">
+<time datetime="2026-12-04">2026-12-04</time>
+<h3><a href="#lfm3-1-7b-localmaxxing-2026-12-04">Dedicated LocalMaxxing speed benchmark</a></h3>
+<p class="evaluation-condition">Q8_0 · AI PRO R9700 · llama.cpp (HIP-noFA) b12556</p>
+</div>
+<div class="evaluation-event-brief">
+<ul>
+<li>184.84 tok/s native generation on AMD Radeon AI PRO R9700 / HIP-noFA (Q8_0); LocalMaxxing approved and verified.</li>
+</ul>
+</div>
+<div class="evaluation-event-links">
+<a href="https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/lfm3-1.7b/events/lfm3-1-7b-localmaxxing-2026-12-04/REPORT.md">Original report</a>
+</div>
+</div>
+
+<details class="publication-citation" id="lfm3-1-7b-localmaxxing-2026-12-04-citation">
+<summary>Cite this event</summary>
+<p data-citation-text>Dedicated LocalMaxxing speed benchmark (2026-12-04). Event: lfm3-1-7b-localmaxxing-2026-12-04. Configuration: lfm3-1.7b-r9700-hipnofa-batch05-on-2026-11-28. Original evidence: https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/lfm3-1.7b/events/lfm3-1-7b-localmaxxing-2026-12-04/REPORT.md.</p>
+<p><a href="#lfm3-1-7b-localmaxxing-2026-12-04" data-citation-permalink>Permanent event link</a></p>
+<button type="button" data-copy-citation hidden>Copy citation</button>
+<span role="status" data-copy-status></span>
+</details>
+
+<details class="evaluation-event-data">
+<summary>Results and evidence</summary>
+
+<details>
+<summary>Original narrative and provenance</summary>
+
+##### Dedicated LocalMaxxing speed benchmark
+
+[View the public LocalMaxxing run](https://www.localmaxxing.com/en/models/LiquidAI/LFM3-1.7B-GGUF?run=cmx99xarf01fqmf0186x2zlsi) (`cmx99xarf01fqmf0186x2zlsi`). Service status: **APPROVED**; verified run: **yes**.
+
+| Measurement | Value |
+|---|---:|
+| Native generation | 184.84 tok/s |
+| Native prefill | 1329.80 tok/s |
+| Client time to first token | 162.84 ms |
+| Prompt / completion | 215 / 1024 tokens |
+| Configured context capacity | 16,384 tokens |
+
+###### Tested deployment
+
+- Accelerator: AMD Radeon AI PRO R9700; one benchmark GPU.
+- Runtime: llama.cpp `b12556-50518b64c6f2191a116d2760042f106c4b3387d7`; native backend: HIP (LocalMaxxing enumeration: `rocm`). b12556 Release, GGML_HIP=ON, GGML_CUDA_FA=OFF, ROCm 7.1.1 (service backend: rocm; native backend: HIP).
+- Model artifact: LiquidAI/LFM3-1.7B-GGUF; revision cd0c74c575b5c416f3011b5b4c298077f26ca8c2; GGUF Q8_0; sha256 8f6b24182258205e9e01e21f1f24a1f208c1e8115578825d202ce39976af20b6.
+- Native reasoning: on (FlashAttention off; model-specific HIP candidate only).
+
+###### Measurement scope
+
+LocalMaxxing canonical `code-v1`, temperature 0, one slot, two warmups and five timed requests. No prompt reuse was recorded; each request used a fresh nonce. Decode is the median timed observation; prefill and TTFT come from that same observation. Completion counts include native reasoning, with no separately measured reasoning-token breakdown. TTFT ends at the first streamed reasoning or content delta.
+
+This is a **dedicated LocalMaxxing benchmark**, not a WELP performance observation, scientific score, context validation, or serving recommendation.
+
+</details>
+
+<details>
+<summary>Event identity and recorded status</summary>
+
+#### 2026-12-04: Dedicated LocalMaxxing speed benchmark
+
+Benchmark Only: LocalMaxxing
+
+Configuration: Q8_0: llama.cpp / AMD Radeon AI PRO R9700 HIP-noFA, native reasoning ON · `lfm3-1.7b-r9700-hipnofa-batch05-on-2026-11-28`.
+
+- Evidence maturity: BENCHMARK_ONLY
+- Recorded status: BENCHMARK_ONLY (LocalMaxxing; not WELP)
+
+</details>
+
+
+</details>
+
+</article>
+
 </div>
 
 <a id="limitations"></a>
@@ -367,7 +428,7 @@ Expand a configuration to see its settings and related events.
 <div class="evaluation-configurations">
 
 <details class="lab-findings-configs">
-<summary>Q8_0: llama.cpp / AMD Radeon AI PRO R9700 HIP-noFA, native reasoning ON<small>GGUF · Q8_0 · llama.cpp b12556 (HIP) · AI PRO R9700 · 16,384-token configured capacity · reasoning ON · 1 event</small></summary>
+<summary>Q8_0: llama.cpp / AMD Radeon AI PRO R9700 HIP-noFA, native reasoning ON<small>GGUF · Q8_0 · llama.cpp b12556 (HIP) · AI PRO R9700 · 16,384-token configured capacity · reasoning ON · 2 events</small></summary>
 
 - Full profile name: Q8_0: llama.cpp / AMD Radeon AI PRO R9700 HIP-noFA, native reasoning ON.
 - Profile identity: `lfm3-1.7b-r9700-hipnofa-batch05-on-2026-11-28`.
@@ -381,10 +442,11 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.1, seed 42, temperature 0.1, top_k 50, top_p 1.0.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/1c679de75e465369273d984a5f0d114d17c2b4d5/models/lfm3-1.7b/profiles/lfm3-1.7b-r9700-hipnofa-batch05-on-2026-11-28/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/2186598448872fad02adf0c04a7940336c517e57/models/lfm3-1.7b/profiles/lfm3-1.7b-r9700-hipnofa-batch05-on-2026-11-28/profile.json)
 
 Events on this configuration:
 
+- [Dedicated LocalMaxxing speed benchmark (2026-12-04)](/evaluations/lfm3-1-7b#lfm3-1-7b-localmaxxing-2026-12-04); status: BENCHMARK_ONLY (LocalMaxxing; not WELP)
 - [LFM3-1.7B: Model/Core and Advanced Coding (2026-11-28)](/evaluations/lfm3-1-7b#lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05); status: NOT_ASSIGNED
 
 </details>
@@ -397,7 +459,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/1c679de75e465369273d984a5f0d114d17c2b4d5/models/lfm3-1.7b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/2186598448872fad02adf0c04a7940336c517e57/models/lfm3-1.7b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-11-28 Model/Core + Advanced Coding</summary>
