@@ -90,11 +90,12 @@ is retained without adding redundant page branding. Metadata lives in
 `templates/base.html`; the canonical release value remains
 `zola.toml` → `[extra].site_version`.
 
-Display headings use one local Source Serif 4 regular Latin WOFF2 (20,088
-bytes), from [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource/source-serif-4/v/5.3.1)
-([source revision `c3f4e3e`](https://github.com/fontsource/font-files/tree/c3f4e3e5a664d2c3002e800050ce809a790d7281/fonts/google/source-serif-4)).
-The OFL notice is in `static/fonts/`. Body and code use system fonts.
-The browser never contacts a font service.
+The interface and technical headings use [IBM Plex Sans Variable from Fontsource 5.3.0](https://www.npmjs.com/package/@fontsource-variable/ibm-plex-sans/v/5.3.0)
+([source `02b28c0`](https://github.com/fontsource/font-files/tree/02b28c06b126c852a5b966b44aef777ca923f6f6)).
+Editorial report headings use [Source Serif 4 from Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource/source-serif-4/v/5.3.1)
+([source `c3f4e3e`](https://github.com/fontsource/font-files/tree/c3f4e3e5a664d2c3002e800050ce809a790d7281/fonts/google/source-serif-4)).
+One Latin WOFF2 per family is self-hosted with its OFL notice in `static/fonts/`.
+System sans, serif and monospace fallbacks work without a font service.
 
 ## Design review
 

@@ -7,85 +7,49 @@
   <div class="container home-hero-inner" id="overview">
     <div>
       <p class="eyebrow">Independent AI research</p>
-      <h1 id="operator-title">Local AI,<br class="hero-break"> on the bench.</h1>
-      <p class="hero-lede">Model evaluation, deployment tuning and inference engineering on consumer hardware.</p>
+      <h1 id="operator-title">Understanding and advancing local AI.</h1>
+      <p class="hero-lede">Model evaluation, inference engineering and optimization on real hardware.</p>
       <p class="hero-motto">Real hardware. Real testing. No hype.</p>
+      <div class="hero-actions">
+        <a class="action-link action-primary" href="/evaluations/">Browse evaluations <span aria-hidden="true">→</span></a>
+        <a class="action-link" href="/records/">Explore research <span aria-hidden="true">→</span></a>
+      </div>
     </div>
-    <svg class="lab-etching" viewBox="0 0 464 290" aria-hidden="true" focusable="false">
-      <defs>
-        <pattern id="etch-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="currentColor" stroke-opacity=".25"/></pattern>
-        <pattern id="etch-cells" width="16" height="16" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="12" height="12" fill="currentColor" opacity=".23"/></pattern>
-      </defs>
-      <rect x="8" y="8" width="448" height="272" fill="url(#etch-grid)"/>
-      <g fill="none" stroke="currentColor">
-        <path d="M24 40V24h16m384 0h16v16M24 248v16h16m384 0h16v-16"/>
-        <path d="M136 80V48H56m96 32V64H88m80 16V32H72m32 80H56L32 88m72 48H40m64 24H48l-16 16m72 8H80l-32 32h-16m88-8v32H88l-16 16m72-48v48h-24m56-48v24h-16v32m64-56v48m24-48v16l32 32h32m-40-48v16l16 16h32m-24-56h32l48 48h56m-136-72h72l24 24h32m-128-48h136m-136-24h56l40-40h32m-152 8V56h48l24-24h48m-144 48V40h56m-80 40V24m-24 56V48l-16-16h-24"/>
-        <rect x="104" y="80" width="192" height="128"/>
-        <rect x="120" y="96" width="160" height="96" fill="url(#etch-cells)"/>
-        <path d="M336 112V80h24l48-48m-56 176h-16v24h-16m48-120h40l24-16m-48 64h40m-80 48h40l32 32h16"/>
-      </g>
-      <g class="lab-etch-accent" stroke="currentColor" fill="none">
-        <path d="M40 136h64m16 0h32v-16h48v48h32v-32h64m0 0h56l24-24h56" stroke-width="1.5"/>
-        <circle cx="40" cy="136" r="3" fill="currentColor"/><circle cx="432" cy="112" r="3" fill="currentColor"/>
-        <rect x="192" y="112" width="16" height="16" fill="currentColor"/>
-        <rect x="224" y="160" width="16" height="16"/>
-      </g>
-    </svg>
-    <p class="hero-method">Each result names the hardware, runtime, artifact and test method. <a href="/methodology/">How the lab tests with WELP <span aria-hidden="true">→</span></a></p>
+    <section class="hero-method" aria-labelledby="research-areas">
+      <h2 id="research-areas">Research areas</h2>
+      <dl>
+        <dt>Model evaluation</dt><dd>Measure what a model can do and where it falls short.</dd>
+        <dt>Inference engineering</dt><dd>Identify what the runtime and hardware can sustain.</dd>
+        <dt>Model optimization</dt><dd>Test whether a change improves the deployment and what it costs.</dd>
+      </dl>
+      <a class="text-link" href="/methodology/">WELP testing and evidence standards <span aria-hidden="true">→</span></a>
+    </section>
   </div>
 </section>
 
 <div class="container home-research" id="evidence">
   {% for record in research.pages | slice(end=1) %}
-    <section class="featured-research" aria-labelledby="featured-title">
-      <div>
-        <p class="eyebrow" id="evidence-title">Latest research</p>
-        <time datetime="{{ record.date }}">{{ record.date | date(format="%d %b %Y") }}</time>
-      </div>
-      <div>
-        <h2 id="featured-title"><a href="{{ record.permalink }}">{{ record.title }}</a></h2>
-        <p>{{ record.description }}</p>
-        <a class="text-link" href="/records/">Research archive <span aria-hidden="true">→</span></a>
-      </div>
+    <section class="featured-research" aria-labelledby="evidence-title">
+      <h2 class="eyebrow" id="evidence-title">Latest research</h2>
+      <time datetime="{{ record.date }}">{{ record.date | date(format="%d %b %Y") }}</time>
+      <h3 id="featured-title"><a href="{{ record.permalink }}">{{ record.title }}</a></h3>
+      <p>{{ record.description }}</p>
     </section>
   {% endfor %}
-
-  <div class="activity-grid">
-    {% if evidence.recent_evaluations %}
-      <section aria-labelledby="recent-evidence-title">
-        <h2 id="recent-evidence-title">Recent evaluations</h2>
-        <ul class="activity-list">
-          {% for id in evidence.recent_evaluations %}
-            {% set event = evidence.events | filter(attribute="event_id", value=id) | first %}
-            <li>
-              <h3><a data-event-link href="{{ event.model_url }}#{{ event.event_id }}">{{ event.model }}</a></h3>
-              <p class="activity-scope"><strong>{% if event.gpu_labels %}{{ event.gpu_labels | join(sep=" / ") }}{% else %}GPU not recorded{% endif %}</strong> <span>{% if event.catalog_sections %}{{ event.catalog_sections | join(sep=" · ") }}{% else %}{{ event.event_type_label }}{% endif %}</span></p>
-              <p>{{ event.profile_name }}</p>
-              <p>Evidence <time datetime="{{ event.event_date }}">{{ event.event_date | date(format="%d %b %Y") }}</time></p>
-            </li>
-          {% endfor %}
-        </ul>
-        <a class="text-link" href="/evaluations/">All evaluations <span aria-hidden="true">→</span></a>
-      </section>
-    {% endif %}
-    {% if evidence.recent_localmaxxing %}
-      <section class="benchmark-column" aria-labelledby="recent-localmaxxing">
-        <h2 id="recent-localmaxxing">LocalMaxxing</h2>
-        <p class="benchmark-note">External speed benchmarks, separate from WELP evaluations.</p>
-        <ul class="activity-list">
-          {% for id in evidence.recent_localmaxxing %}
-            {% set event = evidence.events | filter(attribute="event_id", value=id) | first %}
-            <li>
-              <h3><a data-event-link href="{{ event.model_url }}#{{ event.event_id }}">{{ event.model }}</a></h3>
-              <p class="activity-scope"><strong>{% if event.gpu_labels %}{{ event.gpu_labels | join(sep=" / ") }}{% else %}GPU not recorded{% endif %}</strong> <span>{% if event.workload %}{{ event.workload }}{% else %}Speed benchmark{% endif %}</span></p>
-              <p>{{ event.profile_name }}</p>
-              <p>Run evidence <time datetime="{{ event.event_date }}">{{ event.event_date | date(format="%d %b %Y") }}</time>{% if event.published_date and event.published_date != event.event_date %} · Evidence published <time datetime="{{ event.published_date }}">{{ event.published_date | date(format="%d %b %Y") }}</time>{% endif %}</p>
-              <p>{% if event.result_url %}<a href="{{ event.result_url }}">Verified run <span aria-hidden="true">↗</span></a> · {% endif %}<a href="{{ event.evidence_url }}">Supporting report</a></p>
-            </li>
-          {% endfor %}
-        </ul>
-      </section>
-    {% endif %}
-  </div>
+  {% if evidence.recent_evaluations %}
+    <section class="home-evaluations" aria-labelledby="recent-evidence-title">
+      <h2 id="recent-evidence-title">Recent evaluations</h2>
+      <ul class="activity-list">
+        {% for id in evidence.recent_evaluations %}
+          {% set event = evidence.events | filter(attribute="event_id", value=id) | first %}
+          <li>
+            <h3><a data-event-link href="{{ event.model_url }}#{{ event.event_id }}">{{ event.model }}</a></h3>
+            <p class="activity-scope"><strong>{% if event.gpu_labels %}{{ event.gpu_labels | join(sep=" / ") }}{% else %}GPU not recorded{% endif %}</strong> <span>{{ event.event_type_label }}</span></p>
+            <p>Evidence <time datetime="{{ event.event_date }}">{{ event.event_date | date(format="%d %b %Y") }}</time></p>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
 </div>
 {% endblock content %}

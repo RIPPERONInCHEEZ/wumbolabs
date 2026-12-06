@@ -17,18 +17,25 @@ latest_evidence_date = 2026-12-04
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-capabilities">Capabilities</a>
+<a href="#evaluation-performance">Performance</a>
+<a href="#evaluation-benchmarks">External benchmarks</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
 
-Each finding belongs to its named configuration and date.
+Findings apply to the named deployment and evidence date.
+
+
+
+## Capabilities {#evaluation-capabilities}
 
 <div class="evaluation-findings">
 
@@ -64,13 +71,32 @@ Each finding belongs to its named configuration and date.
 
 </div>
 
+## Performance {#evaluation-performance}
 
+**2026-11-28 · Q4_K_M · RTX 5070 · llama.cpp b12556 (CUDA) · Reasoning on**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Substantial workload · 3,867 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>104.8–107.1 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Substantial workload · 3,867 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>0.8169–0.9795 s</dd>
+</dl></div>
+</div>
+
+[View the full measurements](#spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28-measurements)
+
+## External benchmarks {#evaluation-benchmarks}
+
+LocalMaxxing tests inference speed separately from WELP evaluations.
+
+- [LocalMaxxing run evidence (2026-12-04)](#spark-x2-6-4b-localmaxxing-2026-12-04) · Q4_K_M · RTX 5070 · llama.cpp (CUDA) b12556.
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

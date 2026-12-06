@@ -22,18 +22,27 @@ latest_evidence_date = 2026-11-11
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-capabilities">Capabilities</a>
+<a href="#evaluation-performance">Performance</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
 
-Each finding belongs to its named configuration and date.
+Findings apply to the named deployment and evidence date.
+
+- **Model classification: NOT_READY** · [2026-09-24 event](#lfm25-8b-a1b-rtx5070-welp-adjudication-20260924) · Q6_K · RTX 5070 · llama.cpp b10999.
+- **Recommended configuration:** [llama.cpp upstream official Q6_K (reasoning-on, publisher sampler)](#lfm25-8b-a1b-rtx5070-welp-adjudication-20260924) · 2026-09-24 · Q6_K · RTX 5070 · llama.cpp b10999.
+- **Practical context:** 32,768 default / 128,000 guarded tokens · [2026-09-24 event](#lfm25-8b-a1b-rtx5070-welp-adjudication-20260924) · Q6_K · RTX 5070 · llama.cpp b10999.
+
+
+## Capabilities {#evaluation-capabilities}
 
 <div class="evaluation-findings">
 
@@ -79,11 +88,6 @@ Performance: 2 of 2 workloads measured (not scored).
 
 </div>
 
-- **Model classification: NOT_READY** · [2026-09-24 event](#lfm25-8b-a1b-rtx5070-welp-adjudication-20260924) · Q6_K · RTX 5070 · llama.cpp b10999.
-- **Recommended configuration:** [llama.cpp upstream official Q6_K (reasoning-on, publisher sampler)](#lfm25-8b-a1b-rtx5070-welp-adjudication-20260924) · 2026-09-24 · Q6_K · RTX 5070 · llama.cpp b10999.
-- **Practical context:** 32,768 default / 128,000 guarded tokens · [2026-09-24 event](#lfm25-8b-a1b-rtx5070-welp-adjudication-20260924) · Q6_K · RTX 5070 · llama.cpp b10999.
-
-
 <a id="capability-chart"></a>
 
 <figure class="lab-chart lab-capability">
@@ -102,11 +106,28 @@ Performance: 2 of 2 workloads measured (not scored).
 <p class="lab-chart-note">Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
+## Performance {#evaluation-performance}
+
+**2026-11-10 · Q5_K_M · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning not configurable**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short workload · 27 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>253.9–254.4 tok/s</dd>
+<dt>Substantial workload · 3,867 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>245.9–248.1 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short workload · 27 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>0.04321–0.04474 s</dd>
+<dt>Substantial workload · 3,867 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>0.8763–0.8793 s</dd>
+</dl></div>
+</div>
+
+[View the full measurements](#lfm25-8b-a1b-rtx5070-cuda-m2-2026-11-10-measurements)
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

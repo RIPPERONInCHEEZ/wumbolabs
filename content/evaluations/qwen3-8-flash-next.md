@@ -18,16 +18,25 @@ opening_condition = "IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on"
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-capabilities">Capabilities</a>
+<a href="#evaluation-performance">Performance</a>
+<a href="#evaluation-context">Context</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
+
+Findings apply to the named deployment and evidence date.
+
+
+
+## Capabilities {#evaluation-capabilities}
 
 <div class="evaluation-findings">
 
@@ -61,23 +70,7 @@ Performance: 2 of 2 workloads measured (not scored).
 
 </article>
 
-<article class="evaluation-finding">
-
-### Context
-
-**196,608 tokens configured**
-
-Configured196608 tokens; all8 bounded Practical Context identities PASS at3057 to8178 native prompt tokens. No practical-context default, advanced long-context or full196K semantic claim.
-
-<p class="evaluation-card-source"><a href="#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11">2026-11-11 event</a> · IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on</p>
-
-</article>
-
 </div>
-
-[Jump to measurements](#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11-measurements)
-
-
 
 <a id="capability-chart"></a>
 
@@ -97,11 +90,46 @@ Configured196608 tokens; all8 bounded Practical Context identities PASS at3057 t
 <p class="lab-chart-note">Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
+## Performance {#evaluation-performance}
+
+**2026-11-11 · IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short workload · 59 input tokens · No prompt reuse recorded · Streaming · 1 recorded repeat · Native timing</dt><dd>47.8 tok/s</dd>
+<dt>Short workload · 59 input tokens · 54 reused tokens · Streaming · 2 recorded repeats · Native timing</dt><dd>53–53.3 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short workload · 59 input tokens · No prompt reuse recorded · Streaming · 1 recorded repeat · Recorded TTFT</dt><dd>0.9557 s</dd>
+<dt>Short workload · 59 input tokens · 54 reused tokens · Streaming · 2 recorded repeats · Recorded TTFT</dt><dd>0.1122–0.1241 s</dd>
+</dl></div>
+</div>
+
+[View the full measurements](#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11-measurements)
+
+## Context {#evaluation-context}
+
+<div class="evaluation-findings">
+
+<article class="evaluation-finding">
+
+### Context
+
+**196,608 tokens configured**
+
+Configured196608 tokens; all8 bounded Practical Context identities PASS at3057 to8178 native prompt tokens. No practical-context default, advanced long-context or full196K semantic claim.
+
+<p class="evaluation-card-source"><a href="#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11">2026-11-11 event</a> · IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on</p>
+
+</article>
+
+</div>
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

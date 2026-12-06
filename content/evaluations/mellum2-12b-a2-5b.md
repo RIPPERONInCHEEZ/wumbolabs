@@ -22,18 +22,19 @@ latest_evidence_date = 2026-09-16
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-performance">Performance</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
 
-Each finding belongs to its named configuration and date.
+Findings apply to the named deployment and evidence date.
 
 <div class="evaluation-findings">
 
@@ -64,11 +65,30 @@ LIMITED_ROLE_ONLY: 16,384 useful-context VALIDATED (two-seed five-depth); 32K/64
 - **Practical context:** 16,384 default / 8,192 guarded tokens · [2026-09-15 event](#mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15) · Q4_K_M · RTX 5070 · llama.cpp b9672.
 
 
+## Performance {#evaluation-performance}
+
+**2026-09-16 · Q4_K_M · RTX 5070 · llama.cpp b9672**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short prompt</dt><dd>267.9 tok/s</dd>
+<dt>Moderate prompt · 4,438 input tokens</dt><dd>245.4 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short prompt</dt><dd>0.043 s</dd>
+<dt>Moderate prompt · 4,438 input tokens</dt><dd>0.574 s</dd>
+</dl></div>
+</div>
+
+cache-free (--no-cache-prompt --cache-ram 0, cached_tokens 0 verified); short decode 267.8-268.3 tok/s across 5 reps, moderate 245.4-246.9; llama-bench canonical pp512 7,710.53 ± 18.61 / tg128 270.75 ± 0.66 tok/s.
+
+[View the full measurements](#mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16-measurements)
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

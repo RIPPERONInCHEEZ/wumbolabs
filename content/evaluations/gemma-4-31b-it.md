@@ -18,16 +18,25 @@ opening_condition = "Q5_K_M · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reas
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-capabilities">Capabilities</a>
+<a href="#evaluation-performance">Performance</a>
+<a href="#evaluation-context">Context</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
+
+Findings apply to the named deployment and evidence date.
+
+
+
+## Capabilities {#evaluation-capabilities}
 
 <div class="evaluation-findings">
 
@@ -61,23 +70,7 @@ Performance: 2 of 2 workloads measured (not scored).
 
 </article>
 
-<article class="evaluation-finding">
-
-### Context
-
-**16,384 tokens configured**
-
-All six controlled Family A context checks passed; both Multi-Document checks failed. The 16,384-token configured capacity is not a validated useful-context default.
-
-<p class="evaluation-card-source"><a href="#gemma-4-31b-it-r9700-vulkan-off-2026-11-27">2026-11-27 event</a> · Q5_K_M · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reasoning off</p>
-
-</article>
-
 </div>
-
-[Jump to measurements](#gemma-4-31b-it-r9700-vulkan-off-2026-11-27-measurements)
-
-
 
 <a id="capability-chart"></a>
 
@@ -97,11 +90,46 @@ All six controlled Family A context checks passed; both Multi-Document checks fa
 <p class="lab-chart-note">Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
+## Performance {#evaluation-performance}
+
+**2026-11-27 · Q5_K_M · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reasoning off**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short workload · 32 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>24.13–24.3 tok/s</dd>
+<dt>Substantial workload · 3,632 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>23.06–23.1 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short workload · 32 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>0.1865–0.2458 s</dd>
+<dt>Substantial workload · 3,632 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>4.825–4.849 s</dd>
+</dl></div>
+</div>
+
+[View the full measurements](#gemma-4-31b-it-r9700-vulkan-off-2026-11-27-measurements)
+
+## Context {#evaluation-context}
+
+<div class="evaluation-findings">
+
+<article class="evaluation-finding">
+
+### Context
+
+**16,384 tokens configured**
+
+All six controlled Family A context checks passed; both Multi-Document checks failed. The 16,384-token configured capacity is not a validated useful-context default.
+
+<p class="evaluation-card-source"><a href="#gemma-4-31b-it-r9700-vulkan-off-2026-11-27">2026-11-27 event</a> · Q5_K_M · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reasoning off</p>
+
+</article>
+
+</div>
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

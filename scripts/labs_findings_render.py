@@ -505,7 +505,7 @@ def metric_views(metrics: list[tuple[str, list[tuple[str, str]]]]) -> list[str]:
     return [*lines, "</div>", ""]
 
 
-def observed_performance(section: dict[str, Any]) -> tuple[list[str], list[str]]:
+def _performance_rows(section):
     groups: dict[tuple, list] = {}
     unavailable: Counter[str | None] = Counter()
     for index, obs in enumerate(section.get("performance_observations") or []):
@@ -572,6 +572,11 @@ def observed_performance(section: dict[str, Any]) -> tuple[list[str], list[str]]
                 metrics.append((title, unit, timing, values))
         if metrics:
             rows.append((name, conditions, metrics))
+    return rows, missing
+
+
+def observed_performance(section: dict[str, Any]) -> tuple[list[str], list[str]]:
+    rows, missing = _performance_rows(section)
     if not rows:
         return [], missing
     shared = tuple(i for i, condition in enumerate(rows[0][1])
@@ -645,6 +650,46 @@ def legacy_performance(perf: dict[str, Any], plotted: set[str]) -> list[str]:
     lines.extend(details_block("Recorded performance fields (exact values)",
                                ["```json", json.dumps(perf, ensure_ascii=False, indent=2), "```"]))
     return ["#### Recorded performance", "", *lines, ""]
+
+def _performance_highlight(entries, exports, conditions):
+    """Summarize at most two observed workload groups on one deployment."""
+    fallback = None
+    for entry in entries:
+        if entry["publication_state"] != "published" or entry["event_type"] == "benchmark-only":
+            continue
+        export = exports.get(entry["slug"]) or {}
+        if not measurements_present(export):
+            continue
+        eid = entry["event_id"]
+        source = (f'**{entry["event_date"]} · {conditions[eid]}**', "",
+                  f"[View the full measurements](#{eid}-measurements)", "")
+        if fallback is None:
+            fallback = list(source)
+        for section in export.get("welp_sections") or []:
+            if section.get("profile_id", entry["profile_id"]) != entry["profile_id"]:
+                continue
+            rows, _ = _performance_rows(section)
+            metrics = {"Generation throughput": [], "Time to first token": []}
+            for workload, scope, values in rows[:2]:
+                for title, unit, method, samples in values:
+                    if title in metrics:
+                        note = " · ".join((workload, *scope, method))
+                        metrics[title].append((note, measured_range(samples, unit)))
+            if summary := metric_views(list(metrics.items())):
+                return [*source[:2], *summary, *source[2:]]
+        perf = export.get("performance") or {}
+        generation, latency = [], []
+        for name, label in (("short", "Short prompt"), ("moderate", "Moderate prompt")):
+            prompt = perf.get(f"{name}_input_tokens")
+            workload = f"{label} · {prompt:,} input tokens" if type(prompt) is int else label
+            if measurement(rate := perf.get(f"{name}_decode_tps")):
+                generation.append((workload, f"{rate} tok/s"))
+            if measurement(ttft := perf.get(f"{name}_ttft_s")):
+                latency.append((workload, f"{ttft} s"))
+        if summary := metric_views([("Generation throughput", generation), ("Time to first token", latency)]):
+            note = [str(perf["surface_note"]), ""] if perf.get("surface_note") else []
+            return [*source[:2], *summary, *note, *source[2:]]
+    return fallback or []
 
 
 def admission_facts(ctx):
@@ -971,10 +1016,13 @@ def result_card(entry, title, condition, body, target=None, *, heading_id=""):
             + (f' · {escape(condition)}' if condition else '') + '</p>', "", '</article>', ""]
 
 
-def finding_cards(entry, export, condition):
-    lines = []
+def _finding_cards(entry, export, condition, profiles, *, only_lane=None):
+    cards = []
     for section in export.get("welp_sections") or []:
         if section.get("section") == "runtime-performance":
+            continue
+        lane = "agentic" if section.get("section") in {"agentic", "agentic-readiness"} else "capability"
+        if only_lane and lane != only_lane:
             continue
         units = section.get("units") or []
         coverage = scored_coverage(section)
@@ -998,14 +1046,18 @@ def finding_cards(entry, export, condition):
             continue
         if limits := unit_limits(section):
             body.extend([limits + ".", ""])
-        lines.extend(result_card(entry, title, condition, body, heading_id=heading_id))
-    if not lines and not admission_facts(export.get("context") or {}):
+        scope = condition
+        if (pid := section.get("profile_id")) and pid != entry["profile_id"]:
+            gpu = _gpu_short((profiles.get(pid) or {}).get("hardware_scope"))
+            scope = f"{gpu or 'GPU not recorded for this profile'} · Profile {pid}"
+        cards.append((lane, result_card(entry, title, scope, body, heading_id=heading_id)))
+    if not only_lane and not cards and not admission_facts(export.get("context") or {}):
         summary = (entry.get("headline") or (export.get("quality") or {}).get("constrained_result"))
         if not summary and measurements_present(export):
             summary = "Deployment measurements, not capability scores."
         if summary:
-            lines.extend(result_card(entry, event_title(entry, export), condition, [summary, ""]))
-    return lines
+            cards.append(("overview", result_card(entry, event_title(entry, export), condition, [summary, ""])))
+    return cards
 
 
 def event_result_brief(entry, export, context_summary):
@@ -1491,43 +1543,58 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
         lines.append("opening_condition = " + json.dumps(conditions[latest["event_id"]], ensure_ascii=False))
     lines.extend(["+++", ""])
 
-    # ---- overview ----
-    lines.extend([
-        '<nav class="evaluation-jumps" aria-label="On this evaluation page">',
-        '<a href="#current-state">At a glance</a>',
-        '<a href="#testing-history">Events</a>',
-        *(['<a href="#limitations">Limitations</a>'] if guard_sources or errata else []),
-        '<a href="#tested-profiles">Configurations</a>',
-        '<a href="#canonical-evidence">Evidence</a>',
-        '</nav>', "",
-    ])
-
-    # ---- findings ----
-    lines.extend(['<a id="current-state"></a><a id="findings"></a>', "", "## At a glance", ""])
-    if len(profile_ids) > 1:
-        lines.extend(["Each finding belongs to its named configuration and date.", ""])
-    cards = []
+    # Reader-facing results reuse the existing findings, grouped by subject.
+    overview_cards, capability_cards, agentic_cards, context_cards = [], [], [], []
+    finding_groups = {"overview": overview_cards, "capability": capability_cards, "agentic": agentic_cards}
     for eid, entry in selected.items():
-        cards.extend(finding_cards(entry, exports.get(entry["slug"]) or {},
-                                   conditions[eid]))
+        for lane, card in _finding_cards(entry, exports.get(entry["slug"]) or {}, conditions[eid], profiles):
+            finding_groups[lane].extend(card)
     if single_context:
         capacity = ((ctx_export or {}).get("context") or {}).get("configured_capacity_tokens")
         body = [f"**{capacity:,} tokens configured**", ""] if type(capacity) is int else []
-        cards.extend(result_card(ctx_event, "Context", conditions[ctx_event["event_id"]],
-                                 [*body, single_context, ""]))
+        context_cards.extend(result_card(ctx_event, "Context", conditions[ctx_event["event_id"]],
+                                         [*body, single_context, ""]))
     elif measured_context:
         eid = measured_context["event_id"]
         export = exports[measured_context["slug"]]
         (label, value), *_ = admission_facts(export["context"])
-        cards.extend(result_card(measured_context, "Context admission", conditions[eid],
-                                 [f"**{value:,} tokens** · {label.lower()}.", "",
-                                  short_context(export), ""], f"{eid}-context"))
-    if cards:
-        lines.extend(['<div class="evaluation-findings">', "", *cards, '</div>', ""])
+        context_cards.extend(result_card(measured_context, "Context admission", conditions[eid],
+                                         [f"**{value:,} tokens** · {label.lower()}.", "",
+                                          short_context(export), ""], f"{eid}-context"))
+    lead_events = [*selected.values(), *(e for e in entries_sorted if e["event_id"] not in selected)]
+    if not agentic_cards:
+        for entry in lead_events[len(selected):]:
+            if entry["publication_state"] != "published":
+                continue
+            cards = _finding_cards(entry, exports.get(entry["slug"]) or {},
+                                   conditions[entry["event_id"]], profiles, only_lane="agentic")
+            if cards:
+                for _, card in cards:
+                    agentic_cards.extend(card)
+                break
+    performance = _performance_highlight(lead_events, exports, conditions)
+    external = [e for e in entries_sorted if e["publication_state"] == "published"
+                and e["event_type"] == "benchmark-only" and "localmaxxing" in (e.get("evidence_scope") or ())]
+    lines.extend([
+        '<nav class="evaluation-jumps" aria-label="On this evaluation page">',
+        '<a href="#current-state">Overview</a>',
+        *(['<a href="#evaluation-capabilities">Capabilities</a>'] if capability_cards else []),
+        *(['<a href="#evaluation-performance">Performance</a>'] if performance else []),
+        *(['<a href="#evaluation-context">Context</a>'] if context_cards else []),
+        *(['<a href="#evaluation-agentic">Agentic evaluation</a>'] if agentic_cards else []),
+        *(['<a href="#evaluation-benchmarks">External benchmarks</a>'] if external else []),
+        '<a href="#tested-profiles">Configurations</a>',
+        *(['<a href="#limitations">Limitations</a>'] if guard_sources or errata else []),
+        '<a href="#testing-history">Event history</a>',
+        '<a href="#canonical-evidence">Evidence</a>',
+        '</nav>', "",
+        '<a id="current-state"></a><a id="findings"></a>', "", "## Overview {#at-a-glance}", "",
+        "Findings apply to the named deployment and evidence date.", "",
+    ])
+    if overview_cards:
+        lines.extend(['<div class="evaluation-findings">', "", *overview_cards, '</div>', ""])
     if single_limit:
         lines.extend([f"**Deployment limit:** {single_limit}", ""])
-    if len(entries) == 1 and measurements_present(exports.get(latest["slug"]) or {}):
-        lines.extend([f'[Jump to measurements](#{latest["event_id"]}-measurements)', ""])
     if cls_event:
         lines.append(f'- **Model classification: {fmt(cls_event.get("welp_status"))}** '
                      f"· [{cls_event['event_date']} event](#{cls_event['event_id']}) · "
@@ -1547,6 +1614,9 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
                      f"{conditions[ctx_event['event_id']]}.")
     lines.append("")
     lines.append("")
+    if capability_cards:
+        lines.extend(["## Capabilities {#evaluation-capabilities}", "",
+                      '<div class="evaluation-findings">', "", *capability_cards, '</div>', ""])
     opening_chart = None
     for entry in selected.values():
         export = exports.get(entry["slug"]) or {}
@@ -1562,11 +1632,26 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
         if opening_chart is not None:
             break
 
+    if performance:
+        lines.extend(["## Performance {#evaluation-performance}", "", *performance])
+    if context_cards:
+        lines.extend(["## Context {#evaluation-context}", "",
+                      '<div class="evaluation-findings">', "", *context_cards, '</div>', ""])
+    if agentic_cards:
+        lines.extend(["## Agentic evaluation {#evaluation-agentic}", "",
+                      '<div class="evaluation-findings">', "", *agentic_cards, '</div>', ""])
+    if external:
+        lines.extend(["## External benchmarks {#evaluation-benchmarks}", "",
+                      "LocalMaxxing tests inference speed separately from WELP evaluations.", ""])
+        for entry in external:
+            eid = entry["event_id"]
+            lines.append(f"- [LocalMaxxing run evidence ({entry['event_date']})](#{eid}) · {conditions[eid]}.")
+        lines.append("")
 
     # One directory; the historical section fragments still land here.
     lines.extend(['<a id="testing-history"></a><a id="event-results"></a>'
-                  '<a id="chronology"></a><a id="event-history"></a>', "", "## Event browser", "",
-                  "Expand an event to see its results and supporting evidence.", "",
+                  '<a id="chronology"></a><a id="event-history"></a>', "", "## Event history {#event-browser}", "",
+                  "Open an event for its full results, test conditions and original evidence.", "",
                   '<div class="evaluation-events">', ""])
     result_order = ([core] + [e for e in entries_sorted if e != core]) if core else entries_sorted
     for entry in result_order:

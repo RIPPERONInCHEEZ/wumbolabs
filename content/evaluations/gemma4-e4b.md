@@ -23,16 +23,19 @@ opening_condition = "QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-performance">Performance</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
+
+Findings apply to the named deployment and evidence date.
 
 <div class="evaluation-findings">
 
@@ -48,18 +51,35 @@ opening_condition = "QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10
 
 </div>
 
-[Jump to measurements](#initial-evaluation-2026-09-10-gemma4-measurements)
-
 - **Model classification: READY_WITH_GUARDRAILS / CLOSED_WELP_CROSS_FAMILY_CONTROL** · [2026-09-10 event](#initial-evaluation-2026-09-10-gemma4) · QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449.
 - **Recommended configuration:** [llama.cpp official QAT Q4_0](#initial-evaluation-2026-09-10-gemma4) · 2026-09-10 · QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449.
 - **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-10 event](#initial-evaluation-2026-09-10-gemma4) · QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449.
 
 
+## Performance {#evaluation-performance}
+
+**2026-09-10 · QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short prompt</dt><dd>150.4 tok/s</dd>
+<dt>Moderate prompt · 2,785 input tokens</dt><dd>145.7 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short prompt</dt><dd>0.0225 s</dd>
+<dt>Moderate prompt · 2,785 input tokens</dt><dd>0.504 s</dd>
+</dl></div>
+</div>
+
+Medians over five measured repetitions per surface; near-full ladder values are medians of two seeds per rung
+
+[View the full measurements](#initial-evaluation-2026-09-10-gemma4-measurements)
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

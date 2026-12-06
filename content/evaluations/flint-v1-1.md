@@ -17,16 +17,25 @@ latest_evidence_date = 2026-12-04
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-capabilities">Capabilities</a>
+<a href="#evaluation-performance">Performance</a>
+<a href="#evaluation-benchmarks">External benchmarks</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
+
+Findings apply to the named deployment and evidence date.
+
+
+
+## Capabilities {#evaluation-capabilities}
 
 <div class="evaluation-findings">
 
@@ -62,8 +71,6 @@ latest_evidence_date = 2026-12-04
 
 </div>
 
-
-
 <a id="capability-chart"></a>
 
 <figure class="lab-chart lab-capability">
@@ -82,11 +89,34 @@ latest_evidence_date = 2026-12-04
 <p class="lab-chart-note">3 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
+## Performance {#evaluation-performance}
+
+**2026-12-03 · UD-Q4_K_XL · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reasoning not configurable**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short workload · 19 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>100.6–106.3 tok/s</dd>
+<dt>Substantial workload · 3,559 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>99.46–100.3 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short workload · 19 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>0.06448–0.07835 s</dd>
+<dt>Substantial workload · 3,559 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>2.015–2.076 s</dd>
+</dl></div>
+</div>
+
+[View the full measurements](#flint-v11-r9700-vulkan-batch06-2026-12-03-measurements)
+
+## External benchmarks {#evaluation-benchmarks}
+
+LocalMaxxing tests inference speed separately from WELP evaluations.
+
+- [LocalMaxxing run evidence (2026-12-04)](#flint-v1-1-localmaxxing-2026-12-04) · UD-Q4_K_XL · AI PRO R9700 · llama.cpp (Vulkan) b12556.
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

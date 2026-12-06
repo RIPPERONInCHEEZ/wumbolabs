@@ -517,25 +517,26 @@ def main() -> int:
             artifact_cell = re.sub(r'<span class="catalog-mobile-label"[^>]*>.*?</span>',
                                    "", artifact_cell[1]) if artifact_cell else ""
             hardware_cell = re.search(r'<td class="catalog-hardware"[^>]*>(.*?)</td>', body, re.S)
-            gpu_links = re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>',
-                                   hardware_cell[1]) if hardware_cell else []
+            gpus = re.findall(r"<strong>([^<]+)</strong>", hardware_cell[1]) if hardware_cell else []
             expected_gpus = {gpu for event in events_by_model[model_id] for gpu in event["gpu_labels"]}
-            check({gpu for _, gpu in gpu_links} == expected_gpus,
+            check(set(gpus) == expected_gpus,
                   f"{model_id}: hardware column must list all recorded accelerators")
-            for href, gpu in gpu_links:
-                check(any(urlsplit(href).fragment == e["event_id"] and gpu in e["gpu_labels"]
-                          for e in events_by_model[model_id]),
-                      f"{model_id}: {gpu} hardware link points to an unrelated event")
+            row_links = [urlsplit(href) for _, href, visible in PageText(body).links if visible]
+            check(len(row_links) == 1 and row_links[0].path == f"/evaluations/{url_slug(model_id)}/"
+                  and not row_links[0].fragment and not row_links[0].query,
+                  f"{model_id}: only the model name should link to the evaluation from an unfiltered row")
+            event_links = {
+                urlsplit(href).fragment for _, href, visible in PageText(body).links if not visible
+            }
+            check(event_links == {e["event_id"] for e in events_by_model[model_id] if e["public_evidence"]},
+                  f"{model_id}: filtered evidence links must use exact published event fragments")
             expected_label = artifact or "Artifact not recorded"
             if is_recommended:
                 expected_label += " Recommended profile"
             check(" ".join(PageText(artifact_cell).visible_text().split()) == expected_label,
                   f"{model_id}: catalog must show the tested artifact and only mark explicit recommendations")
             if artifact:
-                anchors = [url for _, url, _ in PageText(artifact_cell).links]
-                expected_fragment = f"/evaluations/{url_slug(model_id)}/#tested-profiles"
-                check(len(anchors) == 1 and anchors[0].endswith(expected_fragment),
-                      f"{model_id}: artifact must link to the tested configurations")
+                check(not PageText(artifact_cell).links, f"{model_id}: artifact is supporting metadata")
                 detail_path = PUBLIC / "evaluations" / url_slug(model_id) / "index.html"
                 detail = PageText(html(detail_path)) if detail_path.is_file() else PageText("")
                 lo, hi = detail.ids.get("tested-profiles"), detail.ids.get("canonical-evidence")
@@ -884,7 +885,7 @@ def main() -> int:
             rp for e in entries for rp in (e.get("related_profile_ids") or [])}
         check(str(len(profile_ids)) in overview_text and str(len(entries)) in overview_text,
               f"{mid}: overview must state the tested configuration and event counts")
-        resources = re.search(r'<details class="model-resources"[^>]*>(.*?)</details>', raw, re.S)
+        resources = re.search(r'<section class="model-resources"[^>]*>(.*?)</section>', raw, re.S)
         public_events = [e for e in events_by_model[mid] if e["public_evidence"]]
         if public_events:
             check(resources is not None, f"{mid}: published model has no research resources")
@@ -897,6 +898,9 @@ def main() -> int:
                              *(asset["url"] for asset in event["artifacts"])):
                     if href:
                         check(href in links, f"{mid}: quick resources omitted {href}")
+            check(any(visible for _, _, visible in PageText(resources[1]).links)
+                  or '<summary class="action-link' in resources[1],
+                  f"{mid}: resource access is hidden behind a single parent disclosure")
 
         # every profile identity stays available on the page
         page_visible = dom.raw_text()

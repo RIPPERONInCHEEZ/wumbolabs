@@ -100,38 +100,30 @@ def check_discovery(home, failures):
                      and r["canonical_evidence"]["state"].lower() == "published"),
                     key=lambda r: (r["event_date"], r["event_id"]), reverse=True)
     independent = {}
-    submissions = []
     for record in recent:
-        if record["event_type"] == "benchmark-only" and "localmaxxing" in record["evidence_scope"]:
-            submissions.append(record)
-        elif record["event_type"] in {"initial-evaluation", "welp-recharacterization", "follow-up",
+        if record["event_type"] in {"initial-evaluation", "welp-recharacterization", "follow-up",
                                       "specialized-test", "practical-use-comparison",
                                       "context-envelope-completion"}:
             independent.setdefault(record["model_id"], record)
 
     models = {m["model_id"]: m["display_name"] for m in registry["models"]}
     events = {event["event_id"]: event for event in data["events"]}
-    for section_id, expected in (("recent-evidence-title", list(independent.values())[:3]),
-                                 ("recent-localmaxxing", submissions[:3])):
-        lane = re.search(rf'<section [^>]*aria-labelledby="{section_id}">.*?</section>', home, re.S)
-        shown = re.findall(r'<li>(.*?)</li>', lane[0], re.S) if lane else []
-        if len(shown) != len(expected):
-            failures.append(f"{section_id}: incorrect number of recent public events")
-        for item, record in zip(shown, expected):
-            event = events[record["event_id"]]
-            fragment = f'{event["model_url"]}#{record["event_id"]}'
-            if (f'href="{fragment}">{models[record["model_id"]]}</a>' not in item
-                    or f'datetime="{record["event_date"]}"' not in item
-                    or any(gpu not in item for gpu in event["gpu_labels"])):
-                failures.append(f"{section_id}: wrong model, date, hardware or link for {fragment}")
-            if section_id == "recent-localmaxxing":
-                body_path = record.get("event_body")
-                body = (Path("data") / body_path).read_text(encoding="utf-8") if body_path else ""
-                run = re.search(r'https://www\.localmaxxing\.com/en/models/[^)\s]+\?run=[a-z0-9]+', body)
-                if not re.search(r'APPROVED.*verified run:\s*\*\*yes\*\*', body, re.I):
-                    run = None
-                if record["canonical_evidence"]["url"] not in item or (run and run[0] not in item):
-                    failures.append(f"{section_id}: run or supporting report missing for {fragment}")
+    lane = re.search(r'<section [^>]*aria-labelledby="recent-evidence-title">.*?</section>', home, re.S)
+    shown = re.findall(r'<li>(.*?)</li>', lane[0], re.S) if lane else []
+    expected = list(independent.values())[:3]
+    if len(shown) != len(expected):
+        failures.append("Homepage must show recent independent evaluations")
+    for item, record in zip(shown, expected):
+        event = events[record["event_id"]]
+        fragment = f'{event["model_url"]}#{record["event_id"]}'
+        if (f'href="{fragment}">{models[record["model_id"]]}</a>' not in item
+                or f'datetime="{record["event_date"]}"' not in item
+                or event["event_type_label"] not in item
+                or any(gpu not in item for gpu in event["gpu_labels"])
+                or "NOT_CONFIGURABLE" in item):
+            failures.append(f"Homepage: wrong model, date, hardware, type or link for {fragment}")
+    if "localmaxxing" in home.lower():
+        failures.append("Homepage must not promote LocalMaxxing")
     if 'rel="alternate" type="application/atom+xml"' not in home:
         failures.append("Homepage is missing Atom feed discovery")
 

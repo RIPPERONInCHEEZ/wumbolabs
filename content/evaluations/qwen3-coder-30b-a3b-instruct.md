@@ -17,18 +17,24 @@ latest_evidence_date = 2026-11-27
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-capabilities">Capabilities</a>
+<a href="#evaluation-performance">Performance</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
 
-Each finding belongs to its named configuration and date.
+Findings apply to the named deployment and evidence date.
+
+
+
+## Capabilities {#evaluation-capabilities}
 
 <div class="evaluation-findings">
 
@@ -64,8 +70,6 @@ Performance: 2 of 2 workloads measured (not scored).
 
 </div>
 
-
-
 <a id="capability-chart"></a>
 
 <figure class="lab-chart lab-capability">
@@ -84,11 +88,28 @@ Performance: 2 of 2 workloads measured (not scored).
 <p class="lab-chart-note">Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
+## Performance {#evaluation-performance}
+
+**2026-11-17 · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning not configurable**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short workload · 27 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>78.06–81.92 tok/s</dd>
+<dt>Substantial workload · 3,567 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>55.65–56.47 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short workload · 27 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>0.04012–0.04099 s</dd>
+<dt>Substantial workload · 3,567 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>2.315–2.318 s</dd>
+</dl></div>
+</div>
+
+[View the full measurements](#qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17-measurements)
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

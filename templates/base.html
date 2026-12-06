@@ -49,14 +49,14 @@
   <meta name="twitter:image" content="{{ config.base_url }}/img/brand/og-card.png">
   <meta name="twitter:image:alt" content="WumboLabs logo: orange upward chevron flanked by gray and cream chevrons beside the WumboLabs wordmark on a dark plum background">
 
-  <link rel="stylesheet" href="/css/style.css?v={{ config.extra.site_version }}">
+  <link rel="stylesheet" href="{{ get_url(path='css/style.css', cachebust=true) }}">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" href="/" aria-label="WumboLabs home">
-        <img class="brand-mark" src="/img/brand/mark.png" alt="" width="28" height="28" aria-hidden="true">
+        <img class="brand-mark" src="/img/brand/mark.png" alt="" width="33" height="33" aria-hidden="true">
         <span>WumboLabs</span>
       </a>
       <div class="nav-links">

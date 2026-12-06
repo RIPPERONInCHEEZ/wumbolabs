@@ -23,16 +23,19 @@ opening_condition = "Q8_0 · RTX 5070 · llama.cpp b10999"
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-performance">Performance</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
+
+Findings apply to the named deployment and evidence date.
 
 <div class="evaluation-findings">
 
@@ -48,18 +51,34 @@ READY_WITH_GUARDRAILS (R-C5) on the canonical reasoning-on profile: semantics AC
 
 </div>
 
-[Jump to measurements](#spark25-4b-rtx5070-welp-20260920-measurements)
-
 - **Model classification: READY_WITH_GUARDRAILS** · [2026-09-20 event](#spark25-4b-rtx5070-welp-20260920) · Q8_0 · RTX 5070 · llama.cpp b10999.
 - **Recommended configuration:** [llama.cpp upstream official Q8_0 (reasoning-on, vendor default)](#spark25-4b-rtx5070-welp-20260920) · 2026-09-20 · Q8_0 · RTX 5070 · llama.cpp b10999.
 - **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-20 event](#spark25-4b-rtx5070-welp-20260920) · Q8_0 · RTX 5070 · llama.cpp b10999.
 
 
+## Performance {#evaluation-performance}
+
+**2026-09-20 · Q8_0 · RTX 5070 · llama.cpp b10999**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short prompt</dt><dd>122.1 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short prompt</dt><dd>0.0266 s</dd>
+<dt>Moderate prompt · 4,114 input tokens</dt><dd>0.4946 s</dd>
+</dl></div>
+</div>
+
+llama-bench canonical arm (5 reps), uncached; near-full prefill 8,329 tok/s (8K) to 4,318 tok/s (128K); full-occupancy decode ~59 tok/s at 128K vs 122 tok/s short-prompt; SWA hybrid keeps prefill fast through 128K.
+
+[View the full measurements](#spark25-4b-rtx5070-welp-20260920-measurements)
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

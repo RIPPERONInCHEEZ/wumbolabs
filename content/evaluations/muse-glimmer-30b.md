@@ -18,16 +18,25 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-capabilities">Capabilities</a>
+<a href="#evaluation-performance">Performance</a>
+<a href="#evaluation-context">Context</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
+
+Findings apply to the named deployment and evidence date.
+
+
+
+## Capabilities {#evaluation-capabilities}
 
 <div class="evaluation-findings">
 
@@ -61,23 +70,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 
 </article>
 
-<article class="evaluation-finding">
-
-### Context
-
-**16,384 tokens configured**
-
-Both 3K controlled checks and both Multi-Document checks passed; all four 4K/8K controlled checks were budget-limited. The 16,384-token configured capacity is not a validated useful-context default.
-
-<p class="evaluation-card-source"><a href="#muse-glimmer-30b-r9700-hip-high-2026-11-17">2026-11-17 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning not configurable</p>
-
-</article>
-
 </div>
-
-[Jump to measurements](#muse-glimmer-30b-r9700-hip-high-2026-11-17-measurements)
-
-
 
 <a id="capability-chart"></a>
 
@@ -97,11 +90,46 @@ Both 3K controlled checks and both Multi-Document checks passed; all four 4K/8K 
 <p class="lab-chart-note">4 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
+## Performance {#evaluation-performance}
+
+**2026-11-17 · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning not configurable**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short workload · 73 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>30.9–30.91 tok/s</dd>
+<dt>Substantial workload · 3,673 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>27.14–27.15 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short workload · 73 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>0.9077–0.9289 s</dd>
+<dt>Substantial workload · 3,673 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>6.251–6.255 s</dd>
+</dl></div>
+</div>
+
+[View the full measurements](#muse-glimmer-30b-r9700-hip-high-2026-11-17-measurements)
+
+## Context {#evaluation-context}
+
+<div class="evaluation-findings">
+
+<article class="evaluation-finding">
+
+### Context
+
+**16,384 tokens configured**
+
+Both 3K controlled checks and both Multi-Document checks passed; all four 4K/8K controlled checks were budget-limited. The 16,384-token configured capacity is not a validated useful-context default.
+
+<p class="evaluation-card-source"><a href="#muse-glimmer-30b-r9700-hip-high-2026-11-17">2026-11-17 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning not configurable</p>
+
+</article>
+
+</div>
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

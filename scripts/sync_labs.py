@@ -750,7 +750,7 @@ def _event_resources(entry, export, body, is_localmaxxing):
     }
 
 
-def _recent_events(events, *, benchmarks):
+def _recent_events(events):
     """Select up to three event anchors, with distinct models in the independent lane."""
     independent_types = {
         "initial-evaluation", "welp-recharacterization", "follow-up", "specialized-test",
@@ -759,12 +759,8 @@ def _recent_events(events, *, benchmarks):
     selected = []
     seen = set()
     for event in events:
-        if not event["public_evidence"]:
-            continue
-        if benchmarks:
-            if not event["is_localmaxxing"]:
-                continue
-        elif event["event_type"] not in independent_types or event["model_id"] in seen:
+        if (not event["public_evidence"] or event["event_type"] not in independent_types
+                or event["model_id"] in seen):
             continue
         selected.append(event["event_id"])
         seen.add(event["model_id"])
@@ -772,6 +768,47 @@ def _recent_events(events, *, benchmarks):
             break
     return selected
 
+
+
+def _model_resources(events):
+    """Group published URLs by purpose. Keep one scoped listing per distinct URL."""
+    kinds = (
+        ("reports", "Original report", "Original reports"),
+        ("artifacts", "Model artifact", "Model artifacts"),
+        ("data", "Source data", "Source data"),
+        ("localmaxxing", "LocalMaxxing", "LocalMaxxing runs"),
+        ("research", "Related research", "Related research"),
+        ("citations", "Citation", "Citations"),
+    )
+    by_model = {}
+    for event in events:
+        if not event["public_evidence"]:
+            continue
+        groups = by_model.setdefault(event["model_id"], {})
+        title = "LocalMaxxing speed benchmark" if event["is_localmaxxing"] else event["event_title"]
+        scoped = {
+            "event": title, "date": event["event_date"], "gpu_labels": event["gpu_labels"],
+            "configuration": event["profile_name"],
+        }
+        candidates = [
+            ("reports", event["evidence_url"], "Original report"),
+            ("data", event["structured_url"], "Structured evidence (JSON)"),
+            ("localmaxxing", event["result_url"], "Verified run"),
+            ("research", event["long_report_url"], "Read the research"),
+            ("citations", f'#{event["event_id"]}-citation', "Cite this event"),
+            *(("artifacts", asset["url"], asset["label"]) for asset in event["artifacts"]),
+        ]
+        for kind, url, label in candidates:
+            if url:
+                groups.setdefault(kind, {}).setdefault(url, {"url": url, "label": label, **scoped})
+    return {
+        mid: [
+            {"key": kind, "label": single if len(groups[kind]) == 1 else plural,
+             "links": list(groups[kind].values())}
+            for kind, single, plural in kinds if kind in groups
+        ]
+        for mid, groups in by_model.items()
+    }
 
 
 def build_events_data(registry: dict[str, Any], exports: dict[str, dict[str, Any]]) -> dict[str, Any]:
@@ -841,8 +878,8 @@ def build_events_data(registry: dict[str, Any], exports: dict[str, dict[str, Any
         "event_types": {kind: label for kind, label in EVENT_TYPE_LABELS.items()
                         if any(e["public_evidence"] and e["event_type"] == kind for e in events)},
         "model_hardware": model_hardware,
-        "recent_evaluations": _recent_events(ordered, benchmarks=False),
-        "recent_localmaxxing": _recent_events(ordered, benchmarks=True),
+        "model_resources": _model_resources(ordered),
+        "recent_evaluations": _recent_events(ordered),
         "events": events,
     }
 

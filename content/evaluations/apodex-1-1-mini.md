@@ -22,15 +22,17 @@ opening_condition = "IQ1_M · RTX 5070 · llama.cpp"
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
+<a href="#current-state">Overview</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
+
+Findings apply to the named deployment and evidence date.
 
 <div class="evaluation-findings">
 
@@ -52,9 +54,9 @@ Early stop at Phase 3 gate. Model failed the applicable advancement gate; later 
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

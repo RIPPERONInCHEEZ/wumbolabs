@@ -22,18 +22,27 @@ latest_evidence_date = 2026-11-09
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-capabilities">Capabilities</a>
+<a href="#evaluation-performance">Performance</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
 
-Each finding belongs to its named configuration and date.
+Findings apply to the named deployment and evidence date.
+
+- **Model classification: READY_WITH_GUARDRAILS** · [2026-09-12 event](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
+- **Recommended configuration:** [llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging)](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · 2026-09-12 · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
+- **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-12 event](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
+
+
+## Capabilities {#evaluation-capabilities}
 
 <div class="evaluation-findings">
 
@@ -69,16 +78,28 @@ Each finding belongs to its named configuration and date.
 
 </div>
 
-- **Model classification: READY_WITH_GUARDRAILS** · [2026-09-12 event](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
-- **Recommended configuration:** [llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging)](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · 2026-09-12 · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
-- **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-12 event](#gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12) · UD-Q4_K_XL · RTX 5070 · llama.cpp b9672.
+## Performance {#evaluation-performance}
 
+**2026-11-09 · UD-Q4_K_XL · UNKNOWN · llama.cpp b11827 (CUDA) · Reasoning not configurable**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short workload · 35 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>65.34–65.48 tok/s</dd>
+<dt>Substantial workload · 3,635 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>57.94–58.09 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short workload · 35 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>1.168–1.296 s</dd>
+<dt>Substantial workload · 3,635 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>4.204–4.236 s</dd>
+</dl></div>
+</div>
+
+[View the full measurements](#gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09-measurements)
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

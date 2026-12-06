@@ -22,16 +22,19 @@ latest_evidence_date = 2026-09-11
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-performance">Performance</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
+
+Findings apply to the named deployment and evidence date.
 
 <div class="evaluation-findings">
 
@@ -52,11 +55,30 @@ frozen 12-task model-neutral screen 12/12 PASS (mechanical scorer frozen before 
 - **Practical context:** 32,768 default / 131,072 guarded tokens · [2026-09-11 event](#welp-recharacterization-2026-09-11) · Q4_K_M weights; f16 KV cache; dense hybrid · RTX 5070 · llama.cpp b10449.
 
 
+## Performance {#evaluation-performance}
+
+**2026-09-11 · Q4_K_M weights; f16 KV cache; dense hybrid · RTX 5070 · llama.cpp b10449**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short prompt</dt><dd>186.6 tok/s</dd>
+<dt>Moderate prompt · 3,880 input tokens</dt><dd>182.9 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short prompt</dt><dd>0.046 s</dd>
+<dt>Moderate prompt · 3,880 input tokens</dt><dd>0.507 s</dd>
+</dl></div>
+</div>
+
+Short/moderate values are campaign-measured streaming surfaces; context-rung values are near-full occupancy measurements with unique prompts (cached tokens 0 at the native-maximum rungs)
+
+[View the full measurements](#welp-recharacterization-2026-09-11-measurements)
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

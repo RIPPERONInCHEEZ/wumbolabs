@@ -22,18 +22,19 @@ latest_evidence_date = 2026-09-20
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-performance">Performance</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
 
-Each finding belongs to its named configuration and date.
+Findings apply to the named deployment and evidence date.
 
 <div class="evaluation-findings">
 
@@ -54,11 +55,26 @@ NOT_READY (reasoning-on profile, immutable): quality 12/12 and useful context 32
 - **Practical context:** 32,768 default / 65,536 guarded tokens · [2026-09-20 event](#bonsai2-27b-rtx5070-welp-methodology-supplement-20260920) · PTQ1_0 · RTX 5070 · llama.cpp (PrismML-Eng fork) b10709.
 
 
+## Performance {#evaluation-performance}
+
+**2026-09-18 · PTQ1_0 · RTX 5070 · llama.cpp (PrismML-Eng fork) b10709**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short prompt</dt><dd>0.2787 s</dd>
+<dt>Moderate prompt · 3,600 input tokens</dt><dd>6.366 s</dd>
+</dl></div>
+</div>
+
+llama-bench canonical arm (5 reps), uncached; near-full prefill 575 to 520 tok/s (8K to 64K); full-occupancy decode 55 to 42 tok/s; prefill is the practical bottleneck on Blackwell for PTQ1_0.
+
+[View the full measurements](#bonsai2-27b-rtx5070-welp-20260918-measurements)
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

@@ -6,24 +6,28 @@ back_label = "Back to Home"
 back_url = "/"
 +++
 
-WumboLabs is an independent AI research lab run by Kevin Dickinson. Its focus is local language models: how they behave, what improves a deployment and what runs on consumer hardware. The lab publishes the evidence so others can check and build on it.
+WumboLabs is Kevin Dickinson’s independent research project on local AI. It started in 2021 with experiments in tools such as DeepDaze. Limited hardware kept those experiments small and left a question that still drives the work: what can ordinary hardware run well, and how can that be shown?
 
 <a id="current-areas-of-interest"></a>
 
-## What the lab publishes
+## What WumboLabs publishes {#what-the-lab-publishes}
 
 - [Evaluations](/evaluations/) record how specific model artifacts and configurations performed on the tested hardware.
 - [Research](/records/) covers inference engineering, model tuning, hardware limits and controlled experiments.
-- [Methodology](/methodology/) explains how WELP, the lab's evaluation framework, tests models and keeps results auditable.
+- [Methodology](/methodology/) explains how WELP tests models and keeps results auditable.
 
 <a id="professional-background"></a>
 
-## How it started
+## From support to research {#how-it-started}
 
-Kevin began experimenting with local AI in 2021, using projects such as DeepDaze. Hardware limits kept those experiments small. That constraint still shapes the research: what can run on hardware people have, and how can the results be measured and documented?
+Kevin worked in customer support, service assurance and technical support before starting WumboLabs. The work involved troubleshooting wireless networks, hardware and configuration problems, documenting outages, and coordinating with vendors, technicians and customers.
+
+Before that, Kevin worked in kitchens and became a sous chef. The settings were different, but the habits carried over: stay organized, keep calm under pressure and deal with the problem in front of you.
 
 <a id="how-i-work"></a>
 
-Kevin's background in technical support and network operations informs the lab's approach: isolate failures, document changes and avoid guessing when evidence is missing. Published reports keep the original results, explain what failed and identify the limits of each finding.
+## How the work gets done
+
+Start with practical tools and a specific question. Change one thing at a time when possible, document what changed and keep a way back. Keep the failures, too: an unsuccessful run can show where a configuration stops working.
 
 [Get in touch](/contact/) with a technical question, a correction or an independently reproduced result.

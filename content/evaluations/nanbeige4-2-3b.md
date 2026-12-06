@@ -17,18 +17,24 @@ latest_evidence_date = 2026-11-27
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-capabilities">Capabilities</a>
+<a href="#evaluation-performance">Performance</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
 
-Each finding belongs to its named configuration and date.
+Findings apply to the named deployment and evidence date.
+
+
+
+## Capabilities {#evaluation-capabilities}
 
 <div class="evaluation-findings">
 
@@ -64,8 +70,6 @@ Each finding belongs to its named configuration and date.
 
 </div>
 
-
-
 <a id="capability-chart"></a>
 
 <figure class="lab-chart lab-capability">
@@ -84,11 +88,28 @@ Each finding belongs to its named configuration and date.
 <p class="lab-chart-note">6 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
+## Performance {#evaluation-performance}
+
+**2026-11-17 · Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short workload · 53 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>72.22–72.26 tok/s</dd>
+<dt>Substantial workload · 3,654 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>64.29–64.35 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short workload · 53 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>0.04371–0.04518 s</dd>
+<dt>Substantial workload · 3,654 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>1.597–1.598 s</dd>
+</dl></div>
+</div>
+
+[View the full measurements](#nanbeige42-3b-rtx5070-cuda-on-2026-11-17-measurements)
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

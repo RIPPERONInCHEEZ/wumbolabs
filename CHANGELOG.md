@@ -2,10 +2,11 @@
 
 ## v0.25 - Independent research lab
 
-- Feature one research publication, recent independent evaluations and verified LocalMaxxing submissions from published records.
+- Feature one research publication and recent independent evaluations from published records. Verified LocalMaxxing results remain available on model pages.
 - Put tested GPUs at the front of the model catalog and model pages. Filter by accelerator and evaluation type or WELP section, with matches tied to individual events.
 - Group original reports, data, artifacts and citations near the top of model pages without changing the evidence.
 - Redesign research publications and methodology as a connected reading experience with wider figures, clearer navigation and self-hosted display typography.
+- Improve reading size, simplify catalog navigation to model and matching event links, and surface evidence actions and capability, performance and context findings on model pages.
 
 ## v0.24 - Research and evidence access
 

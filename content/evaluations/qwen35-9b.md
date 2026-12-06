@@ -21,18 +21,28 @@ latest_evidence_date = 2026-11-08
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-capabilities">Capabilities</a>
+<a href="#evaluation-performance">Performance</a>
+<a href="#evaluation-context">Context</a>
+<a href="#evaluation-agentic">Agentic evaluation</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
 
-Each finding belongs to its named configuration and date.
+Findings apply to the named deployment and evidence date.
+
+- **Recommended configuration:** [llama.cpp Q8_0 GGUF](#context-envelope-completion-2026-09-11-qwen35-9b) · 2026-09-11 · Q8_0 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded).
+- **Practical context:** 16,384 default tokens · [2026-10-22 event](#qwen35-9b-r9700-hip-m2-geometry-2026-10-22) · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on.
+
+
+## Capabilities {#evaluation-capabilities}
 
 <div class="evaluation-findings">
 
@@ -52,39 +62,7 @@ Each finding belongs to its named configuration and date.
 
 </article>
 
-<article class="evaluation-finding">
-
-### Agent Workflows {#agent-workflows-3}
-
-<div class="evaluation-outcomes">
-<p class="evaluation-denominator">2 recorded units</p>
-<ul class="evaluation-outcome-labels"><li class="is-fail"><strong>2</strong> FAIL</li></ul>
-<div class="evaluation-count-bar" aria-hidden="true"><span class="is-fail" style="flex-grow:2"></span></div>
 </div>
-
-Repository and Research: FAIL.
-
-<p class="evaluation-card-source"><a href="#qwen35-9b-rtx5070-cuda-m3-scored-remaining-2026-11-06">2026-11-06 event</a> · Q4_K_M · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
-
-</article>
-
-<article class="evaluation-finding">
-
-### Context admission
-
-**65,536 tokens** · highest measured/admitted rung · primary f16.
-
-At >=99.4% near-full occupancy the absent-information value is returned under the wrong key name (deterministic at both rungs and both seeds); strict useful-context gate FAILED
-
-<p class="evaluation-card-source"><a href="#context-envelope-completion-2026-09-11-qwen35-9b-context">2026-09-11 event</a> · Q8_0 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded)</p>
-
-</article>
-
-</div>
-
-- **Recommended configuration:** [llama.cpp Q8_0 GGUF](#context-envelope-completion-2026-09-11-qwen35-9b) · 2026-09-11 · Q8_0 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded).
-- **Practical context:** 16,384 default tokens · [2026-10-22 event](#qwen35-9b-r9700-hip-m2-geometry-2026-10-22) · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on.
-
 
 <a id="capability-chart"></a>
 
@@ -104,11 +82,68 @@ At >=99.4% near-full occupancy the absent-information value is returned under th
 <p class="lab-chart-note">6 budget-limited capability checks outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
+## Performance {#evaluation-performance}
+
+**2026-10-22 · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short workload · 29 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>77.3–77.43 tok/s</dd>
+<dt>Substantial workload · 3,629 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>71.79–71.86 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short workload · 29 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>0.04806–0.07077 s</dd>
+<dt>Substantial workload · 3,629 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>1.478–1.479 s</dd>
+</dl></div>
+</div>
+
+[View the full measurements](#qwen35-9b-r9700-hip-m2-geometry-2026-10-22-measurements)
+
+## Context {#evaluation-context}
+
+<div class="evaluation-findings">
+
+<article class="evaluation-finding">
+
+### Context admission
+
+**65,536 tokens** · highest measured/admitted rung · primary f16.
+
+At >=99.4% near-full occupancy the absent-information value is returned under the wrong key name (deterministic at both rungs and both seeds); strict useful-context gate FAILED
+
+<p class="evaluation-card-source"><a href="#context-envelope-completion-2026-09-11-qwen35-9b-context">2026-09-11 event</a> · Q8_0 weights; f16 KV · RTX 5070 · llama.cpp b10449 · Non-thinking (recorded)</p>
+
+</article>
+
+</div>
+
+## Agentic evaluation {#evaluation-agentic}
+
+<div class="evaluation-findings">
+
+<article class="evaluation-finding">
+
+### Agent Workflows {#agent-workflows-3}
+
+<div class="evaluation-outcomes">
+<p class="evaluation-denominator">2 recorded units</p>
+<ul class="evaluation-outcome-labels"><li class="is-fail"><strong>2</strong> FAIL</li></ul>
+<div class="evaluation-count-bar" aria-hidden="true"><span class="is-fail" style="flex-grow:2"></span></div>
+</div>
+
+Repository and Research: FAIL.
+
+<p class="evaluation-card-source"><a href="#qwen35-9b-rtx5070-cuda-m3-scored-remaining-2026-11-06">2026-11-06 event</a> · Q4_K_M · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
+
+</article>
+
+</div>
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

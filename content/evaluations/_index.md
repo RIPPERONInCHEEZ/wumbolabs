@@ -17,7 +17,7 @@ Compare results only when the methods and test conditions support the comparison
 
 Each model page lists tested hardware and source links before the results. A model tested on several GPUs can have distinct results for each deployment.
 
-The catalog lists the artifact from the recommended configuration when available. Otherwise, it lists the newest published configuration with a recorded artifact. Select the artifact to see all tested configurations.
+The catalog lists the artifact from the recommended configuration when available. Otherwise, it lists the newest published configuration with a recorded artifact. Open a model to see all tested configurations.
 
 Model pages link to the original reports at their exact commits in [WumboLabs/evaluations](https://github.com/WumboLabs/evaluations).
 When a public structured export is available, the event also links directly to the pinned JSON.

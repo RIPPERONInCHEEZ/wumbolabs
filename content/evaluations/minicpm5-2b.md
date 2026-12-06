@@ -23,16 +23,19 @@ opening_condition = "BF16 weights and BF16 KV · RTX 5070 · vLLM"
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-performance">Performance</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
+
+Findings apply to the named deployment and evidence date.
 
 <div class="evaluation-findings">
 
@@ -48,18 +51,35 @@ opening_condition = "BF16 weights and BF16 KV · RTX 5070 · vLLM"
 
 </div>
 
-[Jump to measurements](#initial-evaluation-2026-09-10-minicpm5-measurements)
-
 - **Model classification: READY_WITH_GUARDRAILS** · [2026-09-10 event](#initial-evaluation-2026-09-10-minicpm5) · BF16 weights and BF16 KV · RTX 5070 · vLLM.
 - **Recommended configuration:** [contained vLLM BF16](#initial-evaluation-2026-09-10-minicpm5) · 2026-09-10 · BF16 weights and BF16 KV · RTX 5070 · vLLM.
 - **Practical context:** 32,768 default / 65,536 guarded tokens · [2026-09-10 event](#initial-evaluation-2026-09-10-minicpm5) · BF16 weights and BF16 KV · RTX 5070 · vLLM.
 
 
+## Performance {#evaluation-performance}
+
+**2026-09-10 · BF16 weights and BF16 KV · RTX 5070 · vLLM**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short prompt</dt><dd>118.622 tok/s</dd>
+<dt>Moderate prompt · 2,663 input tokens</dt><dd>116.95 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short prompt</dt><dd>0.013037 s</dd>
+<dt>Moderate prompt · 2,663 input tokens</dt><dd>0.203597 s</dd>
+</dl></div>
+</div>
+
+Medians over five measured repetitions per surface at 8,192 baseline context; near-full ladder medians of two seeds per rung retained in campaign evidence
+
+[View the full measurements](#initial-evaluation-2026-09-10-minicpm5-measurements)
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

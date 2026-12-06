@@ -62,7 +62,7 @@
             </select>
           </div>
         </div>
-        <p class="evaluation-filter-note" id="evaluation-filter-note">Both filters must match the same event. Use the matching links for test-specific evidence.</p>
+        <p class="evaluation-filter-note" id="evaluation-filter-note">Both filters must match the same event. Accelerator filtering uses the GPU assigned to the event, not other hardware mentioned in its evidence.</p>
       </details>
       <p class="evaluation-results" id="evaluation-results" role="status" aria-live="polite">All evaluations are shown.</p>
       <div class="evaluation-pagination" role="group" aria-label="Evaluation catalog pages">
@@ -72,7 +72,7 @@
       </div>
     </div>
 
-    <p class="visually-hidden" id="evaluation-table-hint">The hardware links open evidence from individual tests.</p>
+    <p class="visually-hidden" id="evaluation-table-hint">Open a model by its name. Filters reveal links to matching events.</p>
     <div class="evaluation-table-scroll">
       <table class="evaluation-table" aria-describedby="evaluation-table-hint" role="table">
         <thead role="rowgroup">
@@ -97,19 +97,19 @@
                 <td class="catalog-hardware" role="cell">
                   <span class="catalog-mobile-label" aria-hidden="true">Tested hardware</span>
                   {% if hardware %}
-                    {% for gpu, event_id in hardware %}<a href="{{ page.permalink }}#{{ event_id }}" aria-label="{{ gpu }} evidence for {{ page.title }}">{{ gpu }}</a>{% endfor %}
+                    {% for gpu, event_id in hardware %}<strong>{{ gpu }}</strong>{% endfor %}
                   {% else %}<span>GPU not recorded</span>{% endif %}
                 </td>
                 <td class="catalog-artifact" role="cell">
                   <span class="catalog-mobile-label" aria-hidden="true">Tested artifact</span>
                   {% if artifact %}
-                    <a href="{{ page.permalink }}#tested-profiles">{{ artifact }}</a>
+                    {{ artifact }}
                     {% if page.extra | get(key="catalog_profile_recommended", default=false) %}<small>Recommended profile</small>{% endif %}
                   {% else %}Artifact not recorded{% endif %}
                 </td>
                 <td class="catalog-date" role="cell"><span class="catalog-mobile-label" aria-hidden="true">Latest evidence</span>{% if latest_evidence_date %}<time datetime="{{ latest_evidence_date }}">{{ latest_evidence_date }}</time>{% else %}Not recorded{% endif %}</td>
                 <td class="catalog-events" role="cell">
-                  <a href="{{ page.permalink }}#testing-history" data-all-events>{{ page.extra.event_count }} event{% if page.extra.event_count != 1 %}s{% endif %}</a>
+                  <span data-all-events>{{ page.extra.event_count }} event{% if page.extra.event_count != 1 %}s{% endif %}</span>
                   <details class="evaluation-match-list" data-evidence-matches hidden>
                     <summary>Matching events</summary>
                     <ul>

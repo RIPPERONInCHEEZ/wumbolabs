@@ -6,7 +6,7 @@ back_label = "Back to Home"
 back_url = "/"
 +++
 
-Find the public repositories and profiles behind WumboLabs. For questions about a result, include the report or event link to identify the tested configuration.
+For questions about a result, include the report or event link so the tested configuration is clear.
 
 ## Research
 
@@ -15,7 +15,7 @@ Find the public repositories and profiles behind WumboLabs. For questions about 
     <span class="contact-icon" aria-hidden="true">↗</span>
     <span>
       <strong>WumboLabs GitHub</strong>
-      <small>Research repositories, evaluation evidence and related tooling.</small>
+      <small>Research repositories and tools.</small>
     </span>
   </a>
 
@@ -31,7 +31,7 @@ Find the public repositories and profiles behind WumboLabs. For questions about 
     <span class="contact-icon" aria-hidden="true">↗</span>
     <span>
       <strong>Website source repository</strong>
-      <small>Source code for this site, hosted on Kevin Dickinson's GitHub account.</small>
+      <small>Code for wumbolabs.dev.</small>
     </span>
   </a>
 </div>
@@ -43,7 +43,7 @@ Find the public repositories and profiles behind WumboLabs. For questions about 
     <span class="contact-icon" aria-hidden="true">↗</span>
     <span>
       <strong>Personal GitHub</strong>
-      <small>Personal software and development projects.</small>
+      <small>Kevin Dickinson’s software projects.</small>
     </span>
   </a>
 
@@ -51,7 +51,7 @@ Find the public repositories and profiles behind WumboLabs. For questions about 
     <span class="contact-icon" aria-hidden="true">↗</span>
     <span>
       <strong>Personal Hugging Face</strong>
-      <small>Personal Hugging Face profile and model-related activity.</small>
+      <small>Kevin Dickinson’s model activity.</small>
     </span>
   </a>
 </div>

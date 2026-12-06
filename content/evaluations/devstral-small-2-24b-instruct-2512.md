@@ -18,16 +18,27 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reas
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-capabilities">Capabilities</a>
+<a href="#evaluation-performance">Performance</a>
+<a href="#evaluation-context">Context</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
+
+Findings apply to the named deployment and evidence date.
+
+**Deployment limit:** the evaluated deployment served the artifact's embedded GGUF chat template, which differs from the current publisher-source template that injects a coding-agent system prompt. Findings apply to the artifact's embedded template as served.
+
+
+
+## Capabilities {#evaluation-capabilities}
 
 <div class="evaluation-findings">
 
@@ -61,25 +72,7 @@ Performance: 2 of 2 workloads measured (not scored).
 
 </article>
 
-<article class="evaluation-finding">
-
-### Context
-
-**16,384 tokens configured**
-
-All six controlled Family A context checks passed; both Multi-Document checks failed. The 16,384-token configured capacity is not a validated useful-context default.
-
-<p class="evaluation-card-source"><a href="#devstral-r9700-vulkan-native-2026-11-27">2026-11-27 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reasoning not configurable</p>
-
-</article>
-
 </div>
-
-**Deployment limit:** the evaluated deployment served the artifact's embedded GGUF chat template, which differs from the current publisher-source template that injects a coding-agent system prompt. Findings apply to the artifact's embedded template as served.
-
-[Jump to measurements](#devstral-r9700-vulkan-native-2026-11-27-measurements)
-
-
 
 <a id="capability-chart"></a>
 
@@ -99,11 +92,46 @@ All six controlled Family A context checks passed; both Multi-Document checks fa
 <p class="lab-chart-note">Performance: 2 of 2 workloads measured (not scored).</p>
 </figure>
 
+## Performance {#evaluation-performance}
+
+**2026-11-27 · Q4_K_M · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reasoning not configurable**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Short workload · 22 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>36.02–36.4 tok/s</dd>
+<dt>Substantial workload · 3,862 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Native timing</dt><dd>34.11–34.23 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Short workload · 22 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>0.06535–0.0719 s</dd>
+<dt>Substantial workload · 3,862 input tokens · No prompt reuse recorded · Streaming · 3 recorded repeats · Recorded TTFT</dt><dd>3.37–3.517 s</dd>
+</dl></div>
+</div>
+
+[View the full measurements](#devstral-r9700-vulkan-native-2026-11-27-measurements)
+
+## Context {#evaluation-context}
+
+<div class="evaluation-findings">
+
+<article class="evaluation-finding">
+
+### Context
+
+**16,384 tokens configured**
+
+All six controlled Family A context checks passed; both Multi-Document checks failed. The 16,384-token configured capacity is not a validated useful-context default.
+
+<p class="evaluation-card-source"><a href="#devstral-r9700-vulkan-native-2026-11-27">2026-11-27 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b12556 (Vulkan) · Reasoning not configurable</p>
+
+</article>
+
+</div>
+
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 

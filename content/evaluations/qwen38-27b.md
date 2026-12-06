@@ -22,18 +22,20 @@ latest_evidence_date = 2026-09-12
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
-<a href="#current-state">At a glance</a>
-<a href="#testing-history">Events</a>
-<a href="#limitations">Limitations</a>
+<a href="#current-state">Overview</a>
+<a href="#evaluation-performance">Performance</a>
+<a href="#evaluation-context">Context</a>
 <a href="#tested-profiles">Configurations</a>
+<a href="#limitations">Limitations</a>
+<a href="#testing-history">Event history</a>
 <a href="#canonical-evidence">Evidence</a>
 </nav>
 
 <a id="current-state"></a><a id="findings"></a>
 
-## At a glance
+## Overview {#at-a-glance}
 
-Each finding belongs to its named configuration and date.
+Findings apply to the named deployment and evidence date.
 
 <div class="evaluation-findings">
 
@@ -46,6 +48,34 @@ Strong reviewed local coding/technical assistant. Not recommended as unguarded d
 <p class="evaluation-card-source"><a href="#initial-evaluation-2026-08-21">2026-08-21 event</a> · UD-Q2_K_XL · RTX 5070 · llama.cpp b10449</p>
 
 </article>
+
+</div>
+
+- **Model classification: COMPLETED_DEEP_EVALUATION** · [2026-08-21 event](#initial-evaluation-2026-08-21) · UD-Q2_K_XL · RTX 5070 · llama.cpp b10449.
+- **Recommended configuration:** [ExLlamaV3 H1 (SC_2.20bpw_H3_V3)](#h1-canonical-promotion-2026-09-09) · 2026-09-09 · 2.20 bpw EXL3; q4 target KV; q4 draft KV · RTX 5070 · ExLlamaV3.
+- **Practical context:** 65,536 default / 98,304 guarded tokens · [2026-09-12 event](#context-envelope-completion-2026-09-12) · 2.20 bpw EXL3; q4 target KV; q4 draft KV; MTP width 1 · RTX 5070 · ExLlamaV3.
+
+
+## Performance {#evaluation-performance}
+
+**2026-09-09 · 2.20 bpw EXL3; q4 target KV; q4 draft KV · RTX 5070 · ExLlamaV3**
+
+<div class="evaluation-metrics">
+<div><p class="evaluation-metric-title">Generation throughput</p><dl>
+<dt>Moderate prompt · 3,514 input tokens</dt><dd>75.79 tok/s</dd>
+</dl></div>
+<div><p class="evaluation-metric-title">Time to first token</p><dl>
+<dt>Moderate prompt · 3,514 input tokens</dt><dd>4.448704 s</dd>
+</dl></div>
+</div>
+
+E18H arm-B (H1) frozen 3,514-token prompt, five cold repetitions after warmup, medians; MTP width 1 active
+
+[View the full measurements](#h1-canonical-promotion-2026-09-09-measurements)
+
+## Context {#evaluation-context}
+
+<div class="evaluation-findings">
 
 <article class="evaluation-finding">
 
@@ -61,16 +91,11 @@ retrieval-quality evidence is bounded to the tested fixture style and depths; it
 
 </div>
 
-- **Model classification: COMPLETED_DEEP_EVALUATION** · [2026-08-21 event](#initial-evaluation-2026-08-21) · UD-Q2_K_XL · RTX 5070 · llama.cpp b10449.
-- **Recommended configuration:** [ExLlamaV3 H1 (SC_2.20bpw_H3_V3)](#h1-canonical-promotion-2026-09-09) · 2026-09-09 · 2.20 bpw EXL3; q4 target KV; q4 draft KV · RTX 5070 · ExLlamaV3.
-- **Practical context:** 65,536 default / 98,304 guarded tokens · [2026-09-12 event](#context-envelope-completion-2026-09-12) · 2.20 bpw EXL3; q4 target KV; q4 draft KV; MTP width 1 · RTX 5070 · ExLlamaV3.
-
-
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
 
-## Event browser
+## Event history {#event-browser}
 
-Expand an event to see its results and supporting evidence.
+Open an event for its full results, test conditions and original evidence.
 
 <div class="evaluation-events">
 
