@@ -2,7 +2,7 @@
 title = "Gemmable 4 12B MTP"
 description = "Tested configurations, results, and original evidence for Gemmable 4 12B MTP."
 template = "lab_model.html"
-weight = 50
+weight = 53
 
 [extra]
 kind = "model"
@@ -204,7 +204,7 @@ Expand a configuration to see its settings and related events.
 - Status: current.
 - Artifact (as recorded): Mia-AiLab/Gemmable-4-12B-MTP-GGUF Q4_K_M
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/gemmable-4-12b/profiles/gemmable-4-12b-llamacpp-q4km/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/gemmable-4-12b/profiles/gemmable-4-12b-llamacpp-q4km/profile.json)
 
 Events on this configuration:
 
@@ -221,7 +221,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/gemmable-4-12b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/045e287fe33cb353446e82af23cf93c591adc3fb/models/gemmable-4-12b)
 
 ### Legacy provenance
 

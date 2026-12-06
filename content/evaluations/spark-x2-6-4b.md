@@ -2,7 +2,7 @@
 title = "Spark-X2.6-4B"
 description = "Tested configurations, results, and original evidence for Spark-X2.6-4B."
 template = "lab_model.html"
-weight = 12
+weight = 15
 
 [extra]
 kind = "model"
@@ -435,7 +435,7 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 1.0, top_k 0, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/spark-x2.6-4b/profiles/spark-x2.6-4b-rtx5070-cuda-batch05-on-2026-11-28/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/spark-x2.6-4b/profiles/spark-x2.6-4b-rtx5070-cuda-batch05-on-2026-11-28/profile.json)
 
 Events on this configuration:
 
@@ -452,7 +452,7 @@ Events on this configuration:
 - Deployment topology (as recorded): Native reasoning on (high); FlashAttention off; one slot; 16384 configured tokens; NVIDIA 595.112.07; dedicated LocalMaxxing benchmark, not a serving recommendation.
 - Artifact (as recorded): XHToken/Spark-X2.6-4B-GGUF; revision 9d716770ac7477776de5f891f70cdf98b003a5cd; GGUF Q4_K_M; 3543441312 bytes; sha256 91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9
 - Runtime (as recorded): llama.cpp (CUDA) b12556-50518b64c6f2191a116d2760042f106c4b3387d7.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/spark-x2.6-4b/profiles/spark-x2.6-4b-rtx5070-cuda-localmaxxing-2026-12-04/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/spark-x2.6-4b/profiles/spark-x2.6-4b-rtx5070-cuda-localmaxxing-2026-12-04/profile.json)
 
 Events on this configuration:
 
@@ -468,7 +468,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/spark-x2.6-4b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/045e287fe33cb353446e82af23cf93c591adc3fb/models/spark-x2.6-4b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-11-28 Advanced Reasoning + Model/Core</summary>

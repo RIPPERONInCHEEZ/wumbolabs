@@ -2,7 +2,7 @@
 title = "MiMo-V2.6-Distill-Qwen-9B"
 description = "Tested configurations, results, and original evidence for MiMo-V2.6-Distill-Qwen-9B."
 template = "lab_model.html"
-weight = 23
+weight = 26
 
 [extra]
 kind = "model"
@@ -374,7 +374,7 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 0.6, top_k 20, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/mimo-v2.6-distill-qwen-9b/profiles/mimo-v2.6-distill-qwen-9b-rtx5070-cuda-on-2026-11-14/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/mimo-v2.6-distill-qwen-9b/profiles/mimo-v2.6-distill-qwen-9b-rtx5070-cuda-on-2026-11-14/profile.json)
 
 Events on this configuration:
 
@@ -390,7 +390,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/mimo-v2.6-distill-qwen-9b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/045e287fe33cb353446e82af23cf93c591adc3fb/models/mimo-v2.6-distill-qwen-9b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-11-14 Advanced Reasoning + Model/Core</summary>

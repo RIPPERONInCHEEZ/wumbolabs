@@ -187,19 +187,292 @@
     },
     "sensenova-loop-9b": {
       "RTX 5070": "sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05"
+    },
+    "minicpm5-15b-a2.5b": {
+      "RTX 5070": "minicpm5-15b-a25b-rtx5070-cuda-batch09-2026-12-05"
+    },
+    "nvidia-nemotron-3.5-bolt-e2b": {
+      "RTX 5070": "nvidia-nemotron-35-bolt-e2b-rtx5070-cuda-batch09-2026-12-05"
+    },
+    "raon-1-nano": {
+      "RTX 5070": "raon-1-nano-rtx5070-cuda-batch09-2026-12-05"
     }
   },
   "recent_evaluations": [
     "sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05",
-    "dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05",
-    "aion-10-instruct-23b-rtx5070-cuda-batch08-2026-12-05"
+    "raon-1-nano-rtx5070-cuda-batch09-2026-12-05",
+    "nvidia-nemotron-35-bolt-e2b-rtx5070-cuda-batch09-2026-12-05"
   ],
   "recent_localmaxxing": [
     "sensenova-loop-9b-localmaxxing-2026-12-05",
-    "dr-tulu2-4b-localmaxxing-2026-12-05",
-    "aion-1-0-instruct-2-3b-localmaxxing-2026-12-05"
+    "raon-1-nano-localmaxxing-2026-12-05",
+    "nemotron-3-5-bolt-e2b-localmaxxing-2026-12-05"
   ],
   "events": [
+    {
+      "event_id": "minicpm5-15b-a25b-rtx5070-cuda-batch09-2026-12-05",
+      "slug": "eval-minicpm5-15b-a25b-rtx5070-cuda-batch09-2026-12-05",
+      "model_id": "minicpm5-15b-a2.5b",
+      "model": "MiniCPM5-15B-A2.5B",
+      "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
+      "event_kicker": "HUMAN_ACCEPTED: exact RTX 5070 CUDA deployment",
+      "event_title": "MiniCPM5-15B-A2.5B: Model/Core and Advanced Long Context",
+      "profile_id": "minicpm5-15b-a2.5b-rtx5070-cuda-batch09-on-2026-12-05",
+      "profile_name": "Q4_K_M: llama.cpp / RTX 5070 CUDA, reasoning ON",
+      "date": "2026-12-05",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [
+        "Long Context",
+        "Model/Core"
+      ],
+      "event_date": "2026-12-05",
+      "status": "NOT_ASSIGNED",
+      "evidence_maturity": "CURRENT_WELP",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070",
+      "headline": "Finalized configuration-specific WELP sections with original negative and limited outcomes retained. No composite model score, public release or operational activation is implied.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/c68c3dfb781ea9b84b1c553b60314283c6403129/models/minicpm5-15b-a2.5b/events/minicpm5-15b-a25b-rtx5070-cuda-batch09-2026-12-05/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/minicpm5-15b-a2-5b/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/c68c3dfb781ea9b84b1c553b60314283c6403129/models/minicpm5-15b-a2.5b/events/minicpm5-15b-a25b-rtx5070-cuda-batch09-2026-12-05/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/tree/7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/tree/9f0e57b2c67d789c4d746ea10090653fa37886c9",
+          "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
+    },
+    {
+      "event_id": "minicpm5-15b-a2-5b-localmaxxing-2026-12-05",
+      "slug": "minicpm5-15b-a2-5b-localmaxxing-2026-12-05",
+      "model_id": "minicpm5-15b-a2.5b",
+      "model": "MiniCPM5-15B-A2.5B",
+      "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
+      "event_kicker": "Benchmark Only: LocalMaxxing",
+      "event_title": "Dedicated LocalMaxxing speed benchmark",
+      "profile_id": "minicpm5-15b-a2.5b-rtx5070-cuda-batch09-on-2026-12-05",
+      "profile_name": "Q4_K_M: llama.cpp / RTX 5070 CUDA, reasoning ON",
+      "date": "2026-12-05",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [],
+      "event_date": "2026-12-05",
+      "status": "BENCHMARK_ONLY (LocalMaxxing; not WELP)",
+      "evidence_maturity": "BENCHMARK_ONLY",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070 / CUDA",
+      "headline": "182.95 tok/s native generation on RTX 5070 CUDA (Q4_K_M); LocalMaxxing approved and verified.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/c68c3dfb781ea9b84b1c553b60314283c6403129/models/minicpm5-15b-a2.5b/events/minicpm5-15b-a2-5b-localmaxxing-2026-12-05/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/minicpm5-15b-a2-5b/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/openbmb/MiniCPM5-15B-A2.5B-GGUF?run=cmxbbt3aq003enx0157ly6q0b",
+      "workload": "code-v1"
+    },
+    {
+      "event_id": "nvidia-nemotron-35-bolt-e2b-rtx5070-cuda-batch09-2026-12-05",
+      "slug": "eval-nvidia-nemotron-35-bolt-e2b-rtx5070-cuda-batch09-2026-12-05",
+      "model_id": "nvidia-nemotron-3.5-bolt-e2b",
+      "model": "NVIDIA Nemotron 3.5 Bolt E2B",
+      "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
+      "event_kicker": "HUMAN_ACCEPTED: exact RTX 5070 CUDA deployment",
+      "event_title": "NVIDIA Nemotron 3.5 Bolt E2B: Model/Core and Advanced Long Context",
+      "profile_id": "nvidia-nemotron-3.5-bolt-e2b-rtx5070-cuda-batch09-on-2026-12-05",
+      "profile_name": "Q4_K_M: llama.cpp / RTX 5070 CUDA, reasoning ON",
+      "date": "2026-12-05",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [
+        "Long Context",
+        "Model/Core"
+      ],
+      "event_date": "2026-12-05",
+      "status": "NOT_ASSIGNED",
+      "evidence_maturity": "CURRENT_WELP",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070",
+      "headline": "Finalized configuration-specific WELP sections with original negative and limited outcomes retained. No composite model score, public release or operational activation is implied.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/c68c3dfb781ea9b84b1c553b60314283c6403129/models/nvidia-nemotron-3.5-bolt-e2b/events/nvidia-nemotron-35-bolt-e2b-rtx5070-cuda-batch09-2026-12-05/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/nvidia-nemotron-3-5-bolt-e2b/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/c68c3dfb781ea9b84b1c553b60314283c6403129/models/nvidia-nemotron-3.5-bolt-e2b/events/nvidia-nemotron-35-bolt-e2b-rtx5070-cuda-batch09-2026-12-05/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/tree/a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/tree/2d9e14bfc11f514814d65fd3c1f7126ded6cc524",
+          "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
+    },
+    {
+      "event_id": "nemotron-3-5-bolt-e2b-localmaxxing-2026-12-05",
+      "slug": "nemotron-3-5-bolt-e2b-localmaxxing-2026-12-05",
+      "model_id": "nvidia-nemotron-3.5-bolt-e2b",
+      "model": "NVIDIA Nemotron 3.5 Bolt E2B",
+      "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
+      "event_kicker": "Benchmark Only: LocalMaxxing",
+      "event_title": "Dedicated LocalMaxxing speed benchmark",
+      "profile_id": "nvidia-nemotron-3.5-bolt-e2b-rtx5070-cuda-batch09-on-2026-12-05",
+      "profile_name": "Q4_K_M: llama.cpp / RTX 5070 CUDA, reasoning ON",
+      "date": "2026-12-05",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [],
+      "event_date": "2026-12-05",
+      "status": "BENCHMARK_ONLY (LocalMaxxing; not WELP)",
+      "evidence_maturity": "BENCHMARK_ONLY",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070 / CUDA",
+      "headline": "171.32 tok/s native generation on RTX 5070 CUDA (Q4_K_M); LocalMaxxing approved and verified.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/c68c3dfb781ea9b84b1c553b60314283c6403129/models/nvidia-nemotron-3.5-bolt-e2b/events/nemotron-3-5-bolt-e2b-localmaxxing-2026-12-05/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/nvidia-nemotron-3-5-bolt-e2b/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB?run=cmxbbt7pb003mnx01hhlb7rms",
+      "workload": "code-v1"
+    },
+    {
+      "event_id": "raon-1-nano-rtx5070-cuda-batch09-2026-12-05",
+      "slug": "eval-raon-1-nano-rtx5070-cuda-batch09-2026-12-05",
+      "model_id": "raon-1-nano",
+      "model": "Raon-1 Nano",
+      "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
+      "event_kicker": "HUMAN_ACCEPTED: exact RTX 5070 CUDA deployment",
+      "event_title": "Raon-1 Nano: Model/Core and Advanced Long Context",
+      "profile_id": "raon-1-nano-rtx5070-cuda-batch09-on-2026-12-05",
+      "profile_name": "Q8_0: llama.cpp / RTX 5070 CUDA, reasoning ON",
+      "date": "2026-12-05",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [
+        "Long Context",
+        "Model/Core"
+      ],
+      "event_date": "2026-12-05",
+      "status": "NOT_ASSIGNED",
+      "evidence_maturity": "CURRENT_WELP",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070",
+      "headline": "Finalized configuration-specific WELP sections with original negative and limited outcomes retained. No composite model score, public release or operational activation is implied.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/c68c3dfb781ea9b84b1c553b60314283c6403129/models/raon-1-nano/events/raon-1-nano-rtx5070-cuda-batch09-2026-12-05/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/raon-1-nano/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/c68c3dfb781ea9b84b1c553b60314283c6403129/models/raon-1-nano/events/raon-1-nano-rtx5070-cuda-batch09-2026-12-05/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/KRAFTON/Raon-1-nano/tree/b2ad9e4ba2e3462e903b9b60cb2068c5ecd63bbb",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/KRAFTON/Raon-1-nano-gguf/tree/680b8f82004a5de0a0726c8611739baeb20bea3a",
+          "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
+    },
+    {
+      "event_id": "raon-1-nano-localmaxxing-2026-12-05",
+      "slug": "raon-1-nano-localmaxxing-2026-12-05",
+      "model_id": "raon-1-nano",
+      "model": "Raon-1 Nano",
+      "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
+      "event_kicker": "Benchmark Only: LocalMaxxing",
+      "event_title": "Dedicated LocalMaxxing speed benchmark",
+      "profile_id": "raon-1-nano-rtx5070-cuda-batch09-on-2026-12-05",
+      "profile_name": "Q8_0: llama.cpp / RTX 5070 CUDA, reasoning ON",
+      "date": "2026-12-05",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [],
+      "event_date": "2026-12-05",
+      "status": "BENCHMARK_ONLY (LocalMaxxing; not WELP)",
+      "evidence_maturity": "BENCHMARK_ONLY",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070 / CUDA",
+      "headline": "179.96 tok/s native generation on RTX 5070 CUDA (Q8_0); LocalMaxxing approved and verified.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/c68c3dfb781ea9b84b1c553b60314283c6403129/models/raon-1-nano/events/raon-1-nano-localmaxxing-2026-12-05/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/raon-1-nano/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/KRAFTON/Raon-1-nano-gguf?run=cmxbbtcl2003unx012q2hts3m",
+      "workload": "code-v1"
+    },
     {
       "event_id": "dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05",
       "slug": "eval-dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05",

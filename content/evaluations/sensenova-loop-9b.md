@@ -2,7 +2,7 @@
 title = "SenseNova-Loop-9B"
 description = "Tested configurations, results, and original evidence for SenseNova-Loop-9B."
 template = "lab_model.html"
-weight = 3
+weight = 6
 
 [extra]
 kind = "model"
@@ -348,6 +348,14 @@ Occupancy is the full native render against each frozen target. Depths use the c
 | `context-multidocument-v3-6144-seed-42` | 6,144 | 6,099 | 99.268% | 5.903, 29.890, 44.089, 54.829, 67.847, 81.768, 92.786 | PASS |
 | `context-multidocument-v3-8192-seed-42` | 8,192 | 8,168 | 99.707% | 5.877, 29.811, 43.805, 54.652, 67.605, 81.721, 92.703 | PASS |
 
+##### Advanced Long Context: independent result
+
+3 PASS / 0 FAIL / 0 BUDGET_LIMITED over three witness-selected tasks, `long-context-advanced/1`.
+
+- `advanced-lc-retention-01`: PASS (10,358 native prompt tokens).
+- `advanced-lc-retrieval-01`: PASS (6,939 native prompt tokens).
+- `advanced-lc-synthesis-01`: PASS (6,968 native prompt tokens).
+
 
 </details>
 
@@ -481,7 +489,7 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 0.2, top_k 20, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/sensenova-loop-9b/profiles/sensenova-loop-9b-rtx5070-cuda-batch08-on-2026-12-05/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/sensenova-loop-9b/profiles/sensenova-loop-9b-rtx5070-cuda-batch08-on-2026-12-05/profile.json)
 
 Events on this configuration:
 
@@ -498,7 +506,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/sensenova-loop-9b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/045e287fe33cb353446e82af23cf93c591adc3fb/models/sensenova-loop-9b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-12-05 Advanced Long Context + Model/Core</summary>

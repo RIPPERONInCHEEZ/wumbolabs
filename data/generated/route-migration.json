@@ -471,6 +471,33 @@
       "http_status": 301
     },
     {
+      "old_url": "/labs/minicpm5-15b-a2-5b/",
+      "content_type": "model-page",
+      "model_id": "minicpm5-15b-a2.5b",
+      "event_id": null,
+      "new_url": "/evaluations/minicpm5-15b-a2-5b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/nvidia-nemotron-3-5-bolt-e2b/",
+      "content_type": "model-page",
+      "model_id": "nvidia-nemotron-3.5-bolt-e2b",
+      "event_id": null,
+      "new_url": "/evaluations/nvidia-nemotron-3-5-bolt-e2b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/raon-1-nano/",
+      "content_type": "model-page",
+      "model_id": "raon-1-nano",
+      "event_id": null,
+      "new_url": "/evaluations/raon-1-nano/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
       "old_url": "/labs/qwen3.8-27b/",
       "content_type": "event-url",
       "model_id": "qwen38-27b",

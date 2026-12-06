@@ -21,6 +21,33 @@
       "latest_evidence_date": "2026-12-05"
     },
     {
+      "model_id": "minicpm5-15b-a2.5b",
+      "display_name": "MiniCPM5-15B-A2.5B",
+      "page": "/evaluations/minicpm5-15b-a2-5b/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-05"
+    },
+    {
+      "model_id": "nvidia-nemotron-3.5-bolt-e2b",
+      "display_name": "NVIDIA Nemotron 3.5 Bolt E2B",
+      "page": "/evaluations/nvidia-nemotron-3-5-bolt-e2b/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-05"
+    },
+    {
+      "model_id": "raon-1-nano",
+      "display_name": "Raon-1 Nano",
+      "page": "/evaluations/raon-1-nano/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-05"
+    },
+    {
       "model_id": "sensenova-loop-9b",
       "display_name": "SenseNova-Loop-9B",
       "page": "/evaluations/sensenova-loop-9b/",

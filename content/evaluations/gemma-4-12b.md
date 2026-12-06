@@ -2,7 +2,7 @@
 title = "Gemma 4 12B IT"
 description = "Tested configurations, results, and original evidence for Gemma 4 12B IT."
 template = "lab_model.html"
-weight = 26
+weight = 29
 
 [extra]
 kind = "model"
@@ -535,9 +535,9 @@ Configuration: llama.cpp official QAT Q4_0 (google GGUF, UD-Q4_K_XL packaging) Â
 </div>
 <div class="evaluation-event-links">
 <a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-lmx-speed-2026-07-04/REPORT.md">Original report</a>
-<a href="https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-qat-q4-0/profile.json">Related profile: gemma-4-12b-llamacpp-qat-q4-0</a>
-<a href="https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q5-k-xl/profile.json">Related profile: gemma-4-12b-llamacpp-ud-q5-k-xl</a>
-<a href="https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q6-k-xl/profile.json">Related profile: gemma-4-12b-llamacpp-ud-q6-k-xl</a>
+<a href="https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-qat-q4-0/profile.json">Related profile: gemma-4-12b-llamacpp-qat-q4-0</a>
+<a href="https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q5-k-xl/profile.json">Related profile: gemma-4-12b-llamacpp-ud-q5-k-xl</a>
+<a href="https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q6-k-xl/profile.json">Related profile: gemma-4-12b-llamacpp-ud-q6-k-xl</a>
 </div>
 </div>
 
@@ -821,7 +821,7 @@ Expand a configuration to see its settings and related events.
 - Artifact (as recorded): google/gemma-4-12b-it-qat-q4_0-gguf (QAT UD-Q4_K_XL packaging)
 - Runtime (as recorded): llama.cpp b9672 (74ade5274), CUDA SM120.
 - Hardware (as recorded): WumboJetsII (NVIDIA GeForce RTX 5070 12GB).
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-qat-q4-0/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-qat-q4-0/profile.json)
 
 Events on this configuration:
 
@@ -849,7 +849,7 @@ Events on this configuration:
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 1.0, top_k 64, top_p 0.95.
 - Reasoning arm: NOT_CONFIGURABLE.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/gemma-4-12b/profiles/gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/gemma-4-12b/profiles/gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09/profile.json)
 
 Events on this configuration:
 
@@ -865,7 +865,7 @@ Events on this configuration:
 - Status: specialized.
 - Artifact (as recorded): ggml-org/gemma-4-12b-it-GGUF Q4_K_M
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-q4km/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-q4km/profile.json)
 
 Events on this configuration:
 
@@ -881,7 +881,7 @@ Events on this configuration:
 - Status: specialized.
 - Artifact (as recorded): unsloth/gemma-4-12b-it-GGUF UD-Q5_K_XL
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q5-k-xl/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q5-k-xl/profile.json)
 
 Events on this configuration:
 
@@ -897,7 +897,7 @@ Events on this configuration:
 - Status: specialized.
 - Artifact (as recorded): unsloth/gemma-4-12b-it-GGUF UD-Q6_K_XL
 - Runtime (as recorded): llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q6-k-xl/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/gemma-4-12b/profiles/gemma-4-12b-llamacpp-ud-q6-k-xl/profile.json)
 
 Events on this configuration:
 
@@ -913,7 +913,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/gemma-4-12b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/045e287fe33cb353446e82af23cf93c591adc3fb/models/gemma-4-12b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-11-09 Advanced Reasoning + Model/Core</summary>

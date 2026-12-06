@@ -103,9 +103,9 @@ preserve older narrative evidence without backfill.
 
 Generated events with a pinned report containing both “Practical Context — measured
 prompt geometry” and “Deployment-specific limitations” also surface those original
-sections alongside structured results; marked Core and Advanced Coding outcome
-sections remain available in supplementary findings. Other generated and historical
-events retain their existing presentation.
+sections alongside structured results; marked Core, Advanced Coding and Advanced
+Long Context outcome sections remain available in supplementary findings. Other
+generated and historical events retain their existing presentation.
 
 ### Publisher review
 

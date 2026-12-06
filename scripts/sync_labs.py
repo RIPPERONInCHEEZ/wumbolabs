@@ -1589,6 +1589,9 @@ def selftest() -> int:
                       "Two capability identities.\n\n"
                       "## Practical Context — measured prompt geometry\n\n"
                       "| Unit | Rendered tokens |\n|---|---:|\n| probe | 512 |\n\n"
+                      "## Advanced Long Context — independent result\n\n"
+                      "- `advanced-lc-retrieval-01`: BUDGET_LIMITED (6,910 native prompt tokens).\n\n"
+                      "- `advanced-lc-retention-01`: FAIL (10,344 native prompt tokens).\n\n"
                       "## Deployment-specific limitations\n\n"
                       "The client deadline does not bound native processing.\n")
         old = dict(registry["records"][0], canonical_evidence=citation(old_report),
@@ -1625,6 +1628,8 @@ def selftest() -> int:
                 'No prompt reuse recorded', 'fixture-runtime b1234 (Vulkan)',
                 '4,096-token configured capacity', f'`{profile}`', f'{evidence_commit}/{event_path}/REPORT.md',
                 'Bounded hand-authored evidence body.', 'Two capability identities.',
+                "`advanced-lc-retrieval-01`: BUDGET_LIMITED (6,910 native prompt tokens).",
+                "`advanced-lc-retention-01`: FAIL (10,344 native prompt tokens).",
                 '| probe | 512 |', 'The client deadline does not bound native processing.'):
             if finding not in rendered:
                 failures.append(f"selftest: new v3 event missing {finding!r}")

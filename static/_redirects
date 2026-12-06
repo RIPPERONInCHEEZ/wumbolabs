@@ -61,3 +61,6 @@
 /labs/dr-tulu2-4b/ /evaluations/dr-tulu2-4b/ 301
 /labs/aion-1-0-instruct-2-3b/ /evaluations/aion-1-0-instruct-2-3b/ 301
 /labs/sensenova-loop-9b/ /evaluations/sensenova-loop-9b/ 301
+/labs/minicpm5-15b-a2-5b/ /evaluations/minicpm5-15b-a2-5b/ 301
+/labs/nvidia-nemotron-3-5-bolt-e2b/ /evaluations/nvidia-nemotron-3-5-bolt-e2b/ 301
+/labs/raon-1-nano/ /evaluations/raon-1-nano/ 301
