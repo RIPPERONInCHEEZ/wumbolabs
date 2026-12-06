@@ -2,7 +2,7 @@
 title = "Qwen3.8-2B (Empero)"
 description = "Tested configurations, results, and original evidence for Qwen3.8-2B (Empero)."
 template = "lab_model.html"
-weight = 50
+weight = 54
 
 [extra]
 kind = "model"
@@ -159,7 +159,7 @@ Expand a configuration to see its settings and related events.
 - Status: current.
 - Artifact (as recorded): empero-ai/Qwen3.8-2B-GGUF (+ BF16)
 - Runtime (as recorded): vLLM/llama.cpp.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/045e287fe33cb353446e82af23cf93c591adc3fb/models/qwen3.8-2b-empero/profiles/qwen3.8-2b-empero-vllm-bf16/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/01aeb8ba5f733ddcd4e3430956cbe9b40a25c69f/models/qwen3.8-2b-empero/profiles/qwen3.8-2b-empero-vllm-bf16/profile.json)
 
 Events on this configuration:
 
@@ -175,7 +175,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/045e287fe33cb353446e82af23cf93c591adc3fb/models/qwen3.8-2b-empero)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/01aeb8ba5f733ddcd4e3430956cbe9b40a25c69f/models/qwen3.8-2b-empero)
 
 ### Legacy provenance
 

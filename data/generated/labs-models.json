@@ -3,6 +3,42 @@
   "generated_by": "scripts/sync_labs.py (model-centric) from data/labs-registry.json",
   "models": [
     {
+      "model_id": "gemma-4-e2b-it",
+      "display_name": "Google Gemma 4 E2B IT",
+      "page": "/evaluations/gemma-4-e2b-it/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 1,
+      "latest_evidence_date": "2026-12-06"
+    },
+    {
+      "model_id": "granite-4.2-3b",
+      "display_name": "IBM Granite 4.2 3B",
+      "page": "/evaluations/granite-4-2-3b/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-06"
+    },
+    {
+      "model_id": "lfm2.5-230m",
+      "display_name": "Liquid AI LFM2.5-230M",
+      "page": "/evaluations/lfm2-5-230m/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 1,
+      "latest_evidence_date": "2026-12-06"
+    },
+    {
+      "model_id": "openfrognano-4b",
+      "display_name": "Tiiny OpenFrogNano-4B Round 2",
+      "page": "/evaluations/openfrognano-4b/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-06"
+    },
+    {
       "model_id": "dr-tulu2-4b",
       "display_name": "DR-Tulu2-4B",
       "page": "/evaluations/dr-tulu2-4b/",

@@ -2,6 +2,36 @@
   "version": 2,
   "generated_by": "scripts/sync_labs.py (model-centric)",
   "source_identities": {
+    "eval-granite-42-3b-rtx5070-cuda-batch10-2026-12-06": {
+      "file": "data/generated/evaluations-exports/granite-42-3b-rtx5070-cuda-batch10-2026-12-06.json",
+      "sha256": "64461fb88f428b4dc54b207e08079335416baf952b87eeb9c6dc51c6ebf29153",
+      "repo": "WumboLabs/evaluations",
+      "ref": "32154f76d8fd2b52dad1007602b7fe849aa8a5cd",
+      "path": "models/granite-4.2-3b/events/granite-42-3b-rtx5070-cuda-batch10-2026-12-06/website-publication.json",
+      "resolved_commit": "32154f76d8fd2b52dad1007602b7fe849aa8a5cd",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/granite-4.2-3b/events/granite-42-3b-rtx5070-cuda-batch10-2026-12-06/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-openfrognano-4b-rtx5070-cuda-batch10-2026-12-06": {
+      "file": "data/generated/evaluations-exports/openfrognano-4b-rtx5070-cuda-batch10-2026-12-06.json",
+      "sha256": "07df6b478f74934b013f8d4a2ec8585707adec2a5f4163945c3fad2cc57b1bfc",
+      "repo": "WumboLabs/evaluations",
+      "ref": "32154f76d8fd2b52dad1007602b7fe849aa8a5cd",
+      "path": "models/openfrognano-4b/events/openfrognano-4b-rtx5070-cuda-batch10-2026-12-06/website-publication.json",
+      "resolved_commit": "32154f76d8fd2b52dad1007602b7fe849aa8a5cd",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/openfrognano-4b/events/openfrognano-4b-rtx5070-cuda-batch10-2026-12-06/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06": {
+      "file": "data/generated/evaluations-exports/gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06.json",
+      "sha256": "bba74af8aa26a51047c285d318dafeb56c2abb57a391996e2149903966a968f7",
+      "repo": "WumboLabs/evaluations",
+      "ref": "32154f76d8fd2b52dad1007602b7fe849aa8a5cd",
+      "path": "models/gemma-4-e2b-it/events/gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06/website-publication.json",
+      "resolved_commit": "32154f76d8fd2b52dad1007602b7fe849aa8a5cd",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/gemma-4-e2b-it/events/gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06/website-publication.json",
+      "kind": "repository-cache"
+    },
     "eval-minicpm5-15b-a25b-rtx5070-cuda-batch09-2026-12-05": {
       "file": "data/generated/evaluations-exports/minicpm5-15b-a25b-rtx5070-cuda-batch09-2026-12-05.json",
       "sha256": "ca70b4ec7979718ac3b7ecf948383777245c65827625841fdf8eb4509979ab00",
@@ -699,8 +729,16 @@
       "campaign": "gemma-4-31b-it-r9700-vulkan-off-2026-11-27"
     },
     {
+      "slug": "eval-gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06",
+      "campaign": "gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06"
+    },
+    {
       "slug": "eval-glm-47-flash-r9700-vulkan-batch06-2026-12-03",
       "campaign": "glm-47-flash-r9700-vulkan-batch06-2026-12-03"
+    },
+    {
+      "slug": "eval-granite-42-3b-rtx5070-cuda-batch10-2026-12-06",
+      "campaign": "granite-42-3b-rtx5070-cuda-batch10-2026-12-06"
     },
     {
       "slug": "eval-granite-42-8b-rtx5070-welp-context-completion-20260924",
@@ -811,6 +849,10 @@
       "campaign": "occamy10-r9700-hip-on-2026-11-17"
     },
     {
+      "slug": "eval-openfrognano-4b-rtx5070-cuda-batch10-2026-12-06",
+      "campaign": "openfrognano-4b-rtx5070-cuda-batch10-2026-12-06"
+    },
+    {
       "slug": "eval-qwen3-14b-recharacterization-2026-09-14",
       "campaign": "qwen3-14b-rtx5070-welp-recharacterization-2026-09-14"
     },
@@ -916,6 +958,6 @@
     }
   ],
   "pending_public_evidence": [],
-  "models": 54,
-  "model_events": 114
+  "models": 58,
+  "model_events": 120
 }

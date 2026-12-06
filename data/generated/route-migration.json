@@ -498,6 +498,42 @@
       "http_status": 301
     },
     {
+      "old_url": "/labs/granite-4-2-3b/",
+      "content_type": "model-page",
+      "model_id": "granite-4.2-3b",
+      "event_id": null,
+      "new_url": "/evaluations/granite-4-2-3b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/openfrognano-4b/",
+      "content_type": "model-page",
+      "model_id": "openfrognano-4b",
+      "event_id": null,
+      "new_url": "/evaluations/openfrognano-4b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/gemma-4-e2b-it/",
+      "content_type": "model-page",
+      "model_id": "gemma-4-e2b-it",
+      "event_id": null,
+      "new_url": "/evaluations/gemma-4-e2b-it/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/lfm2-5-230m/",
+      "content_type": "model-page",
+      "model_id": "lfm2.5-230m",
+      "event_id": null,
+      "new_url": "/evaluations/lfm2-5-230m/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
       "old_url": "/labs/qwen3.8-27b/",
       "content_type": "event-url",
       "model_id": "qwen38-27b",

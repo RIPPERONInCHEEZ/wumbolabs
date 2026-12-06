@@ -30,6 +30,18 @@
     "welp-recharacterization": "WELP evaluation"
   },
   "model_hardware": {
+    "granite-4.2-3b": {
+      "RTX 5070": "granite-42-3b-rtx5070-cuda-batch10-2026-12-06"
+    },
+    "openfrognano-4b": {
+      "RTX 5070": "openfrognano-4b-rtx5070-cuda-batch10-2026-12-06"
+    },
+    "gemma-4-e2b-it": {
+      "RTX 5070": "gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06"
+    },
+    "lfm2.5-230m": {
+      "RTX 5070": "lfm2-5-230m-localmaxxing-2026-12-06"
+    },
     "qwen38-27b": {
       "RTX 5070": "context-envelope-completion-2026-09-12"
     },
@@ -199,6 +211,382 @@
     }
   },
   "model_resources": {
+    "openfrognano-4b": [
+      {
+        "key": "reports",
+        "label": "Original reports",
+        "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/openfrognano-4b/events/openfrognano-4b-rtx5070-cuda-batch10-2026-12-06/REPORT.md",
+            "label": "Original report",
+            "event": "Tiiny OpenFrogNano-4B Round 2: Model/Core and Advanced Coding",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          },
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/openfrognano-4b/events/openfrognano-4b-localmaxxing-2026-12-06/REPORT.md",
+            "label": "Original report",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      },
+      {
+        "key": "artifacts",
+        "label": "Model artifacts",
+        "links": [
+          {
+            "url": "https://huggingface.co/Tiiny/OpenFrogNano-4B/tree/0d7fd0232473f531ef072364648381d78109a257",
+            "label": "Original publisher revision",
+            "event": "Tiiny OpenFrogNano-4B Round 2: Model/Core and Advanced Coding",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          },
+          {
+            "url": "https://huggingface.co/bartowski/Tiiny_OpenFrogNano-4B-GGUF/tree/fda227e0ccd4001a834356b3fa1503e922532ed0",
+            "label": "verified GGUF revision",
+            "event": "Tiiny OpenFrogNano-4B Round 2: Model/Core and Advanced Coding",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      },
+      {
+        "key": "data",
+        "label": "Source data",
+        "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/openfrognano-4b/events/openfrognano-4b-rtx5070-cuda-batch10-2026-12-06/website-publication.json",
+            "label": "Structured evidence (JSON)",
+            "event": "Tiiny OpenFrogNano-4B Round 2: Model/Core and Advanced Coding",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      },
+      {
+        "key": "localmaxxing",
+        "label": "LocalMaxxing",
+        "links": [
+          {
+            "url": "https://www.localmaxxing.com/en/models/bartowski/Tiiny_OpenFrogNano-4B-GGUF?run=cmxbtwp4a006iqm01l5bnugay",
+            "label": "Verified run",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      },
+      {
+        "key": "citations",
+        "label": "Citations",
+        "links": [
+          {
+            "url": "#openfrognano-4b-rtx5070-cuda-batch10-2026-12-06-citation",
+            "label": "Cite this event",
+            "event": "Tiiny OpenFrogNano-4B Round 2: Model/Core and Advanced Coding",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          },
+          {
+            "url": "#openfrognano-4b-localmaxxing-2026-12-06-citation",
+            "label": "Cite this event",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      }
+    ],
+    "lfm2.5-230m": [
+      {
+        "key": "reports",
+        "label": "Original report",
+        "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/lfm2.5-230m/events/lfm2-5-230m-localmaxxing-2026-12-06/REPORT.md",
+            "label": "Original report",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable (publisher template default)"
+          }
+        ]
+      },
+      {
+        "key": "artifacts",
+        "label": "Model artifacts",
+        "links": [
+          {
+            "url": "https://huggingface.co/LiquidAI/LFM2.5-230M/tree/40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+            "label": "Original publisher revision",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable (publisher template default)"
+          },
+          {
+            "url": "https://huggingface.co/LiquidAI/LFM2.5-230M-GGUF/tree/03502067c64ce32ac4fe87b0cec0310a1a13d3e9",
+            "label": "verified GGUF revision",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable (publisher template default)"
+          }
+        ]
+      },
+      {
+        "key": "localmaxxing",
+        "label": "LocalMaxxing",
+        "links": [
+          {
+            "url": "https://www.localmaxxing.com/en/models/LiquidAI/LFM2.5-230M-GGUF?run=cmxbtwpzm006nqm01me4qmdeo",
+            "label": "Verified run",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable (publisher template default)"
+          }
+        ]
+      },
+      {
+        "key": "citations",
+        "label": "Citation",
+        "links": [
+          {
+            "url": "#lfm2-5-230m-localmaxxing-2026-12-06-citation",
+            "label": "Cite this event",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable (publisher template default)"
+          }
+        ]
+      }
+    ],
+    "granite-4.2-3b": [
+      {
+        "key": "reports",
+        "label": "Original reports",
+        "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/granite-4.2-3b/events/granite-42-3b-rtx5070-cuda-batch10-2026-12-06/REPORT.md",
+            "label": "Original report",
+            "event": "IBM Granite 4.2 3B: Model/Core and Advanced Long Context",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          },
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/granite-4.2-3b/events/granite-4-2-3b-localmaxxing-2026-12-06/REPORT.md",
+            "label": "Original report",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      },
+      {
+        "key": "artifacts",
+        "label": "Model artifacts",
+        "links": [
+          {
+            "url": "https://huggingface.co/ibm-granite/granite-4.2-3b/tree/4e9c275e232f10211ec88644d106a1f6a1b60e06",
+            "label": "Original publisher revision",
+            "event": "IBM Granite 4.2 3B: Model/Core and Advanced Long Context",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          },
+          {
+            "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/tree/c40945d71cd90f249a56985e8155551a9188dc30",
+            "label": "verified GGUF revision",
+            "event": "IBM Granite 4.2 3B: Model/Core and Advanced Long Context",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      },
+      {
+        "key": "data",
+        "label": "Source data",
+        "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/granite-4.2-3b/events/granite-42-3b-rtx5070-cuda-batch10-2026-12-06/website-publication.json",
+            "label": "Structured evidence (JSON)",
+            "event": "IBM Granite 4.2 3B: Model/Core and Advanced Long Context",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      },
+      {
+        "key": "localmaxxing",
+        "label": "LocalMaxxing",
+        "links": [
+          {
+            "url": "https://www.localmaxxing.com/en/models/ibm-granite/granite-4.2-3b-GGUF?run=cmxbtwmx8006bqm01hjda02vj",
+            "label": "Verified run",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      },
+      {
+        "key": "citations",
+        "label": "Citations",
+        "links": [
+          {
+            "url": "#granite-42-3b-rtx5070-cuda-batch10-2026-12-06-citation",
+            "label": "Cite this event",
+            "event": "IBM Granite 4.2 3B: Model/Core and Advanced Long Context",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          },
+          {
+            "url": "#granite-4-2-3b-localmaxxing-2026-12-06-citation",
+            "label": "Cite this event",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      }
+    ],
+    "gemma-4-e2b-it": [
+      {
+        "key": "reports",
+        "label": "Original report",
+        "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/gemma-4-e2b-it/events/gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06/REPORT.md",
+            "label": "Original report",
+            "event": "Google Gemma 4 E2B IT: Model/Core and Advanced Reasoning",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      },
+      {
+        "key": "artifacts",
+        "label": "Model artifacts",
+        "links": [
+          {
+            "url": "https://huggingface.co/google/gemma-4-E2B-it/tree/4adf15748de9e1a0097b6274cee9c15836c41c37",
+            "label": "Original publisher revision",
+            "event": "Google Gemma 4 E2B IT: Model/Core and Advanced Reasoning",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          },
+          {
+            "url": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/tree/2a8538c2e2d4687953a86c422c7c623cfd022880",
+            "label": "verified GGUF revision",
+            "event": "Google Gemma 4 E2B IT: Model/Core and Advanced Reasoning",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      },
+      {
+        "key": "data",
+        "label": "Source data",
+        "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/gemma-4-e2b-it/events/gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06/website-publication.json",
+            "label": "Structured evidence (JSON)",
+            "event": "Google Gemma 4 E2B IT: Model/Core and Advanced Reasoning",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      },
+      {
+        "key": "citations",
+        "label": "Citation",
+        "links": [
+          {
+            "url": "#gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06-citation",
+            "label": "Cite this event",
+            "event": "Google Gemma 4 E2B IT: Model/Core and Advanced Reasoning",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON"
+          }
+        ]
+      }
+    ],
     "sensenova-loop-9b": [
       {
         "key": "reports",
@@ -4982,11 +5370,302 @@
     ]
   },
   "recent_evaluations": [
-    "sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05",
-    "raon-1-nano-rtx5070-cuda-batch09-2026-12-05",
-    "nvidia-nemotron-35-bolt-e2b-rtx5070-cuda-batch09-2026-12-05"
+    "openfrognano-4b-rtx5070-cuda-batch10-2026-12-06",
+    "granite-42-3b-rtx5070-cuda-batch10-2026-12-06",
+    "gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06"
   ],
   "events": [
+    {
+      "event_id": "granite-42-3b-rtx5070-cuda-batch10-2026-12-06",
+      "slug": "eval-granite-42-3b-rtx5070-cuda-batch10-2026-12-06",
+      "model_id": "granite-4.2-3b",
+      "model": "IBM Granite 4.2 3B",
+      "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
+      "event_kicker": "HUMAN_ACCEPTED: exact RTX 5070 CUDA deployment",
+      "event_title": "IBM Granite 4.2 3B: Model/Core and Advanced Long Context",
+      "profile_id": "granite-4.2-3b-rtx5070-cuda-batch10-on-2026-12-06",
+      "profile_name": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON",
+      "date": "2026-12-06",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [
+        "Long Context",
+        "Model/Core"
+      ],
+      "event_date": "2026-12-06",
+      "status": "NOT_ASSIGNED",
+      "evidence_maturity": "CURRENT_WELP",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070",
+      "headline": "Finalized configuration-specific WELP sections with original negative and limited outcomes retained. No composite model score, public release or operational activation is implied.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/granite-4.2-3b/events/granite-42-3b-rtx5070-cuda-batch10-2026-12-06/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/granite-4-2-3b/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/granite-4.2-3b/events/granite-42-3b-rtx5070-cuda-batch10-2026-12-06/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/ibm-granite/granite-4.2-3b/tree/4e9c275e232f10211ec88644d106a1f6a1b60e06",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/tree/c40945d71cd90f249a56985e8155551a9188dc30",
+          "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
+    },
+    {
+      "event_id": "granite-4-2-3b-localmaxxing-2026-12-06",
+      "slug": "granite-4-2-3b-localmaxxing-2026-12-06",
+      "model_id": "granite-4.2-3b",
+      "model": "IBM Granite 4.2 3B",
+      "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
+      "event_kicker": "Benchmark Only: LocalMaxxing",
+      "event_title": "Dedicated LocalMaxxing speed benchmark",
+      "profile_id": "granite-4.2-3b-rtx5070-cuda-batch10-on-2026-12-06",
+      "profile_name": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON",
+      "date": "2026-12-06",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [],
+      "event_date": "2026-12-06",
+      "status": "BENCHMARK_ONLY (LocalMaxxing; not WELP)",
+      "evidence_maturity": "BENCHMARK_ONLY",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070 / CUDA",
+      "headline": "79.40 tok/s native generation on RTX 5070 CUDA (BF16); LocalMaxxing approved and verified.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/granite-4.2-3b/events/granite-4-2-3b-localmaxxing-2026-12-06/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/granite-4-2-3b/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/ibm-granite/granite-4.2-3b/tree/4e9c275e232f10211ec88644d106a1f6a1b60e06",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/tree/c40945d71cd90f249a56985e8155551a9188dc30",
+          "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "https://www.localmaxxing.com/en/models/ibm-granite/granite-4.2-3b-GGUF?run=cmxbtwmx8006bqm01hjda02vj",
+      "workload": "code-v1"
+    },
+    {
+      "event_id": "openfrognano-4b-rtx5070-cuda-batch10-2026-12-06",
+      "slug": "eval-openfrognano-4b-rtx5070-cuda-batch10-2026-12-06",
+      "model_id": "openfrognano-4b",
+      "model": "Tiiny OpenFrogNano-4B Round 2",
+      "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
+      "event_kicker": "HUMAN_ACCEPTED: exact RTX 5070 CUDA deployment",
+      "event_title": "Tiiny OpenFrogNano-4B Round 2: Model/Core and Advanced Coding",
+      "profile_id": "openfrognano-4b-rtx5070-cuda-batch10-on-2026-12-06",
+      "profile_name": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON",
+      "date": "2026-12-06",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [
+        "Coding",
+        "Model/Core"
+      ],
+      "event_date": "2026-12-06",
+      "status": "NOT_ASSIGNED",
+      "evidence_maturity": "CURRENT_WELP",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070",
+      "headline": "Finalized configuration-specific WELP sections with original negative and limited outcomes retained. No composite model score, public release or operational activation is implied.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/openfrognano-4b/events/openfrognano-4b-rtx5070-cuda-batch10-2026-12-06/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/openfrognano-4b/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/openfrognano-4b/events/openfrognano-4b-rtx5070-cuda-batch10-2026-12-06/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/Tiiny/OpenFrogNano-4B/tree/0d7fd0232473f531ef072364648381d78109a257",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/bartowski/Tiiny_OpenFrogNano-4B-GGUF/tree/fda227e0ccd4001a834356b3fa1503e922532ed0",
+          "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
+    },
+    {
+      "event_id": "openfrognano-4b-localmaxxing-2026-12-06",
+      "slug": "openfrognano-4b-localmaxxing-2026-12-06",
+      "model_id": "openfrognano-4b",
+      "model": "Tiiny OpenFrogNano-4B Round 2",
+      "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
+      "event_kicker": "Benchmark Only: LocalMaxxing",
+      "event_title": "Dedicated LocalMaxxing speed benchmark",
+      "profile_id": "openfrognano-4b-rtx5070-cuda-batch10-on-2026-12-06",
+      "profile_name": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON",
+      "date": "2026-12-06",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [],
+      "event_date": "2026-12-06",
+      "status": "BENCHMARK_ONLY (LocalMaxxing; not WELP)",
+      "evidence_maturity": "BENCHMARK_ONLY",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070 / CUDA",
+      "headline": "66.97 tok/s native generation on RTX 5070 CUDA (BF16); LocalMaxxing approved and verified.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/openfrognano-4b/events/openfrognano-4b-localmaxxing-2026-12-06/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/openfrognano-4b/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/Tiiny/OpenFrogNano-4B/tree/0d7fd0232473f531ef072364648381d78109a257",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/bartowski/Tiiny_OpenFrogNano-4B-GGUF/tree/fda227e0ccd4001a834356b3fa1503e922532ed0",
+          "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "https://www.localmaxxing.com/en/models/bartowski/Tiiny_OpenFrogNano-4B-GGUF?run=cmxbtwp4a006iqm01l5bnugay",
+      "workload": "code-v1"
+    },
+    {
+      "event_id": "gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06",
+      "slug": "eval-gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06",
+      "model_id": "gemma-4-e2b-it",
+      "model": "Google Gemma 4 E2B IT",
+      "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
+      "event_kicker": "HUMAN_ACCEPTED: exact RTX 5070 CUDA deployment",
+      "event_title": "Google Gemma 4 E2B IT: Model/Core and Advanced Reasoning",
+      "profile_id": "gemma-4-e2b-it-rtx5070-cuda-batch10-on-2026-12-06",
+      "profile_name": "BF16: llama.cpp / RTX 5070 CUDA, reasoning ON",
+      "date": "2026-12-06",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [
+        "Model/Core",
+        "Reasoning"
+      ],
+      "event_date": "2026-12-06",
+      "status": "NOT_ASSIGNED",
+      "evidence_maturity": "CURRENT_WELP",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070",
+      "headline": "Finalized configuration-specific WELP sections with original negative and limited outcomes retained. No composite model score, public release or operational activation is implied.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/gemma-4-e2b-it/events/gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/gemma-4-e2b-it/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/gemma-4-e2b-it/events/gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/google/gemma-4-E2B-it/tree/4adf15748de9e1a0097b6274cee9c15836c41c37",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/tree/2a8538c2e2d4687953a86c422c7c623cfd022880",
+          "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
+    },
+    {
+      "event_id": "lfm2-5-230m-localmaxxing-2026-12-06",
+      "slug": "lfm2-5-230m-localmaxxing-2026-12-06",
+      "model_id": "lfm2.5-230m",
+      "model": "Liquid AI LFM2.5-230M",
+      "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
+      "event_kicker": "Benchmark Only: LocalMaxxing",
+      "event_title": "Dedicated LocalMaxxing speed benchmark",
+      "profile_id": "lfm2.5-230m-rtx5070-cuda-batch10-localmaxxing-2026-12-06",
+      "profile_name": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable (publisher template default)",
+      "date": "2026-12-06",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [],
+      "event_date": "2026-12-06",
+      "status": "BENCHMARK_ONLY (LocalMaxxing; not WELP)",
+      "evidence_maturity": "BENCHMARK_ONLY",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070 / CUDA",
+      "headline": "789.19 tok/s native generation on RTX 5070 CUDA (BF16); LocalMaxxing approved and verified. Scientific evaluation incomplete.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/lfm2.5-230m/events/lfm2-5-230m-localmaxxing-2026-12-06/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/lfm2-5-230m/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-230M/tree/40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-230M-GGUF/tree/03502067c64ce32ac4fe87b0cec0310a1a13d3e9",
+          "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "https://www.localmaxxing.com/en/models/LiquidAI/LFM2.5-230M-GGUF?run=cmxbtwpzm006nqm01me4qmdeo",
+      "workload": "code-v1"
+    },
     {
       "event_id": "minicpm5-15b-a25b-rtx5070-cuda-batch09-2026-12-05",
       "slug": "eval-minicpm5-15b-a25b-rtx5070-cuda-batch09-2026-12-05",
