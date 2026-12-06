@@ -624,6 +624,33 @@
       "http_status": 200
     },
     {
+      "old_url": "/records/research-retrospective-2026-09-ling-thinking/",
+      "content_type": "technical-record",
+      "model_id": null,
+      "event_id": null,
+      "new_url": "/records/research-retrospective-2026-09-ling-thinking/",
+      "mechanism": "url-preserved",
+      "http_status": 200
+    },
+    {
+      "old_url": "/records/research-retrospective-2026-10-radeon-baseline/",
+      "content_type": "technical-record",
+      "model_id": null,
+      "event_id": null,
+      "new_url": "/records/research-retrospective-2026-10-radeon-baseline/",
+      "mechanism": "url-preserved",
+      "http_status": 200
+    },
+    {
+      "old_url": "/records/research-retrospective-2026-11-strata-tool-use/",
+      "content_type": "technical-record",
+      "model_id": null,
+      "event_id": null,
+      "new_url": "/records/research-retrospective-2026-11-strata-tool-use/",
+      "mechanism": "url-preserved",
+      "http_status": 200
+    },
+    {
       "old_url": "/records/wumbolabs-first-build/",
       "content_type": "technical-record",
       "model_id": null,

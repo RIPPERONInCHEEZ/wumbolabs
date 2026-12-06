@@ -88,11 +88,16 @@ def check_discovery(home, failures):
         failures.append("Sitemap must include research reports and exclude compatibility URLs")
 
     featured = re.findall(r'<section class="featured-research".*?</section>', home, re.S)
-    date, url = max((str(report["date"]), url) for url, report in reports.items())
-    if len(featured) != 1 or not all(token in featured[0] for token in (
-        f'datetime="{date}"', f'href="{url}"', reports[url]["title"], reports[url]["description"]
-    )):
-        failures.append("Homepage must feature only the newest research publication with its actual metadata")
+    newest_date = max(str(report["date"]) for report in reports.values())
+    # Multiple notes can share a publication date. Do not turn URL order into a date tie-breaker.
+    newest = (url for url, report in reports.items() if str(report["date"]) == newest_date)
+    if len(featured) != 1 or not any(
+        all(token in featured[0] for token in (
+            f'datetime="{newest_date}"', f'href="{url}"', reports[url]["title"], reports[url]["description"]
+        ))
+        for url in newest
+    ):
+        failures.append("Homepage must feature one latest-dated research publication with its actual metadata")
 
     data = json.loads(Path("data/generated/labs-events.json").read_text())
     registry = json.loads(Path("data/labs-registry.json").read_text())
