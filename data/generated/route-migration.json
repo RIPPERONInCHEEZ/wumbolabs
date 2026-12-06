@@ -579,6 +579,15 @@
       "http_status": 200
     },
     {
+      "old_url": "/records/fast-decoding-is-not-finishing/",
+      "content_type": "technical-record",
+      "model_id": null,
+      "event_id": null,
+      "new_url": "/records/fast-decoding-is-not-finishing/",
+      "mechanism": "url-preserved",
+      "http_status": 200
+    },
+    {
       "old_url": "/records/gemma-12b-practical-use/",
       "content_type": "technical-record",
       "model_id": null,
