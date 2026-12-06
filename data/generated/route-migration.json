@@ -444,6 +444,33 @@
       "http_status": 301
     },
     {
+      "old_url": "/labs/dr-tulu2-4b/",
+      "content_type": "model-page",
+      "model_id": "dr-tulu2-4b",
+      "event_id": null,
+      "new_url": "/evaluations/dr-tulu2-4b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/aion-1-0-instruct-2-3b/",
+      "content_type": "model-page",
+      "model_id": "aion-1.0-instruct-2.3b",
+      "event_id": null,
+      "new_url": "/evaluations/aion-1-0-instruct-2-3b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/sensenova-loop-9b/",
+      "content_type": "model-page",
+      "model_id": "sensenova-loop-9b",
+      "event_id": null,
+      "new_url": "/evaluations/sensenova-loop-9b/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
       "old_url": "/labs/qwen3.8-27b/",
       "content_type": "event-url",
       "model_id": "qwen38-27b",

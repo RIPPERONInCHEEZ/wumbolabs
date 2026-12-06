@@ -2,7 +2,7 @@
 title = "Spark-X2.5-4B"
 description = "Tested configurations, results, and original evidence for Spark-X2.5-4B."
 template = "lab_model.html"
-weight = 28
+weight = 31
 
 [extra]
 kind = "model"
@@ -275,7 +275,7 @@ Expand a configuration to see its settings and related events.
 - Artifact (as recorded): XHToken/Spark-X2.5-4B-GGUF@9826e0be :: Spark-X2.5-4B-Q8_0.gguf (sha256 5c2c3c190e4337e1016b8593ca8e26e8b18c972200b107385d4ec61a25d9dea2)
 - Runtime (as recorded): llama.cpp (upstream) b04d4e567cd2fb8d2ded6e17d38dbbcfafe29063 (tag b10999, 0.4.1-dev build 1), CUDA SM120.
 - Hardware (as recorded): WumboJetsII (NVIDIA GeForce RTX 5070 12GB).
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/2186598448872fad02adf0c04a7940336c517e57/models/spark-x2.5-4b/profiles/spark25-4b-q8-0-llamacpp/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/spark-x2.5-4b/profiles/spark25-4b-q8-0-llamacpp/profile.json)
 
 Events on this configuration:
 
@@ -291,7 +291,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/2186598448872fad02adf0c04a7940336c517e57/models/spark-x2.5-4b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/5650c8bdb5f725e67285d19a85ab94b760f9c687/models/spark-x2.5-4b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-09-20 Current-WELP characterization (official Q8_0, upstream llama.cpp b10999)</summary>

@@ -2,6 +2,36 @@
   "version": 2,
   "generated_by": "scripts/sync_labs.py (model-centric)",
   "source_identities": {
+    "eval-dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05": {
+      "file": "data/generated/evaluations-exports/dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05.json",
+      "sha256": "0d54d17ac6ccfc70831aa7a82c4c4928ac632ae93509438bebae11ef25e4b332",
+      "repo": "WumboLabs/evaluations",
+      "ref": "e42dc20822734031384b13dfc209ddfee691e97c",
+      "path": "models/dr-tulu2-4b/events/dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05/website-publication.json",
+      "resolved_commit": "e42dc20822734031384b13dfc209ddfee691e97c",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/e42dc20822734031384b13dfc209ddfee691e97c/models/dr-tulu2-4b/events/dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-aion-10-instruct-23b-rtx5070-cuda-batch08-2026-12-05": {
+      "file": "data/generated/evaluations-exports/aion-10-instruct-23b-rtx5070-cuda-batch08-2026-12-05.json",
+      "sha256": "3905cec4398d2338d0f4a931667df66d2b91e3f93479c82ee3994e171e50766b",
+      "repo": "WumboLabs/evaluations",
+      "ref": "e42dc20822734031384b13dfc209ddfee691e97c",
+      "path": "models/aion-1.0-instruct-2.3b/events/aion-10-instruct-23b-rtx5070-cuda-batch08-2026-12-05/website-publication.json",
+      "resolved_commit": "e42dc20822734031384b13dfc209ddfee691e97c",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/e42dc20822734031384b13dfc209ddfee691e97c/models/aion-1.0-instruct-2.3b/events/aion-10-instruct-23b-rtx5070-cuda-batch08-2026-12-05/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05": {
+      "file": "data/generated/evaluations-exports/sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05.json",
+      "sha256": "fef67d968e3a920c509db84c6460dd7fc3da8f4160aa7bc53de11ab72c6f4d40",
+      "repo": "WumboLabs/evaluations",
+      "ref": "e42dc20822734031384b13dfc209ddfee691e97c",
+      "path": "models/sensenova-loop-9b/events/sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05/website-publication.json",
+      "resolved_commit": "e42dc20822734031384b13dfc209ddfee691e97c",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/e42dc20822734031384b13dfc209ddfee691e97c/models/sensenova-loop-9b/events/sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05/website-publication.json",
+      "kind": "repository-cache"
+    },
     "eval-ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925": {
       "file": "data/generated/evaluations-exports/ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925.json",
       "sha256": "5a5374c9e13a9ca7fcc89e7e8bbf48be18d7d5933f42685988b1f309192959a3",
@@ -595,6 +625,10 @@
   },
   "latest_represented_campaigns": [
     {
+      "slug": "eval-aion-10-instruct-23b-rtx5070-cuda-batch08-2026-12-05",
+      "campaign": "aion-10-instruct-23b-rtx5070-cuda-batch08-2026-12-05"
+    },
+    {
       "slug": "eval-arete-27b-r9700-vulkan-batch07-2026-12-03",
       "campaign": "arete-27b-r9700-vulkan-batch07-2026-12-03"
     },
@@ -613,6 +647,10 @@
     {
       "slug": "eval-devstral-r9700-vulkan-native-2026-11-27",
       "campaign": "devstral-r9700-vulkan-native-2026-11-27"
+    },
+    {
+      "slug": "eval-dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05",
+      "campaign": "dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05"
     },
     {
       "slug": "eval-flint-v11-r9700-vulkan-batch06-2026-12-03",
@@ -791,6 +829,10 @@
       "campaign": "qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03"
     },
     {
+      "slug": "eval-sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05",
+      "campaign": "sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05"
+    },
+    {
       "slug": "eval-spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28",
       "campaign": "spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28"
     },
@@ -832,6 +874,6 @@
     }
   ],
   "pending_public_evidence": [],
-  "models": 48,
-  "model_events": 102
+  "models": 51,
+  "model_events": 108
 }

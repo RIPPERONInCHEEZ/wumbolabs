@@ -3,6 +3,33 @@
   "generated_by": "scripts/sync_labs.py (model-centric) from data/labs-registry.json",
   "models": [
     {
+      "model_id": "dr-tulu2-4b",
+      "display_name": "DR-Tulu2-4B",
+      "page": "/evaluations/dr-tulu2-4b/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-05"
+    },
+    {
+      "model_id": "aion-1.0-instruct-2.3b",
+      "display_name": "Microsoft Aion 1.0 Instruct 2.3B",
+      "page": "/evaluations/aion-1-0-instruct-2-3b/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-05"
+    },
+    {
+      "model_id": "sensenova-loop-9b",
+      "display_name": "SenseNova-Loop-9B",
+      "page": "/evaluations/sensenova-loop-9b/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-05"
+    },
+    {
       "model_id": "arete-27b",
       "display_name": "Arete-27B",
       "page": "/evaluations/arete-27b/",
