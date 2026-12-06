@@ -208,6 +208,9 @@
     },
     "raon-1-nano": {
       "RTX 5070": "raon-1-nano-rtx5070-cuda-batch09-2026-12-05"
+    },
+    "inkling-2-mini": {
+      "RTX 5070": "inkling-2-mini-q2-rtx5070-cuda-2026-12-06"
     }
   },
   "model_resources": {
@@ -431,6 +434,118 @@
               "RTX 5070"
             ],
             "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable (publisher template default)"
+          }
+        ]
+      }
+    ],
+    "inkling-2-mini": [
+      {
+        "key": "reports",
+        "label": "Original reports",
+        "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/0249fb3afa122619a0ec6f4096335fe17c4f8c24/models/inkling-2-mini/events/inkling-2-mini-q2-rtx5070-cuda-2026-12-06/REPORT.md",
+            "label": "Original report",
+            "event": "Thinking Machines Lab Inkling 2 Mini: Model/Core and partial Advanced Long Context",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "GSQ-RCO Q2_K_XL: llama.cpp / RTX 5070 CUDA, high effort 0.9"
+          },
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/0249fb3afa122619a0ec6f4096335fe17c4f8c24/models/inkling-2-mini/events/inkling-2-mini-localmaxxing-2026-12-06/REPORT.md",
+            "label": "Original report",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "GSQ-RCO Q2_K_XL: llama.cpp / RTX 5070 CUDA, high effort 0.9 (cache-disabled benchmark)"
+          }
+        ]
+      },
+      {
+        "key": "artifacts",
+        "label": "Model artifacts",
+        "links": [
+          {
+            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+            "label": "Thinking Machines Lab source revision",
+            "event": "Thinking Machines Lab Inkling 2 Mini: Model/Core and partial Advanced Long Context",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "GSQ-RCO Q2_K_XL: llama.cpp / RTX 5070 CUDA, high effort 0.9"
+          },
+          {
+            "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/blob/f0da1097633dd7c2f5733e4077cff861be122245/Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf",
+            "label": "ISTA-DASLab GSQ-RCO Q2_K_XL evaluated file",
+            "event": "Thinking Machines Lab Inkling 2 Mini: Model/Core and partial Advanced Long Context",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "GSQ-RCO Q2_K_XL: llama.cpp / RTX 5070 CUDA, high effort 0.9"
+          }
+        ]
+      },
+      {
+        "key": "data",
+        "label": "Source data",
+        "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/0249fb3afa122619a0ec6f4096335fe17c4f8c24/models/inkling-2-mini/events/inkling-2-mini-q2-rtx5070-cuda-2026-12-06/website-publication.json",
+            "label": "Structured evidence (JSON)",
+            "event": "Thinking Machines Lab Inkling 2 Mini: Model/Core and partial Advanced Long Context",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "GSQ-RCO Q2_K_XL: llama.cpp / RTX 5070 CUDA, high effort 0.9"
+          }
+        ]
+      },
+      {
+        "key": "localmaxxing",
+        "label": "LocalMaxxing",
+        "links": [
+          {
+            "url": "https://www.localmaxxing.com/en/models/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF?run=cmxcbo0zu00nbqm01wxj0k75s",
+            "label": "Verified run",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "GSQ-RCO Q2_K_XL: llama.cpp / RTX 5070 CUDA, high effort 0.9 (cache-disabled benchmark)"
+          }
+        ]
+      },
+      {
+        "key": "citations",
+        "label": "Citations",
+        "links": [
+          {
+            "url": "#inkling-2-mini-q2-rtx5070-cuda-2026-12-06-citation",
+            "label": "Cite this event",
+            "event": "Thinking Machines Lab Inkling 2 Mini: Model/Core and partial Advanced Long Context",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "GSQ-RCO Q2_K_XL: llama.cpp / RTX 5070 CUDA, high effort 0.9"
+          },
+          {
+            "url": "#inkling-2-mini-localmaxxing-2026-12-06-citation",
+            "label": "Cite this event",
+            "event": "LocalMaxxing speed benchmark",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "GSQ-RCO Q2_K_XL: llama.cpp / RTX 5070 CUDA, high effort 0.9 (cache-disabled benchmark)"
           }
         ]
       }
@@ -5408,7 +5523,7 @@
   "recent_evaluations": [
     "openfrognano-4b-rtx5070-cuda-batch10-2026-12-06",
     "lfm25-230m-rtx5070-cuda-logdrain-replacement",
-    "granite-42-3b-rtx5070-cuda-batch10-2026-12-06"
+    "inkling-2-mini-q2-rtx5070-cuda-2026-12-06"
   ],
   "events": [
     {
@@ -10383,6 +10498,99 @@
         }
       ],
       "result_url": "",
+      "workload": ""
+    },
+    {
+      "event_id": "inkling-2-mini-q2-rtx5070-cuda-2026-12-06",
+      "slug": "eval-inkling-2-mini-q2-rtx5070-cuda-2026-12-06",
+      "model_id": "inkling-2-mini",
+      "model": "Thinking Machines Lab Inkling 2 Mini",
+      "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
+      "event_kicker": "HUMAN_ACCEPTED: exact RTX 5070 CUDA deployment",
+      "event_title": "Thinking Machines Lab Inkling 2 Mini: Model/Core and partial Advanced Long Context",
+      "profile_id": "inkling-2-mini-q2-rtx5070-cuda-on-2026-12-06",
+      "profile_name": "GSQ-RCO Q2_K_XL: llama.cpp / RTX 5070 CUDA, high effort 0.9",
+      "date": "2026-12-06",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [
+        "Long Context",
+        "Model/Core"
+      ],
+      "event_date": "2026-12-06",
+      "status": "NOT_ASSIGNED",
+      "evidence_maturity": "CURRENT_WELP",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070",
+      "headline": "Finalized configuration-specific WELP sections with original negative and limited outcomes retained. No composite model score, public release or operational activation is implied.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/0249fb3afa122619a0ec6f4096335fe17c4f8c24/models/inkling-2-mini/events/inkling-2-mini-q2-rtx5070-cuda-2026-12-06/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/inkling-2-mini/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/0249fb3afa122619a0ec6f4096335fe17c4f8c24/models/inkling-2-mini/events/inkling-2-mini-q2-rtx5070-cuda-2026-12-06/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+          "label": "Thinking Machines Lab source revision"
+        },
+        {
+          "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/blob/f0da1097633dd7c2f5733e4077cff861be122245/Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf",
+          "label": "ISTA-DASLab GSQ-RCO Q2_K_XL evaluated file"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
+    },
+    {
+      "event_id": "inkling-2-mini-localmaxxing-2026-12-06",
+      "slug": "inkling-2-mini-localmaxxing-2026-12-06",
+      "model_id": "inkling-2-mini",
+      "model": "Thinking Machines Lab Inkling 2 Mini",
+      "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
+      "event_kicker": "Benchmark Only: LocalMaxxing",
+      "event_title": "Dedicated LocalMaxxing speed benchmark",
+      "profile_id": "inkling-2-mini-q2-rtx5070-cuda-localmaxxing-2026-12-06",
+      "profile_name": "GSQ-RCO Q2_K_XL: llama.cpp / RTX 5070 CUDA, high effort 0.9 (cache-disabled benchmark)",
+      "date": "2026-12-06",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [],
+      "event_date": "2026-12-06",
+      "status": "BENCHMARK_ONLY (LocalMaxxing; not WELP)",
+      "evidence_maturity": "BENCHMARK_ONLY",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070 / CUDA",
+      "headline": "107.78 tok/s native generation on RTX 5070 CUDA (GSQ-RCO Q2_K_XL); LocalMaxxing approved and verified.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/0249fb3afa122619a0ec6f4096335fe17c4f8c24/models/inkling-2-mini/events/inkling-2-mini-localmaxxing-2026-12-06/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/inkling-2-mini/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/blob/f0da1097633dd7c2f5733e4077cff861be122245/Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf",
+          "label": "GSQ-RCO Q2_K_XL artifact"
+        }
+      ],
+      "result_url": "https://www.localmaxxing.com/en/models/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF?run=cmxcbo0zu00nbqm01wxj0k75s",
       "workload": ""
     }
   ]

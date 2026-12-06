@@ -2,7 +2,7 @@
 title = "Qwen3-Coder-30B-A3B-Instruct"
 description = "Tested configurations, results, and original evidence for Qwen3-Coder-30B-A3B-Instruct."
 template = "lab_model.html"
-weight = 25
+weight = 26
 
 [extra]
 kind = "model"
@@ -467,7 +467,7 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.05, seed 42, temperature 0.7, top_k 20, top_p 0.8.
 - Reasoning arm: NOT_CONFIGURABLE.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/41bf10b1194a7c75c441cf2e46f5d83d4e22adea/models/qwen3-coder-30b-a3b-instruct/profiles/qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-17/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/qwen3-coder-30b-a3b-instruct/profiles/qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-17/profile.json)
 
 Events on this configuration:
 
@@ -490,7 +490,7 @@ Events on this configuration:
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.05, seed 42, temperature 0.7, top_k 20, top_p 0.8.
 - Reasoning arm: NOT_CONFIGURABLE.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/41bf10b1194a7c75c441cf2e46f5d83d4e22adea/models/qwen3-coder-30b-a3b-instruct/profiles/qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/qwen3-coder-30b-a3b-instruct/profiles/qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27/profile.json)
 
 Events on this configuration:
 
@@ -506,7 +506,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/41bf10b1194a7c75c441cf2e46f5d83d4e22adea/models/qwen3-coder-30b-a3b-instruct)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/qwen3-coder-30b-a3b-instruct)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-11-27 Corrective Advanced Coding</summary>

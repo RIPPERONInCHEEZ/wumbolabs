@@ -30,6 +30,15 @@
       "latest_evidence_date": "2026-12-06"
     },
     {
+      "model_id": "inkling-2-mini",
+      "display_name": "Thinking Machines Lab Inkling 2 Mini",
+      "page": "/evaluations/inkling-2-mini/",
+      "classification": null,
+      "profile_count": 2,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-06"
+    },
+    {
       "model_id": "openfrognano-4b",
       "display_name": "Tiiny OpenFrogNano-4B Round 2",
       "page": "/evaluations/openfrognano-4b/",

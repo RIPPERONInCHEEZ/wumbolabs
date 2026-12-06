@@ -8,9 +8,9 @@ back_label = "Back to Home"
 back_url = "/"
 +++
 
-WELP is the WumboLabs model-evaluation framework. The [v1.3.0 source release](https://github.com/WumboLabs/welp/releases/tag/v1.3.0) includes the source, fixtures, tests, CLI instructions and [scientific specification](https://github.com/WumboLabs/welp/blob/v1.3.0/SPEC.md). [v1.0.0](https://github.com/WumboLabs/welp/tree/v1.0.0) remains the original scientifically accepted release.
+WELP is the WumboLabs model-evaluation framework. The [v1.3.1 source release](https://github.com/WumboLabs/welp/releases/tag/v1.3.1) includes the source, fixtures, tests, CLI instructions and [scientific specification](https://github.com/WumboLabs/welp/blob/v1.3.1/SPEC.md). [v1.0.0](https://github.com/WumboLabs/welp/tree/v1.0.0) remains the original scientifically accepted release.
 
-The v1.3.0 release supports evidence-bound acceptance when the only gaps in a Model/Core baseline are unavailable performance measurements on valid observations. It also provides a native llama.cpp meter bridge, with cooperative cancellation and slot reuse demonstrated over direct loopback HTTP on b12556. Admission depends on the deployment's actual native interfaces, not its model family. This does not imply universal runtime compatibility. Historical scores and methodology identities are unchanged.
+Version 1.3.1 verifies manifest-bound technical non-dispatch in Advanced Long Context without counting an unexecuted workload as an attempt or a score. Partial coverage stays partial. It retains the evidence-bound partial Model/Core acceptance and native llama.cpp meter bridge introduced in v1.3.0. Cooperative cancellation and slot reuse were demonstrated over direct loopback HTTP on b12556, not across all runtimes. Historical scores and methodology identities are unchanged.
 
 ## Eight independent sections
 

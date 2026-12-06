@@ -1235,8 +1235,10 @@ def event_section_lines(entry, export, label, full_profile_name, fmt, narrative_
         report_url = (entry.get("canonical_evidence") or {}).get("url", "")
         selected = []
         for title in ("Model/Core — capability outcomes", "Practical Context — measured prompt geometry",
-                      "Advanced Coding — independent result", "Advanced Long Context — independent result"):
+                      "Advanced Coding — independent result"):
             selected.extend(supplementary.get(title, []))
+        selected.extend(supplementary.get("Advanced Long Context — independent result")
+                        or supplementary.get("Advanced Long Context — outcomes", []))
         if selected:
             body.extend([*details_block("Supplementary report findings",
                          _demote_headings(_dedupe_report_links(selected, report_url))), ""])

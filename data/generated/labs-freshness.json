@@ -691,6 +691,16 @@
       "resolved_commit": "934bbf07d56800d4793951a160a797f89df58376",
       "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/934bbf07d56800d4793951a160a797f89df58376/models/arete-27b/events/arete-27b-r9700-vulkan-batch07-2026-12-03/website-publication.json",
       "kind": "repository-cache"
+    },
+    "eval-inkling-2-mini-q2-rtx5070-cuda-2026-12-06": {
+      "file": "data/generated/evaluations-exports/inkling-2-mini-q2-rtx5070-cuda-2026-12-06.json",
+      "sha256": "5b020b710909cead1f810b6fc755ff8669ce0ac570e18d6ae03dd05c6f9c8cb9",
+      "repo": "WumboLabs/evaluations",
+      "ref": "0249fb3afa122619a0ec6f4096335fe17c4f8c24",
+      "path": "models/inkling-2-mini/events/inkling-2-mini-q2-rtx5070-cuda-2026-12-06/website-publication.json",
+      "resolved_commit": "0249fb3afa122619a0ec6f4096335fe17c4f8c24",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/0249fb3afa122619a0ec6f4096335fe17c4f8c24/models/inkling-2-mini/events/inkling-2-mini-q2-rtx5070-cuda-2026-12-06/website-publication.json",
+      "kind": "repository-cache"
     }
   },
   "latest_represented_campaigns": [
@@ -753,6 +763,10 @@
     {
       "slug": "eval-granite-42-8b-rtx5070-welp-context-completion-20260924",
       "campaign": "granite-4.2-8b-rtx5070-welp-context-outcome-completion-2026-09-24"
+    },
+    {
+      "slug": "eval-inkling-2-mini-q2-rtx5070-cuda-2026-12-06",
+      "campaign": "inkling-2-mini-q2-rtx5070-cuda-2026-12-06"
     },
     {
       "slug": "eval-lfm25-230m-rtx5070-cuda-logdrain-replacement",
@@ -972,6 +986,6 @@
     }
   ],
   "pending_public_evidence": [],
-  "models": 58,
-  "model_events": 121
+  "models": 59,
+  "model_events": 123
 }

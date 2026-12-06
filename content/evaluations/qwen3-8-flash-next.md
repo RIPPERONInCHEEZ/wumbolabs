@@ -2,7 +2,7 @@
 title = "Qwen3.8-Flash-Next"
 description = "Tested configurations, results, and original evidence for Qwen3.8-Flash-Next."
 template = "lab_model.html"
-weight = 32
+weight = 33
 
 [extra]
 kind = "model"
@@ -571,7 +571,7 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): seed 42, temperature 1.0, top_k 20, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 196,608 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/41bf10b1194a7c75c441cf2e46f5d83d4e22adea/models/qwen3.8-flash-next/profiles/qwen3.8-flash-next-strata-r9700-hip-v11-on-2026-11-11/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/qwen3.8-flash-next/profiles/qwen3.8-flash-next-strata-r9700-hip-v11-on-2026-11-11/profile.json)
 
 Events on this configuration:
 
@@ -587,7 +587,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/41bf10b1194a7c75c441cf2e46f5d83d4e22adea/models/qwen3.8-flash-next)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/qwen3.8-flash-next)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-11-11 Advanced Tool Use + Model/Core + Runtime Performance</summary>

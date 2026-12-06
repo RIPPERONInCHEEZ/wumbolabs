@@ -534,6 +534,15 @@
       "http_status": 301
     },
     {
+      "old_url": "/labs/inkling-2-mini/",
+      "content_type": "model-page",
+      "model_id": "inkling-2-mini",
+      "event_id": null,
+      "new_url": "/evaluations/inkling-2-mini/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
       "old_url": "/labs/qwen3.8-27b/",
       "content_type": "event-url",
       "model_id": "qwen38-27b",
