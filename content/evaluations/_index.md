@@ -1,6 +1,6 @@
 +++
 title = "Evaluations"
-description = "Compare what was tested, on which GPU, and under which conditions. Every model links back to the original evidence."
+description = "See what was tested, which GPU it ran on, and how it was configured. Each model links to the original evidence."
 template = "labs_index.html"
 sort_by = "weight"
 

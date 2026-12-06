@@ -20,7 +20,7 @@ WumboLabs is Kevin Dickinson’s independent research project on local AI. It st
 
 ## From support to research {#how-it-started}
 
-Kevin worked in customer support, service assurance and technical support before starting WumboLabs. The work involved troubleshooting wireless networks, hardware and configuration problems, documenting outages, and coordinating with vendors, technicians and customers.
+Kevin worked in customer support, service assurance and technical support before starting WumboLabs. The work involved troubleshooting wireless networks, diagnosing hardware and configuration problems, documenting outages, and coordinating with vendors, technicians and customers.
 
 Before that, Kevin worked in kitchens and became a sous chef. The settings were different, but the habits carried over: stay organized, keep calm under pressure and deal with the problem in front of you.
 

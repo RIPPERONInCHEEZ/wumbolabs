@@ -41,7 +41,7 @@ HelicopterBench v2 (`helicopterbench/2`) reports objective raw points and a norm
 
 ## Attribution and comparison limits
 
-The framework separates model-quality findings from serving performance. Results belong to the measured model artifact and quantization, reasoning profile, runtime/backend, context, sampler, budgets, GPU and supplied host conditions. Hardware metadata is not independent machine attestation. Missing metrics remain unknown; two boundary memory samples are not continuous peaks. Finite task inventories do not establish universal capability or population-wide predictive validity.
+The framework separates model-quality findings from serving performance. Results belong to the measured model artifact and quantization, reasoning profile, runtime/backend, context, sampler, budgets, GPU and supplied host conditions. Hardware metadata is not independent machine attestation. Missing measurements remain unknown. Memory samples taken at the start and end of a run do not establish peak usage. Results describe the tasks tested, not how a model will perform on every task.
 
 There is no universal overall score, no averaged Model/Agentic verdict and no cross-model leaderboard. Runtime comparisons distinguish matched runtime conditions from broader deployment-stack differences.
 

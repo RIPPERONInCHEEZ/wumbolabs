@@ -33,6 +33,8 @@ latest_evidence_date = 2026-12-04
 
 Findings apply to the named deployment and evidence date.
 
+**Key finding:** On the RTX 5070 with Q4_K_M and thinking on, Spark passed all 3 Advanced Reasoning checks and generated 104.8–107.1 tokens per second on the longer workload. The shorter workload timed out on all 3 attempts without usable output. [See the WELP run and tested settings.](#spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28)
+
 
 
 ## Capabilities {#evaluation-capabilities}

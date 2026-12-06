@@ -1591,6 +1591,19 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
         '<a id="current-state"></a><a id="findings"></a>', "", "## Overview {#at-a-glance}", "",
         "Findings apply to the named deployment and evidence date.", "",
     ])
+    # Editorial takeaway for this accepted WELP event, not the separate speed run.
+    spark_event = "spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28"
+    if mid == "spark-x2.6-4b" and any(
+        entry["event_id"] == spark_event and entry["publication_state"] == "published"
+        for entry in entries_sorted
+    ):
+        lines.extend([
+            "**Key finding:** On the RTX 5070 with Q4_K_M and thinking on, Spark passed all "
+            "3 Advanced Reasoning checks and generated 104.8–107.1 tokens per second on the longer "
+            "workload. The shorter workload timed out on all 3 attempts without usable output. "
+            f"[See the WELP run and tested settings.](#{spark_event})",
+            "",
+        ])
     if overview_cards:
         lines.extend(['<div class="evaluation-findings">', "", *overview_cards, '</div>', ""])
     if single_limit:
