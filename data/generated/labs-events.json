@@ -40,7 +40,7 @@
       "RTX 5070": "gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06"
     },
     "lfm2.5-230m": {
-      "RTX 5070": "lfm2-5-230m-localmaxxing-2026-12-06"
+      "RTX 5070": "lfm25-230m-rtx5070-cuda-logdrain-replacement"
     },
     "qwen38-27b": {
       "RTX 5070": "context-envelope-completion-2026-09-12"
@@ -326,8 +326,18 @@
     "lfm2.5-230m": [
       {
         "key": "reports",
-        "label": "Original report",
+        "label": "Original reports",
         "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/514b4665dc8ae57b9b7d95c1fd8f08072bd34a64/models/lfm2.5-230m/events/lfm25-230m-rtx5070-cuda-logdrain-replacement/REPORT.md",
+            "label": "Original report",
+            "event": "Liquid AI LFM2.5-230M: Model/Core replacement evaluation",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable"
+          },
           {
             "url": "https://github.com/WumboLabs/evaluations/blob/32154f76d8fd2b52dad1007602b7fe849aa8a5cd/models/lfm2.5-230m/events/lfm2-5-230m-localmaxxing-2026-12-06/REPORT.md",
             "label": "Original report",
@@ -346,23 +356,39 @@
         "links": [
           {
             "url": "https://huggingface.co/LiquidAI/LFM2.5-230M/tree/40cb2ad3b3044d5a41eee083a6103c8b523afa45",
-            "label": "Original publisher revision",
-            "event": "LocalMaxxing speed benchmark",
+            "label": "Publisher source revision",
+            "event": "Liquid AI LFM2.5-230M: Model/Core replacement evaluation",
             "date": "2026-12-06",
             "gpu_labels": [
               "RTX 5070"
             ],
-            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable (publisher template default)"
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable"
           },
           {
             "url": "https://huggingface.co/LiquidAI/LFM2.5-230M-GGUF/tree/03502067c64ce32ac4fe87b0cec0310a1a13d3e9",
-            "label": "verified GGUF revision",
-            "event": "LocalMaxxing speed benchmark",
+            "label": "official BF16 GGUF",
+            "event": "Liquid AI LFM2.5-230M: Model/Core replacement evaluation",
             "date": "2026-12-06",
             "gpu_labels": [
               "RTX 5070"
             ],
-            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable (publisher template default)"
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable"
+          }
+        ]
+      },
+      {
+        "key": "data",
+        "label": "Source data",
+        "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/514b4665dc8ae57b9b7d95c1fd8f08072bd34a64/models/lfm2.5-230m/events/lfm25-230m-rtx5070-cuda-logdrain-replacement/website-publication.json",
+            "label": "Structured evidence (JSON)",
+            "event": "Liquid AI LFM2.5-230M: Model/Core replacement evaluation",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable"
           }
         ]
       },
@@ -384,8 +410,18 @@
       },
       {
         "key": "citations",
-        "label": "Citation",
+        "label": "Citations",
         "links": [
+          {
+            "url": "#lfm25-230m-rtx5070-cuda-logdrain-replacement-citation",
+            "label": "Cite this event",
+            "event": "Liquid AI LFM2.5-230M: Model/Core replacement evaluation",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable"
+          },
           {
             "url": "#lfm2-5-230m-localmaxxing-2026-12-06-citation",
             "label": "Cite this event",
@@ -5371,8 +5407,8 @@
   },
   "recent_evaluations": [
     "openfrognano-4b-rtx5070-cuda-batch10-2026-12-06",
-    "granite-42-3b-rtx5070-cuda-batch10-2026-12-06",
-    "gemma-4-e2b-it-rtx5070-cuda-batch10-2026-12-06"
+    "lfm25-230m-rtx5070-cuda-logdrain-replacement",
+    "granite-42-3b-rtx5070-cuda-batch10-2026-12-06"
   ],
   "events": [
     {
@@ -5614,6 +5650,55 @@
         {
           "url": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/tree/2a8538c2e2d4687953a86c422c7c623cfd022880",
           "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
+    },
+    {
+      "event_id": "lfm25-230m-rtx5070-cuda-logdrain-replacement",
+      "slug": "eval-lfm25-230m-rtx5070-cuda-logdrain-replacement",
+      "model_id": "lfm2.5-230m",
+      "model": "Liquid AI LFM2.5-230M",
+      "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
+      "event_kicker": "HUMAN_ACCEPTED: exact RTX 5070 CUDA deployment",
+      "event_title": "Liquid AI LFM2.5-230M: Model/Core replacement evaluation",
+      "profile_id": "lfm2.5-230m-rtx5070-cuda-logdrain-replacement-not-configurable-2026-12-06",
+      "profile_name": "BF16: llama.cpp / RTX 5070 CUDA, reasoning not configurable",
+      "date": "2026-12-06",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [
+        "Model/Core"
+      ],
+      "event_date": "2026-12-06",
+      "status": "NOT_ASSIGNED",
+      "evidence_maturity": "CURRENT_WELP",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070",
+      "headline": "Finalized configuration-specific WELP sections with original negative and limited outcomes retained. No composite model score, public release or operational activation is implied.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/514b4665dc8ae57b9b7d95c1fd8f08072bd34a64/models/lfm2.5-230m/events/lfm25-230m-rtx5070-cuda-logdrain-replacement/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/lfm2-5-230m/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/514b4665dc8ae57b9b7d95c1fd8f08072bd34a64/models/lfm2.5-230m/events/lfm25-230m-rtx5070-cuda-logdrain-replacement/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-230M/tree/40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+          "label": "Publisher source revision"
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-230M-GGUF/tree/03502067c64ce32ac4fe87b0cec0310a1a13d3e9",
+          "label": "official BF16 GGUF"
         }
       ],
       "result_url": "",

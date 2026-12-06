@@ -549,6 +549,10 @@ def editorial_presentation(markdown: str) -> str:
         "1 recorded identities": "1 recorded identity",
         "not recorded tokens": "not recorded",
         "asserted 25 prime": "asserted that 25 is prime",
+        "Scientific evaluation incomplete.":
+            "Scientific evaluation was incomplete when this benchmark was published.",
+        "Scientific evaluation incomplete and not accepted.":
+            "When this benchmark was published, scientific evaluation was incomplete and had not been accepted.",
     }
     # Protect code, quotations, URLs, and HTML attributes before editing prose.
     protected = re.compile(
@@ -1114,6 +1118,8 @@ def selftest() -> int:
         display_source = (
             "- **Outcome:** PASS — RECORDED\n\n"
             "[scored Agentic M3 — detail](/event—id#anchor—id)\n\n"
+            "Scientific evaluation incomplete.\n\n"
+            "Scientific evaluation incomplete and not accepted.\n\n"
             "`a—b`\n\n> Original — quotation\n\n"
             "Quoted response: “not recorded tokens — verbatim”.\n\n"
             "```json\n{\"original\": \"A—B\"}\n```\n\n"
@@ -1121,12 +1127,14 @@ def selftest() -> int:
         display_expected = (
             "- **Outcome:** PASS: RECORDED\n\n"
             "[scored Agentic M3: detail](/event—id#anchor—id)\n\n"
+            "Scientific evaluation was incomplete when this benchmark was published.\n\n"
+            "When this benchmark was published, scientific evaluation was incomplete and had not been accepted.\n\n"
             "`a—b`\n\n> Original — quotation\n\n"
             "Quoted response: “not recorded tokens — verbatim”.\n\n"
             "```json\n{\"original\": \"A—B\"}\n```\n\n"
             '<a id="anchor—id"></a>\n')
         if editorial_presentation(display_source) != display_expected:
-            failures.append("display punctuation changed protected evidence or citation identity")
+            failures.append("editorial presentation changed protected evidence or misrepresented the event date")
 
 
         def mk_export(slug: str, campaign: str, *, engine: str, artifact: str, precision: str,
