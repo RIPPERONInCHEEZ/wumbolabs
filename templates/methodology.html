@@ -4,27 +4,21 @@
 
 {% block content %}
 <section class="container page-record methodology-page">
-  <div class="console-record-bar" aria-label="Record context">
-    <span><span class="operator-signal" aria-hidden="true"></span> WUMBOLABS / METHODOLOGY</span>
-    <span>TESTING AND EVIDENCE</span>
-  </div>
-  <p class="console-record-path">
-    <span class="operator-prompt" aria-hidden="true">wl@lab:~$</span>
-    <span>/methodology</span>
-  </p>
-  {% set back_url = section.extra | get(key="back_url", default="/") %}
-  {% set back_label = section.extra | get(key="back_label", default="Back to Home") %}
-  <nav class="page-back" aria-label="Parent section">
-    <a href="{{ get_url(path=back_url) }}">← {{ back_label }}</a>
-  </nav>
-
   <header class="page-record-header">
-    <h1>{{ section.title }}</h1>
-    {% if section.description %}
-      <p class="page-record-description">{{ section.description }}</p>
-    {% endif %}
+    <p class="eyebrow">Test design and evidence</p>
+    <h1>Research methodology</h1>
+    <p class="page-record-description">A result is useful only if readers can see what was tested, check the evidence and tell where the finding stops applying.</p>
   </header>
 
+  <section class="research-principles" aria-label="Research principles">
+    <div><h2>Test a specific deployment</h2><p>Name the hardware, runtime, model artifact and configuration. Report different deployments separately.</p></div>
+    <div><h2>Keep the evidence</h2><p>Pin original reports and data. Retain limitations, missing measurements and valid negative results.</p></div>
+    <div><h2>Separate the questions</h2><p>Keep model capability, serving performance and external speed benchmarks distinct.</p></div>
+  </section>
+
+  <section class="methodology-framework" aria-labelledby="welp-framework">
+    <h2 id="welp-framework">{{ section.title }}</h2>
+    <div class="reading-layout">
   <nav id="methodology-contents" class="methodology-contents" aria-labelledby="methodology-contents-label" tabindex="-1">
     <p id="methodology-contents-label">On this page</p>
     {% for heading in section.toc %}
@@ -33,8 +27,10 @@
   </nav>
 
   <div class="page-record-content">
-    {{ section.content | safe }}
+    {{ section.content | replace(from='<table>', to='<div class="data-scroll" tabindex="0" role="region" aria-label="WELP sections table"><table>') | replace(from='</table>', to='</table></div>') | safe }}
   </div>
+    </div>
+  </section>
 
   <nav class="page-exit" aria-label="After this guide">
     <a href="{{ get_url(path='/evaluations/') }}">Browse Evaluations →</a>

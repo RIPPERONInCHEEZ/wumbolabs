@@ -221,7 +221,7 @@ Full inventory: 61 recorded · 49 PASS, 6 FAIL, 6 NOT_EVALUABLE.
 <p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
 <div class="lab-chart-grid">
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span><span class="lab-chart-source">2026-10-22 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 29 input tokens</span><span class="lab-repeat-value">77.3–77.43 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:96.628646252386%;--plot-width:0.164153943570%"></b><i style="--plot-x:96.628646252386%;--plot-y:25.000000000000%"></i><i style="--plot-x:96.664941164588%;--plot-y:50.000000000000%"></i><i style="--plot-x:96.792800195956%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,629 input tokens</span><span class="lab-repeat-value">71.79–71.86 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:89.738127684894%;--plot-width:0.081221677859%"></b><i style="--plot-x:89.819349362753%;--plot-y:25.000000000000%"></i><i style="--plot-x:89.738127684894%;--plot-y:50.000000000000%"></i><i style="--plot-x:89.748720825983%;--plot-y:75.000000000000%"></i></span></li>
@@ -229,7 +229,7 @@ Full inventory: 61 recorded · 49 PASS, 6 FAIL, 6 NOT_EVALUABLE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span><span class="lab-chart-source">2026-10-22 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 29 input tokens</span><span class="lab-repeat-value">0.04806–0.07077 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:2.402804250596%;--plot-width:1.135746052023%"></b><i style="--plot-x:3.538550302619%;--plot-y:25.000000000000%"></i><i style="--plot-x:2.659006149042%;--plot-y:50.000000000000%"></i><i style="--plot-x:2.402804250596%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,629 input tokens</span><span class="lab-repeat-value">1.478–1.479 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:73.898811000981%;--plot-width:0.042125248001%"></b><i style="--plot-x:73.898811000981%;--plot-y:25.000000000000%"></i><i style="--plot-x:73.933683001087%;--plot-y:50.000000000000%"></i><i style="--plot-x:73.940936248982%;--plot-y:75.000000000000%"></i></span></li>
@@ -237,7 +237,7 @@ Full inventory: 61 recorded · 49 PASS, 6 FAIL, 6 NOT_EVALUABLE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span><span class="lab-chart-source">2026-10-22 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 29 input tokens</span><span class="lab-repeat-value">423.8–637.6 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:10.595232875912%;--plot-width:5.344788670600%"></b><i style="--plot-x:10.595232875912%;--plot-y:25.000000000000%"></i><i style="--plot-x:14.229916190701%;--plot-y:50.000000000000%"></i><i style="--plot-x:15.940021546512%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,629 input tokens</span><span class="lab-repeat-value">2,463–2,465 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:61.585006995134%;--plot-width:0.049075752486%"></b><i style="--plot-x:61.634082747620%;--plot-y:25.000000000000%"></i><i style="--plot-x:61.602528063185%;--plot-y:50.000000000000%"></i><i style="--plot-x:61.585006995134%;--plot-y:75.000000000000%"></i></span></li>
@@ -401,7 +401,7 @@ Advancement: ADVANCE.
 <p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
 <div class="lab-chart-grid">
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span><span class="lab-chart-source">2026-11-08 · RTX 5070</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 29 input tokens</span><span class="lab-repeat-value">82.73–83.28 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:82.729298037728%;--plot-width:0.555242332560%"></b><i style="--plot-x:83.086835394488%;--plot-y:25.000000000000%"></i><i style="--plot-x:82.729298037728%;--plot-y:50.000000000000%"></i><i style="--plot-x:83.284540370288%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,629 input tokens</span><span class="lab-repeat-value">80.49–81.16 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:80.489945644687%;--plot-width:0.665565975334%"></b><i style="--plot-x:80.489945644687%;--plot-y:25.000000000000%"></i><i style="--plot-x:80.873209197241%;--plot-y:50.000000000000%"></i><i style="--plot-x:81.155511620021%;--plot-y:75.000000000000%"></i></span></li>
@@ -409,7 +409,7 @@ Advancement: ADVANCE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span><span class="lab-chart-source">2026-11-08 · RTX 5070</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 29 input tokens</span><span class="lab-repeat-value">0.05565–0.6262 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:2.782597599980%;--plot-width:28.527073349960%"></b><i style="--plot-x:2.782597599980%;--plot-y:25.000000000000%"></i><i style="--plot-x:31.309670949940%;--plot-y:50.000000000000%"></i><i style="--plot-x:3.301315099998%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,629 input tokens</span><span class="lab-repeat-value">1.012–1.094 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:50.607937399946%;--plot-width:4.090984249979%"></b><i style="--plot-x:50.815067250005%;--plot-y:25.000000000000%"></i><i style="--plot-x:54.698921649924%;--plot-y:50.000000000000%"></i><i style="--plot-x:50.607937399946%;--plot-y:75.000000000000%"></i></span></li>
@@ -417,7 +417,7 @@ Advancement: ADVANCE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span><span class="lab-chart-source">2026-11-08 · RTX 5070</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 29 input tokens</span><span class="lab-repeat-value">46.73–556.5 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:1.168192298954%;--plot-width:12.744951303878%"></b><i style="--plot-x:13.913143602833%;--plot-y:25.000000000000%"></i><i style="--plot-x:1.168192298954%;--plot-y:50.000000000000%"></i><i style="--plot-x:11.670771558732%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,629 input tokens</span><span class="lab-repeat-value">3,388–3,676 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:84.700111657573%;--plot-width:7.198712017225%"></b><i style="--plot-x:91.898823674798%;--plot-y:25.000000000000%"></i><i style="--plot-x:84.700111657573%;--plot-y:50.000000000000%"></i><i style="--plot-x:91.723131112769%;--plot-y:75.000000000000%"></i></span></li>
@@ -1510,7 +1510,7 @@ Website publication: published.
 <p class="lab-chart-note">Occupied-context workloads. The horizontal labels are recorded workload rungs, not exact input sizes. Admission and generation do not establish useful context.</p>
 <div class="lab-chart-grid lab-context-charts">
 <figure class="lab-chart lab-context-chart">
-<figcaption><strong>Generation throughput</strong><span>tok/s · recorded workload timing</span></figcaption>
+<figcaption><strong>Generation throughput</strong><span>tok/s · recorded workload timing</span><span class="lab-chart-source">2026-09-11 · RTX 5070</span></figcaption>
 <div class="lab-context-plot">
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
 <ul>
@@ -1519,7 +1519,7 @@ Website publication: published.
 </ul></div>
 </figure>
 <figure class="lab-chart lab-context-chart">
-<figcaption><strong>Time to first token</strong><span>s · recorded workload timing</span></figcaption>
+<figcaption><strong>Time to first token</strong><span>s · recorded workload timing</span><span class="lab-chart-source">2026-09-11 · RTX 5070</span></figcaption>
 <div class="lab-context-plot">
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
 <ul>

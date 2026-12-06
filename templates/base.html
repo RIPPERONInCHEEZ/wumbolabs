@@ -17,7 +17,7 @@
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{{ meta_description }}">
 
-  <meta name="theme-color" content="#100C12">
+  <meta name="theme-color" content="#181219">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/brand/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/img/brand/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/brand/apple-touch-icon.png">
@@ -54,10 +54,6 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
-    <div class="site-header-bar">
-      <span class="site-header-status"><span class="operator-signal" aria-hidden="true"></span> WUMBOLABS :: STATIC LAB</span>
-      <span class="site-header-mode">LOCAL / EVIDENCE / OPEN</span>
-    </div>
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" href="/" aria-label="WumboLabs home">
         <img class="brand-mark" src="/img/brand/mark.png" alt="" width="28" height="28" aria-hidden="true">
@@ -86,13 +82,13 @@
           <span class="version">{{ config.extra.site_version }}</span>
         </p>
         <p>Real hardware. Real testing. No hype.</p>
-        <p>Built with Zola. Hosted on Cloudflare Pages.</p>
-        <p class="footer-legal">© 2026 Kevin Dickinson / WumboLabs. All rights reserved.</p>
         <p class="footer-note">Findings apply to the configurations and methods tested.</p>
+        <p class="footer-legal">© 2026 Kevin Dickinson / WumboLabs. All rights reserved.</p>
       </div>
 
       <div class="footer-links">
         <a href="/contact/">Links &amp; Contact</a>
+        <a href="/atom.xml">Research feed (Atom)</a>
       </div>
     </div>
   </footer>

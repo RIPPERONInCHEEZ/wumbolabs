@@ -43,7 +43,7 @@ Each finding belongs to its named configuration and date.
 
 Strong reviewed local coding/technical assistant. Not recommended as unguarded daily driver or unattended autonomous agent.
 
-<p class="evaluation-card-source"><a href="#initial-evaluation-2026-08-21">2026-08-21 event</a> · UD-Q2_K_XL · RTX 5070, SM120 · llama.cpp b10449</p>
+<p class="evaluation-card-source"><a href="#initial-evaluation-2026-08-21">2026-08-21 event</a> · UD-Q2_K_XL · RTX 5070 · llama.cpp b10449</p>
 
 </article>
 
@@ -61,7 +61,7 @@ retrieval-quality evidence is bounded to the tested fixture style and depths; it
 
 </div>
 
-- **Model classification: COMPLETED_DEEP_EVALUATION** · [2026-08-21 event](#initial-evaluation-2026-08-21) · UD-Q2_K_XL · RTX 5070, SM120 · llama.cpp b10449.
+- **Model classification: COMPLETED_DEEP_EVALUATION** · [2026-08-21 event](#initial-evaluation-2026-08-21) · UD-Q2_K_XL · RTX 5070 · llama.cpp b10449.
 - **Recommended configuration:** [ExLlamaV3 H1 (SC_2.20bpw_H3_V3)](#h1-canonical-promotion-2026-09-09) · 2026-09-09 · 2.20 bpw EXL3; q4 target KV; q4 draft KV · RTX 5070 · ExLlamaV3.
 - **Practical context:** 65,536 default / 98,304 guarded tokens · [2026-09-12 event](#context-envelope-completion-2026-09-12) · 2.20 bpw EXL3; q4 target KV; q4 draft KV; MTP width 1 · RTX 5070 · ExLlamaV3.
 
@@ -79,7 +79,7 @@ Expand an event to see its results and supporting evidence.
 <div class="evaluation-event-identity">
 <time datetime="2026-08-21">2026-08-21</time>
 <h3><a href="#initial-evaluation-2026-08-21">Initial evaluation (deep evaluation, historical llama.cpp)</a></h3>
-<p class="evaluation-condition">UD-Q2_K_XL · RTX 5070, SM120 · llama.cpp b10449</p>
+<p class="evaluation-condition">UD-Q2_K_XL · RTX 5070 · llama.cpp b10449</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>
@@ -603,7 +603,7 @@ Configuration: ExLlamaV3 H1 (SC_2.20bpw_H3_V3) · `qwen38-27b-exl3-h1`.
 <div class="evaluation-event-identity">
 <time datetime="2026-08-20">2026-08-20</time>
 <h3><a href="#qwen38-27b-quant-showdowns-2026-08-20">llama.cpp quant/variant showdown runs (LLMGauge era)</a></h3>
-<p class="evaluation-condition">UD-Q2_K_XL · RTX 5070, SM120 · llama.cpp b10449</p>
+<p class="evaluation-condition">UD-Q2_K_XL · RTX 5070 · llama.cpp b10449</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>

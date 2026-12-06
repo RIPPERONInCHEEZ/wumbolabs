@@ -42,7 +42,7 @@ opening_condition = "QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10
 
 3/7 strict gates (markdown-fenced JSON plus a real absent-field grounding defect); content-level supplement: 3/3 needle facts exact, decoy absent, checksum correct
 
-<p class="evaluation-card-source"><a href="#initial-evaluation-2026-09-10-gemma4">2026-09-10 event</a></p>
+<p class="evaluation-card-source"><a href="#initial-evaluation-2026-09-10-gemma4">2026-09-10 event</a> · QAT Q4_0 weights, F16 KV cache · RTX 5070 · llama.cpp b10449</p>
 
 </article>
 

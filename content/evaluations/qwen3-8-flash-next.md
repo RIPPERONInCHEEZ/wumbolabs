@@ -41,7 +41,7 @@ opening_condition = "IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on"
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
 </div>
 
-<p class="evaluation-card-source"><a href="#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11">2026-11-11 event</a></p>
+<p class="evaluation-card-source"><a href="#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11">2026-11-11 event</a> · IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on</p>
 
 </article>
 
@@ -57,7 +57,7 @@ opening_condition = "IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on"
 
 Performance: 2 of 2 workloads measured (not scored).
 
-<p class="evaluation-card-source"><a href="#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11">2026-11-11 event</a></p>
+<p class="evaluation-card-source"><a href="#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11">2026-11-11 event</a> · IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on</p>
 
 </article>
 
@@ -69,7 +69,7 @@ Performance: 2 of 2 workloads measured (not scored).
 
 Configured196608 tokens; all8 bounded Practical Context identities PASS at3057 to8178 native prompt tokens. No practical-context default, advanced long-context or full196K semantic claim.
 
-<p class="evaluation-card-source"><a href="#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11">2026-11-11 event</a></p>
+<p class="evaluation-card-source"><a href="#qwen38-flash-next-welp-v11-strata-r9700-2026-11-11">2026-11-11 event</a> · IQ3_S · AI PRO R9700 · Strata (HIP) · Reasoning on</p>
 
 </article>
 
@@ -209,7 +209,7 @@ Full inventory: 61 recorded · 57 PASS, 4 FAIL.
 <p class="lab-chart-note">Streaming. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
 <div class="lab-chart-grid">
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span><span class="lab-chart-source">2026-11-11 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 59 input tokens</span><span class="lab-repeat-value">47.8 tok/s · n=1</span><small>No prompt reuse recorded · 1 recorded repeat</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><i style="--plot-x:59.750000000000%;--plot-y:50.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Short workload · 59 input tokens</span><span class="lab-repeat-value">53–53.3 tok/s · n=2</span><small>54 reused tokens · 2 recorded repeats</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:66.250000000000%;--plot-width:0.375000000000%"></b><i style="--plot-x:66.250000000000%;--plot-y:33.333333333333%"></i><i style="--plot-x:66.625000000000%;--plot-y:66.666666666667%"></i></span></li>
@@ -219,7 +219,7 @@ Full inventory: 61 recorded · 57 PASS, 4 FAIL.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span><span class="lab-chart-source">2026-11-11 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 59 input tokens</span><span class="lab-repeat-value">0.9557 s · n=1</span><small>No prompt reuse recorded · 1 recorded repeat</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><i style="--plot-x:11.946743787576%;--plot-y:50.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Short workload · 59 input tokens</span><span class="lab-repeat-value">0.1122–0.1241 s · n=2</span><small>54 reused tokens · 2 recorded repeats</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:1.402416162455%;--plot-width:0.149444275030%"></b><i style="--plot-x:1.551860437485%;--plot-y:33.333333333333%"></i><i style="--plot-x:1.402416162455%;--plot-y:66.666666666667%"></i></span></li>
@@ -229,7 +229,7 @@ Full inventory: 61 recorded · 57 PASS, 4 FAIL.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span><span class="lab-chart-source">2026-11-11 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 59 input tokens</span><span class="lab-repeat-value">63.1 tok/s · n=1</span><small>No prompt reuse recorded · 1 recorded repeat</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><i style="--plot-x:7.887500000000%;--plot-y:50.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,659 input tokens</span><span class="lab-repeat-value">784.9 tok/s · n=1</span><small>No prompt reuse recorded · 1 recorded repeat</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><i style="--plot-x:98.112500000000%;--plot-y:50.000000000000%"></i></span></li>
@@ -237,7 +237,7 @@ Full inventory: 61 recorded · 57 PASS, 4 FAIL.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>200</span><span>400</span><span>600</span><span>800</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Prompt processing</strong><span>Native uncached interval · tok/s</span></figcaption>
+<figcaption><strong>Prompt processing</strong><span>Native uncached interval · tok/s</span><span class="lab-chart-source">2026-11-11 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 59 input tokens</span><span class="lab-repeat-value">48.3–54.8 tok/s · n=2</span><small>54 reused tokens · 2 recorded repeats</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:60.375000000000%;--plot-width:8.125000000000%"></b><i style="--plot-x:60.375000000000%;--plot-y:33.333333333333%"></i><i style="--plot-x:68.500000000000%;--plot-y:66.666666666667%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,659 input tokens</span><span class="lab-repeat-value">46.9–47.1 tok/s · n=2</span><small>3,654 reused tokens · 2 recorded repeats</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:58.625000000000%;--plot-width:0.250000000000%"></b><i style="--plot-x:58.625000000000%;--plot-y:33.333333333333%"></i><i style="--plot-x:58.875000000000%;--plot-y:66.666666666667%"></i></span></li>
@@ -278,7 +278,7 @@ Advancement: ADVANCE.
 <p class="lab-chart-note">Streaming. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
 <div class="lab-chart-grid">
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span><span class="lab-chart-source">2026-11-11 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 59 input tokens</span><span class="lab-repeat-value">49.4–50.8 tok/s · n=3</span><small>54 reused tokens · 3 recorded repeats</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:61.750000000000%;--plot-width:1.750000000000%"></b><i style="--plot-x:63.500000000000%;--plot-y:25.000000000000%"></i><i style="--plot-x:61.750000000000%;--plot-y:50.000000000000%"></i><i style="--plot-x:63.375000000000%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,659 input tokens</span><span class="lab-repeat-value">54.6–54.7 tok/s · n=2</span><small>3,654 reused tokens · 2 recorded repeats</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:68.250000000000%;--plot-width:0.125000000000%"></b><i style="--plot-x:68.375000000000%;--plot-y:33.333333333333%"></i><i style="--plot-x:68.250000000000%;--plot-y:66.666666666667%"></i></span></li>
@@ -287,7 +287,7 @@ Advancement: ADVANCE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span><span class="lab-chart-source">2026-11-11 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 59 input tokens</span><span class="lab-repeat-value">0.1312–0.1928 s · n=3</span><small>54 reused tokens · 3 recorded repeats</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:1.640471424980%;--plot-width:0.769236050019%"></b><i style="--plot-x:1.640471424980%;--plot-y:25.000000000000%"></i><i style="--plot-x:2.409707474999%;--plot-y:50.000000000000%"></i><i style="--plot-x:1.701287175001%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,659 input tokens</span><span class="lab-repeat-value">0.1359–0.1461 s · n=2</span><small>3,654 reused tokens · 2 recorded repeats</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:1.698383812527%;--plot-width:0.127448249987%"></b><i style="--plot-x:1.698383812527%;--plot-y:33.333333333333%"></i><i style="--plot-x:1.825832062514%;--plot-y:66.666666666667%"></i></span></li>
@@ -296,7 +296,7 @@ Advancement: ADVANCE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Prompt processing</strong><span>Native uncached interval · tok/s</span></figcaption>
+<figcaption><strong>Prompt processing</strong><span>Native uncached interval · tok/s</span><span class="lab-chart-source">2026-11-11 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 59 input tokens</span><span class="lab-repeat-value">29.1–45.2 tok/s · n=3</span><small>54 reused tokens · 3 recorded repeats</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:36.375000000000%;--plot-width:20.125000000000%"></b><i style="--plot-x:56.500000000000%;--plot-y:25.000000000000%"></i><i style="--plot-x:36.375000000000%;--plot-y:50.000000000000%"></i><i style="--plot-x:54.250000000000%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,659 input tokens</span><span class="lab-repeat-value">40.7–44.2 tok/s · n=2</span><small>3,654 reused tokens · 2 recorded repeats</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:50.875000000000%;--plot-width:4.375000000000%"></b><i style="--plot-x:55.250000000000%;--plot-y:33.333333333333%"></i><i style="--plot-x:50.875000000000%;--plot-y:66.666666666667%"></i></span></li>
@@ -304,7 +304,7 @@ Advancement: ADVANCE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span><span class="lab-chart-source">2026-11-11 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Substantial workload · 3,659 input tokens</span><span class="lab-repeat-value">826.9 tok/s · n=1</span><small>No prompt reuse recorded · 1 recorded repeat</small><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><i style="--plot-x:82.690000000000%;--plot-y:50.000000000000%"></i></span></li>
 </ul>

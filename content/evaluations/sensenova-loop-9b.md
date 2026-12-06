@@ -118,7 +118,7 @@ Expand an event to see its results and supporting evidence.
 <span role="status" data-copy-status></span>
 </details>
 
-##### Deployment-specific limitations
+#### Deployment-specific limitations
 
 The isolated loop port uses base `7258196bf3df9cd7d78e8a00111f5412cf8c55da` plus [PR #32588](https://github.com/ggml-org/llama.cpp/pull/32588) diff SHA-256 `014f15d0a3241b078c8c791f7c6786571d7c78a98339959f73f580abb2d441e4`. Full-checkpoint numerical parity was not demonstrated. No MTP, speculative decoding, or vision. Actual Advanced input lengths were 6,939 / 6,968 / 10,358 tokens, below the nominal 8,192 / 8,192 / 12,288 labels. Neither 16,384 configured nor 524,288 advertised is a demonstrated useful-context frontier.
 
@@ -220,7 +220,7 @@ Full inventory: 61 recorded · 51 PASS, 9 FAIL, 1 NOT_EVALUABLE.
 <p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
 <div class="lab-chart-grid">
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span><span class="lab-chart-source">2026-12-05 · RTX 5070</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 29 input tokens</span><span class="lab-repeat-value">43.18–44.04 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:53.970437599752%;--plot-width:1.075907626629%"></b><i style="--plot-x:53.970437599752%;--plot-y:25.000000000000%"></i><i style="--plot-x:55.046345226381%;--plot-y:50.000000000000%"></i><i style="--plot-x:55.022699709632%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,629 input tokens</span><span class="lab-repeat-value">42.34–42.96 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:52.921770225072%;--plot-width:0.778154595033%"></b><i style="--plot-x:52.921770225072%;--plot-y:25.000000000000%"></i><i style="--plot-x:53.644438062132%;--plot-y:50.000000000000%"></i><i style="--plot-x:53.699924820105%;--plot-y:75.000000000000%"></i></span></li>
@@ -228,7 +228,7 @@ Full inventory: 61 recorded · 51 PASS, 9 FAIL, 1 NOT_EVALUABLE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span><span class="lab-chart-source">2026-12-05 · RTX 5070</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 29 input tokens</span><span class="lab-repeat-value">0.1351–0.2127 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:3.376376300002%;--plot-width:1.940291624487%"></b><i style="--plot-x:5.316667924490%;--plot-y:25.000000000000%"></i><i style="--plot-x:3.695054849959%;--plot-y:50.000000000000%"></i><i style="--plot-x:3.376376300002%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,629 input tokens</span><span class="lab-repeat-value">2.087–2.096 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:52.184434799710%;--plot-width:0.214041350409%"></b><i style="--plot-x:52.184434799710%;--plot-y:25.000000000000%"></i><i style="--plot-x:52.398476150120%;--plot-y:50.000000000000%"></i><i style="--plot-x:52.348767775402%;--plot-y:75.000000000000%"></i></span></li>
@@ -236,7 +236,7 @@ Full inventory: 61 recorded · 51 PASS, 9 FAIL, 1 NOT_EVALUABLE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span><span class="lab-chart-source">2026-12-05 · RTX 5070</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 29 input tokens</span><span class="lab-repeat-value">138.7–220.2 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:6.936073321470%;--plot-width:4.071540910995%"></b><i style="--plot-x:6.936073321470%;--plot-y:25.000000000000%"></i><i style="--plot-x:10.058408135518%;--plot-y:50.000000000000%"></i><i style="--plot-x:11.007614232466%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,629 input tokens</span><span class="lab-repeat-value">1,741–1,750 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:87.048965702851%;--plot-width:0.447417747819%"></b><i style="--plot-x:87.496383450670%;--plot-y:25.000000000000%"></i><i style="--plot-x:87.098689607535%;--plot-y:50.000000000000%"></i><i style="--plot-x:87.048965702851%;--plot-y:75.000000000000%"></i></span></li>

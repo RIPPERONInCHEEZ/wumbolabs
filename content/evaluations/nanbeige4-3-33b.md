@@ -41,7 +41,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
 </div>
 
-<p class="evaluation-card-source"><a href="#nanbeige43-33b-r9700-hip-on-recovery-2026-11-16">2026-11-16 event</a></p>
+<p class="evaluation-card-source"><a href="#nanbeige43-33b-r9700-hip-on-recovery-2026-11-16">2026-11-16 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on</p>
 
 </article>
 
@@ -57,7 +57,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 
 1 budget-limited capability check outside the scored denominator. Performance: 2 of 2 workloads measured (not scored).
 
-<p class="evaluation-card-source"><a href="#nanbeige43-33b-r9700-hip-on-recovery-2026-11-16">2026-11-16 event</a></p>
+<p class="evaluation-card-source"><a href="#nanbeige43-33b-r9700-hip-on-recovery-2026-11-16">2026-11-16 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on</p>
 
 </article>
 
@@ -69,7 +69,7 @@ opening_condition = "Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoni
 
 Seven of eight bounded Practical Context checks passed; the 4K seed-42 family-A check did not. The 16,384-token serving capacity is configuration, not a validated useful-context default.
 
-<p class="evaluation-card-source"><a href="#nanbeige43-33b-r9700-hip-on-recovery-2026-11-16">2026-11-16 event</a></p>
+<p class="evaluation-card-source"><a href="#nanbeige43-33b-r9700-hip-on-recovery-2026-11-16">2026-11-16 event</a> · Q4_K_M · AI PRO R9700 · llama.cpp b11311 (HIP) · Reasoning on</p>
 
 </article>
 
@@ -211,7 +211,7 @@ Full inventory: 61 recorded · 55 PASS, 5 FAIL, 1 NOT_EVALUABLE.
 <p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
 <div class="lab-chart-grid">
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span><span class="lab-chart-source">2026-11-16 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 53 input tokens</span><span class="lab-repeat-value">25.14–25.15 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:62.845688695976%;--plot-width:0.032855108811%"></b><i style="--plot-x:62.845688695976%;--plot-y:25.000000000000%"></i><i style="--plot-x:62.877188275860%;--plot-y:50.000000000000%"></i><i style="--plot-x:62.878543804787%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,654 input tokens</span><span class="lab-repeat-value">20.107014721253535–20.114712257419004 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:50.267536803134%;--plot-width:0.019243840414%"></b><i style="--plot-x:50.267536803134%;--plot-y:25.000000000000%"></i><i style="--plot-x:50.268792096059%;--plot-y:50.000000000000%"></i><i style="--plot-x:50.286780643548%;--plot-y:75.000000000000%"></i></span></li>
@@ -219,7 +219,7 @@ Full inventory: 61 recorded · 55 PASS, 5 FAIL, 1 NOT_EVALUABLE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span><span class="lab-chart-source">2026-11-16 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 53 input tokens</span><span class="lab-repeat-value">0.09467–0.0959 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:1.183437125019%;--plot-width:0.015309349965%"></b><i style="--plot-x:1.198746474984%;--plot-y:25.000000000000%"></i><i style="--plot-x:1.186717087512%;--plot-y:50.000000000000%"></i><i style="--plot-x:1.183437125019%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,654 input tokens</span><span class="lab-repeat-value">5.856–5.86 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:73.201530925007%;--plot-width:0.047819612519%"></b><i style="--plot-x:73.239046287472%;--plot-y:25.000000000000%"></i><i style="--plot-x:73.249350537526%;--plot-y:50.000000000000%"></i><i style="--plot-x:73.201530925007%;--plot-y:75.000000000000%"></i></span></li>
@@ -227,7 +227,7 @@ Full inventory: 61 recorded · 55 PASS, 5 FAIL, 1 NOT_EVALUABLE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span><span class="lab-chart-source">2026-11-16 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 53 input tokens</span><span class="lab-repeat-value">562.9–573.2 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:70.361205221067%;--plot-width:1.285977016921%"></b><i style="--plot-x:70.361205221067%;--plot-y:25.000000000000%"></i><i style="--plot-x:71.647182237988%;--plot-y:50.000000000000%"></i><i style="--plot-x:71.545049082603%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,654 input tokens</span><span class="lab-repeat-value">624.3–624.6 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:78.040304164969%;--plot-width:0.040542975041%"></b><i style="--plot-x:78.060777172585%;--plot-y:25.000000000000%"></i><i style="--plot-x:78.040304164969%;--plot-y:50.000000000000%"></i><i style="--plot-x:78.080847140010%;--plot-y:75.000000000000%"></i></span></li>

@@ -42,7 +42,7 @@ opening_condition = "BF16 weights and BF16 KV · RTX 5070 · vLLM"
 
 6/7 constrained checks; one deterministic temperature-0 over-refusal of a benign prime-list prompt failed the repeat-check content scorer; repeat consistency itself held; no repair attempted (frozen contract)
 
-<p class="evaluation-card-source"><a href="#initial-evaluation-2026-09-10-minicpm5">2026-09-10 event</a></p>
+<p class="evaluation-card-source"><a href="#initial-evaluation-2026-09-10-minicpm5">2026-09-10 event</a> · BF16 weights and BF16 KV · RTX 5070 · vLLM</p>
 
 </article>
 

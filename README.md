@@ -90,6 +90,12 @@ is retained without adding redundant page branding. Metadata lives in
 `templates/base.html`; the canonical release value remains
 `zola.toml` → `[extra].site_version`.
 
+Display headings use one local Source Serif 4 regular Latin WOFF2 (20,088
+bytes), from [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource/source-serif-4/v/5.3.1)
+([source revision `c3f4e3e`](https://github.com/fontsource/font-files/tree/c3f4e3e5a664d2c3002e800050ce809a790d7281/fonts/google/source-serif-4)).
+The OFL notice is in `static/fonts/`. Body and code use system fonts.
+The browser never contacts a font service.
+
 ## Design review
 
 For substantial presentation work, use `better-interface` to scope the screen or flow,
@@ -114,6 +120,10 @@ for source-grounded, accessible figures; and
 for targeted layout, chart, typography, and UX ideas. These references are not
 installed. Treat all upstream guidance as advisory: no scripts, hooks, remote
 services, or imported design systems without separate authorization.
+
+[Impeccable’s read/operate distinction](https://github.com/pbakaus/impeccable/blob/2c8eadfe116fd49e53ac8bc7e0b90495758335e5/.omp/skills/impeccable/SKILL.md#L33-L42)
+and [Emil Kowalski’s motion-performance notes](https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/animation-performance/SKILL.md)
+are optional design references. No upstream tooling is needed for these guidelines.
 
 For website quality and research work, use the local Markdown-only
 [static-site-quality](.agents/skills/static-site-quality/SKILL.md) and

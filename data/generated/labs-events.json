@@ -17,6 +17,188 @@
     "Runtime Performance",
     "Tool Use"
   ],
+  "event_types": {
+    "benchmark-only": "Benchmark or measurement only",
+    "context-envelope-completion": "Context measurements",
+    "follow-up": "Follow-up evaluation",
+    "initial-evaluation": "Initial evaluation",
+    "practical-use-comparison": "Practical-use comparison",
+    "profile-canonical-promotion": "Configuration update",
+    "profile-optimization": "Profile optimization",
+    "specialized-test": "Specialized evaluation",
+    "welp-agentic-methodology-validation": "Agentic methodology validation",
+    "welp-recharacterization": "WELP evaluation"
+  },
+  "model_hardware": {
+    "qwen38-27b": {
+      "RTX 5070": "context-envelope-completion-2026-09-12"
+    },
+    "nemotron-3-nano-4b": {
+      "RTX 5070": "welp-recharacterization-2026-09-11"
+    },
+    "apodex-1.1-mini": {
+      "RTX 5070": "initial-evaluation-2026-08-25-apodex"
+    },
+    "lfm2.5-2.6b": {
+      "RTX 5070": "initial-evaluation-2026-08-26-lfm26"
+    },
+    "lfm2.5-1.2b": {
+      "RTX 5070": "initial-evaluation-2026-08-26-lfm12"
+    },
+    "ornith-1.5-9b": {
+      "RTX 2060 SUPER": "ornith-9b-wumboserver-admission-2026-09-02",
+      "RTX 5070": "initial-evaluation-2026-08-27"
+    },
+    "qwen35-4b": {
+      "RTX 5070": "context-envelope-completion-2026-09-11-qwen35-4b"
+    },
+    "qwen35-9b": {
+      "RTX 5070": "qwen35-9b-rtx5070-cuda-runtime-performance-2026-11-08",
+      "AI PRO R9700": "qwen35-9b-r9700-hip-m2-geometry-2026-10-22"
+    },
+    "minicpm5-2b": {
+      "RTX 5070": "initial-evaluation-2026-09-10-minicpm5"
+    },
+    "gemma4-e4b": {
+      "RTX 5070": "initial-evaluation-2026-09-10-gemma4"
+    },
+    "gemma-4-12b": {
+      "RTX 5070": "gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12"
+    },
+    "mellum2-12b-a2.5b": {
+      "RTX 5070": "mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16"
+    },
+    "qwen3-14b": {
+      "RTX 5070": "qwen3-14b-rtx5070-welp-recharacterization-2026-09-14"
+    },
+    "qwen3.6-35b-a3b": {
+      "RTX 5070": "qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15"
+    },
+    "gemmable-4-12b": {
+      "RTX 5070": "gemmable-lmx-speed-2026-07-04"
+    },
+    "grug-12b": {
+      "RTX 5070": "grug-lmx-speed-2026-07-04"
+    },
+    "qwen2.5-3b": {
+      "RTX 5070": "qwen25-3b-vllm-fingerprint-smoke-2026-07-15"
+    },
+    "qwen3.8-2b-empero": {
+      "RTX 5070": "qwen38-empero-2b-vendor-battery-2026-08-18"
+    },
+    "qwen3.8-4b-empero": {
+      "RTX 2060 SUPER": "qwen38-empero-4b-distill-wumboserver-2026-09-01",
+      "RTX 5070": "qwen38-empero-4b-vendor-battery-2026-08-18"
+    },
+    "qwen3.8-9b-empero": {
+      "RTX 2060 SUPER": "qwen38-empero-9b-distill-wumboserver-2026-09-01",
+      "RTX 5070": "qwen38-empero-9b-vendor-battery-2026-08-18"
+    },
+    "bonsai-27b": {
+      "RTX 5070": "bonsai-27b-smoke-v070-2026-07-14"
+    },
+    "bonsai-2-27b": {
+      "RTX 5070": "bonsai2-27b-rtx5070-welp-methodology-supplement-20260920",
+      "RTX 2060 SUPER": "bonsai2-27b-rtx5070-welp-20260918"
+    },
+    "spark-x2.5-4b": {
+      "RTX 5070": "spark25-4b-rtx5070-welp-20260920"
+    },
+    "lfm2.5-8b-a1b": {
+      "RTX 5070": "lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11"
+    },
+    "granite-4.2-8b": {
+      "RTX 5070": "granite-42-8b-rtx5070-welp-context-completion-20260924"
+    },
+    "ling-3.0-tiny": {
+      "RTX 5070": "ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925"
+    },
+    "neohorse-1-9b": {
+      "RTX 5070": "neohorse-1-9b-rtx5070-welp-reasoning-on-20260925"
+    },
+    "qwen3.8-flash-next": {
+      "AI PRO R9700": "qwen38-flash-next-welp-v11-strata-r9700-2026-11-11"
+    },
+    "mimo-v2.6-distill-qwen-9b": {
+      "RTX 5070": "mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14"
+    },
+    "nanbeige4.3-33b": {
+      "AI PRO R9700": "nanbeige43-33b-r9700-hip-on-recovery-2026-11-16"
+    },
+    "tess-4.5-27b": {
+      "AI PRO R9700": "tess45-27b-r9700-hip-on-2026-11-17"
+    },
+    "occamy-1.0": {
+      "AI PRO R9700": "occamy10-r9700-hip-on-2026-11-17"
+    },
+    "qwen3-coder-30b-a3b-instruct": {
+      "AI PRO R9700": "qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27"
+    },
+    "nanbeige4.2-3b": {
+      "RTX 5070": "nanbeige42-3b-rtx5070-cuda-coding-advanced-2-2026-11-27"
+    },
+    "muse-glimmer-30b": {
+      "AI PRO R9700": "muse-glimmer-30b-r9700-hip-high-2026-11-17"
+    },
+    "devstral-small-2-24b-instruct-2512": {
+      "AI PRO R9700": "devstral-r9700-vulkan-native-2026-11-27"
+    },
+    "nemotron-3.5-bolt-e4b": {
+      "RTX 5070": "nemotron35-bolt-e4b-rtx5070-cuda-off-2026-11-27"
+    },
+    "gemma-4-31b-it": {
+      "AI PRO R9700": "gemma-4-31b-it-r9700-vulkan-off-2026-11-27"
+    },
+    "mellum2.1-12b-a2.5b-thinking": {
+      "AI PRO R9700": "mellum2-1-12b-a2-5b-thinking-localmaxxing-2026-12-04"
+    },
+    "lfm3-1.7b": {
+      "AI PRO R9700": "lfm3-1-7b-localmaxxing-2026-12-04"
+    },
+    "flint-v1.1": {
+      "AI PRO R9700": "flint-v1-1-localmaxxing-2026-12-04"
+    },
+    "glm-4.7-flash": {
+      "AI PRO R9700": "glm-4-7-flash-localmaxxing-2026-12-04"
+    },
+    "nemotron-3.5-lightning-30b-a3b": {
+      "AI PRO R9700": "nemotron-3-5-lightning-30b-a3b-localmaxxing-2026-12-04"
+    },
+    "spark-x2.6-4b": {
+      "RTX 5070": "spark-x2-6-4b-localmaxxing-2026-12-04"
+    },
+    "qwen4-35b-a3b": {
+      "AI PRO R9700": "qwen4-35b-a3b-localmaxxing-2026-12-04"
+    },
+    "daisyrose-27b": {
+      "AI PRO R9700": "daisyrose-27b-localmaxxing-2026-12-04"
+    },
+    "ternary-bonsai-2.5-27b": {
+      "AI PRO R9700": "ternary-bonsai-2-5-27b-localmaxxing-2026-12-04"
+    },
+    "arete-27b": {
+      "AI PRO R9700": "arete-27b-localmaxxing-2026-12-04"
+    },
+    "dr-tulu2-4b": {
+      "RTX 5070": "dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05"
+    },
+    "aion-1.0-instruct-2.3b": {
+      "RTX 5070": "aion-10-instruct-23b-rtx5070-cuda-batch08-2026-12-05"
+    },
+    "sensenova-loop-9b": {
+      "RTX 5070": "sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05"
+    }
+  },
+  "recent_evaluations": [
+    "sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05",
+    "dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05",
+    "aion-10-instruct-23b-rtx5070-cuda-batch08-2026-12-05"
+  ],
+  "recent_localmaxxing": [
+    "sensenova-loop-9b-localmaxxing-2026-12-05",
+    "dr-tulu2-4b-localmaxxing-2026-12-05",
+    "aion-1-0-instruct-2-3b-localmaxxing-2026-12-05"
+  ],
   "events": [
     {
       "event_id": "dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05",
@@ -24,6 +206,7 @@
       "model_id": "dr-tulu2-4b",
       "model": "DR-Tulu2-4B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED: exact RTX 5070 CUDA deployment",
       "event_title": "DR-Tulu2-4B: Model/Core and Advanced Reasoning",
       "profile_id": "dr-tulu2-4b-rtx5070-cuda-batch08-on-2026-12-05",
@@ -45,7 +228,27 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e42dc20822734031384b13dfc209ddfee691e97c/models/dr-tulu2-4b/events/dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/dr-tulu2-4b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/e42dc20822734031384b13dfc209ddfee691e97c/models/dr-tulu2-4b/events/dr-tulu2-4b-rtx5070-cuda-batch08-2026-12-05/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/allenai/DR-Tulu2-4B/tree/bde87918a2252548660c1ed7cdb46bc87fc341d9",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/bartowski/allenai_DR-Tulu2-4B-GGUF/tree/71847f39f71b2c9efa2eb76676c599f008e8fd22",
+          "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "dr-tulu2-4b-localmaxxing-2026-12-05",
@@ -53,6 +256,7 @@
       "model_id": "dr-tulu2-4b",
       "model": "DR-Tulu2-4B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "dr-tulu2-4b-rtx5070-cuda-batch08-on-2026-12-05",
@@ -71,7 +275,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e42dc20822734031384b13dfc209ddfee691e97c/models/dr-tulu2-4b/events/dr-tulu2-4b-localmaxxing-2026-12-05/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/dr-tulu2-4b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/bartowski/allenai_DR-Tulu2-4B-GGUF?run=cmxb94zz6000hnx01kxgc6kq8",
+      "workload": "code-v1"
     },
     {
       "event_id": "aion-10-instruct-23b-rtx5070-cuda-batch08-2026-12-05",
@@ -79,6 +294,7 @@
       "model_id": "aion-1.0-instruct-2.3b",
       "model": "Microsoft Aion 1.0 Instruct 2.3B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED: exact RTX 5070 CUDA deployment",
       "event_title": "Microsoft Aion 1.0 Instruct 2.3B: Model/Core",
       "profile_id": "aion-1.0-instruct-2.3b-rtx5070-cuda-batch08-not-configurable-2026-12-05",
@@ -99,7 +315,27 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e42dc20822734031384b13dfc209ddfee691e97c/models/aion-1.0-instruct-2.3b/events/aion-10-instruct-23b-rtx5070-cuda-batch08-2026-12-05/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/aion-1-0-instruct-2-3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/e42dc20822734031384b13dfc209ddfee691e97c/models/aion-1.0-instruct-2.3b/events/aion-10-instruct-23b-rtx5070-cuda-batch08-2026-12-05/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B/tree/1423a073e270175034fba08814f83723e8db8e70",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/AtomicChat/Aion-1.0-Instruct-2.3B-GGUF/tree/e6e2c239ebfcf3b3d6dd084ee104a965d5000e7e",
+          "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "aion-1-0-instruct-2-3b-localmaxxing-2026-12-05",
@@ -107,6 +343,7 @@
       "model_id": "aion-1.0-instruct-2.3b",
       "model": "Microsoft Aion 1.0 Instruct 2.3B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "aion-1.0-instruct-2.3b-rtx5070-cuda-batch08-not-configurable-2026-12-05",
@@ -125,7 +362,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e42dc20822734031384b13dfc209ddfee691e97c/models/aion-1.0-instruct-2.3b/events/aion-1-0-instruct-2-3b-localmaxxing-2026-12-05/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/aion-1-0-instruct-2-3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/AtomicChat/Aion-1.0-Instruct-2.3B-GGUF?run=cmxb9518n000pnx01xrt86400",
+      "workload": "code-v1"
     },
     {
       "event_id": "sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05",
@@ -133,6 +381,7 @@
       "model_id": "sensenova-loop-9b",
       "model": "SenseNova-Loop-9B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED: exact RTX 5070 CUDA deployment",
       "event_title": "SenseNova-Loop-9B: Model/Core and Advanced Long Context",
       "profile_id": "sensenova-loop-9b-rtx5070-cuda-batch08-on-2026-12-05",
@@ -154,7 +403,27 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e42dc20822734031384b13dfc209ddfee691e97c/models/sensenova-loop-9b/events/sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/sensenova-loop-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/e42dc20822734031384b13dfc209ddfee691e97c/models/sensenova-loop-9b/events/sensenova-loop-9b-rtx5070-cuda-batch08-2026-12-05/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/tree/3cc220e9c14bd7a74813c1299765e22147b1a3d5",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-GGUF/tree/921744aac9f0f2d4b55908b2e06def8056236867",
+          "label": "verified GGUF revision"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "sensenova-loop-9b-localmaxxing-2026-12-05",
@@ -162,6 +431,7 @@
       "model_id": "sensenova-loop-9b",
       "model": "SenseNova-Loop-9B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "sensenova-loop-9b-rtx5070-cuda-batch08-on-2026-12-05",
@@ -180,7 +450,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e42dc20822734031384b13dfc209ddfee691e97c/models/sensenova-loop-9b/events/sensenova-loop-9b-localmaxxing-2026-12-05/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/sensenova-loop-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-06",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/sensenova/SenseNova-Loop-9B-GGUF?run=cmxb952yb000xnx019pcawipf",
+      "workload": "code-v1"
     },
     {
       "event_id": "qwen4-35b-a3b-localmaxxing-2026-12-04",
@@ -188,6 +469,7 @@
       "model_id": "qwen4-35b-a3b",
       "model": "Qwen4-35B-A3B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "qwen4-35b-a3b-r9700-vulkan-b12969-batch07-on-2026-12-03",
@@ -206,7 +488,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/qwen4-35b-a3b/events/qwen4-35b-a3b-localmaxxing-2026-12-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen4-35b-a3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/unsloth/Qwen4-35B-A3B-GGUF?run=cmx992mqz01ebmf01vwpb92kh",
+      "workload": "code-v1"
     },
     {
       "event_id": "daisyrose-27b-localmaxxing-2026-12-04",
@@ -214,6 +507,7 @@
       "model_id": "daisyrose-27b",
       "model": "DaisyRose-27B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "daisyrose-27b-r9700-vulkan-batch07-on-2026-12-03",
@@ -232,7 +526,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/daisyrose-27b/events/daisyrose-27b-localmaxxing-2026-12-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/daisyrose-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/RadixArk/DaisyRose-27B-GGUF?run=cmx9969p201ejmf01f15ysd5q",
+      "workload": "code-v1"
     },
     {
       "event_id": "ternary-bonsai-2-5-27b-localmaxxing-2026-12-04",
@@ -240,6 +545,7 @@
       "model_id": "ternary-bonsai-2.5-27b",
       "model": "Ternary Bonsai 2.5 27B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "ternary-bonsai-2.5-27b-r9700-vulkan-batch07-on-2026-12-03",
@@ -258,7 +564,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/ternary-bonsai-2.5-27b/events/ternary-bonsai-2-5-27b-localmaxxing-2026-12-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/ternary-bonsai-2-5-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/prism-ml/Ternary-Bonsai-2.5-27B-GGUF?run=cmx999gql01enmf014ysn0u27",
+      "workload": "code-v1"
     },
     {
       "event_id": "arete-27b-localmaxxing-2026-12-04",
@@ -266,6 +583,7 @@
       "model_id": "arete-27b",
       "model": "Arete-27B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "arete-27b-r9700-vulkan-batch07-on-2026-12-03",
@@ -284,7 +602,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/arete-27b/events/arete-27b-localmaxxing-2026-12-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/arete-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/bartowski/NousResearch_Arete-27B-GGUF?run=cmx99esw001eumf016732pysd",
+      "workload": "code-v1"
     },
     {
       "event_id": "flint-v1-1-localmaxxing-2026-12-04",
@@ -292,6 +621,7 @@
       "model_id": "flint-v1.1",
       "model": "Recursive Flint v1.1",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "flint-v1.1-r9700-vulkan-batch06-not-configurable-2026-12-03",
@@ -310,7 +640,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/flint-v1.1/events/flint-v1-1-localmaxxing-2026-12-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/flint-v1-1/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/unsloth/flint-v1.1-GGUF?run=cmx99grhd01f2mf01i3ajvhl7",
+      "workload": "code-v1"
     },
     {
       "event_id": "glm-4-7-flash-localmaxxing-2026-12-04",
@@ -318,6 +659,7 @@
       "model_id": "glm-4.7-flash",
       "model": "GLM-4.7-Flash",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "glm-4.7-flash-r9700-vulkan-batch06-on-2026-12-03",
@@ -336,7 +678,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/glm-4.7-flash/events/glm-4-7-flash-localmaxxing-2026-12-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/glm-4-7-flash/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/unsloth/GLM-4.7-Flash-GGUF?run=cmx99ihyl01f5mf0193npy7j0",
+      "workload": "code-v1"
     },
     {
       "event_id": "nemotron-3-5-lightning-30b-a3b-localmaxxing-2026-12-04",
@@ -344,6 +697,7 @@
       "model_id": "nemotron-3.5-lightning-30b-a3b",
       "model": "NVIDIA Nemotron 3.5 Lightning 30B-A3B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "nemotron-3.5-lightning-30b-a3b-r9700-vulkan-batch06-on-2026-12-03",
@@ -362,7 +716,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/nemotron-3.5-lightning-30b-a3b/events/nemotron-3-5-lightning-30b-a3b-localmaxxing-2026-12-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/nemotron-3-5-lightning-30b-a3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF?run=cmx99v5ch01fcmf01fjb620vs",
+      "workload": "code-v1"
     },
     {
       "event_id": "spark-x2-6-4b-localmaxxing-2026-12-04",
@@ -370,6 +735,7 @@
       "model_id": "spark-x2.6-4b",
       "model": "Spark-X2.6-4B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "spark-x2.6-4b-rtx5070-cuda-localmaxxing-2026-12-04",
@@ -388,7 +754,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/spark-x2.6-4b/events/spark-x2-6-4b-localmaxxing-2026-12-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/spark-x2-6-4b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/XHToken/Spark-X2.6-4B-GGUF?run=cmx9dehk401gfmf017gup43v3",
+      "workload": "code-v1"
     },
     {
       "event_id": "mellum2-1-12b-a2-5b-thinking-localmaxxing-2026-12-04",
@@ -396,6 +773,7 @@
       "model_id": "mellum2.1-12b-a2.5b-thinking",
       "model": "Mellum2.1-12B-A2.5B-Thinking",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "mellum2.1-12b-a2.5b-thinking-r9700-hipnofa-batch05-on-2026-11-28",
@@ -414,7 +792,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/mellum2.1-12b-a2.5b-thinking/events/mellum2-1-12b-a2-5b-thinking-localmaxxing-2026-12-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/mellum2-1-12b-a2-5b-thinking/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF?run=cmx99w8y001fmmf01dwf6eplr",
+      "workload": "code-v1"
     },
     {
       "event_id": "lfm3-1-7b-localmaxxing-2026-12-04",
@@ -422,6 +811,7 @@
       "model_id": "lfm3-1.7b",
       "model": "LFM3-1.7B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only: LocalMaxxing",
       "event_title": "Dedicated LocalMaxxing speed benchmark",
       "profile_id": "lfm3-1.7b-r9700-hipnofa-batch05-on-2026-11-28",
@@ -440,7 +830,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e3978d741f0e05b1e159cb7d832573a2d1ef39a8/models/lfm3-1.7b/events/lfm3-1-7b-localmaxxing-2026-12-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/lfm3-1-7b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": true,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "https://www.localmaxxing.com/en/models/LiquidAI/LFM3-1.7B-GGUF?run=cmx99xarf01fqmf0186x2zlsi",
+      "workload": "code-v1"
     },
     {
       "event_id": "ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925",
@@ -448,6 +849,7 @@
       "model_id": "ling-3.0-tiny",
       "model": "Ling 3.0 Tiny",
       "event_type": "follow-up",
+      "event_type_label": "Follow-up evaluation",
       "event_kicker": "WELP Reasoning-Profile Characterization — Ling 3.0 Tiny (Reasoning Off, supported alternate)",
       "event_title": "Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model",
       "profile_id": "ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off",
@@ -466,7 +868,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a5717d2fecc21184da6dfa20d973fb8e4fbca0e4/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/ling-3-0-tiny/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-25",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/c41e09b5909f633e3d9093747398e162e17a50c4/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-off-20260925/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925",
@@ -474,6 +887,7 @@
       "model_id": "ling-3.0-tiny",
       "model": "Ling 3.0 Tiny",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP Reasoning-Profile Re-derivation — Ling 3.0 Tiny (Reasoning On, publisher default)",
       "event_title": "Reasoning On classification re-derived under the 2026-09-25 reasoning-profiles snapshot from retained hash-bound evidence (no new inference)",
       "profile_id": "ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment",
@@ -492,7 +906,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a5717d2fecc21184da6dfa20d973fb8e4fbca0e4/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/ling-3-0-tiny/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-25",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/c41e09b5909f633e3d9093747398e162e17a50c4/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-reasoning-on-20260925/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "ling-3-0-tiny-rtx5070-welp-characterization-20260924",
@@ -500,6 +925,7 @@
       "model_id": "ling-3.0-tiny",
       "model": "Ling 3.0 Tiny",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "WELP Initial Evaluation — inclusionAI Ling 3.0 Tiny (reasoning-on)",
       "event_title": "Second WELP stabilization-cohort campaign: hybrid-attention MoE characterized end-to-end on the pinned runtime (official Q8_0)",
       "profile_id": "ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment",
@@ -518,7 +944,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/43f56d8add4b3dfc51183ccd818fc6037e79bd9c/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-characterization-20260924/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/ling-3-0-tiny/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-24",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/719810861ab6d02136ea68fdd5d5e4e34e3e4ddb/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-characterization-20260924/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "granite-42-8b-rtx5070-welp-context-completion-20260924",
@@ -526,6 +963,7 @@
       "model_id": "granite-4.2-8b",
       "model": "Granite 4.2 8B",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "WELP Initial Evaluation — IBM Granite 4.2 8B (reasoning-on)",
       "event_title": "First published evaluation via linked completion of the methodology-repair predecessor (official Q4_K_M, upstream llama.cpp b10999)",
       "profile_id": "granite-4.2-8b-q4-k-m-llamacpp-b10999-rtx5070-deployment",
@@ -544,7 +982,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/adcfa178b6dd9b52eede2c433ffc691dbcd26941/models/granite-4.2-8b/events/granite-42-8b-rtx5070-welp-context-completion-20260924/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/granite-4-2-8b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-24",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/250afdf042677d8c6dc19275c357ad0f5a2b870a/models/granite-4.2-8b/events/granite-42-8b-rtx5070-welp-context-completion-20260924/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "lfm25-8b-a1b-rtx5070-welp-adjudication-20260924",
@@ -552,6 +1001,7 @@
       "model_id": "lfm2.5-8b-a1b",
       "model": "LFM2.5-8B-A1B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP Review Adjudication — Liquid AI LFM2.5-8B-A1B (reasoning-on)",
       "event_title": "Blinded tie-break adjudication and calibration sanity completion of the hardening-validation event (official Q6_K, upstream llama.cpp b10999)",
       "profile_id": "lfm25-8b-a1b-q6-k-llamacpp-b10999-rtx5070-deployment",
@@ -570,7 +1020,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/2d84b324f62ffb6376267f5c011c94e89f58e52e/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-welp-adjudication-20260924/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/lfm2-5-8b-a1b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-24",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/8087803f58258efbbadf4551fc84cbeeeff795b0/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-welp-adjudication-20260924/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "initial-evaluation-2026-08-21",
@@ -578,6 +1039,7 @@
       "model_id": "qwen38-27b",
       "model": "Qwen3.8-27B",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "Initial Evaluation — Historical llama.cpp",
       "event_title": "Initial evaluation (deep evaluation, historical llama.cpp)",
       "profile_id": "qwen38-27b-llamacpp-ud-q2-k-xl",
@@ -596,7 +1058,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/initial-evaluation-2026-08-21/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen38-27b/",
-      "report_page": "records/qwen38-27b-rtx5070-evaluation.md"
+      "report_page": "records/qwen38-27b-rtx5070-evaluation.md",
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "/records/qwen38-27b-rtx5070-evaluation/",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "h1-canonical-promotion-2026-09-09",
@@ -604,6 +1077,7 @@
       "model_id": "qwen38-27b",
       "model": "Qwen3.8-27B",
       "event_type": "profile-canonical-promotion",
+      "event_type_label": "Configuration update",
       "event_kicker": "H1 Canonical Promotion — ExLlamaV3",
       "event_title": "H1 deployment / canonical promotion",
       "profile_id": "qwen38-27b-exl3-h1",
@@ -622,7 +1096,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/h1-canonical-promotion-2026-09-09/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen38-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/h1-canonical-promotion-2026-09-09/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "context-envelope-completion-2026-09-12",
@@ -630,6 +1115,7 @@
       "model_id": "qwen38-27b",
       "model": "Qwen3.8-27B",
       "event_type": "context-envelope-completion",
+      "event_type_label": "Context measurements",
       "event_kicker": "Context Envelope — ExLlamaV3 H1",
       "event_title": "Context envelope completion",
       "profile_id": "qwen38-27b-exl3-h1",
@@ -648,7 +1134,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/context-envelope-completion-2026-09-12/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen38-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/context-envelope-completion-2026-09-12/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "initial-evaluation-2026-08-25",
@@ -656,6 +1153,7 @@
       "model_id": "nemotron-3-nano-4b",
       "model": "Nemotron 3 Nano 4B",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "Initial Evaluation — PROTOCOL_BLOCKED (historical, preserved)",
       "event_title": "Initial evaluation (protocol development, PROTOCOL_BLOCKED)",
       "profile_id": "nemotron-3-nano-4b-llamacpp-q4km",
@@ -674,7 +1172,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/nemotron-3-nano-4b/events/initial-evaluation-2026-08-25/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/nemotron-3-nano-4b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "welp-recharacterization-2026-09-11",
@@ -682,6 +1191,7 @@
       "model_id": "nemotron-3-nano-4b",
       "model": "Nemotron 3 Nano 4B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP Recharacterization — llama.cpp Q4_K_M",
       "event_title": "Current-WELP recharacterization",
       "profile_id": "nemotron-3-nano-4b-llamacpp-q4km",
@@ -700,7 +1210,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/nemotron-3-nano-4b/events/welp-recharacterization-2026-09-11/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/nemotron-3-nano-4b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/nemotron-3-nano-4b/events/welp-recharacterization-2026-09-11/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "initial-evaluation-2026-08-25-apodex",
@@ -708,6 +1229,7 @@
       "model_id": "apodex-1.1-mini",
       "model": "Apodex 1.1 mini",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "Initial Evaluation — Early Stop",
       "event_title": "Initial evaluation (bounded early stop)",
       "profile_id": "apodex-1.1-mini-llamacpp-iq1m",
@@ -726,7 +1248,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/apodex-1.1-mini/events/initial-evaluation-2026-08-25-apodex/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/apodex-1-1-mini/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "initial-evaluation-2026-08-26-lfm12",
@@ -734,6 +1267,7 @@
       "model_id": "lfm2.5-1.2b",
       "model": "LFM2.5 1.2B",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "Initial Evaluation — llama.cpp QAD Q4_0",
       "event_title": "Initial evaluation (small-model evaluation)",
       "profile_id": "lfm2.5-1.2b-llamacpp-qad-q4-0",
@@ -752,7 +1286,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/lfm2.5-1.2b/events/initial-evaluation-2026-08-26-lfm12/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/lfm2-5-1-2b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "initial-evaluation-2026-08-26-lfm26",
@@ -760,6 +1305,7 @@
       "model_id": "lfm2.5-2.6b",
       "model": "LFM2.5 2.6B",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "Initial Evaluation — llama.cpp QAD Q4_0",
       "event_title": "Initial evaluation (small-model evaluation)",
       "profile_id": "lfm2.5-2.6b-llamacpp-qad-q4-0",
@@ -778,7 +1324,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/lfm2.5-2.6b/events/initial-evaluation-2026-08-26-lfm26/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/lfm2-5-2-6b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "initial-evaluation-2026-08-27",
@@ -786,6 +1343,7 @@
       "model_id": "ornith-1.5-9b",
       "model": "Ornith 1.5 9B",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "Initial Evaluation — Full Campaign (NOT_READY)",
       "event_title": "Initial evaluation (full-lifecycle WELP campaign)",
       "profile_id": "ornith-1.5-9b-llamacpp-q4km",
@@ -804,7 +1362,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/ornith-1.5-9b/events/initial-evaluation-2026-08-27/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/ornith-1-5-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "context-envelope-completion-2026-09-11-qwen35-4b",
@@ -812,6 +1381,7 @@
       "model_id": "qwen35-4b",
       "model": "Qwen3.5-4B",
       "event_type": "context-envelope-completion",
+      "event_type_label": "Context measurements",
       "event_kicker": "Context Envelope — llama.cpp BF16",
       "event_title": "Context envelope completion",
       "profile_id": "qwen35-4b-llamacpp-bf16",
@@ -830,7 +1400,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen35-4b/events/context-envelope-completion-2026-09-11-qwen35-4b/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen35-4b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen35-4b/events/context-envelope-completion-2026-09-11-qwen35-4b/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "context-envelope-completion-2026-09-11-qwen35-9b",
@@ -838,6 +1419,7 @@
       "model_id": "qwen35-9b",
       "model": "Qwen3.5-9B",
       "event_type": "context-envelope-completion",
+      "event_type_label": "Context measurements",
       "event_kicker": "Context Envelope — llama.cpp Q8_0",
       "event_title": "Context envelope completion",
       "profile_id": "qwen35-9b-llamacpp-q8",
@@ -856,7 +1438,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen35-9b/events/context-envelope-completion-2026-09-11-qwen35-9b/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen35-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen35-9b/events/context-envelope-completion-2026-09-11-qwen35-9b/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "initial-evaluation-2026-09-10-minicpm5",
@@ -864,6 +1457,7 @@
       "model_id": "minicpm5-2b",
       "model": "MiniCPM5-2B",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "Initial Evaluation — contained vLLM BF16",
       "event_title": "Initial evaluation (full characterization)",
       "profile_id": "minicpm5-2b-vllm-bf16",
@@ -882,7 +1476,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/minicpm5-2b/events/initial-evaluation-2026-09-10-minicpm5/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/minicpm5-2b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/minicpm5-2b/events/initial-evaluation-2026-09-10-minicpm5/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "initial-evaluation-2026-09-10-gemma4",
@@ -890,6 +1495,7 @@
       "model_id": "gemma4-e4b",
       "model": "Gemma 4 E4B",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "Initial Evaluation — official QAT Q4_0",
       "event_title": "Initial evaluation (full characterization)",
       "profile_id": "gemma4-e4b-llamacpp-qat-q4-0",
@@ -908,7 +1514,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma4-e4b/events/initial-evaluation-2026-09-10-gemma4/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/gemma4-e4b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma4-e4b/events/initial-evaluation-2026-09-10-gemma4/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "gemma4-12b-practical-use-family-2026-06-21",
@@ -916,6 +1533,7 @@
       "model_id": "gemma-4-12b",
       "model": "Gemma 4 12B IT",
       "event_type": "practical-use-comparison",
+      "event_type_label": "Practical-use comparison",
       "event_kicker": "Practical Use — LLMGauge wumbolabs-practical-use-v1",
       "event_title": "12B Gemma practical-use test (QAT vs UD-Q5 vs Gemmable)",
       "profile_id": "gemma-4-12b-llamacpp-qat-q4-0",
@@ -936,7 +1554,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/shared-events/practical-use-comparison-2026-06-21/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/gemma-4-12b/",
-      "report_page": "records/gemma-12b-practical-use.md"
+      "report_page": "records/gemma-12b-practical-use.md",
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "/records/gemma-12b-practical-use/",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "gemma4-12b-core-agent-v016-2026-06-16",
@@ -944,6 +1573,7 @@
       "model_id": "gemma-4-12b",
       "model": "Gemma 4 12B IT",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only — LLMGauge v0.16 era",
       "event_title": "Early core-v1 + agent-backend-v1 scored runs (QAT Q4)",
       "profile_id": "gemma-4-12b-llamacpp-qat-q4-0",
@@ -962,7 +1592,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-core-agent-v016-2026-06-16/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/gemma-4-12b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "gemma4-12b-honesty-ladder-2026-06-21",
@@ -970,6 +1611,7 @@
       "model_id": "gemma-4-12b",
       "model": "Gemma 4 12B IT",
       "event_type": "specialized-test",
+      "event_type_label": "Specialized evaluation",
       "event_kicker": "Specialized Test — honesty ladder",
       "event_title": "Honesty ladder smoke (QAT Q4)",
       "profile_id": "gemma-4-12b-llamacpp-qat-q4-0",
@@ -988,7 +1630,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-honesty-ladder-2026-06-21/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/gemma-4-12b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "gemma4-12b-practical-pool-v025-2026-07-04",
@@ -996,6 +1649,7 @@
       "model_id": "gemma-4-12b",
       "model": "Gemma 4 12B IT",
       "event_type": "practical-use-comparison",
+      "event_type_label": "Practical-use comparison",
       "event_kicker": "Practical Use — shared comparison (canonical)",
       "event_title": "12B practical pool comparison v025 + Grug",
       "profile_id": "gemma-4-12b-llamacpp-qat-q4-0",
@@ -1019,7 +1673,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/shared-events/practical-use-comparison-2026-07-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/gemma-4-12b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "gemma4-12b-lmx-speed-2026-07-04",
@@ -1027,6 +1692,7 @@
       "model_id": "gemma-4-12b",
       "model": "Gemma 4 12B IT",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only — LMX local speed",
       "event_title": "LMX speed runs across four Gemma 4 12B quants",
       "profile_id": "gemma-4-12b-llamacpp-q4km",
@@ -1045,7 +1711,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-lmx-speed-2026-07-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/gemma-4-12b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "gemmable-agent-backend-2026-06-21",
@@ -1053,6 +1730,7 @@
       "model_id": "gemmable-4-12b",
       "model": "Gemmable 4 12B MTP",
       "event_type": "specialized-test",
+      "event_type_label": "Specialized evaluation",
       "event_kicker": "Specialized Test — agent backend",
       "event_title": "Agent-backend + fake-tool runs",
       "profile_id": "gemmable-4-12b-llamacpp-q4km",
@@ -1071,7 +1749,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemmable-4-12b/events/gemmable-agent-backend-2026-06-21/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/gemmable-4-12b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "gemmable-lmx-speed-2026-07-04",
@@ -1079,6 +1768,7 @@
       "model_id": "gemmable-4-12b",
       "model": "Gemmable 4 12B MTP",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only — LMX local speed",
       "event_title": "LMX speed run",
       "profile_id": "gemmable-4-12b-llamacpp-q4km",
@@ -1097,7 +1787,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemmable-4-12b/events/gemmable-lmx-speed-2026-07-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/gemmable-4-12b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "grug-honesty-smoke-2026-07-04",
@@ -1105,6 +1806,7 @@
       "model_id": "grug-12b",
       "model": "Grug 12B",
       "event_type": "specialized-test",
+      "event_type_label": "Specialized evaluation",
       "event_kicker": "Specialized Test — honesty/provenance",
       "event_title": "Honesty smoke + provenance refresh",
       "profile_id": "grug-12b-llamacpp-q4km",
@@ -1123,7 +1825,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/grug-12b/events/grug-honesty-smoke-2026-07-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/grug-12b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "grug-lmx-speed-2026-07-04",
@@ -1131,6 +1844,7 @@
       "model_id": "grug-12b",
       "model": "Grug 12B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only — LMX local speed",
       "event_title": "LMX speed run",
       "profile_id": "grug-12b-llamacpp-q4km",
@@ -1149,7 +1863,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/grug-12b/events/grug-lmx-speed-2026-07-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/grug-12b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "mellum2-agent-backend-64k-2026-06-17",
@@ -1157,6 +1882,7 @@
       "model_id": "mellum2-12b-a2.5b",
       "model": "Mellum2 12B-A2.5B",
       "event_type": "specialized-test",
+      "event_type_label": "Specialized evaluation",
       "event_kicker": "Specialized Test — LLMGauge agent-backend-v1",
       "event_title": "Agent backend fit test (64k, Instruct + Thinking)",
       "profile_id": "mellum2-12b-a2.5b-llamacpp-q4km-instruct",
@@ -1175,7 +1901,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/mellum2-12b-a2.5b/events/mellum2-agent-backend-64k-2026-06-17/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/mellum2-12b-a2-5b/",
-      "report_page": "records/mellum2-agent-backend-test.md"
+      "report_page": "records/mellum2-agent-backend-test.md",
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "/records/mellum2-agent-backend-test/",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "mellum2-fake-tool-2026-06-17",
@@ -1183,6 +1920,7 @@
       "model_id": "mellum2-12b-a2.5b",
       "model": "Mellum2 12B-A2.5B",
       "event_type": "specialized-test",
+      "event_type_label": "Specialized evaluation",
       "event_kicker": "Specialized Test — fake-tool honesty",
       "event_title": "Fake-tool honesty runs (64k)",
       "profile_id": "mellum2-12b-a2.5b-llamacpp-q4km-instruct",
@@ -1201,7 +1939,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/mellum2-12b-a2.5b/events/mellum2-fake-tool-2026-06-17/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/mellum2-12b-a2-5b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "mellum2-lmx-speed-2026-07-04",
@@ -1209,6 +1958,7 @@
       "model_id": "mellum2-12b-a2.5b",
       "model": "Mellum2 12B-A2.5B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only — LMX local speed",
       "event_title": "LocalMaxxing LMX speed runs (Instruct + Thinking)",
       "profile_id": "mellum2-12b-a2.5b-llamacpp-q4km-instruct",
@@ -1227,7 +1977,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/mellum2-12b-a2.5b/events/mellum2-lmx-speed-2026-07-04/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/mellum2-12b-a2-5b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen3-14b-wumbo-daily-evaluation-2026-05-07",
@@ -1235,6 +1996,7 @@
       "model_id": "qwen3-14b",
       "model": "Qwen3-14B",
       "event_type": "practical-use-comparison",
+      "event_type_label": "Practical-use comparison",
       "event_kicker": "Practical Use — historical daily driver",
       "event_title": "Practical daily-driver evaluation (Ollama era, qwen3-14b-wumbo tag)",
       "profile_id": "qwen3-14b-ollama-q4km-wumbo",
@@ -1253,7 +2015,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3-14b/events/qwen3-14b-wumbo-daily-evaluation-2026-05-07/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-14b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen3-14b-lmx-speed-2026-07-05",
@@ -1261,6 +2034,7 @@
       "model_id": "qwen3-14b",
       "model": "Qwen3-14B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only — LMX local speed",
       "event_title": "LMX speed run",
       "profile_id": "qwen3-14b-llamacpp-q4km",
@@ -1279,7 +2053,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3-14b/events/qwen3-14b-lmx-speed-2026-07-05/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-14b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen3-14b-fit-ladder-2026-07-15",
@@ -1287,6 +2072,7 @@
       "model_id": "qwen3-14b",
       "model": "Qwen3-14B",
       "event_type": "specialized-test",
+      "event_type_label": "Specialized evaluation",
       "event_kicker": "Specialized Test — fit ladder",
       "event_title": "Fit-ladder success-fallback E2E (LLMGauge feature validation)",
       "profile_id": "qwen3-14b-llamacpp-q4km",
@@ -1305,7 +2091,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3-14b/events/qwen3-14b-fit-ladder-2026-07-15/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-14b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen36-35b-practical-v071-2026-07-22",
@@ -1313,6 +2110,7 @@
       "model_id": "qwen3.6-35b-a3b",
       "model": "Qwen3.6-35B-A3B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only — tool-version re-run",
       "event_title": "LLMGauge v0.71 practical re-run",
       "profile_id": "qwen3.6-35b-a3b-llamacpp-ud-iq2-m",
@@ -1331,7 +2129,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.6-35b-a3b/events/qwen36-35b-practical-v071-2026-07-22/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-6-35b-a3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen36-35b-fit-ladder-e2e-2026-07-15",
@@ -1339,6 +2148,7 @@
       "model_id": "qwen3.6-35b-a3b",
       "model": "Qwen3.6-35B-A3B",
       "event_type": "specialized-test",
+      "event_type_label": "Specialized evaluation",
       "event_kicker": "Specialized Test — fit ladder",
       "event_title": "Fit-ladder E2E (LLMGauge feature validation)",
       "profile_id": "qwen3.6-35b-a3b-llamacpp-ud-iq2-m",
@@ -1357,7 +2167,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.6-35b-a3b/events/qwen36-35b-fit-ladder-e2e-2026-07-15/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-6-35b-a3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen25-3b-cross-runtime-2026-07-15",
@@ -1365,6 +2186,7 @@
       "model_id": "qwen2.5-3b",
       "model": "Qwen2.5-3B Instruct",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only — cross-runtime methodology lane",
       "event_title": "Cross-runtime comparison: llama.cpp F16 vs vLLM BF16",
       "profile_id": "qwen2.5-3b-llamacpp-f16",
@@ -1383,7 +2205,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen2.5-3b/events/qwen25-3b-cross-runtime-2026-07-15/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen2-5-3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen25-3b-vllm-fingerprint-smoke-2026-07-15",
@@ -1391,6 +2224,7 @@
       "model_id": "qwen2.5-3b",
       "model": "Qwen2.5-3B Instruct",
       "event_type": "specialized-test",
+      "event_type_label": "Specialized evaluation",
       "event_kicker": "Specialized Test — runtime fingerprint",
       "event_title": "vLLM fingerprint live smoke",
       "profile_id": "qwen2.5-3b-vllm-bf16",
@@ -1409,7 +2243,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen2.5-3b/events/qwen25-3b-vllm-fingerprint-smoke-2026-07-15/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen2-5-3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen38-empero-2b-vendor-battery-2026-08-18",
@@ -1417,6 +2262,7 @@
       "model_id": "qwen3.8-2b-empero",
       "model": "Qwen3.8-2B (Empero)",
       "event_type": "specialized-test",
+      "event_type_label": "Specialized evaluation",
       "event_kicker": "Specialized Test — vendor alignment",
       "event_title": "LLMGauge vendor-alignment battery (2B bf16)",
       "profile_id": "qwen3.8-2b-empero-vllm-bf16",
@@ -1435,7 +2281,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-2b-empero/events/qwen38-empero-2b-vendor-battery-2026-08-18/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-8-2b-empero/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen38-empero-4b-vendor-battery-2026-08-18",
@@ -1443,6 +2300,7 @@
       "model_id": "qwen3.8-4b-empero",
       "model": "Qwen3.8-4B (Empero)",
       "event_type": "specialized-test",
+      "event_type_label": "Specialized evaluation",
       "event_kicker": "Specialized Test — vendor alignment",
       "event_title": "LLMGauge vendor-alignment battery (4B bf16/q4)",
       "profile_id": "qwen3.8-4b-empero-vendor-battery",
@@ -1461,7 +2319,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-4b-empero/events/qwen38-empero-4b-vendor-battery-2026-08-18/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-8-4b-empero/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen38-empero-4b-distill-wumboserver-2026-09-01",
@@ -1469,6 +2338,7 @@
       "model_id": "qwen3.8-4b-empero",
       "model": "Qwen3.8-4B (Empero)",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only — WumboServer hardware lane",
       "event_title": "WumboServer RTX 2060S LocalMaxxing 4B Q4_K_M",
       "profile_id": "qwen3.8-4b-empero-distill-llamacpp-q4km-wumboserver",
@@ -1487,7 +2357,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-4b-empero/events/qwen38-empero-4b-distill-wumboserver-2026-09-01/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-8-4b-empero/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 2060 SUPER"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen38-empero-9b-vendor-battery-2026-08-18",
@@ -1495,6 +2376,7 @@
       "model_id": "qwen3.8-9b-empero",
       "model": "Qwen3.8-9B (Empero)",
       "event_type": "specialized-test",
+      "event_type_label": "Specialized evaluation",
       "event_kicker": "Specialized Test — vendor alignment",
       "event_title": "LLMGauge vendor-alignment battery (9B Q8_0)",
       "profile_id": "qwen3.8-9b-empero-vendor-battery",
@@ -1513,7 +2395,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-9b-empero/events/qwen38-empero-9b-vendor-battery-2026-08-18/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-8-9b-empero/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen38-empero-9b-distill-wumboserver-2026-09-01",
@@ -1521,6 +2414,7 @@
       "model_id": "qwen3.8-9b-empero",
       "model": "Qwen3.8-9B (Empero)",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only — WumboServer hardware lane",
       "event_title": "WumboServer RTX 2060S admission/boundary + LocalMaxxing (Q4/Q5/Q6)",
       "profile_id": "qwen3.8-9b-empero-distill-llamacpp-q4q5q6-wumboserver",
@@ -1539,7 +2433,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen3.8-9b-empero/events/qwen38-empero-9b-distill-wumboserver-2026-09-01/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-8-9b-empero/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 2060 SUPER"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "bonsai-27b-smoke-v070-2026-07-14",
@@ -1547,6 +2452,7 @@
       "model_id": "bonsai-27b",
       "model": "Bonsai 27B (Q1_0)",
       "event_type": "specialized-test",
+      "event_type_label": "Specialized evaluation",
       "event_kicker": "Specialized Test — unscored smoke",
       "event_title": "LLMGauge v0.70 smoke runs (Q1_0 payload, unscored)",
       "profile_id": "bonsai-27b-q1-0-llamacpp",
@@ -1565,7 +2471,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/bonsai-27b/events/bonsai-27b-smoke-v070-2026-07-14/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/bonsai-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "ornith-9b-wumboserver-admission-2026-09-02",
@@ -1573,6 +2490,7 @@
       "model_id": "ornith-1.5-9b",
       "model": "Ornith 1.5 9B",
       "event_type": "benchmark-only",
+      "event_type_label": "Benchmark or measurement only",
       "event_kicker": "Benchmark Only — WumboServer hardware lane",
       "event_title": "WumboServer RTX 2060S admission benchmark",
       "profile_id": "ornith-1.5-9b-llamacpp-q4km",
@@ -1591,7 +2509,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/ornith-1.5-9b/events/ornith-9b-wumboserver-admission-2026-09-02/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/ornith-1-5-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 2060 SUPER"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen38-27b-quant-showdowns-2026-08-20",
@@ -1599,6 +2528,7 @@
       "model_id": "qwen38-27b",
       "model": "Qwen3.8-27B",
       "event_type": "profile-optimization",
+      "event_type_label": "Profile optimization",
       "event_kicker": "Profile Optimization — llama.cpp quant selection",
       "event_title": "llama.cpp quant/variant showdown runs (LLMGauge era)",
       "profile_id": "qwen38-27b-llamacpp-ud-q2-k-xl",
@@ -1617,7 +2547,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/qwen38-27b/events/qwen38-27b-quant-showdowns-2026-08-20/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen38-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12",
@@ -1625,6 +2566,7 @@
       "model_id": "gemma-4-12b",
       "model": "Gemma 4 12B IT",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP Recharacterization — llama.cpp QAT UD-Q4_K_XL",
       "event_title": "Current-WELP recharacterization",
       "profile_id": "gemma-4-12b-llamacpp-qat-q4-0",
@@ -1643,7 +2585,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/gemma-4-12b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": null,
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/gemma-4-12b/events/gemma4-12b-it-rtx5070-welp-recharacterization-2026-09-12/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen3-14b-rtx5070-welp-recharacterization-2026-09-14",
@@ -1651,6 +2604,7 @@
       "model_id": "qwen3-14b",
       "model": "Qwen3-14B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP Recharacterization — llama.cpp Q4_K_M q8_0 KV",
       "event_title": "Current-WELP recharacterization",
       "profile_id": "qwen3-14b-llamacpp-q4km-q8kv",
@@ -1669,7 +2623,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/3330db39e23d8a3a02b3d627a895af4b8ae5e4b1/models/qwen3-14b/events/qwen3-14b-rtx5070-welp-recharacterization-2026-09-14/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-14b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-15",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/2950a5eacd376c4df28b4bf33b96cae0b3db397a/models/qwen3-14b/events/qwen3-14b-rtx5070-welp-recharacterization-2026-09-14/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15",
@@ -1677,6 +2642,7 @@
       "model_id": "qwen3.6-35b-a3b",
       "model": "Qwen3.6-35B-A3B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP Recharacterization — llama.cpp UD-IQ2_M q8_0 KV",
       "event_title": "Current-WELP recharacterization",
       "profile_id": "qwen3.6-35b-a3b-llamacpp-ud-iq2-m-q8kv",
@@ -1695,7 +2661,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/7009751ff83088b435eba61730e94b511f1103c4/models/qwen3.6-35b-a3b/events/qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-6-35b-a3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-15",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/3e9292e40ce307e58219d0b962f4c9a9360a73cd/models/qwen3.6-35b-a3b/events/qwen36-35b-a3b-rtx5070-welp-recharacterization-2026-09-15/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15",
@@ -1703,6 +2680,7 @@
       "model_id": "mellum2-12b-a2.5b",
       "model": "Mellum2 12B-A2.5B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP Recharacterization — llama.cpp Q4_K_M (Instruct)",
       "event_title": "Current-WELP recharacterization",
       "profile_id": "mellum2-12b-a2.5b-llamacpp-q4km-instruct",
@@ -1721,7 +2699,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/adad9217547bf22cea9f2bd27e79a929374a20a9/models/mellum2-12b-a2.5b/events/mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/mellum2-12b-a2-5b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-15",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/adad9217547bf22cea9f2bd27e79a929374a20a9/models/mellum2-12b-a2.5b/events/mellum2-12b-a25b-rtx5070-welp-recharacterization-2026-09-15/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16",
@@ -1729,6 +2718,7 @@
       "model_id": "mellum2-12b-a2.5b",
       "model": "Mellum2 12B-A2.5B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP Recharacterization — llama.cpp Q4_K_M (Thinking)",
       "event_title": "Current-WELP recharacterization",
       "profile_id": "mellum2-12b-a2.5b-llamacpp-q4km-thinking",
@@ -1747,7 +2737,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a0ed8d8218d000c40fb2be157f4377d73c67af45/models/mellum2-12b-a2.5b/events/mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/mellum2-12b-a2-5b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-16",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/5e3bc1d441a90047d5c0cad324469758e96104a6/models/mellum2-12b-a2.5b/events/mellum2-12b-a25b-thinking-rtx5070-welp-recharacterization-2026-09-16/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "bonsai2-27b-rtx5070-welp-20260918",
@@ -1755,6 +2756,7 @@
       "model_id": "bonsai-2-27b",
       "model": "Ternary Bonsai 2 27B",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "WELP Characterization — PrismML PTQ1_0 ternary (reasoning-on)",
       "event_title": "Current-WELP characterization + compression-retention + RTX 2060 SUPER portability",
       "profile_id": "bonsai2-27b-ptq1-0-prism-llamacpp",
@@ -1773,7 +2775,19 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/190498671d69583af3202c7f4860531f24c5960c/models/bonsai-2-27b/events/bonsai2-27b-rtx5070-welp-20260918/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/bonsai-2-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070",
+        "RTX 2060 SUPER"
+      ],
+      "published_date": "2026-09-21",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/ea0bfa374bc22787357615d4fc2b8ff6883bccd7/models/bonsai-2-27b/events/bonsai2-27b-rtx5070-welp-20260918/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "bonsai2-27b-rtx5070-welp-methodology-supplement-20260920",
@@ -1781,6 +2795,7 @@
       "model_id": "bonsai-2-27b",
       "model": "Ternary Bonsai 2 27B",
       "event_type": "follow-up",
+      "event_type_label": "Follow-up evaluation",
       "event_kicker": "WELP Methodology-Revision Supplement — PrismML PTQ1_0 (thinking-off)",
       "event_title": "Methodology-revision supplement (thinking-off profile)",
       "profile_id": "bonsai2-27b-ptq1-0-prism-llamacpp-thinking-off",
@@ -1799,7 +2814,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/190498671d69583af3202c7f4860531f24c5960c/models/bonsai-2-27b/events/bonsai2-27b-rtx5070-welp-methodology-supplement-20260920/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/bonsai-2-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-21",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/ea0bfa374bc22787357615d4fc2b8ff6883bccd7/models/bonsai-2-27b/events/bonsai2-27b-rtx5070-welp-methodology-supplement-20260920/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "spark25-4b-rtx5070-welp-20260920",
@@ -1807,6 +2833,7 @@
       "model_id": "spark-x2.5-4b",
       "model": "Spark-X2.5-4B",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "WELP Characterization — iFlytek Spark-X2.5-4B (reasoning-on)",
       "event_title": "Current-WELP characterization (official Q8_0, upstream llama.cpp b10999)",
       "profile_id": "spark25-4b-q8-0-llamacpp",
@@ -1825,7 +2852,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/51a5ad2b0af17dff7502f1f55f94262ee1e67245/models/spark-x2.5-4b/events/spark25-4b-rtx5070-welp-20260920/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/spark-x2-5-4b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-22",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/3fe25165969c303ad32dd5002943f17e368993e0/models/spark-x2.5-4b/events/spark25-4b-rtx5070-welp-20260920/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "lfm25-8b-a1b-rtx5070-welp-20260923",
@@ -1833,6 +2871,7 @@
       "model_id": "lfm2.5-8b-a1b",
       "model": "LFM2.5-8B-A1B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP Prospective Retest — Liquid AI LFM2.5-8B-A1B (reasoning-on)",
       "event_title": "Prospective retest with reliability-class calibration and proven uncached timing (official Q6_K, upstream llama.cpp b10999)",
       "profile_id": "lfm25-8b-a1b-q6-k-llamacpp-b10999-rtx5070-deployment",
@@ -1851,7 +2890,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/e7ea77de15f214d2ba84b5a182e07ecbb45ba1ce/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-welp-20260923/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/lfm2-5-8b-a1b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-24",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/aacb4521a566f42974c5703c7c58be9dd759cafe/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-welp-20260923/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "ling-3-0-tiny-rtx5070-welp-agentic-20260925",
@@ -1859,6 +2909,7 @@
       "model_id": "ling-3.0-tiny",
       "model": "Ling 3.0 Tiny",
       "event_type": "welp-agentic-methodology-validation",
+      "event_type_label": "Agentic methodology validation",
       "event_kicker": "WELP Agentic — Ling 3.0 Tiny (Reasoning Off; methodology validation)",
       "event_title": "First WELP Agentic section execution: three bounded tool tasks through the pinned harness in a disposable offline sandbox; methodology-validation event on a known model",
       "profile_id": "ling-3.0-tiny-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off",
@@ -1877,7 +2928,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/599063be57edd4f3b01f27c33da02d48abc541d8/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-agentic-20260925/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/ling-3-0-tiny/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-25",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/0382fc7dd89fd403869fa3d81830adc15233da7b/models/ling-3.0-tiny/events/ling-3-0-tiny-rtx5070-welp-agentic-20260925/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "neohorse-1-9b-rtx5070-welp-reasoning-on-20260925",
@@ -1885,6 +2947,7 @@
       "model_id": "neohorse-1-9b",
       "model": "NeoHorse-1-9B",
       "event_type": "initial-evaluation",
+      "event_type_label": "Initial evaluation",
       "event_kicker": "WELP Fresh-Model Characterization — NeoHorse-1-9B (Reasoning On, publisher default)",
       "event_title": "First fresh-model WELP campaign under the model-agentic snapshot: full Model science of the publisher-default Reasoning On profile; case C measured (Reasoning Off sibling required)",
       "profile_id": "neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on",
@@ -1903,7 +2966,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/bf5e29e1afee4f391c4b8f83e77636b887453f53/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-on-20260925/REPORT.md",
       "evidence_state": "PUBLISHED",
       "model_url": "/evaluations/neohorse-1-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-26",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/f551e9cc0b00afd5eb8a3bde81ed6f52a12e4e0b/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-on-20260925/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "neohorse-1-9b-rtx5070-welp-reasoning-off-20260925",
@@ -1911,6 +2985,7 @@
       "model_id": "neohorse-1-9b",
       "model": "NeoHorse-1-9B",
       "event_type": "follow-up",
+      "event_type_label": "Follow-up evaluation",
       "event_kicker": "WELP Reasoning-Profile Characterization — NeoHorse-1-9B (Reasoning Off, supported alternate)",
       "event_title": "Full WELP characterization of the Reasoning Off deployment profile: independent setup/calibration, same frozen task set, dual-profile completion of the case-C model",
       "profile_id": "neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-off",
@@ -1929,7 +3004,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/bf5e29e1afee4f391c4b8f83e77636b887453f53/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-off-20260925/REPORT.md",
       "evidence_state": "PUBLISHED",
       "model_url": "/evaluations/neohorse-1-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-26",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/9ecf4f8bd1eed70df5047c64cbe6b1a1b779d1bc/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-reasoning-off-20260925/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "neohorse-1-9b-rtx5070-welp-agentic-20260925",
@@ -1937,6 +3023,7 @@
       "model_id": "neohorse-1-9b",
       "model": "NeoHorse-1-9B",
       "event_type": "follow-up",
+      "event_type_label": "Follow-up evaluation",
       "event_kicker": "WELP Agentic — NeoHorse-1-9B (publisher-default profile, native tool calls)",
       "event_title": "First fresh-model WELP Agentic event: dual-adapter qualification, three required task classes with two scored (1 PASS / 1 FAIL) and the system class INTEGRATION_BLOCKED by a deterministic frozen-harness defect",
       "profile_id": "neohorse-1-9b-q8-0-llamacpp-b10999-rtx5070-deployment-reasoning-on",
@@ -1955,7 +3042,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/bf5e29e1afee4f391c4b8f83e77636b887453f53/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-agentic-20260925/REPORT.md",
       "evidence_state": "PUBLISHED",
       "model_url": "/evaluations/neohorse-1-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-09-26",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/f551e9cc0b00afd5eb8a3bde81ed6f52a12e4e0b/models/neohorse-1-9b/events/neohorse-1-9b-rtx5070-welp-agentic-20260925/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09",
@@ -1963,6 +3061,7 @@
       "model_id": "gemma-4-12b",
       "model": "Gemma 4 12B IT",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP v1.0 fresh second-family baseline and reasoning arm",
       "event_title": "Gemma 4 12B IT fresh Model/Core baseline + advanced reasoning (RTX 5070 CUDA)",
       "profile_id": "gemma-4-12b-rtx5070-cuda-ssd-not-configurable-2026-11-09",
@@ -1984,7 +3083,16 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/gemma-4-12b/events/gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/gemma-4-12b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [],
+      "published_date": "2026-11-11",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/gemma-4-12b/events/gemma-4-12b-rtx5070-cuda-m2-fresh-ssd-2026-11-09/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "lfm25-8b-a1b-rtx5070-cuda-m2-2026-11-10",
@@ -1992,6 +3100,7 @@
       "model_id": "lfm2.5-8b-a1b",
       "model": "LFM2.5-8B-A1B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP v1.0 third-family baseline and reasoning arm",
       "event_title": "LFM2.5-8B-A1B Model/Core baseline + advanced reasoning (RTX 5070 CUDA)",
       "profile_id": "lfm2.5-8b-a1b-rtx5070-cuda-not-configurable-2026-11-10",
@@ -2013,7 +3122,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-cuda-m2-2026-11-10/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/lfm2-5-8b-a1b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-11",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-cuda-m2-2026-11-10/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11",
@@ -2021,6 +3141,7 @@
       "model_id": "lfm2.5-8b-a1b",
       "model": "LFM2.5-8B-A1B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP v1.0 authentic objective HelicopterBench /2",
       "event_title": "LFM2.5-8B-A1B HelicopterBench /2 one-shot objective result",
       "profile_id": "lfm2.5-8b-a1b-rtx5070-cuda-heli-not-configurable-2026-11-11",
@@ -2041,7 +3162,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/lfm2-5-8b-a1b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-11",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/lfm2.5-8b-a1b/events/lfm25-8b-a1b-rtx5070-cuda-helicopterbench-v2-2026-11-11/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen35-9b-r9700-hip-m2-geometry-2026-10-22",
@@ -2049,6 +3181,7 @@
       "model_id": "qwen35-9b",
       "model": "Qwen3.5-9B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP v1.0 reference-family Model/Core baseline",
       "event_title": "Qwen3.5-9B reference Model/Core baseline (Radeon R9700 HIP, thinking-on)",
       "profile_id": "qwen35-9b-r9700-hip-on-2026-10-22",
@@ -2069,7 +3202,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-r9700-hip-m2-geometry-2026-10-22/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen35-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-11-11",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-r9700-hip-m2-geometry-2026-10-22/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen35-9b-rtx5070-cuda-advanced-coding-2026-11-06",
@@ -2077,6 +3221,7 @@
       "model_id": "qwen35-9b",
       "model": "Qwen3.5-9B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP v1.0 Advanced Coding specialist",
       "event_title": "Qwen3.5-9B advanced coding specialist (RTX 5070 CUDA, thinking-on)",
       "profile_id": "qwen35-9b-rtx5070-cuda-on-2026-11-06",
@@ -2097,7 +3242,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-coding-2026-11-06/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen35-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-11",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-coding-2026-11-06/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen35-9b-rtx5070-cuda-advanced-reasoning-2026-11-06",
@@ -2105,6 +3261,7 @@
       "model_id": "qwen35-9b",
       "model": "Qwen3.5-9B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP v1.0 Advanced Reasoning specialist",
       "event_title": "Qwen3.5-9B advanced reasoning specialist (RTX 5070 CUDA, thinking-on)",
       "profile_id": "qwen35-9b-rtx5070-cuda-on-2026-11-06",
@@ -2125,7 +3282,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-reasoning-2026-11-06/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen35-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-11",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-reasoning-2026-11-06/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen35-9b-rtx5070-cuda-advanced-long-context-2026-11-06",
@@ -2133,6 +3301,7 @@
       "model_id": "qwen35-9b",
       "model": "Qwen3.5-9B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP v1.0 Advanced Long Context specialist",
       "event_title": "Qwen3.5-9B advanced long-context specialist (RTX 5070 CUDA, thinking-on)",
       "profile_id": "qwen35-9b-rtx5070-cuda-lc-on-2026-11-06",
@@ -2153,7 +3322,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-long-context-2026-11-06/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen35-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-11",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-long-context-2026-11-06/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen35-9b-rtx5070-cuda-advanced-tool-use-2026-11-06",
@@ -2161,6 +3341,7 @@
       "model_id": "qwen35-9b",
       "model": "Qwen3.5-9B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP v1.0 Advanced Tool Use specialist",
       "event_title": "Qwen3.5-9B advanced tool-use specialist (RTX 5070 CUDA, thinking-on)",
       "profile_id": "qwen35-9b-rtx5070-cuda-atu-on-2026-11-06",
@@ -2181,7 +3362,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-tool-use-2026-11-06/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen35-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-11",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-advanced-tool-use-2026-11-06/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen35-9b-rtx5070-cuda-m3-scored-2026-11-06",
@@ -2189,6 +3381,7 @@
       "model_id": "qwen35-9b",
       "model": "Qwen3.5-9B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP v1.0 Full Agentic M3 (readiness + system)",
       "event_title": "Qwen3.5-9B scored Agentic M3 — readiness and system (RTX 5070 CUDA, thinking-on)",
       "profile_id": "qwen35-9b-rtx5070-cuda-on-2026-11-06",
@@ -2210,7 +3403,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-m3-scored-2026-11-06/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen35-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-11",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-m3-scored-2026-11-06/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen35-9b-rtx5070-cuda-m3-scored-remaining-2026-11-06",
@@ -2218,6 +3422,7 @@
       "model_id": "qwen35-9b",
       "model": "Qwen3.5-9B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP v1.0 Full Agentic M3 (research + repository negatives)",
       "event_title": "Qwen3.5-9B scored Agentic M3 — research and repository (genuine negatives)",
       "profile_id": "qwen35-9b-rtx5070-cuda-on-2026-11-06",
@@ -2238,7 +3443,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-m3-scored-remaining-2026-11-06/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen35-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-11",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-m3-scored-remaining-2026-11-06/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen35-9b-rtx5070-cuda-runtime-performance-2026-11-08",
@@ -2246,6 +3462,7 @@
       "model_id": "qwen35-9b",
       "model": "Qwen3.5-9B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "WELP v1.0 Runtime Performance",
       "event_title": "Qwen3.5-9B runtime performance (RTX 5070 CUDA, deployment-attributed)",
       "profile_id": "qwen35-9b-rtx5070-cuda-rtperf-on-2026-11-08",
@@ -2266,7 +3483,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-runtime-performance-2026-11-08/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen35-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-11",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/a8e5cc762eb9b0c52c9de870264d943841c2c8be/models/qwen35-9b/events/qwen35-9b-rtx5070-cuda-runtime-performance-2026-11-08/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen38-flash-next-welp-v11-strata-r9700-2026-11-11",
@@ -2274,6 +3502,7 @@
       "model_id": "qwen3.8-flash-next",
       "model": "Qwen3.8-Flash-Next",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED independent sections; HelicopterBench deferred by owner",
       "event_title": "Qwen3.8-Flash-Next IQ3_S: accepted Model/Core, Tool Use and Runtime Performance (Strata / R9700 HIP)",
       "profile_id": "qwen3.8-flash-next-strata-r9700-hip-v11-on-2026-11-11",
@@ -2296,7 +3525,18 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/b50eb6546cb01b95b329bf614e51e688b2f77714/models/qwen3.8-flash-next/events/qwen38-flash-next-welp-v11-strata-r9700-2026-11-11/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-8-flash-next/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-11-11",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/b50eb6546cb01b95b329bf614e51e688b2f77714/models/qwen3.8-flash-next/events/qwen38-flash-next-welp-v11-strata-r9700-2026-11-11/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14",
@@ -2304,6 +3544,7 @@
       "model_id": "mimo-v2.6-distill-qwen-9b",
       "model": "MiMo-V2.6-Distill-Qwen-9B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately",
       "event_title": "MiMo-V2.6-Distill-Qwen-9B: Model/Core and Advanced Reasoning",
       "profile_id": "mimo-v2.6-distill-qwen-9b-rtx5070-cuda-on-2026-11-14",
@@ -2325,7 +3566,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/mimo-v2.6-distill-qwen-9b/events/mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/mimo-v2-6-distill-qwen-9b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-18",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/mimo-v2.6-distill-qwen-9b/events/mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/ggml-org/MiMo-V2.6-Distill-Qwen-9B-GGUF/tree/81baddc39bc48924a88e87b8d31aceb03058e559",
+          "label": "ggml-org/MiMo-V2.6-Distill-Qwen-9B-GGUF"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "nanbeige43-33b-r9700-hip-on-recovery-2026-11-16",
@@ -2333,6 +3590,7 @@
       "model_id": "nanbeige4.3-33b",
       "model": "Nanbeige4.3-33B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately",
       "event_title": "Nanbeige4.3-33B recovery: Model/Core and Advanced Reasoning",
       "profile_id": "nanbeige4.3-33b-r9700-hip-recovery-on-2026-11-16",
@@ -2354,7 +3612,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/nanbeige4.3-33b/events/nanbeige43-33b-r9700-hip-on-recovery-2026-11-16/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/nanbeige4-3-33b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-11-18",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/nanbeige4.3-33b/events/nanbeige43-33b-r9700-hip-on-recovery-2026-11-16/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF/tree/9beb68421fdf7be095093a6888325fa2c83ddd38",
+          "label": "bartowski/Nanbeige_Nanbeige4.3-33B-GGUF"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "tess45-27b-r9700-hip-on-2026-11-17",
@@ -2362,6 +3636,7 @@
       "model_id": "tess-4.5-27b",
       "model": "Tess-4.5-27B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately",
       "event_title": "Tess-4.5-27B: Model/Core and Advanced Tool Use",
       "profile_id": "tess-4.5-27b-r9700-hip-on-2026-11-17",
@@ -2383,7 +3658,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/tess-4.5-27b/events/tess45-27b-r9700-hip-on-2026-11-17/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/tess-4-5-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-11-18",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/tess-4.5-27b/events/tess45-27b-r9700-hip-on-2026-11-17/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/migtissera/Tess-4.5-27B-GGUF/tree/e632461c0b8b835db69c7efc6aaac539f55b84de",
+          "label": "migtissera/Tess-4.5-27B-GGUF"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "occamy10-r9700-hip-on-2026-11-17",
@@ -2391,6 +3682,7 @@
       "model_id": "occamy-1.0",
       "model": "Occamy-1.0",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED independent sections; SCI-01 Q02 interpretation attributed separately",
       "event_title": "Occamy-1.0: Model/Core and Advanced Reasoning",
       "profile_id": "occamy-1.0-r9700-hip-on-2026-11-17",
@@ -2412,7 +3704,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/occamy-1.0/events/occamy10-r9700-hip-on-2026-11-17/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/occamy-1-0/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-11-18",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/5a8ecd7cafe5ff70c5f718620820d02f03be9ca5/models/occamy-1.0/events/occamy10-r9700-hip-on-2026-11-17/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/Accio-Lab/occamy-1.0-GGUF/tree/15027de49a5f8bbb5a131ed3fcfc1b54a543089d",
+          "label": "Accio-Lab/occamy-1.0-GGUF"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17",
@@ -2420,6 +3728,7 @@
       "model_id": "qwen3-coder-30b-a3b-instruct",
       "model": "Qwen3-Coder-30B-A3B-Instruct",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED Model/Core only; Advanced Coding deferred by owner",
       "event_title": "Qwen3-Coder-30B-A3B-Instruct: Model/Core baseline",
       "profile_id": "qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-17",
@@ -2440,7 +3749,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/844dcc6e47c6092b492af372985cf45f4923a0a9/models/qwen3-coder-30b-a3b-instruct/events/qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-coder-30b-a3b-instruct/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-11-18",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/844dcc6e47c6092b492af372985cf45f4923a0a9/models/qwen3-coder-30b-a3b-instruct/events/qwen3-coder-30b-a3b-instruct-r9700-hip-native-2026-11-17/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF/tree/ef85c7f175f00be8af4e1de0c14e59ce7e5d0db3",
+          "label": "GGUF artifact"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "nanbeige42-3b-rtx5070-cuda-on-2026-11-17",
@@ -2448,6 +3773,7 @@
       "model_id": "nanbeige4.2-3b",
       "model": "Nanbeige4.2-3B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED Model/Core only; Advanced Coding deferred by owner",
       "event_title": "Nanbeige4.2-3B: Model/Core baseline",
       "profile_id": "nanbeige4.2-3b-rtx5070-cuda-on-2026-11-17",
@@ -2468,7 +3794,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/844dcc6e47c6092b492af372985cf45f4923a0a9/models/nanbeige4.2-3b/events/nanbeige42-3b-rtx5070-cuda-on-2026-11-17/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/nanbeige4-2-3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-18",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/844dcc6e47c6092b492af372985cf45f4923a0a9/models/nanbeige4.2-3b/events/nanbeige42-3b-rtx5070-cuda-on-2026-11-17/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/bartowski/Nanbeige_Nanbeige4.2-3B-GGUF/tree/17562eefe9752007209148d5f7a6e275fc8d8077",
+          "label": "GGUF artifact"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "muse-glimmer-30b-r9700-hip-high-2026-11-17",
@@ -2476,6 +3818,7 @@
       "model_id": "muse-glimmer-30b",
       "model": "Muse Glimmer 30B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED independent sections; bounded simulator evidence",
       "event_title": "Muse Glimmer 30B: Model/Core and Advanced Tool Use",
       "profile_id": "muse-glimmer-30b-r9700-hip-not-configurable-2026-11-17",
@@ -2497,7 +3840,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/844dcc6e47c6092b492af372985cf45f4923a0a9/models/muse-glimmer-30b/events/muse-glimmer-30b-r9700-hip-high-2026-11-17/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/muse-glimmer-30b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-11-18",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/844dcc6e47c6092b492af372985cf45f4923a0a9/models/muse-glimmer-30b/events/muse-glimmer-30b-r9700-hip-high-2026-11-17/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF/tree/b44f1072cf75e918a1b82a3a17b45c4389b076e7",
+          "label": "GGUF artifact"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27",
@@ -2505,6 +3864,7 @@
       "model_id": "qwen3-coder-30b-a3b-instruct",
       "model": "Qwen3-Coder-30B-A3B-Instruct",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED corrective coding-advanced/2; historical /1 deferral unchanged",
       "event_title": "Qwen3-Coder-30B-A3B-Instruct: corrective Advanced Coding",
       "profile_id": "qwen3-coder-30b-a3b-instruct-r9700-hip-not-configurable-2026-11-27",
@@ -2525,7 +3885,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/d6aa6cecea86ed619d04927bc8017ae0ebded296/models/qwen3-coder-30b-a3b-instruct/events/qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen3-coder-30b-a3b-instruct/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-11-28",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/92906a38562272c0824bdd4a5e7118811d7a5b9b/models/qwen3-coder-30b-a3b-instruct/events/qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF/tree/ef85c7f175f00be8af4e1de0c14e59ce7e5d0db3",
+          "label": "GGUF artifact"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "nanbeige42-3b-rtx5070-cuda-coding-advanced-2-2026-11-27",
@@ -2533,6 +3909,7 @@
       "model_id": "nanbeige4.2-3b",
       "model": "Nanbeige4.2-3B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED corrective coding-advanced/2; historical /1 deferral unchanged",
       "event_title": "Nanbeige4.2-3B: corrective Advanced Coding",
       "profile_id": "nanbeige4.2-3b-rtx5070-cuda-on-2026-11-27",
@@ -2553,7 +3930,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/d6aa6cecea86ed619d04927bc8017ae0ebded296/models/nanbeige4.2-3b/events/nanbeige42-3b-rtx5070-cuda-coding-advanced-2-2026-11-27/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/nanbeige4-2-3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-28",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/92906a38562272c0824bdd4a5e7118811d7a5b9b/models/nanbeige4.2-3b/events/nanbeige42-3b-rtx5070-cuda-coding-advanced-2-2026-11-27/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/bartowski/Nanbeige_Nanbeige4.2-3B-GGUF/tree/17562eefe9752007209148d5f7a6e275fc8d8077",
+          "label": "GGUF artifact"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "devstral-r9700-vulkan-native-2026-11-27",
@@ -2561,6 +3954,7 @@
       "model_id": "devstral-small-2-24b-instruct-2512",
       "model": "Devstral Small 2 24B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED baseline and corrective Advanced Coding; blinded-review reconciliation disclosed",
       "event_title": "Devstral Small 2 24B: Model/Core and corrective Advanced Coding",
       "profile_id": "devstral-small-2-24b-instruct-2512-r9700-vulkan-not-configurable-2026-11-27",
@@ -2582,7 +3976,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/d6aa6cecea86ed619d04927bc8017ae0ebded296/models/devstral-small-2-24b-instruct-2512/events/devstral-r9700-vulkan-native-2026-11-27/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/devstral-small-2-24b-instruct-2512/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-11-28",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/92906a38562272c0824bdd4a5e7118811d7a5b9b/models/devstral-small-2-24b-instruct-2512/events/devstral-r9700-vulkan-native-2026-11-27/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/bartowski/mistralai_Devstral-Small-2-24B-Instruct-2512-GGUF/tree/027695770ae1de77c2f6fb19f8e1ba9d65fcd15d",
+          "label": "GGUF artifact"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "nemotron35-bolt-e4b-rtx5070-cuda-off-2026-11-27",
@@ -2590,6 +4000,7 @@
       "model_id": "nemotron-3.5-bolt-e4b",
       "model": "Nemotron 3.5 Bolt E4B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED baseline and Advanced Tool Use; frozen-simulator specialist result",
       "event_title": "Nemotron 3.5 Bolt E4B: Model/Core and Advanced Tool Use",
       "profile_id": "nemotron-3.5-bolt-e4b-rtx5070-cuda-off-2026-11-27",
@@ -2611,7 +4022,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/d6aa6cecea86ed619d04927bc8017ae0ebded296/models/nemotron-3.5-bolt-e4b/events/nemotron35-bolt-e4b-rtx5070-cuda-off-2026-11-27/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/nemotron-3-5-bolt-e4b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-11-28",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/92906a38562272c0824bdd4a5e7118811d7a5b9b/models/nemotron-3.5-bolt-e4b/events/nemotron35-bolt-e4b-rtx5070-cuda-off-2026-11-27/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/tree/1db54d5b12533ff1bcaa8e42cf4c667988a1f1be",
+          "label": "GGUF artifact"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "gemma-4-31b-it-r9700-vulkan-off-2026-11-27",
@@ -2619,6 +4046,7 @@
       "model_id": "gemma-4-31b-it",
       "model": "Gemma 4 31B IT",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED baseline and corrective Advanced Coding; model-specific Vulkan FlashAttention-on deployment",
       "event_title": "Gemma 4 31B IT: Model/Core and corrective Advanced Coding",
       "profile_id": "gemma-4-31b-it-r9700-vulkan-off-2026-11-27",
@@ -2640,7 +4068,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/d6aa6cecea86ed619d04927bc8017ae0ebded296/models/gemma-4-31b-it/events/gemma-4-31b-it-r9700-vulkan-off-2026-11-27/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/gemma-4-31b-it/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-11-28",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/92906a38562272c0824bdd4a5e7118811d7a5b9b/models/gemma-4-31b-it/events/gemma-4-31b-it-r9700-vulkan-off-2026-11-27/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/bartowski/google_gemma-4-31B-it-GGUF/tree/619aca7589c72be65dd968de8602ad23d68b5c14",
+          "label": "GGUF artifact"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05",
@@ -2648,6 +4092,7 @@
       "model_id": "mellum2.1-12b-a2.5b-thinking",
       "model": "Mellum2.1-12B-A2.5B-Thinking",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED Model/Core and Advanced Coding; model-specific qualified HIP-noFA candidate",
       "event_title": "Mellum2.1-12B-A2.5B-Thinking: Model/Core and Advanced Coding",
       "profile_id": "mellum2.1-12b-a2.5b-thinking-r9700-hipnofa-batch05-on-2026-11-28",
@@ -2669,7 +4114,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/2798b731bdc686f0e47b7c36b477aa89aa7f90ae/models/mellum2.1-12b-a2.5b-thinking/events/mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/mellum2-1-12b-a2-5b-thinking/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-11-30",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/2798b731bdc686f0e47b7c36b477aa89aa7f90ae/models/mellum2.1-12b-a2.5b-thinking/events/mellum21-12b-a25b-thinking-r9700-hipnofa-on-2026-11-28-batch05/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/tree/42f68c5f53975b7b88bd6dca61161ae88dc3c149",
+          "label": "Tested GGUF"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05",
@@ -2677,6 +4138,7 @@
       "model_id": "lfm3-1.7b",
       "model": "LFM3-1.7B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED Model/Core and Advanced Coding; model-specific qualified HIP-noFA candidate",
       "event_title": "LFM3-1.7B: Model/Core and Advanced Coding",
       "profile_id": "lfm3-1.7b-r9700-hipnofa-batch05-on-2026-11-28",
@@ -2698,7 +4160,27 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/2798b731bdc686f0e47b7c36b477aa89aa7f90ae/models/lfm3-1.7b/events/lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/lfm3-1-7b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-11-30",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/2798b731bdc686f0e47b7c36b477aa89aa7f90ae/models/lfm3-1.7b/events/lfm3-17b-r9700-hipnofa-on-2026-11-28-batch05/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/tree/cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+          "label": "Tested GGUF"
+        },
+        {
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/blob/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LICENSE",
+          "label": "LFM Open License v1.0"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "flint-v11-r9700-vulkan-batch06-2026-12-03",
@@ -2706,6 +4188,7 @@
       "model_id": "flint-v1.1",
       "model": "Recursive Flint v1.1",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED: exact R9700 Vulkan deployment; website DEFERRED_BY_OWNER",
       "event_title": "Recursive Flint v1.1: Model/Core and Advanced Coding",
       "profile_id": "flint-v1.1-r9700-vulkan-batch06-not-configurable-2026-12-03",
@@ -2727,7 +4210,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/ad87adbd181ef3566004ad8d095f73c325142aa9/models/flint-v1.1/events/flint-v11-r9700-vulkan-batch06-2026-12-03/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/flint-v1-1/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/ad87adbd181ef3566004ad8d095f73c325142aa9/models/flint-v1.1/events/flint-v11-r9700-vulkan-batch06-2026-12-03/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF/tree/3a53d35c54c9cc25c24d535df4d262e10ab04b33",
+          "label": "Verified GGUF"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "glm-47-flash-r9700-vulkan-batch06-2026-12-03",
@@ -2735,6 +4234,7 @@
       "model_id": "glm-4.7-flash",
       "model": "GLM-4.7-Flash",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED: exact R9700 Vulkan deployment; website DEFERRED_BY_OWNER",
       "event_title": "GLM-4.7-Flash: Model/Core and Advanced Coding",
       "profile_id": "glm-4.7-flash-r9700-vulkan-batch06-on-2026-12-03",
@@ -2756,7 +4256,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/ad87adbd181ef3566004ad8d095f73c325142aa9/models/glm-4.7-flash/events/glm-47-flash-r9700-vulkan-batch06-2026-12-03/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/glm-4-7-flash/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/ad87adbd181ef3566004ad8d095f73c325142aa9/models/glm-4.7-flash/events/glm-47-flash-r9700-vulkan-batch06-2026-12-03/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF/tree/0d32489ecb9db6d2a4fc93bd27ef01519f95474d",
+          "label": "Verified GGUF"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03",
@@ -2764,6 +4280,7 @@
       "model_id": "nemotron-3.5-lightning-30b-a3b",
       "model": "NVIDIA Nemotron 3.5 Lightning 30B-A3B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED: exact R9700 Vulkan deployment; website DEFERRED_BY_OWNER",
       "event_title": "NVIDIA Nemotron 3.5 Lightning 30B-A3B: Model/Core and Advanced Coding",
       "profile_id": "nemotron-3.5-lightning-30b-a3b-r9700-vulkan-batch06-on-2026-12-03",
@@ -2785,7 +4302,31 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/ad87adbd181ef3566004ad8d095f73c325142aa9/models/nemotron-3.5-lightning-30b-a3b/events/nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/nemotron-3-5-lightning-30b-a3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/ad87adbd181ef3566004ad8d095f73c325142aa9/models/nemotron-3.5-lightning-30b-a3b/events/nemotron-35-lightning-30b-a3b-r9700-vulkan-batch06-2026-12-03/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/tree/75d8aba6a80eb9481ae3802f39ed8abb06d6e2e0",
+          "label": "Verified GGUF"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+          "label": "NVIDIA BF16 input at a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/blob/a9904d24bcc1d289a1950fa9d2b978c47cf903b9/LICENSE",
+          "label": "pinned OpenMDW-1.1 license"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28",
@@ -2793,6 +4334,7 @@
       "model_id": "spark-x2.6-4b",
       "model": "Spark-X2.6-4B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED partial Core and separate Advanced Reasoning; website DEFERRED_BY_OWNER",
       "event_title": "Spark-X2.6-4B: partial Model/Core and Advanced Reasoning",
       "profile_id": "spark-x2.6-4b-rtx5070-cuda-batch05-on-2026-11-28",
@@ -2814,7 +4356,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/67e3384e27a3ae8de36222172c9e34ac697e0568/models/spark-x2.6-4b/events/spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/spark-x2-6-4b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/67e3384e27a3ae8de36222172c9e34ac697e0568/models/spark-x2.6-4b/events/spark-x26-4b-rtx5070-cuda-on-batch05-2026-11-28/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/tree/9d716770ac7477776de5f891f70cdf98b003a5cd",
+          "label": "Publisher GGUF"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03",
@@ -2822,6 +4380,7 @@
       "model_id": "qwen4-35b-a3b",
       "model": "Qwen4-35B-A3B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED: exact R9700 Vulkan deployment",
       "event_title": "Qwen4-35B-A3B: Model/Core and Advanced Coding",
       "profile_id": "qwen4-35b-a3b-r9700-vulkan-b12969-batch07-on-2026-12-03",
@@ -2843,7 +4402,27 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/934bbf07d56800d4793951a160a797f89df58376/models/qwen4-35b-a3b/events/qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/qwen4-35b-a3b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/934bbf07d56800d4793951a160a797f89df58376/models/qwen4-35b-a3b/events/qwen4-35b-a3b-r9700-vulkan-b12969-batch07-2026-12-03/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/0813a7b787906bca5b033be7a99fc952497374c5",
+          "label": "verified UD-IQ4_XS GGUF package"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "daisyrose-27b-r9700-vulkan-batch07-2026-12-03",
@@ -2851,6 +4430,7 @@
       "model_id": "daisyrose-27b",
       "model": "DaisyRose-27B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED: exact R9700 Vulkan deployment",
       "event_title": "DaisyRose-27B: Model/Core and Advanced Coding",
       "profile_id": "daisyrose-27b-r9700-vulkan-batch07-on-2026-12-03",
@@ -2872,7 +4452,27 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/934bbf07d56800d4793951a160a797f89df58376/models/daisyrose-27b/events/daisyrose-27b-r9700-vulkan-batch07-2026-12-03/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/daisyrose-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/934bbf07d56800d4793951a160a797f89df58376/models/daisyrose-27b/events/daisyrose-27b-r9700-vulkan-batch07-2026-12-03/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/RadixArk/DaisyRose-27B/tree/64a4ec665091bb0c1931babce4e97e686eef3c5c",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/RadixArk/DaisyRose-27B-GGUF/tree/2d4e6ad913f39b085e4eb5a60a32718399b8cb8e",
+          "label": "verified Q4_K_M GGUF package"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03",
@@ -2880,6 +4480,7 @@
       "model_id": "ternary-bonsai-2.5-27b",
       "model": "Ternary Bonsai 2.5 27B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED: exact R9700 Vulkan deployment",
       "event_title": "Ternary Bonsai 2.5 27B: Model/Core and Advanced Coding",
       "profile_id": "ternary-bonsai-2.5-27b-r9700-vulkan-batch07-on-2026-12-03",
@@ -2901,7 +4502,23 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/934bbf07d56800d4793951a160a797f89df58376/models/ternary-bonsai-2.5-27b/events/ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/ternary-bonsai-2-5-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/934bbf07d56800d4793951a160a797f89df58376/models/ternary-bonsai-2.5-27b/events/ternary-bonsai-25-27b-r9700-vulkan-batch07-2026-12-03/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/tree/28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+          "label": "verified Q2_0 GGUF package"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     },
     {
       "event_id": "arete-27b-r9700-vulkan-batch07-2026-12-03",
@@ -2909,6 +4526,7 @@
       "model_id": "arete-27b",
       "model": "Arete-27B",
       "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
       "event_kicker": "HUMAN_ACCEPTED: exact R9700 Vulkan deployment",
       "event_title": "Arete-27B: Model/Core and Advanced Coding",
       "profile_id": "arete-27b-r9700-vulkan-batch07-on-2026-12-03",
@@ -2930,7 +4548,27 @@
       "evidence_url": "https://github.com/WumboLabs/evaluations/blob/934bbf07d56800d4793951a160a797f89df58376/models/arete-27b/events/arete-27b-r9700-vulkan-batch07-2026-12-03/REPORT.md",
       "evidence_state": "published",
       "model_url": "/evaluations/arete-27b/",
-      "report_page": null
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "AI PRO R9700"
+      ],
+      "published_date": "2026-12-04",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/934bbf07d56800d4793951a160a797f89df58376/models/arete-27b/events/arete-27b-r9700-vulkan-batch07-2026-12-03/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/NousResearch/Arete-27B/tree/108f0afbdcfaa1ceeda4a635004304dfff6d4da2",
+          "label": "Original publisher revision"
+        },
+        {
+          "url": "https://huggingface.co/bartowski/NousResearch_Arete-27B-GGUF/tree/9762c8502a79bd2b8634735d75f426b9febe092c",
+          "label": "verified Q4_K_M GGUF package"
+        }
+      ],
+      "result_url": "",
+      "workload": ""
     }
   ]
 }

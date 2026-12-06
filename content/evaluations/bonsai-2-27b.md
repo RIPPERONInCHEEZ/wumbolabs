@@ -68,6 +68,7 @@ Expand an event to see its results and supporting evidence.
 <time datetime="2026-09-18">2026-09-18</time>
 <h3><a href="#bonsai2-27b-rtx5070-welp-20260918">Current-WELP characterization + compression-retention + RTX 2060 SUPER portability</a></h3>
 <p class="evaluation-condition">PTQ1_0 · RTX 5070 · llama.cpp (PrismML-Eng fork) b10709</p>
+<p class="evaluation-condition">Recorded hardware scope: WumboJetsII (RTX 5070 12GB); RTX 2060 SUPER 8GB portability supplement</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>

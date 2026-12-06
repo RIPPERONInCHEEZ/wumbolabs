@@ -121,7 +121,7 @@ Expand an event to see its results and supporting evidence.
 <span role="status" data-copy-status></span>
 </details>
 
-##### Deployment-specific limitations
+#### Deployment-specific limitations
 
 RadixArk describes an RL-only fine-tune. In Advanced Coding, module generation reached the original 180-second client deadline (180.000162 s observed), without usable client output, usage or a sandbox result. This is a valid budget limit, not a semantic failure. Separately, native logs recorded 278.345 s of decode and 8,854 tokens after generation continued despite the downstream disconnect; these totals do not fill the missing client fields. The next supplied repair took 113.742 s client elapsed including single-slot waiting; its native processing was 14.911 s. The client elapsed is not isolated model latency. The bridge waits for the upstream nonstream response; no Vulkan numerical fault is established.
 
@@ -201,7 +201,7 @@ Full inventory: 61 recorded · 56 PASS, 4 FAIL, 1 NOT_EVALUABLE.
 <p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
 <div class="lab-chart-grid">
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span><span class="lab-chart-source">2026-12-03 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 71 input tokens</span><span class="lab-repeat-value">32.21–32.24 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:80.515116994082%;--plot-width:0.073638213263%"></b><i style="--plot-x:80.515116994082%;--plot-y:25.000000000000%"></i><i style="--plot-x:80.588755207345%;--plot-y:50.000000000000%"></i><i style="--plot-x:80.586278293280%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,671 input tokens</span><span class="lab-repeat-value">31.795258104122134–31.802589097705507 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:79.488145260305%;--plot-width:0.018327483958%"></b><i style="--plot-x:79.506472744264%;--plot-y:25.000000000000%"></i><i style="--plot-x:79.488145260305%;--plot-y:50.000000000000%"></i><i style="--plot-x:79.494269686144%;--plot-y:75.000000000000%"></i></span></li>
@@ -209,7 +209,7 @@ Full inventory: 61 recorded · 56 PASS, 4 FAIL, 1 NOT_EVALUABLE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span><span class="lab-chart-source">2026-12-03 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 71 input tokens</span><span class="lab-repeat-value">0.2695–0.3122 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:6.737992624949%;--plot-width:1.067890750164%"></b><i style="--plot-x:7.805883375113%;--plot-y:25.000000000000%"></i><i style="--plot-x:6.737992624949%;--plot-y:50.000000000000%"></i><i style="--plot-x:6.759064274956%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,671 input tokens</span><span class="lab-repeat-value">3.754–3.828 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:93.860998499986%;--plot-width:1.831900849902%"></b><i style="--plot-x:95.692899349888%;--plot-y:25.000000000000%"></i><i style="--plot-x:93.860998499986%;--plot-y:50.000000000000%"></i><i style="--plot-x:94.076284000039%;--plot-y:75.000000000000%"></i></span></li>
@@ -217,7 +217,7 @@ Full inventory: 61 recorded · 56 PASS, 4 FAIL, 1 NOT_EVALUABLE.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span><span class="lab-chart-source">2026-12-03 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 71 input tokens</span><span class="lab-repeat-value">229.1–265.6 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:22.913869668491%;--plot-width:3.650132740976%"></b><i style="--plot-x:22.913869668491%;--plot-y:25.000000000000%"></i><i style="--plot-x:26.564002409467%;--plot-y:50.000000000000%"></i><i style="--plot-x:26.488484970583%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,671 input tokens</span><span class="lab-repeat-value">960.4–979.7 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:96.043233321220%;--plot-width:1.928137474665%"></b><i style="--plot-x:96.043233321220%;--plot-y:25.000000000000%"></i><i style="--plot-x:97.971370795885%;--plot-y:50.000000000000%"></i><i style="--plot-x:97.731958323749%;--plot-y:75.000000000000%"></i></span></li>

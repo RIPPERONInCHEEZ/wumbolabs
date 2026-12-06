@@ -6,8 +6,10 @@
 <section class="container page-record archive-page">
 
   <header class="page-record-header">
+    <p class="eyebrow">WumboLabs publications</p>
     <h1>{{ section.title }}</h1>
     <p class="page-record-description">{{ section.description }}</p>
+    <p class="archive-feed"><a href="/atom.xml">Subscribe to the research feed (Atom)</a></p>
   </header>
 
   <div class="page-record-content">
@@ -17,7 +19,6 @@
   {% if section.pages %}
     <section class="archive-section" aria-labelledby="records-catalog">
       <h2 id="records-catalog">Reports and notes</h2>
-      <p class="archive-feed"><a href="/atom.xml">Subscribe to the research feed (Atom)</a></p>
       <div class="record-list record-list--archive">
         {% for page in section.pages %}
           <article class="record-row">

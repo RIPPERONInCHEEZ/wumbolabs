@@ -1,65 +1,29 @@
 +++
 title = "About"
-description = "About Kevin Dickinson and the independent research behind WumboLabs."
+description = "An independent lab studying what local language models can do on real hardware."
 [extra]
 back_label = "Back to Home"
 back_url = "/"
 +++
 
-WumboLabs is an independent research publication about local language models. I document what ran on consumer hardware, how I tested it, and where the results stop applying.
+WumboLabs is an independent AI research lab run by Kevin Dickinson. Its focus is local language models: how they behave, what improves a deployment and what runs on consumer hardware. The lab publishes the evidence so others can check and build on it.
 
-My interest in local AI goes back to 2021, when I started experimenting with projects like DeepDaze. Hardware limits kept those experiments small. The question that stayed was simpler: what can actually be run, measured, and documented on consumer hardware?
+<a id="current-areas-of-interest"></a>
 
-That question guides the site. [Evaluations](/evaluations/) collects results by model. [Research](/records/) archives technical reports and investigations. [Methodology](/methodology/) explains WELP and the limits of comparisons.
+## What the lab publishes
 
-## Professional Background
+- [Evaluations](/evaluations/) record how specific model artifacts and configurations performed on the tested hardware.
+- [Research](/records/) covers inference engineering, model tuning, hardware limits and controlled experiments.
+- [Methodology](/methodology/) explains how WELP, the lab's evaluation framework, tests models and keeps results auditable.
 
-My professional technical work began in support and network operations.
+<a id="professional-background"></a>
 
-In customer support, service assurance, and technical support roles, I troubleshot wireless networks, hardware, and configuration issues. I also documented outages and coordinated with vendors, technicians, and customers.
+## How it started
 
-That experience shaped how I approach systems:
+Kevin began experimenting with local AI in 2021, using projects such as DeepDaze. Hardware limits kept those experiments small. That constraint still shapes the research: what can run on hardware people have, and how can the results be measured and documented?
 
-- Isolate the failure point
-- Document what changed
-- Avoid guessing when evidence is missing
-- Communicate clearly
-- Keep rollback paths available
+<a id="how-i-work"></a>
 
-Before that, I worked in kitchens and eventually became a sous chef.
+Kevin's background in technical support and network operations informs the lab's approach: isolate failures, document changes and avoid guessing when evidence is missing. Published reports keep the original results, explain what failed and identify the limits of each finding.
 
-While the work was very different, many of the habits carried forward: stay organized, stay calm under pressure, solve problems quickly, and keep things moving when something breaks.
-
-## Current Areas of Interest
-
-These days most of my time is spent somewhere between:
-
-- Local AI and LLM evaluation
-- Linux workstations
-- Homelab infrastructure
-- Docker and self-hosting
-- ZFS storage
-- DNS and networking
-- Automation and tooling
-- Documentation systems
-
-## How I Work
-
-My general philosophy is simple:
-
-- Stability before novelty
-- Incremental changes over risky rewrites
-- Documentation before memory
-- Evidence before assumptions
-- Clear rollback paths
-- Practical tools over unnecessary complexity
-
-Most of the things I build start with a simple thought:
-
-**"I wonder if this will work."**
-
-Sometimes it does.
-
-Sometimes it fails spectacularly.
-
-Either way, there's usually something worth learning.
+[Get in touch](/contact/) with a technical question, a correction or an independently reproduced result.

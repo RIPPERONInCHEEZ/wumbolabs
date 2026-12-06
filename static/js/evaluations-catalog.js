@@ -9,6 +9,7 @@
     links: Array.from(row.querySelectorAll('[data-evidence-link]'), (link) => ({
       item: link.parentElement,
       gpu: link.dataset.gpu,
+      type: link.dataset.type,
       sections: link.dataset.sections.split('|'),
     })),
   }]));
@@ -36,8 +37,10 @@
   const matchingRows = () => {
     const query = search.value.trim().toLowerCase();
     const accelerator = gpu.value;
-    const recordedSection = section.value;
-    const filtering = Boolean(accelerator || recordedSection);
+    const scope = section.value;
+    const eventType = scope.startsWith('type:') ? scope.slice(5) : '';
+    const recordedSection = eventType ? '' : scope;
+    const filtering = Boolean(accelerator || scope);
     return rows.filter((row) => {
       const {all, matches, links} = evidence.get(row);
       all.hidden = filtering;
@@ -48,6 +51,7 @@
       let count = 0;
       for (const link of links) {
         const match = (!accelerator || link.gpu === accelerator) &&
+          (!eventType || link.type === eventType) &&
           (!recordedSection || link.sections.includes(recordedSection));
         link.item.hidden = !match;
         if (match) count += 1;

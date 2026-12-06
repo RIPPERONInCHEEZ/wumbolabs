@@ -40,7 +40,7 @@ opening_condition = "Q4_K_M official publisher GGUF; f16 K/V cache · RTX 5070 �
 
 NOT_READY (R-C3) with campaign execution COMPLETE_PASS: the first WELP stabilization-cohort campaign to complete cleanly. The predecessor stopped because the frozen methodology could not classify the outcome. An execution-valid Controlled Context cell exhausted its full 8,192-token reserve inside reasoning and emitted no visible answer. The repaired methodology represents it as a measured budget-limited cell (semantic NOT_EVALUABLE, never a semantic failure); raw evidence reused byte-identically, no inference rerun. Coverage COMPLETE 8/8; practical rung 32,768 VALIDATED both lanes; useful context 32,768 both lanes; dimensions ACCEPTABLE/GOOD/VALIDATED/CLEAN with a replicated semantic-lane fabrication guardrail (R7 FAIL, DO_NOT_ADVANCE). LocalMaxxing SUBMITTED (new record). Isolated blinded agent adjudications, not independent human review.
 
-<p class="evaluation-card-source"><a href="#granite-42-8b-rtx5070-welp-context-completion-20260924">2026-09-24 event</a></p>
+<p class="evaluation-card-source"><a href="#granite-42-8b-rtx5070-welp-context-completion-20260924">2026-09-24 event</a> · Q4_K_M official publisher GGUF; f16 K/V cache · RTX 5070 · llama.cpp b10999</p>
 
 </article>
 

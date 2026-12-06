@@ -8,24 +8,60 @@
 {% endblock head %}
 
 {% block content %}
+{% set evidence = load_data(path="data/generated/labs-events.json") %}
+{% set hardware = evidence.model_hardware | get(key=page.extra.model_id) %}
+{% set events = evidence.events | filter(attribute="model_id", value=page.extra.model_id) | filter(attribute="public_evidence", value=true) | sort(attribute="event_date") | reverse %}
 <section class="container page-record evaluation-model">
   <nav class="page-back" aria-label="Parent section">
     <a href="{{ get_url(path='/evaluations/') }}">← All evaluations</a>
   </nav>
 
   <header class="page-record-header" id="overview">
-    <p class="evaluation-kicker">Model evaluation</p>
+    <p class="eyebrow">Model evaluation</p>
     <h1>{{ page.title }}</h1>
     <ul class="evaluation-meta">
       <li>{{ page.extra.vendor }}</li>
-      <li>{{ page.extra.profile_count }} tested configuration{% if page.extra.profile_count != 1 %}s{% endif %}</li>
-      <li>{{ page.extra.event_count }} event{% if page.extra.event_count != 1 %}s{% endif %}</li>
+      <li><a href="#tested-profiles">{{ page.extra.profile_count }} tested configuration{% if page.extra.profile_count != 1 %}s{% endif %}</a></li>
+      <li><a href="#testing-history">{{ page.extra.event_count }} event{% if page.extra.event_count != 1 %}s{% endif %}</a></li>
       {% if page.extra.latest_evidence_date %}<li>Latest evidence <time datetime="{{ page.extra.latest_evidence_date }}">{{ page.extra.latest_evidence_date }}</time></li>{% endif %}
     </ul>
+    <div class="model-hardware">
+      <p class="eyebrow">Tested hardware</p>
+      {% if hardware %}
+        <ul class="hardware-list">
+          {% for gpu, event_id in hardware %}<li><a href="#{{ event_id }}" aria-label="{{ gpu }} event evidence">{{ gpu }}</a></li>{% endfor %}
+        </ul>
+        {% if hardware | length > 1 %}<p>Each result applies to its recorded deployment, not every GPU listed here.</p>{% endif %}
+      {% else %}
+        <p>GPU not recorded in the published evidence.</p>
+      {% endif %}
+    </div>
     {% if page.extra.opening_condition %}<p class="evaluation-header-condition">{{ page.extra.opening_condition }}</p>{% endif %}
   </header>
 
   <p class="print-source">Printed evaluation summary. Full evidence, results and configuration details: {{ page.permalink }}</p>
+
+  {% if events %}
+    <details class="model-resources" id="resources"{% if events | length == 1 %} open{% endif %}>
+      <summary>Research resources <span>Reports, data, artifacts and citations by event</span></summary>
+      <ul class="resource-list">
+        {% for event in events %}
+          <li>
+            <a class="resource-event" href="#{{ event.event_id }}">{% if event.is_localmaxxing %}LocalMaxxing speed benchmark{% else %}{{ event.event_title }}{% endif %}</a>
+            <p><time datetime="{{ event.event_date }}">{{ event.event_date }}</time> · <strong>{% if event.gpu_labels %}{{ event.gpu_labels | join(sep=" / ") }}{% else %}GPU not recorded{% endif %}</strong>{% if event.profile_name %} · {{ event.profile_name }}{% endif %}</p>
+            <ul class="resource-links">
+              {% if event.evidence_url %}<li><a href="{{ event.evidence_url }}">Original report</a></li>{% endif %}
+              {% if event.structured_url %}<li><a href="{{ event.structured_url }}">Structured data (JSON)</a></li>{% endif %}
+              {% if event.long_report_url %}<li><a href="{{ event.long_report_url }}">Research publication</a></li>{% endif %}
+              {% for artifact in event.artifacts %}<li><a href="{{ artifact.url }}">{{ artifact.label }}</a></li>{% endfor %}
+              {% if event.result_url %}<li><a href="{{ event.result_url }}">Verified LocalMaxxing run</a></li>{% endif %}
+              <li><a href="#{{ event.event_id }}-citation">Citation</a></li>
+            </ul>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
 
   <div class="page-record-content">
     {{ page.content | replace(from='<table>', to='<div class="evaluation-data-scroll" tabindex="0" role="region" aria-label="Scrollable evaluation data"><table>') | replace(from='</table>', to='</table></div>') | safe }}

@@ -454,8 +454,8 @@ def main() -> int:
               "catalog rows must have one unique data-model-id each")
         check(set(row_ids) == {m["model_id"] for m in models},
               "catalog rows omit or add registry models")
-        thead = re.search(r"<thead>(.*?)</thead>", catalog, flags=re.DOTALL)
-        columns = re.findall(r'<th scope="col">(.*?)</th>', thead.group(1)) if thead else []
+        thead = re.search(r"<thead\b[^>]*>(.*?)</thead>", catalog, flags=re.DOTALL)
+        columns = re.findall(r'<th scope="col"[^>]*>(.*?)</th>', thead.group(1)) if thead else []
         check(len(columns) == CATALOG_COLUMNS,
               f"catalog must expose exactly {CATALOG_COLUMNS} columns; found {columns}")
         check(not any(col.strip().lower() == "status" for col in columns),
@@ -463,10 +463,8 @@ def main() -> int:
         check(STATUS_PLACEHOLDER not in catalog.lower(),
               "catalog still advertises the retired status placeholder "
               f"{STATUS_PLACEHOLDER!r}")
-        check("<th scope=\"col\">Latest evidence</th>" in catalog,
-              "catalog lacks a Latest evidence column")
-        check("<th scope=\"col\">Tested artifact / quantization</th>" in catalog,
-              "catalog lacks a Tested artifact / quantization column")
+        for heading in ("Tested hardware", "Latest evidence", "Tested artifact / quantization"):
+            check(heading in columns, f"catalog lacks a {heading} column")
         check("No recommended profile recorded" not in catalog,
               "catalog still substitutes recommendation state for artifact data")
         check('id="evaluation-sort"' in catalog,
@@ -506,7 +504,7 @@ def main() -> int:
                   f"{model_id}: data-latest-evidence disagrees with event_date")
             check(generated_models.get(model_id, {}).get("latest_evidence_date") == latest,
                   f"{model_id}: generated latest_evidence_date disagrees with event_date")
-            check(f"<td>{latest}</td>" in body,
+            check(f'<time datetime="{latest}">{latest}</time>' in body,
                   f"{model_id}: rendered Latest evidence does not match event_date")
             cells = re.findall(r"<t[dh]\b", body)
             check(len(cells) == CATALOG_COLUMNS,
@@ -515,8 +513,19 @@ def main() -> int:
             recommendation = front.get("recommended_profile_name", "")
             recommended_id = (model.get("current_state") or {}).get("recommended_profile_id")
             is_recommended = bool(artifact and front.get("catalog_profile_id") == recommended_id)
-            body_cells = re.findall(r"<td>(.*?)</td>", body, flags=re.DOTALL)
-            artifact_cell = body_cells[1] if len(body_cells) > 1 else ""
+            artifact_cell = re.search(r'<td class="catalog-artifact"[^>]*>(.*?)</td>', body, re.S)
+            artifact_cell = re.sub(r'<span class="catalog-mobile-label"[^>]*>.*?</span>',
+                                   "", artifact_cell[1]) if artifact_cell else ""
+            hardware_cell = re.search(r'<td class="catalog-hardware"[^>]*>(.*?)</td>', body, re.S)
+            gpu_links = re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>',
+                                   hardware_cell[1]) if hardware_cell else []
+            expected_gpus = {gpu for event in events_by_model[model_id] for gpu in event["gpu_labels"]}
+            check({gpu for _, gpu in gpu_links} == expected_gpus,
+                  f"{model_id}: hardware column must list all recorded accelerators")
+            for href, gpu in gpu_links:
+                check(any(urlsplit(href).fragment == e["event_id"] and gpu in e["gpu_labels"]
+                          for e in events_by_model[model_id]),
+                      f"{model_id}: {gpu} hardware link points to an unrelated event")
             expected_label = artifact or "Artifact not recorded"
             if is_recommended:
                 expected_label += " Recommended profile"
@@ -848,6 +857,9 @@ def main() -> int:
         if header_start >= 0:
             header_end = raw.find("</header>", header_start)
             header_text = dom.visible_text(header_start, header_end).lower()
+            for event in events_by_model[mid]:
+                for gpu in event["gpu_labels"]:
+                    check(gpu.lower() in header_text, f"{mid}: missing {gpu} in model overview")
             latest_date = max((e["event_date"] for e in entries), default="")
             check(f"latest evidence {latest_date}" in header_text,
                   f"{mid}: page header must carry the latest evidence date")
@@ -872,6 +884,19 @@ def main() -> int:
             rp for e in entries for rp in (e.get("related_profile_ids") or [])}
         check(str(len(profile_ids)) in overview_text and str(len(entries)) in overview_text,
               f"{mid}: overview must state the tested configuration and event counts")
+        resources = re.search(r'<details class="model-resources"[^>]*>(.*?)</details>', raw, re.S)
+        public_events = [e for e in events_by_model[mid] if e["public_evidence"]]
+        if public_events:
+            check(resources is not None, f"{mid}: published model has no research resources")
+        if resources:
+            check(resources.start() < overview_hi, f"{mid}: resources must precede detailed results")
+            links = {href for _, href, _ in PageText(resources[1]).links}
+            for event in public_events:
+                for href in (event["evidence_url"], event["structured_url"], event["long_report_url"],
+                             event["result_url"], f'#{event["event_id"]}-citation',
+                             *(asset["url"] for asset in event["artifacts"])):
+                    if href:
+                        check(href in links, f"{mid}: quick resources omitted {href}")
 
         # every profile identity stays available on the page
         page_visible = dom.raw_text()

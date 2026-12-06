@@ -87,17 +87,51 @@ def check_discovery(home, failures):
     ):
         failures.append("Sitemap must include research reports and exclude compatibility URLs")
 
-    events = json.loads(Path("data/generated/labs-events.json").read_text())["events"]
-    published = {event["model_url"] + "#" + event["event_id"]: event["event_date"]
-                 for event in events if event["publication_state"] == event["evidence_state"] == "published"}
-    recent = re.search(r'<section class="operator-pane recent-evidence".*?</section>', home, re.S)
-    shown = re.findall(r'<time datetime="([^"]+)">[^<]+</time></p>\s*<a href="([^"]+)">', recent[0]) if recent else []
-    expected_dates = sorted(published.values(), reverse=True)[:3]
-    actual_dates = [date for date, url in shown if published.get(url) == date]
-    if actual_dates != expected_dates or len(shown) != len(expected_dates) + 1 or shown[-1] != max(
-        (str(report["date"]), url) for url, report in reports.items()
-    ):
-        failures.append("Recent evidence must use the newest published event dates and the latest report")
+    featured = re.findall(r'<section class="featured-research".*?</section>', home, re.S)
+    date, url = max((str(report["date"]), url) for url, report in reports.items())
+    if len(featured) != 1 or not all(token in featured[0] for token in (
+        f'datetime="{date}"', f'href="{url}"', reports[url]["title"], reports[url]["description"]
+    )):
+        failures.append("Homepage must feature only the newest research publication with its actual metadata")
+
+    data = json.loads(Path("data/generated/labs-events.json").read_text())
+    registry = json.loads(Path("data/labs-registry.json").read_text())
+    recent = sorted((r for r in registry["records"] if r["publication_state"] == "published"
+                     and r["canonical_evidence"]["state"].lower() == "published"),
+                    key=lambda r: (r["event_date"], r["event_id"]), reverse=True)
+    independent = {}
+    submissions = []
+    for record in recent:
+        if record["event_type"] == "benchmark-only" and "localmaxxing" in record["evidence_scope"]:
+            submissions.append(record)
+        elif record["event_type"] in {"initial-evaluation", "welp-recharacterization", "follow-up",
+                                      "specialized-test", "practical-use-comparison",
+                                      "context-envelope-completion"}:
+            independent.setdefault(record["model_id"], record)
+
+    models = {m["model_id"]: m["display_name"] for m in registry["models"]}
+    events = {event["event_id"]: event for event in data["events"]}
+    for section_id, expected in (("recent-evidence-title", list(independent.values())[:3]),
+                                 ("recent-localmaxxing", submissions[:3])):
+        lane = re.search(rf'<section [^>]*aria-labelledby="{section_id}">.*?</section>', home, re.S)
+        shown = re.findall(r'<li>(.*?)</li>', lane[0], re.S) if lane else []
+        if len(shown) != len(expected):
+            failures.append(f"{section_id}: incorrect number of recent public events")
+        for item, record in zip(shown, expected):
+            event = events[record["event_id"]]
+            fragment = f'{event["model_url"]}#{record["event_id"]}'
+            if (f'href="{fragment}">{models[record["model_id"]]}</a>' not in item
+                    or f'datetime="{record["event_date"]}"' not in item
+                    or any(gpu not in item for gpu in event["gpu_labels"])):
+                failures.append(f"{section_id}: wrong model, date, hardware or link for {fragment}")
+            if section_id == "recent-localmaxxing":
+                body_path = record.get("event_body")
+                body = (Path("data") / body_path).read_text(encoding="utf-8") if body_path else ""
+                run = re.search(r'https://www\.localmaxxing\.com/en/models/[^)\s]+\?run=[a-z0-9]+', body)
+                if not re.search(r'APPROVED.*verified run:\s*\*\*yes\*\*', body, re.I):
+                    run = None
+                if record["canonical_evidence"]["url"] not in item or (run and run[0] not in item):
+                    failures.append(f"{section_id}: run or supporting report missing for {fragment}")
     if 'rel="alternate" type="application/atom+xml"' not in home:
         failures.append("Homepage is missing Atom feed discovery")
 

@@ -41,7 +41,7 @@ opening_condition = "Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on
 <div class="evaluation-count-bar" aria-hidden="true"><span class="is-pass" style="flex-grow:3"></span></div>
 </div>
 
-<p class="evaluation-card-source"><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">2026-11-14 event</a></p>
+<p class="evaluation-card-source"><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">2026-11-14 event</a> · Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
 
 </article>
 
@@ -57,7 +57,7 @@ opening_condition = "Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on
 
 Performance: 2 of 2 workloads measured (not scored).
 
-<p class="evaluation-card-source"><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">2026-11-14 event</a></p>
+<p class="evaluation-card-source"><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">2026-11-14 event</a> · Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
 
 </article>
 
@@ -69,7 +69,7 @@ Performance: 2 of 2 workloads measured (not scored).
 
 Seven of eight bounded Practical Context checks passed; the 6K Multi-Document check did not. The 16,384-token serving capacity is configuration, not a validated useful-context default.
 
-<p class="evaluation-card-source"><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">2026-11-14 event</a></p>
+<p class="evaluation-card-source"><a href="#mimo-v26-distill-qwen9b-rtx5070-cuda-on-2026-11-14">2026-11-14 event</a> · Q8_0 · RTX 5070 · llama.cpp b11827 (CUDA) · Reasoning on</p>
 
 </article>
 
@@ -218,7 +218,7 @@ Full inventory: 61 recorded · 48 PASS, 13 FAIL.
 <p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
 <div class="lab-chart-grid">
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span><span class="lab-chart-source">2026-11-14 · RTX 5070</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 28 input tokens</span><span class="lab-repeat-value">64.16–65.18 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:80.198209020422%;--plot-width:1.271264541174%"></b><i style="--plot-x:80.198209020422%;--plot-y:25.000000000000%"></i><i style="--plot-x:81.437965755855%;--plot-y:50.000000000000%"></i><i style="--plot-x:81.469473561596%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,628 input tokens</span><span class="lab-repeat-value">60.93–62.29 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:76.168423618305%;--plot-width:1.689749932755%"></b><i style="--plot-x:76.168423618305%;--plot-y:25.000000000000%"></i><i style="--plot-x:77.858173551059%;--plot-y:50.000000000000%"></i><i style="--plot-x:77.350687389775%;--plot-y:75.000000000000%"></i></span></li>
@@ -226,7 +226,7 @@ Full inventory: 61 recorded · 48 PASS, 13 FAIL.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span><span class="lab-chart-source">2026-11-14 · RTX 5070</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 28 input tokens</span><span class="lab-repeat-value">0.05883–0.0913 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:2.941435850016%;--plot-width:1.623358300003%"></b><i style="--plot-x:4.564794150019%;--plot-y:25.000000000000%"></i><i style="--plot-x:3.314510000018%;--plot-y:50.000000000000%"></i><i style="--plot-x:2.941435850016%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,628 input tokens</span><span class="lab-repeat-value">0.9896–1.002 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:49.478453150004%;--plot-width:0.600049300010%"></b><i style="--plot-x:49.478453150004%;--plot-y:25.000000000000%"></i><i style="--plot-x:50.078502450015%;--plot-y:50.000000000000%"></i><i style="--plot-x:50.014819399985%;--plot-y:75.000000000000%"></i></span></li>
@@ -234,7 +234,7 @@ Full inventory: 61 recorded · 48 PASS, 13 FAIL.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span><span class="lab-chart-source">2026-11-14 · RTX 5070</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 28 input tokens</span><span class="lab-repeat-value">320.6–495.1 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:8.016123860565%;--plot-width:4.360770246265%"></b><i style="--plot-x:8.016123860565%;--plot-y:25.000000000000%"></i><i style="--plot-x:10.915158035895%;--plot-y:50.000000000000%"></i><i style="--plot-x:12.376894106830%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,628 input tokens</span><span class="lab-repeat-value">3,666–3,712 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:91.660973647723%;--plot-width:1.131781355873%"></b><i style="--plot-x:92.792755003596%;--plot-y:25.000000000000%"></i><i style="--plot-x:91.660973647723%;--plot-y:50.000000000000%"></i><i style="--plot-x:92.086734129252%;--plot-y:75.000000000000%"></i></span></li>

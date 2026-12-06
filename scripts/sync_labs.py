@@ -706,6 +706,73 @@ def catalog_evidence(entry: dict[str, Any], export: dict[str, Any]) -> tuple[str
         return gpus.pop(), section_labels
     return "", section_labels
 
+EVENT_TYPE_LABELS = {
+    "benchmark-only": "Benchmark or measurement only",
+    "context-envelope-completion": "Context measurements",
+    "follow-up": "Follow-up evaluation",
+    "initial-evaluation": "Initial evaluation",
+    "practical-use-comparison": "Practical-use comparison",
+    "profile-canonical-promotion": "Configuration update",
+    "profile-optimization": "Profile optimization",
+    "specialized-test": "Specialized evaluation",
+    "welp-agentic-methodology-validation": "Agentic methodology validation",
+    "welp-recharacterization": "WELP evaluation",
+}
+_ARTIFACT_LINK = re.compile(
+    r"\[([^\]\n]+)\]\((https://huggingface\.co/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
+    r"(?:/(?:tree|blob|resolve)/[A-Za-z0-9_./%+-]+)?)\)")
+_LOCALMAXXING_RUN = re.compile(
+    r"https://(?:www\.)?localmaxxing\.com/en/models/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
+    r"\?run=[A-Za-z0-9]+(?=[)\s]|$)")
+
+
+def _event_resources(entry, export, body, is_localmaxxing):
+    source = entry.get("source") or {}
+    structured = (f"https://github.com/{source['repo']}/blob/{source['ref']}/{source['path']}"
+                  if source.get("kind") == "repository-cache" else "")
+    report = entry.get("report_page") or ""
+    if report.endswith(".md"):
+        report = f"/{report[:-3]}/"
+    artifacts = dict((url, label) for label, url in _ARTIFACT_LINK.findall(body))
+    submission = export.get("localmaxxing") or {}
+    ref = submission.get("submission_ref") or ""
+    run = _LOCALMAXXING_RUN.match(ref) if submission.get("verified_run") is True else None
+    if is_localmaxxing and re.search(r"(?:status|decision):\s*\*\*approved\*\*.*verified run:\s*\*\*yes\*\*",
+                                     body, flags=re.I):
+        run = _LOCALMAXXING_RUN.search(body)
+    workload = re.search(r"LocalMaxxing canonical `([a-zA-Z0-9._-]+)`", body)
+    return {
+        "structured_url": structured,
+        "long_report_url": report,
+        "artifacts": [{"url": url, "label": label} for url, label in artifacts.items()],
+        "result_url": run.group() if run else "",
+        "workload": workload[1] if workload and is_localmaxxing else "",
+    }
+
+
+def _recent_events(events, *, benchmarks):
+    """Select up to three event anchors, with distinct models in the independent lane."""
+    independent_types = {
+        "initial-evaluation", "welp-recharacterization", "follow-up", "specialized-test",
+        "practical-use-comparison", "context-envelope-completion",
+    }
+    selected = []
+    seen = set()
+    for event in events:
+        if not event["public_evidence"]:
+            continue
+        if benchmarks:
+            if not event["is_localmaxxing"]:
+                continue
+        elif event["event_type"] not in independent_types or event["model_id"] in seen:
+            continue
+        selected.append(event["event_id"])
+        seen.add(event["model_id"])
+        if len(selected) == 3:
+            break
+    return selected
+
+
 
 def build_events_data(registry: dict[str, Any], exports: dict[str, dict[str, Any]]) -> dict[str, Any]:
     models = {m["model_id"]: m for m in registry["models"]}
@@ -722,12 +789,18 @@ def build_events_data(registry: dict[str, Any], exports: dict[str, dict[str, Any
             hardware = f"{machine} ({gpu})" if machine else gpu
             headline = export.get("record_description") or export["public_summary"]
         catalog_gpu, catalog_sections = catalog_evidence(entry, export or {})
+        public = entry["publication_state"] == "published"
+        public_evidence = public and str(evidence.get("state")).casefold() == "published"
+        localmaxxing = entry["event_type"] == "benchmark-only" and "localmaxxing" in (
+            entry.get("evidence_scope") or ())
+        body = hand_authored_event_body(entry) if public_evidence and entry.get("event_body") else ""
         events.append({
             "event_id": entry["event_id"],
             "slug": entry["slug"],
             "model_id": entry["model_id"],
             "model": models[entry["model_id"]]["display_name"],
             "event_type": entry.get("event_type"),
+            "event_type_label": EVENT_TYPE_LABELS.get(entry["event_type"], entry["event_type"].replace("-", " ").capitalize()),
             "event_kicker": entry.get("event_kicker"),
             "event_title": entry.get("event_title"),
             "profile_id": entry.get("profile_id"),
@@ -747,12 +820,29 @@ def build_events_data(registry: dict[str, Any], exports: dict[str, dict[str, Any
             "evidence_state": evidence.get("state"),
             "model_url": f"/evaluations/{url_slug(entry['model_id'])}/",
             "report_page": entry.get("report_page"),
+            "public_evidence": public_evidence,
+            "is_localmaxxing": localmaxxing,
+            "gpu_labels": labs_findings_render.event_gpu_labels(entry, export or {}) if public else [],
+            "published_date": (entry.get("publication_provenance") or {}).get("published_date"),
+            **(_event_resources(entry, export or {}, body, localmaxxing) if public_evidence else {}),
         })
+    ordered = sorted(events, key=lambda e: (e["event_date"], e["event_id"]), reverse=True)
+    model_hardware: dict[str, dict[str, str]] = {mid: {} for mid in models}
+    for event in ordered:
+        if event["publication_state"] != "published":
+            continue
+        for gpu in event["gpu_labels"]:
+            model_hardware[event["model_id"]].setdefault(gpu, event["event_id"])
     return {
         "version": 1,
         "generated_by": "scripts/sync_labs.py (model-centric) from data/labs-registry.json",
         "catalog_gpus": sorted({e["catalog_gpu"] for e in events if e["catalog_gpu"]}),
         "catalog_sections": sorted({s for e in events for s in e["catalog_sections"]}),
+        "event_types": {kind: label for kind, label in EVENT_TYPE_LABELS.items()
+                        if any(e["public_evidence"] and e["event_type"] == kind for e in events)},
+        "model_hardware": model_hardware,
+        "recent_evaluations": _recent_events(ordered, benchmarks=False),
+        "recent_localmaxxing": _recent_events(ordered, benchmarks=True),
         "events": events,
     }
 

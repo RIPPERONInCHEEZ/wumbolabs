@@ -8,65 +8,62 @@
 {% set models = get_section(path="evaluations/_index.md") %}
 {% set evidence = load_data(path="data/generated/labs-events.json") %}
 <section class="container page-record archive-page evaluations-page">
-  <div class="console-record-bar" aria-label="Record context">
-    <span><span class="operator-signal" aria-hidden="true"></span> WUMBOLABS / EVALUATIONS</span>
-    <span>MODEL CATALOG</span>
-  </div>
-  <p class="console-record-path">
-    <span class="operator-prompt" aria-hidden="true">wl@lab:~$</span>
-    <span>/evaluations</span>
-  </p>
-
   <header class="page-record-header">
+    <p class="eyebrow">Evidence by deployment</p>
     <h1>{{ models.title }}</h1>
     <p class="page-record-description">{{ models.description }}</p>
-    <p class="evaluation-catalog-jump"><a href="#model-catalog">Jump to model catalog <span aria-hidden="true">↓</span></a></p>
   </header>
 
-  <div class="page-record-content">
-    {{ models.content | safe }}
-  </div>
-
   <section class="archive-section evaluation-catalog" data-evaluation-catalog aria-labelledby="model-catalog">
-    <h2 id="model-catalog">Model evaluations</h2>
+    <h2 id="model-catalog" class="visually-hidden">Model evaluations</h2>
     <div class="evaluation-catalog-controls" id="evaluation-controls" hidden>
       <div class="evaluation-search">
         <label for="evaluation-search">Search evaluations</label>
         <input id="evaluation-search" type="search" placeholder="Model or artifact" autocomplete="off">
       </div>
-      <div class="evaluation-sort">
-        <label for="evaluation-sort">Sort</label>
-        <select id="evaluation-sort">
-          <option value="newest" selected>Newest evidence</option>
-          <option value="oldest">Oldest evidence</option>
-          <option value="model">Model A–Z</option>
-          <option value="producer">Producer A–Z</option>
-        </select>
-      </div>
-      <div class="evaluation-page-size">
-        <label for="evaluation-page-size">Rows per page</label>
-        <select id="evaluation-page-size">
-          <option value="10" selected>10</option>
-          <option value="25">25</option>
-          <option value="50">50</option>
-          <option value="all">All</option>
-        </select>
-      </div>
-      <div class="evaluation-filter">
-        <label for="evaluation-gpu">Tested accelerator</label>
-        <select id="evaluation-gpu" aria-describedby="evaluation-filter-note">
-          <option value="">Any accelerator</option>
-          {% for gpu in evidence.catalog_gpus %}<option>{{ gpu }}</option>{% endfor %}
-        </select>
-      </div>
-      <div class="evaluation-filter">
-        <label for="evaluation-section">Recorded WELP section</label>
-        <select id="evaluation-section" aria-describedby="evaluation-filter-note">
-          <option value="">Any section</option>
-          {% for name in evidence.catalog_sections %}<option>{{ name }}</option>{% endfor %}
-        </select>
-      </div>
-      <p class="evaluation-filter-note" id="evaluation-filter-note">Filters must match the same event. Only recorded accelerators and WELP sections are filterable. Artifact and date columns describe the model overall.</p>
+      <details class="catalog-options">
+        <summary>Filter and sort</summary>
+        <div class="catalog-option-grid">
+          <div>
+            <label for="evaluation-gpu">Tested accelerator</label>
+            <select id="evaluation-gpu" aria-describedby="evaluation-filter-note">
+              <option value="">Any accelerator</option>
+              {% for gpu in evidence.catalog_gpus %}<option>{{ gpu }}</option>{% endfor %}
+            </select>
+          </div>
+          <div>
+            <label for="evaluation-section">Evaluation type or section</label>
+            <select id="evaluation-section" aria-describedby="evaluation-filter-note">
+              <option value="">Any type or section</option>
+              <optgroup label="Evaluation type">
+                {% for kind, label in evidence.event_types %}<option value="type:{{ kind }}">{{ label }}</option>{% endfor %}
+              </optgroup>
+              <optgroup label="Recorded WELP section">
+                {% for name in evidence.catalog_sections %}<option>{{ name }}</option>{% endfor %}
+              </optgroup>
+            </select>
+          </div>
+          <div>
+            <label for="evaluation-sort">Sort</label>
+            <select id="evaluation-sort">
+              <option value="newest" selected>Newest evidence</option>
+              <option value="oldest">Oldest evidence</option>
+              <option value="model">Model A–Z</option>
+              <option value="producer">Producer A–Z</option>
+            </select>
+          </div>
+          <div>
+            <label for="evaluation-page-size">Rows per page</label>
+            <select id="evaluation-page-size">
+              <option value="10" selected>10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="all">All</option>
+            </select>
+          </div>
+        </div>
+        <p class="evaluation-filter-note" id="evaluation-filter-note">Both filters must match the same event. Use the matching links for test-specific evidence.</p>
+      </details>
       <p class="evaluation-results" id="evaluation-results" role="status" aria-live="polite">All evaluations are shown.</p>
       <div class="evaluation-pagination" role="group" aria-label="Evaluation catalog pages">
         <button id="evaluation-previous" type="button">Previous</button>
@@ -75,38 +72,50 @@
       </div>
     </div>
 
-    <p id="evaluation-table-hint" class="evaluation-table-hint">Scroll sideways to see any columns that don't fit.</p>
-    <div class="evaluation-table-scroll" tabindex="0" role="region" aria-label="Model evaluation catalog" aria-describedby="evaluation-table-hint">
-      <table class="evaluation-table">
-        <thead>
-          <tr>
-            <th scope="col">Model</th>
-            <th scope="col">Producer</th>
-            <th scope="col">Tested artifact / quantization</th>
-            <th scope="col">Latest evidence</th>
-            <th scope="col">Evidence</th>
+    <p class="visually-hidden" id="evaluation-table-hint">The hardware links open evidence from individual tests.</p>
+    <div class="evaluation-table-scroll">
+      <table class="evaluation-table" aria-describedby="evaluation-table-hint" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Model</th>
+            <th scope="col" role="columnheader">Tested hardware</th>
+            <th scope="col" role="columnheader">Tested artifact / quantization</th>
+            <th scope="col" role="columnheader">Latest evidence</th>
+            <th scope="col" role="columnheader">Evidence</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {% for page in models.pages %}
             {% if not page.extra | get(key="redirect_page", default=false) %}
               {% set artifact = page.extra | get(key="catalog_artifact", default="") %}
               {% set recommendation = page.extra | get(key="recommended_profile_name", default="") %}
               {% set practical_context = page.extra | get(key="practical_context", default="Not recorded") %}
               {% set latest_evidence_date = page.extra | get(key="latest_evidence_date", default="") %}
-              <tr data-evaluation-row data-model-id="{{ page.extra.model_id }}" data-model="{{ page.title | lower }}" data-producer="{{ page.extra.vendor | lower }}" data-latest-evidence="{{ latest_evidence_date }}" data-search="{{ page.title | lower }} {{ page.extra.model_id | lower }} {{ page.extra.vendor | lower }} {{ artifact | lower }} {{ recommendation | lower }} {{ practical_context | lower }}">
-                <th scope="row"><a href="{{ page.permalink }}">{{ page.title }}</a></th>
-                <td>{{ page.extra.vendor }}</td>
-                <td>{% if artifact %}<a href="{{ page.permalink }}#tested-profiles">{{ artifact }}</a>{% if page.extra | get(key="catalog_profile_recommended", default=false) %}<br><small>Recommended profile</small>{% endif %}{% else %}Artifact not recorded{% endif %}</td>
-                <td>{% if latest_evidence_date %}{{ latest_evidence_date }}{% else %}Not recorded{% endif %}</td>
-                <td>
-                  <a href="{{ page.permalink }}" data-all-events>{{ page.extra.event_count }} event{% if page.extra.event_count != 1 %}s{% endif %}</a>
+              {% set hardware = evidence.model_hardware | get(key=page.extra.model_id) %}
+              <tr data-evaluation-row role="row" data-model-id="{{ page.extra.model_id }}" data-model="{{ page.title | lower }}" data-producer="{{ page.extra.vendor | lower }}" data-latest-evidence="{{ latest_evidence_date }}" data-search="{{ page.title | lower }} {{ page.extra.model_id | lower }} {{ page.extra.vendor | lower }} {{ artifact | lower }} {{ recommendation | lower }} {{ practical_context | lower }}">
+                <th scope="row" role="rowheader"><a href="{{ page.permalink }}">{{ page.title }}</a><small>{{ page.extra.vendor }}</small></th>
+                <td class="catalog-hardware" role="cell">
+                  <span class="catalog-mobile-label" aria-hidden="true">Tested hardware</span>
+                  {% if hardware %}
+                    {% for gpu, event_id in hardware %}<a href="{{ page.permalink }}#{{ event_id }}" aria-label="{{ gpu }} evidence for {{ page.title }}">{{ gpu }}</a>{% endfor %}
+                  {% else %}<span>GPU not recorded</span>{% endif %}
+                </td>
+                <td class="catalog-artifact" role="cell">
+                  <span class="catalog-mobile-label" aria-hidden="true">Tested artifact</span>
+                  {% if artifact %}
+                    <a href="{{ page.permalink }}#tested-profiles">{{ artifact }}</a>
+                    {% if page.extra | get(key="catalog_profile_recommended", default=false) %}<small>Recommended profile</small>{% endif %}
+                  {% else %}Artifact not recorded{% endif %}
+                </td>
+                <td class="catalog-date" role="cell"><span class="catalog-mobile-label" aria-hidden="true">Latest evidence</span>{% if latest_evidence_date %}<time datetime="{{ latest_evidence_date }}">{{ latest_evidence_date }}</time>{% else %}Not recorded{% endif %}</td>
+                <td class="catalog-events" role="cell">
+                  <a href="{{ page.permalink }}#testing-history" data-all-events>{{ page.extra.event_count }} event{% if page.extra.event_count != 1 %}s{% endif %}</a>
                   <details class="evaluation-match-list" data-evidence-matches hidden>
                     <summary>Matching events</summary>
                     <ul>
                       {% for event in evidence.events | filter(attribute="model_id", value=page.extra.model_id) | sort(attribute="event_date") | reverse %}
-                        {% if event.catalog_gpu or event.catalog_sections %}
-                          <li><a href="{{ event.model_url }}#{{ event.event_id }}" data-evidence-link data-gpu="{{ event.catalog_gpu }}" data-sections="{{ event.catalog_sections | join(sep='|') }}">{{ event.event_title }} ({{ event.event_date }})</a></li>
+                        {% if event.public_evidence %}
+                          <li><a href="{{ event.model_url }}#{{ event.event_id }}" data-evidence-link data-gpu="{{ event.catalog_gpu }}" data-sections="{{ event.catalog_sections | join(sep='|') }}" data-type="{{ event.event_type }}">{{ event.event_title }} ({{ event.event_date }})</a></li>
                         {% endif %}
                       {% endfor %}
                     </ul>
@@ -121,5 +130,9 @@
     <p class="evaluation-no-results" id="evaluation-no-results" hidden>No evaluations match this search.</p>
     <noscript><p class="evaluation-noscript">All evaluation rows are shown. Follow a model link to browse its events and configurations.</p></noscript>
   </section>
+  <details class="catalog-notice">
+    <summary>How to read the catalog</summary>
+    <div class="page-record-content">{{ models.content | safe }}</div>
+  </details>
 </section>
 {% endblock content %}

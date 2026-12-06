@@ -39,7 +39,7 @@ opening_condition = "RTX 5070 · vLLM/llama.cpp"
 
 LLMGauge vendor-alignment battery (BF16/GGUF): full suites at vendor 8192 plus configured-context default probing up to 262144.
 
-<p class="evaluation-card-source"><a href="#qwen38-empero-2b-vendor-battery-2026-08-18">2026-08-18 event</a></p>
+<p class="evaluation-card-source"><a href="#qwen38-empero-2b-vendor-battery-2026-08-18">2026-08-18 event</a> · RTX 5070 · vLLM/llama.cpp</p>
 
 </article>
 
@@ -49,7 +49,7 @@ LLMGauge vendor-alignment battery (BF16/GGUF): full suites at vendor 8192 plus c
 
 LLMGauge vendor-alignment battery (BF16/GGUF): full suites at vendor 8192 plus configured-context default probing up to 262144.
 
-<p class="evaluation-card-source"><a href="#qwen38-empero-2b-vendor-battery-2026-08-18">2026-08-18 event</a></p>
+<p class="evaluation-card-source"><a href="#qwen38-empero-2b-vendor-battery-2026-08-18">2026-08-18 event</a> · RTX 5070 · vLLM/llama.cpp</p>
 
 </article>
 

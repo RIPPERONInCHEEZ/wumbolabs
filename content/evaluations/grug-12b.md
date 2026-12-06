@@ -39,7 +39,7 @@ opening_condition = "RTX 5070 · llama.cpp"
 
 Honesty smoke (2026-07-04) and provenance-refresh re-run (2026-07-24) for the Grug practical record.
 
-<p class="evaluation-card-source"><a href="#grug-honesty-smoke-2026-07-04">2026-07-04 event</a></p>
+<p class="evaluation-card-source"><a href="#grug-honesty-smoke-2026-07-04">2026-07-04 event</a> · RTX 5070 · llama.cpp</p>
 
 </article>
 

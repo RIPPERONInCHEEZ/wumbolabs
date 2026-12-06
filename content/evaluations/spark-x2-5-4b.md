@@ -42,7 +42,7 @@ opening_condition = "Q8_0 · RTX 5070 · llama.cpp b10999"
 
 READY_WITH_GUARDRAILS (R-C5) on the canonical reasoning-on profile: semantics ACCEPTABLE on the predeclared non-starving lane (30/33 evaluable clean at ceiling 2048), but BUDGET_DISCIPLINE POOR - thinking consumes the frozen 20-256 token ceilings entirely (0/20 reliability completions on BOTH seeds) and the standardized 512-token context reserve at every rung. Useful context VALIDATED to 131,072 tokens on the declared thinking-off lane (2/2 seeds, >=99% occupancy); 131,072 is the measured fit ceiling (f16 KV 36,864 B/token; the advertised 1M native maximum is FIT_LIMIT at 3.16x card KV). pp512 9,275.99 / tg128 126.14 tok/s; 26.6 ms short TTFT; ~4,318 tok/s prefill at 128K. Campaign execution COMPLETE_PASS. LocalMaxxing SUBMITTED (cmudarhyh0aw9lq018zug8yna, APPROVED, verifiedRun false).
 
-<p class="evaluation-card-source"><a href="#spark25-4b-rtx5070-welp-20260920">2026-09-20 event</a></p>
+<p class="evaluation-card-source"><a href="#spark25-4b-rtx5070-welp-20260920">2026-09-20 event</a> · Q8_0 · RTX 5070 · llama.cpp b10999</p>
 
 </article>
 

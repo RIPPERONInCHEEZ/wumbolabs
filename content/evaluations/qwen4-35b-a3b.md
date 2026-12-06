@@ -118,7 +118,7 @@ Expand an event to see its results and supporting evidence.
 <span role="status" data-copy-status></span>
 </details>
 
-##### Deployment-specific limitations
+#### Deployment-specific limitations
 
 The verified two-shard UD-IQ4_XS pack totals 32,036,540,704 bytes. A separate initial stopped smoke observed 72 kB of process swap and transient memory/I/O pressure before generation; the scored Core window sampled 0 kB process swap. The b12969 Vulkan release is isolated and model-specific, not a global promotion, general backend-equivalence result, or reproducible-build attestation. The largest measured prompt was 8,164 tokens; neither useful 16K nor local feasibility at the advertised 1M was demonstrated.
 
@@ -202,7 +202,7 @@ Full inventory: 61 recorded · 52 PASS, 9 FAIL.
 <p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
 <div class="lab-chart-grid">
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span><span class="lab-chart-source">2026-12-03 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 41 input tokens</span><span class="lab-repeat-value">86.47–90.59 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:86.468057773015%;--plot-width:4.121030124283%"></b><i style="--plot-x:86.468057773015%;--plot-y:25.000000000000%"></i><i style="--plot-x:90.589087897298%;--plot-y:50.000000000000%"></i><i style="--plot-x:90.050396060938%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,641 input tokens</span><span class="lab-repeat-value">83.87–90.04 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:83.874755634125%;--plot-width:6.161050913555%"></b><i style="--plot-x:83.874755634125%;--plot-y:25.000000000000%"></i><i style="--plot-x:90.035806547681%;--plot-y:50.000000000000%"></i><i style="--plot-x:89.837325335508%;--plot-y:75.000000000000%"></i></span></li>
@@ -210,7 +210,7 @@ Full inventory: 61 recorded · 52 PASS, 9 FAIL.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span><span class="lab-chart-source">2026-12-03 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 41 input tokens</span><span class="lab-repeat-value">0.1171–0.1371 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:5.853139049941%;--plot-width:1.002751000124%"></b><i style="--plot-x:6.855890050065%;--plot-y:25.000000000000%"></i><i style="--plot-x:5.853139049941%;--plot-y:50.000000000000%"></i><i style="--plot-x:5.956884450279%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,641 input tokens</span><span class="lab-repeat-value">1.749–1.976 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:87.465265900028%;--plot-width:11.319876299967%"></b><i style="--plot-x:98.785142199995%;--plot-y:25.000000000000%"></i><i style="--plot-x:87.564511800156%;--plot-y:50.000000000000%"></i><i style="--plot-x:87.465265900028%;--plot-y:75.000000000000%"></i></span></li>
@@ -218,7 +218,7 @@ Full inventory: 61 recorded · 52 PASS, 9 FAIL.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span><span class="lab-chart-source">2026-12-03 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 41 input tokens</span><span class="lab-repeat-value">303.7–355.6 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:7.591411706327%;--plot-width:1.299134823758%"></b><i style="--plot-x:7.591411706327%;--plot-y:25.000000000000%"></i><i style="--plot-x:8.890546530085%;--plot-y:50.000000000000%"></i><i style="--plot-x:8.726077777021%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,641 input tokens</span><span class="lab-repeat-value">1,845–2,085 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:46.135607515099%;--plot-width:5.991063301467%"></b><i style="--plot-x:46.135607515099%;--plot-y:25.000000000000%"></i><i style="--plot-x:52.087416446977%;--plot-y:50.000000000000%"></i><i style="--plot-x:52.126670816566%;--plot-y:75.000000000000%"></i></span></li>

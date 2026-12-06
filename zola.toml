@@ -1,6 +1,6 @@
 base_url = "https://wumbolabs.dev"
 title = "WumboLabs"
-description = "Independent local-AI research: reproducible model evaluation, inference evidence, and hardware-scoped results."
+description = "Independent local AI research: model evaluation, optimization and inference engineering on real hardware."
 
 compile_sass = false
 build_search_index = true
@@ -8,4 +8,4 @@ generate_feeds = true
 
 [extra]
 author = "Kevin Dickinson"
-site_version = "v0.24"
+site_version = "v0.25"

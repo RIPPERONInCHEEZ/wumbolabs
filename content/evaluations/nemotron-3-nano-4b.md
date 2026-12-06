@@ -155,7 +155,7 @@ Website publication: published.
 <p class="lab-chart-note">Occupied-context workloads. The horizontal labels are recorded workload rungs, not exact input sizes. Admission and generation do not establish useful context.</p>
 <div class="lab-chart-grid lab-context-charts">
 <figure class="lab-chart lab-context-chart">
-<figcaption><strong>Generation throughput</strong><span>tok/s · recorded workload timing</span></figcaption>
+<figcaption><strong>Generation throughput</strong><span>tok/s · recorded workload timing</span><span class="lab-chart-source">2026-09-11 · RTX 5070</span></figcaption>
 <div class="lab-context-plot">
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span></div>
 <ul>
@@ -165,7 +165,7 @@ Website publication: published.
 </ul></div>
 </figure>
 <figure class="lab-chart lab-context-chart">
-<figcaption><strong>Time to first token</strong><span>s · recorded workload timing</span></figcaption>
+<figcaption><strong>Time to first token</strong><span>s · recorded workload timing</span><span class="lab-chart-source">2026-09-11 · RTX 5070</span></figcaption>
 <div class="lab-context-plot">
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
 <ul>

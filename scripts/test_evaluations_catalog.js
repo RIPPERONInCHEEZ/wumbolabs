@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const models = JSON.parse(fs.readFileSync(path.join(root, 'data/generated/labs-models.json'))).models;
-const {events, catalog_gpus: gpus, catalog_sections: sections} = JSON.parse(
+const {events, catalog_gpus: gpus, catalog_sections: sections, event_types: types} = JSON.parse(
   fs.readFileSync(path.join(root, 'data/generated/labs-events.json')));
 
 // The static catalog renders each Evaluation page's front matter verbatim, so this
@@ -90,8 +90,8 @@ class Body {
 const rows = models.map((model) => {
   const page = pageById.get(model.model_id);
   const links = events.filter((event) => event.model_id === model.model_id &&
-    (event.catalog_gpu || event.catalog_sections.length)).map((event) => ({
-    dataset: {gpu: event.catalog_gpu, sections: event.catalog_sections.join('|')},
+    event.public_evidence).map((event) => ({
+    dataset: {gpu: event.catalog_gpu, sections: event.catalog_sections.join('|'), type: event.event_type},
     parentElement: {hidden: false},
     id: event.event_id,
   }));
@@ -350,11 +350,12 @@ search('');
 // same record; matching one field on each of two events is not enough.
 for (const gpu of ['', ...gpus]) {
   change('evaluation-gpu', gpu);
-  for (const section of ['', ...sections]) {
-    change('evaluation-section', section);
-    if (!gpu && !section) continue;
-    const matching = events.filter((event) => event.publication_state === 'published' &&
-      (!gpu || event.catalog_gpu === gpu) && (!section || event.catalog_sections.includes(section)));
+  for (const scope of ['', ...sections, ...Object.keys(types).map((type) => `type:${type}`)]) {
+    change('evaluation-section', scope);
+    if (!gpu && !scope) continue;
+    const matching = events.filter((event) => event.public_evidence &&
+      (!gpu || event.catalog_gpu === gpu) &&
+      (!scope || event.catalog_sections.includes(scope) || scope === `type:${event.event_type}`));
     assert.deepEqual(visible().map((row) => row.id).sort(), [...new Set(matching.map((event) => event.model_id))].sort());
     for (const row of visible()) {
       assert.deepEqual(row.links.filter((link) => !link.parentElement.hidden).map((link) => link.id).sort(),

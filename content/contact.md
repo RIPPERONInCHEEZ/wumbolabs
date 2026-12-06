@@ -6,7 +6,7 @@ back_label = "Back to Home"
 back_url = "/"
 +++
 
-Links marked ↗ lead to external websites.
+Find the public repositories and profiles behind WumboLabs. For questions about a result, include the report or event link to identify the tested configuration.
 
 ## Research
 
@@ -16,6 +16,14 @@ Links marked ↗ lead to external websites.
     <span>
       <strong>WumboLabs GitHub</strong>
       <small>Research repositories, evaluation evidence and related tooling.</small>
+    </span>
+  </a>
+
+  <a class="contact-card" href="https://github.com/WumboLabs/evaluations">
+    <span class="contact-icon" aria-hidden="true">↗</span>
+    <span>
+      <strong>Evaluation evidence registry</strong>
+      <small>Original reports and data behind the model catalog.</small>
     </span>
   </a>
 

@@ -39,7 +39,7 @@ opening_condition = "RTX 5070 · llama.cpp"
 
 Agent-backend-v1 and fake-tool answer-only probes for the Gemmable MTP artifact.
 
-<p class="evaluation-card-source"><a href="#gemmable-agent-backend-2026-06-21">2026-06-21 event</a></p>
+<p class="evaluation-card-source"><a href="#gemmable-agent-backend-2026-06-21">2026-06-21 event</a> · RTX 5070 · llama.cpp</p>
 
 </article>
 

@@ -18,7 +18,6 @@ catalog_profile_recommended = true
 profile_count = 1
 event_count = 2
 latest_evidence_date = 2026-09-02
-opening_condition = "Q4_K_M · RTX 5070 · llama.cpp"
 +++
 
 <nav class="evaluation-jumps" aria-label="On this evaluation page">
@@ -40,14 +39,14 @@ opening_condition = "Q4_K_M · RTX 5070 · llama.cpp"
 
 Full WELP campaign completed. Phase 3 practical viability ADVANCE (0.922); Phase 4 reliability gate FAIL (DO_NOT_ADVANCE) closes all deployment roles: FINAL WELP READINESS: NOT_READY. Later-phase evidence is characterization only.
 
-<p class="evaluation-card-source"><a href="#initial-evaluation-2026-08-27">2026-08-27 event</a></p>
+<p class="evaluation-card-source"><a href="#initial-evaluation-2026-08-27">2026-08-27 event</a> · Q4_K_M · RTX 5070 · llama.cpp</p>
 
 </article>
 
 </div>
 
 - **Model classification: COMPLETE / FINAL_WELP_READINESS_NOT_READY** · [2026-08-27 event](#initial-evaluation-2026-08-27) · Q4_K_M · RTX 5070 · llama.cpp.
-- **Recommended configuration:** [llama.cpp Q4_K_M](#ornith-9b-wumboserver-admission-2026-09-02) · 2026-09-02 · Q4_K_M · RTX 5070 · llama.cpp.
+- **Recommended configuration:** [llama.cpp Q4_K_M](#ornith-9b-wumboserver-admission-2026-09-02) · 2026-09-02 · Q4_K_M · RTX 2060 SUPER · llama.cpp.
 
 
 <a id="testing-history"></a><a id="event-results"></a><a id="chronology"></a><a id="event-history"></a>
@@ -240,7 +239,7 @@ Configuration: llama.cpp Q4_K_M · `ornith-1.5-9b-llamacpp-q4km`.
 <div class="evaluation-event-identity">
 <time datetime="2026-09-02">2026-09-02</time>
 <h3><a href="#ornith-9b-wumboserver-admission-2026-09-02">WumboServer RTX 2060S admission benchmark</a></h3>
-<p class="evaluation-condition">Q4_K_M · RTX 5070 · llama.cpp</p>
+<p class="evaluation-condition">Q4_K_M · RTX 2060 SUPER · llama.cpp</p>
 </div>
 <div class="evaluation-event-brief">
 <ul>

@@ -40,7 +40,7 @@ opening_condition = "IQ1_M · RTX 5070 · llama.cpp"
 
 Early stop at Phase 3 gate. Model failed the applicable advancement gate; later phases were not run. Bounded result only.
 
-<p class="evaluation-card-source"><a href="#initial-evaluation-2026-08-25-apodex">2026-08-25 event</a></p>
+<p class="evaluation-card-source"><a href="#initial-evaluation-2026-08-25-apodex">2026-08-25 event</a> · IQ1_M · RTX 5070 · llama.cpp</p>
 
 </article>
 

@@ -1,6 +1,6 @@
 +++
 title = "Evaluations"
-description = "Local language-model evaluations. Browse tested configurations, results, and links to the original reports."
+description = "Compare what was tested, on which GPU, and under which conditions. Every model links back to the original evidence."
 template = "labs_index.html"
 sort_by = "weight"
 
@@ -15,7 +15,7 @@ The catalog includes results from WELP and other testing methods. Historical res
 
 Compare results only when the methods and test conditions support the comparison.
 
-Each model page opens with selected findings, followed by dated results and their tested configurations.
+Each model page lists tested hardware and source links before the results. A model tested on several GPUs can have distinct results for each deployment.
 
 The catalog lists the artifact from the recommended configuration when available. Otherwise, it lists the newest published configuration with a recorded artifact. Select the artifact to see all tested configurations.
 

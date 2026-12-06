@@ -39,7 +39,7 @@ opening_condition = "Q1_0 · RTX 5070 · llama.cpp"
 
 Three completed unscored 1-prompt smoke runs under LLMGauge v0.70 with a Q1_0 27B artifact locally labeled bonsai_27b_q1_0; upstream artifact identity unresolved.
 
-<p class="evaluation-card-source"><a href="#bonsai-27b-smoke-v070-2026-07-14">2026-07-14 event</a></p>
+<p class="evaluation-card-source"><a href="#bonsai-27b-smoke-v070-2026-07-14">2026-07-14 event</a> · Q1_0 · RTX 5070 · llama.cpp</p>
 
 </article>
 

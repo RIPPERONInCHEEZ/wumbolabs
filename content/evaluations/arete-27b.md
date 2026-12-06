@@ -118,7 +118,7 @@ Expand an event to see its results and supporting evidence.
 <span role="status" data-copy-status></span>
 </details>
 
-##### Deployment-specific limitations
+#### Deployment-specific limitations
 
 Nous Research reports alignment and political-framing objectives, including SFT from an Inkling teacher; these are publisher statements, not findings of this evaluation. The tests do not establish ideological neutrality, general alignment quality, or broad resistance to sycophancy. A clean maintenance drain after 51 Core identities resumed only the remaining 10 on the same profile; every scored identity retained its single original attempt.
 
@@ -197,7 +197,7 @@ Full inventory: 61 recorded · 57 PASS, 4 FAIL.
 <p class="lab-chart-note">No prompt reuse recorded · Streaming · 3 recorded repeats. Spans are observed minima and maxima, not uncertainty intervals. Each dot is an observation; vertical offsets only separate repeats.</p>
 <div class="lab-chart-grid">
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span></figcaption>
+<figcaption><strong>Generation throughput</strong><span>Native timing · tok/s</span><span class="lab-chart-source">2026-12-03 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 71 input tokens</span><span class="lab-repeat-value">30.69–31 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:76.722322187407%;--plot-width:0.769204351385%"></b><i style="--plot-x:76.722322187407%;--plot-y:25.000000000000%"></i><i style="--plot-x:77.491526538792%;--plot-y:50.000000000000%"></i><i style="--plot-x:77.450616538520%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,671 input tokens</span><span class="lab-repeat-value">30.52–30.57 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:76.311670428549%;--plot-width:0.106653666658%"></b><i style="--plot-x:76.377337995180%;--plot-y:25.000000000000%"></i><i style="--plot-x:76.311670428549%;--plot-y:50.000000000000%"></i><i style="--plot-x:76.418324095207%;--plot-y:75.000000000000%"></i></span></li>
@@ -205,7 +205,7 @@ Full inventory: 61 recorded · 57 PASS, 4 FAIL.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span></figcaption>
+<figcaption><strong>Time to first token</strong><span>Recorded TTFT · s</span><span class="lab-chart-source">2026-12-03 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 71 input tokens</span><span class="lab-repeat-value">0.2709–0.3772 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:3.386673287514%;--plot-width:1.328208387440%"></b><i style="--plot-x:4.714881674954%;--plot-y:25.000000000000%"></i><i style="--plot-x:3.386673287514%;--plot-y:50.000000000000%"></i><i style="--plot-x:3.409327800000%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,671 input tokens</span><span class="lab-repeat-value">3.944–4.019 s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:49.306140437511%;--plot-width:0.931419150038%"></b><i style="--plot-x:50.237559587549%;--plot-y:25.000000000000%"></i><i style="--plot-x:49.306140437511%;--plot-y:50.000000000000%"></i><i style="--plot-x:49.349660312510%;--plot-y:75.000000000000%"></i></span></li>
@@ -213,7 +213,7 @@ Full inventory: 61 recorded · 57 PASS, 4 FAIL.
 <div class="lab-plot-ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
 </figure>
 <figure class="lab-chart lab-repeat-chart">
-<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span></figcaption>
+<figcaption><strong>Prompt processing</strong><span>Native prefill · tok/s</span><span class="lab-chart-source">2026-12-03 · AI PRO R9700</span></figcaption>
 <ul class="lab-repeat-list">
 <li><span class="lab-repeat-label">Short workload · 71 input tokens</span><span class="lab-repeat-value">189.4–264.5 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:18.937777398429%;--plot-width:7.513602357696%"></b><i style="--plot-x:18.937777398429%;--plot-y:25.000000000000%"></i><i style="--plot-x:26.451379756126%;--plot-y:50.000000000000%"></i><i style="--plot-x:26.300192621129%;--plot-y:75.000000000000%"></i></span></li>
 <li><span class="lab-repeat-label">Substantial workload · 3,671 input tokens</span><span class="lab-repeat-value">914.8–932.2 tok/s · n=3</span><span class="lab-repeat-track" aria-hidden="true"><span class="lab-plot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b style="--plot-x:91.479498350453%;--plot-width:1.739297666963%"></b><i style="--plot-x:91.479498350453%;--plot-y:25.000000000000%"></i><i style="--plot-x:93.218796017417%;--plot-y:50.000000000000%"></i><i style="--plot-x:93.136398013868%;--plot-y:75.000000000000%"></i></span></li>

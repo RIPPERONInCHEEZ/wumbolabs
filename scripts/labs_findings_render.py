@@ -29,6 +29,7 @@ _GPU_VENDOR_RE = re.compile(
     re.IGNORECASE,
 )
 _GPU_MEMORY_RE = re.compile(r"\s+\d+\s*GB\b", re.IGNORECASE)
+_RECORDED_GPU_RE = re.compile(r"\b(?:RTX 5070|RTX 2060 SUPER|AI PRO R9700)\b")
 # Section-count highlight lines ("helicopterbench: 1 recorded identities")
 # are superseded by the derived section summaries; matched mechanically.
 _COUNT_HIGHLIGHT_RE = re.compile(r"^[A-Za-z0-9-]+: [0-9]+ recorded identit(y|ies)$")
@@ -122,6 +123,17 @@ def _gpu_short(text: Any) -> str:
         s = _GPU_VENDOR_RE.sub("", s, count=1).strip()
         s = _GPU_MEMORY_RE.sub("", s, count=1).strip()
     return re.sub(r"\s{2,}", " ", s)
+
+
+def event_gpu_labels(entry, export):
+    """Name what the event says, not what a sibling deployment used."""
+    gpu = (export.get("hardware") or {}).get("gpu")
+    scope = entry.get("hardware") or ""
+    if labels := _RECORDED_GPU_RE.findall(f"{gpu or ''} {scope}"):
+        return list(dict.fromkeys(labels))
+    if gpu and gpu.strip().casefold() not in {"unknown", "not recorded", "not available", "n/a"}:
+        return [gpu]
+    return []
 
 
 def profile_short_labels(entries: list[dict[str, Any]],
@@ -816,9 +828,8 @@ def _dedupe_report_links(body: list[str], ev_url: str) -> list[str]:
     return [pattern.sub(r"\1", line) for line in body]
 
 
-def _demote_headings(lines: list[str]) -> list[str]:
-    """Shift every Markdown heading three levels deeper, clamped at H6, so a
-    narrative body nests under its event H3 without ever exceeding H6.
+def _demote_headings(lines: list[str], *, levels: int = 3) -> list[str]:
+    """Nest report headings under their event, clamping at H6.
 
     Heading text is unchanged, so Zola's generated inbound heading IDs (slugs
     of the unchanged text) survive the level change. Fenced blocks are
@@ -830,7 +841,7 @@ def _demote_headings(lines: list[str]) -> list[str]:
         fence_after = _in_fence(line, fence)
         m = None if fence else _NARRATIVE_HEADING_RE.match(line)
         if m:
-            level = min(6, len(m.group(1)) + 3)
+            level = min(6, len(m.group(1)) + levels)
             out.append("#" * level + m.group(2).rstrip() + (m.group(3) or ""))
         else:
             out.append(line)
@@ -882,7 +893,7 @@ def event_conditions(entry, export, profile, fallback):
         reasoning_text = "Non-thinking (recorded)"
     return " · ".join(filter(None, (
         _precision_short(artifact.get("precision")) or _precision_short(profile.get("artifact_precision")),
-        _gpu_short(hardware.get("gpu") or profile.get("hardware_scope") or entry.get("hardware")),
+        _gpu_short(hardware.get("gpu") or entry.get("hardware") or profile.get("hardware_scope")),
         rt, reasoning_text,
     ))) or fallback
 
@@ -1034,6 +1045,13 @@ def event_result_brief(entry, export, context_summary):
     return lines
 
 
+def _caption_scope(lines, scope):
+    source = f'<span class="lab-chart-source">{chart_text(scope)}</span>'
+    return [line.replace("</figcaption>", f"{source}</figcaption>")
+            if line.startswith("<figcaption>") and 'class="lab-chart-source"' not in line else line
+            for line in lines]
+
+
 def section_results(export, entry, fmt, opening_chart):
     sections = export.get("welp_sections") or []
     if not sections:
@@ -1047,7 +1065,12 @@ def section_results(export, entry, fmt, opening_chart):
             lines.extend([f"Tested profile: `{pid}`.", ""])
         anchor = next_measurement if (section.get("performance_observations") or
                                       section.get("performance_summary")) else ""
-        lines.extend([*section_lines(section, anchor, opening_chart), ""])
+        if not pid or pid == entry["profile_id"]:
+            gpu = (export.get("hardware") or {}).get("gpu") or entry.get("hardware")
+            scope = f'{entry["event_date"]} · {_gpu_short(gpu) or "GPU not recorded"}'
+        else:
+            scope = f'{entry["event_date"]} · Profile {pid}; see tested configurations'
+        lines.extend([*_caption_scope(section_lines(section, anchor, opening_chart), scope), ""])
         if anchor:
             next_measurement = ""
     for deferred in export.get("excluded_sections") or []:
@@ -1073,7 +1096,10 @@ def _event_header(entry, export, label, context_summary, narrative):
              '<div class="evaluation-event-identity">',
              f'<time datetime="{date}">{date}</time>',
              f'<h3><a href="#{eid}">{escape(event_title(entry, export))}</a></h3>',
-             f'<p class="evaluation-condition">{escape(label)}</p>', '</div>']
+             f'<p class="evaluation-condition">{escape(label)}</p>']
+    if len(event_gpu_labels(entry, export)) > 1 and (scope := entry.get("hardware")):
+        lines.append(f'<p class="evaluation-condition">Recorded hardware scope: {escape(scope)}</p>')
+    lines.append('</div>')
     brief = event_result_brief(entry, export, context_summary)
     notes = []
     if limit := deployment_limit(narrative):
@@ -1163,7 +1189,7 @@ def event_section_lines(entry, export, label, full_profile_name, fmt, narrative_
             body.extend([*details_block("Supplementary report findings",
                          _demote_headings(_dedupe_report_links(selected, report_url))), ""])
         header.extend(_demote_headings(_dedupe_report_links(
-            supplementary["Deployment-specific limitations"], report_url)))
+            supplementary["Deployment-specific limitations"], report_url), levels=2))
     body.extend([*event_metadata(entry, full_profile_name, fmt), ""])
     return [*header, *details_block("Results and evidence", body, css_class="evaluation-event-data"),
             "", '</article>', ""]
@@ -1176,6 +1202,9 @@ def event_results(entry, export, narrative_body, fmt, opening_chart, model_produ
     perf = export.get("performance") or {}
     ctx = export.get("context") or {}
     context_graphs, plotted = context_charts(perf)
+    gpu = (export.get("hardware") or {}).get("gpu") or entry.get("hardware")
+    context_graphs = _caption_scope(context_graphs,
+                                    f'{entry["event_date"]} · {_gpu_short(gpu) or "GPU not recorded"}')
     if context_graphs and perf.get("surface_note"):
         context_graphs[:0] = [f'<p class="lab-chart-note">{chart_text(perf["surface_note"])}</p>', ""]
     if narrative_body is not None:
@@ -1480,11 +1509,12 @@ def render_findings_first_page(*, model, entries, entries_sorted, profile_ids,
     cards = []
     for eid, entry in selected.items():
         cards.extend(finding_cards(entry, exports.get(entry["slug"]) or {},
-                                   "" if opening_condition else conditions[eid]))
+                                   conditions[eid]))
     if single_context:
         capacity = ((ctx_export or {}).get("context") or {}).get("configured_capacity_tokens")
         body = [f"**{capacity:,} tokens configured**", ""] if type(capacity) is int else []
-        cards.extend(result_card(ctx_event, "Context", "", [*body, single_context, ""]))
+        cards.extend(result_card(ctx_event, "Context", conditions[ctx_event["event_id"]],
+                                 [*body, single_context, ""]))
     elif measured_context:
         eid = measured_context["event_id"]
         export = exports[measured_context["slug"]]

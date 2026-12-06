@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.25 - Independent research lab
+
+- Feature one research publication, recent independent evaluations and verified LocalMaxxing submissions from published records.
+- Put tested GPUs at the front of the model catalog and model pages. Filter by accelerator and evaluation type or WELP section, with matches tied to individual events.
+- Group original reports, data, artifacts and citations near the top of model pages without changing the evidence.
+- Redesign research publications and methodology as a connected reading experience with wider figures, clearer navigation and self-hosted display typography.
+
 ## v0.24 - Research and evidence access
 
 - Clarify current publication status and separate capability counts from performance coverage. Reveal targeted evaluation results on direct links. Keep verified gameplay available as a download without bringing back inline playback.

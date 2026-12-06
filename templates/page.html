@@ -14,13 +14,6 @@
 <article class="container page-record research-report" itemscope itemtype="https://schema.org/TechArticle">
 {% else %}
 <section class="container page-record context-page">
-  <div class="console-record-bar" aria-label="Page context">
-    <span><span class="operator-signal" aria-hidden="true"></span> WUMBOLABS / {% if current_path == "/contact/" %}LINKS &amp; CONTACT{% else %}ABOUT{% endif %}</span>
-  </div>
-  <p class="console-record-path">
-    <span class="operator-prompt" aria-hidden="true">wl@lab:~$</span>
-    <span>{{ current_path }}</span>
-  </p>
 {% endif %}
   {% set back_url = page.extra | get(key="back_url", default="/records/") %}
   {% set back_label = page.extra | get(key="back_label", default="Back to Reports") %}
@@ -31,10 +24,8 @@
   {% endif %}
 
   <header class="page-record-header">
+    <p class="eyebrow">{% if is_record %}Research publication{% elif current_path == "/contact/" %}Research directory{% else %}The lab{% endif %}</p>
     <h1{% if is_record %} itemprop="headline"{% endif %}>{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="page-record-description"{% if is_record %} itemprop="description"{% endif %}>{{ page.description }}</p>
-    {% endif %}
     {% if is_record %}
       <p class="publication-meta">
         {% if page.extra.record_type %}<span>{{ page.extra.record_type | title }}</span>{% endif %}
@@ -42,9 +33,13 @@
         {% for author in page.authors %}<span itemprop="author">{{ author }}</span>{% endfor %}
       </p>
     {% endif %}
+    {% if page.description %}
+      <p class="page-record-description"{% if is_record %} itemprop="description"{% endif %}>{{ page.description }}</p>
+    {% endif %}
   </header>
 
   {% if is_record %}
+    <div class="reading-layout{% if page.toc | length <= 2 %} reading-layout--single{% endif %}">
     <p class="print-source">Printed research report. Original links and online version: {{ page.permalink }}</p>
     {% if page.toc | length > 2 %}
       <nav class="publication-contents" aria-label="On this page">
@@ -55,9 +50,10 @@
   {% endif %}
 
   <div class="page-record-content"{% if is_record %} itemprop="articleBody"{% endif %}>
-    {{ page.content | safe }}
+    {{ page.content | replace(from='<table>', to='<div class="data-scroll" tabindex="0" role="group" aria-label="Scrollable research data table"><table>') | replace(from='</table>', to='</table></div>') | safe }}
   </div>
 
+  {% if is_record %}</div>{% endif %}
   {% if is_record %}
     <details class="publication-citation" id="citation">
       <summary>Cite this publication</summary>
