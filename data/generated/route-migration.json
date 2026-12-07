@@ -543,6 +543,33 @@
       "http_status": 301
     },
     {
+      "old_url": "/labs/granite-4-0-h-tiny/",
+      "content_type": "model-page",
+      "model_id": "granite-4.0-h-tiny",
+      "event_id": null,
+      "new_url": "/evaluations/granite-4-0-h-tiny/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/ministral-3-3b-reasoning-2512/",
+      "content_type": "model-page",
+      "model_id": "ministral-3-3b-reasoning-2512",
+      "event_id": null,
+      "new_url": "/evaluations/ministral-3-3b-reasoning-2512/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
+      "old_url": "/labs/qwen3-4b-instruct-2507/",
+      "content_type": "model-page",
+      "model_id": "qwen3-4b-instruct-2507",
+      "event_id": null,
+      "new_url": "/evaluations/qwen3-4b-instruct-2507/",
+      "mechanism": "cloudflare-redirects",
+      "http_status": 301
+    },
+    {
       "old_url": "/labs/qwen3.8-27b/",
       "content_type": "event-url",
       "model_id": "qwen38-27b",

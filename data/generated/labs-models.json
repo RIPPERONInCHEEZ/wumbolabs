@@ -12,6 +12,15 @@
       "latest_evidence_date": "2026-12-06"
     },
     {
+      "model_id": "granite-4.0-h-tiny",
+      "display_name": "IBM Granite 4.0-H-Tiny",
+      "page": "/evaluations/granite-4-0-h-tiny/",
+      "classification": null,
+      "profile_count": 2,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-06"
+    },
+    {
       "model_id": "granite-4.2-3b",
       "display_name": "IBM Granite 4.2 3B",
       "page": "/evaluations/granite-4-2-3b/",
@@ -24,6 +33,24 @@
       "model_id": "lfm2.5-230m",
       "display_name": "Liquid AI LFM2.5-230M",
       "page": "/evaluations/lfm2-5-230m/",
+      "classification": null,
+      "profile_count": 2,
+      "event_count": 2,
+      "latest_evidence_date": "2026-12-06"
+    },
+    {
+      "model_id": "ministral-3-3b-reasoning-2512",
+      "display_name": "Mistral Ministral 3 3B Reasoning 2512",
+      "page": "/evaluations/ministral-3-3b-reasoning-2512/",
+      "classification": null,
+      "profile_count": 1,
+      "event_count": 1,
+      "latest_evidence_date": "2026-12-06"
+    },
+    {
+      "model_id": "qwen3-4b-instruct-2507",
+      "display_name": "Qwen3-4B-Instruct-2507",
+      "page": "/evaluations/qwen3-4b-instruct-2507/",
       "classification": null,
       "profile_count": 2,
       "event_count": 2,

@@ -2,7 +2,7 @@
 title = "NVIDIA Nemotron 3.5 Bolt E2B"
 description = "Tested configurations, results, and original evidence for NVIDIA Nemotron 3.5 Bolt E2B."
 template = "lab_model.html"
-weight = 9
+weight = 12
 
 [extra]
 kind = "model"
@@ -528,7 +528,7 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 0.2, top_k 20, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/nvidia-nemotron-3.5-bolt-e2b/profiles/nvidia-nemotron-3.5-bolt-e2b-rtx5070-cuda-batch09-on-2026-12-05/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/05627514a65b0f8b4114e72a10abac09a818d93d/models/nvidia-nemotron-3.5-bolt-e2b/profiles/nvidia-nemotron-3.5-bolt-e2b-rtx5070-cuda-batch09-on-2026-12-05/profile.json)
 
 Events on this configuration:
 
@@ -545,7 +545,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/nvidia-nemotron-3.5-bolt-e2b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/05627514a65b0f8b4114e72a10abac09a818d93d/models/nvidia-nemotron-3.5-bolt-e2b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-12-05 Advanced Long Context + Model/Core</summary>

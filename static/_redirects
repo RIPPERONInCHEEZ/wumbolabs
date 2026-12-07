@@ -69,3 +69,6 @@
 /labs/gemma-4-e2b-it/ /evaluations/gemma-4-e2b-it/ 301
 /labs/lfm2-5-230m/ /evaluations/lfm2-5-230m/ 301
 /labs/inkling-2-mini/ /evaluations/inkling-2-mini/ 301
+/labs/granite-4-0-h-tiny/ /evaluations/granite-4-0-h-tiny/ 301
+/labs/ministral-3-3b-reasoning-2512/ /evaluations/ministral-3-3b-reasoning-2512/ 301
+/labs/qwen3-4b-instruct-2507/ /evaluations/qwen3-4b-instruct-2507/ 301

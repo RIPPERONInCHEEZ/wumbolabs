@@ -2,7 +2,7 @@
 title = "Mellum2 12B-A2.5B"
 description = "Tested configurations, results, and original evidence for Mellum2 12B-A2.5B."
 template = "lab_model.html"
-weight = 41
+weight = 44
 
 [extra]
 kind = "model"
@@ -548,7 +548,7 @@ Configuration: llama.cpp Q4_K_M (Instruct) · `mellum2-12b-a2.5b-llamacpp-q4km-i
 <div class="evaluation-event-links">
 <a href="https://github.com/WumboLabs/evaluations/blob/479cb50c197f8ea0dd905a68ffd61f632f49c652/models/mellum2-12b-a2.5b/events/mellum2-agent-backend-64k-2026-06-17/REPORT.md">Original report</a>
 <a href="/records/mellum2-agent-backend-test/">Long-form report</a>
-<a href="https://github.com/WumboLabs/evaluations/blob/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/mellum2-12b-a2.5b/profiles/mellum2-12b-a2.5b-llamacpp-q4km-thinking/profile.json">Related profile: mellum2-12b-a2.5b-llamacpp-q4km-thinking</a>
+<a href="https://github.com/WumboLabs/evaluations/blob/05627514a65b0f8b4114e72a10abac09a818d93d/models/mellum2-12b-a2.5b/profiles/mellum2-12b-a2.5b-llamacpp-q4km-thinking/profile.json">Related profile: mellum2-12b-a2.5b-llamacpp-q4km-thinking</a>
 </div>
 </div>
 
@@ -635,7 +635,7 @@ Expand a configuration to see its settings and related events.
 - Artifact (as recorded): Mellum2-12B-A2.5B-Instruct-Q4_K_M.gguf (8,071,293,600-byte Q4_K_M; sha256 b04281c27de5d968d577f310d982273b1b13bdbd8117b3ecffffeebfe222f0a7; official JetBrains/Mellum2-12B-A2.5B-Instruct-GGUF-Q4_K_M @ 1236b4166ed6ab1d57e4be9bcc19f4899c190cbf, reacquired 2026-09-15 after local+archive absence, byte-verified against official LFS SHA-256)
 - Runtime (as recorded): llama.cpp b9672 (74ade5274), CUDA SM120.
 - Hardware (as recorded): WumboJetsII (NVIDIA GeForce RTX 5070 12GB).
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/mellum2-12b-a2.5b/profiles/mellum2-12b-a2.5b-llamacpp-q4km-instruct/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/05627514a65b0f8b4114e72a10abac09a818d93d/models/mellum2-12b-a2.5b/profiles/mellum2-12b-a2.5b-llamacpp-q4km-instruct/profile.json)
 
 Events on this configuration:
 
@@ -656,7 +656,7 @@ Events on this configuration:
 - Artifact (as recorded): JetBrains/Mellum2-12B-A2.5B-Thinking-GGUF-Q4_K_M
 - Runtime (as recorded): llama.cpp b9672 (74ade5274), CUDA SM120.
 - Hardware (as recorded): WumboJetsII (NVIDIA GeForce RTX 5070 12GB).
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/mellum2-12b-a2.5b/profiles/mellum2-12b-a2.5b-llamacpp-q4km-thinking/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/05627514a65b0f8b4114e72a10abac09a818d93d/models/mellum2-12b-a2.5b/profiles/mellum2-12b-a2.5b-llamacpp-q4km-thinking/profile.json)
 
 Events on this configuration:
 
@@ -673,7 +673,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/mellum2-12b-a2.5b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/05627514a65b0f8b4114e72a10abac09a818d93d/models/mellum2-12b-a2.5b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-09-16 Current-WELP recharacterization</summary>

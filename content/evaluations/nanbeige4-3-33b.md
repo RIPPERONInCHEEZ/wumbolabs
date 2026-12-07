@@ -2,7 +2,7 @@
 title = "Nanbeige4.3-33B"
 description = "Tested configurations, results, and original evidence for Nanbeige4.3-33B."
 template = "lab_model.html"
-weight = 30
+weight = 33
 
 [extra]
 kind = "model"
@@ -388,7 +388,7 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 0.6, top_k 0, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/nanbeige4.3-33b/profiles/nanbeige4.3-33b-r9700-hip-recovery-on-2026-11-16/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/05627514a65b0f8b4114e72a10abac09a818d93d/models/nanbeige4.3-33b/profiles/nanbeige4.3-33b-r9700-hip-recovery-on-2026-11-16/profile.json)
 
 Events on this configuration:
 
@@ -404,7 +404,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/e4d2054b9b76006ae8393ef626c573eeeba6f648/models/nanbeige4.3-33b)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/05627514a65b0f8b4114e72a10abac09a818d93d/models/nanbeige4.3-33b)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-11-16 Advanced Reasoning + Model/Core</summary>

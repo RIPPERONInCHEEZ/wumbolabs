@@ -701,6 +701,26 @@
       "resolved_commit": "0249fb3afa122619a0ec6f4096335fe17c4f8c24",
       "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/0249fb3afa122619a0ec6f4096335fe17c4f8c24/models/inkling-2-mini/events/inkling-2-mini-q2-rtx5070-cuda-2026-12-06/website-publication.json",
       "kind": "repository-cache"
+    },
+    "eval-granite-40-h-tiny-rtx5070-cuda-batch11-2026-12-06": {
+      "file": "data/generated/evaluations-exports/granite-40-h-tiny-rtx5070-cuda-batch11-2026-12-06.json",
+      "sha256": "856863a6dfac4fd336f9513d97d7330e36b18f980f6e6570289a063162fa8499",
+      "repo": "WumboLabs/evaluations",
+      "ref": "cd1e41a92b75aef4a664f98cb5397bf90f63826e",
+      "path": "models/granite-4.0-h-tiny/events/granite-40-h-tiny-rtx5070-cuda-batch11-2026-12-06/website-publication.json",
+      "resolved_commit": "cd1e41a92b75aef4a664f98cb5397bf90f63826e",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/cd1e41a92b75aef4a664f98cb5397bf90f63826e/models/granite-4.0-h-tiny/events/granite-40-h-tiny-rtx5070-cuda-batch11-2026-12-06/website-publication.json",
+      "kind": "repository-cache"
+    },
+    "eval-qwen3-4b-instruct-2507-rtx5070-cuda-batch11-2026-12-06": {
+      "file": "data/generated/evaluations-exports/qwen3-4b-instruct-2507-rtx5070-cuda-batch11-2026-12-06.json",
+      "sha256": "6bc4cf48fdab3b663459ac6f5699fccec0ee60ab895a7a99c986415ec62e3b6e",
+      "repo": "WumboLabs/evaluations",
+      "ref": "cd1e41a92b75aef4a664f98cb5397bf90f63826e",
+      "path": "models/qwen3-4b-instruct-2507/events/qwen3-4b-instruct-2507-rtx5070-cuda-batch11-2026-12-06/website-publication.json",
+      "resolved_commit": "cd1e41a92b75aef4a664f98cb5397bf90f63826e",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/cd1e41a92b75aef4a664f98cb5397bf90f63826e/models/qwen3-4b-instruct-2507/events/qwen3-4b-instruct-2507-rtx5070-cuda-batch11-2026-12-06/website-publication.json",
+      "kind": "repository-cache"
     }
   },
   "latest_represented_campaigns": [
@@ -755,6 +775,10 @@
     {
       "slug": "eval-glm-47-flash-r9700-vulkan-batch06-2026-12-03",
       "campaign": "glm-47-flash-r9700-vulkan-batch06-2026-12-03"
+    },
+    {
+      "slug": "eval-granite-40-h-tiny-rtx5070-cuda-batch11-2026-12-06",
+      "campaign": "granite-40-h-tiny-rtx5070-cuda-batch11-2026-12-06"
     },
     {
       "slug": "eval-granite-42-3b-rtx5070-cuda-batch10-2026-12-06",
@@ -885,6 +909,10 @@
       "campaign": "qwen3-14b-rtx5070-welp-recharacterization-2026-09-14"
     },
     {
+      "slug": "eval-qwen3-4b-instruct-2507-rtx5070-cuda-batch11-2026-12-06",
+      "campaign": "qwen3-4b-instruct-2507-rtx5070-cuda-batch11-2026-12-06"
+    },
+    {
       "slug": "eval-qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27",
       "campaign": "qwen3-coder-30b-a3b-instruct-r9700-hip-coding-advanced-2-2026-11-27"
     },
@@ -986,6 +1014,6 @@
     }
   ],
   "pending_public_evidence": [],
-  "models": 59,
-  "model_events": 123
+  "models": 62,
+  "model_events": 128
 }
