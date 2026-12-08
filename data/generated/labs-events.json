@@ -216,7 +216,7 @@
       "RTX 5070": "granite-40-h-tiny-rtx5070-cuda-batch11-2026-12-06"
     },
     "ministral-3-3b-reasoning-2512": {
-      "RTX 5070": "ministral-3-3b-reasoning-2512-localmaxxing-2026-12-06"
+      "RTX 5070": "ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06"
     },
     "qwen3-4b-instruct-2507": {
       "RTX 5070": "qwen3-4b-instruct-2507-rtx5070-cuda-batch11-2026-12-06"
@@ -450,8 +450,18 @@
     "ministral-3-3b-reasoning-2512": [
       {
         "key": "reports",
-        "label": "Original report",
+        "label": "Original reports",
         "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/6b0705c087632de9c343f1afbe486de94c95cc3b/models/ministral-3-3b-reasoning-2512/events/ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06/REPORT.md",
+            "label": "Original report",
+            "event": "Mistral Ministral 3 3B Reasoning 2512: Model/Core and Advanced Reasoning",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA"
+          },
           {
             "url": "https://github.com/WumboLabs/evaluations/blob/cd1e41a92b75aef4a664f98cb5397bf90f63826e/models/ministral-3-3b-reasoning-2512/events/ministral-3-3b-reasoning-2512-localmaxxing-2026-12-06/REPORT.md",
             "label": "Original report",
@@ -470,13 +480,29 @@
         "links": [
           {
             "url": "https://huggingface.co/mistralai/Ministral-3-3B-Reasoning-2512-GGUF/blob/b432f0a2c144af8a1937b06e2ea7f75ebb4d0b31/Ministral-3-3B-Reasoning-2512-BF16.gguf",
-            "label": "BF16 GGUF",
-            "event": "LocalMaxxing speed benchmark",
+            "label": "Official BF16 text GGUF",
+            "event": "Mistral Ministral 3 3B Reasoning 2512: Model/Core and Advanced Reasoning",
             "date": "2026-12-06",
             "gpu_labels": [
               "RTX 5070"
             ],
-            "configuration": "BF16: llama.cpp / RTX 5070 CUDA (cache-disabled benchmark)"
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA"
+          }
+        ]
+      },
+      {
+        "key": "data",
+        "label": "Source data",
+        "links": [
+          {
+            "url": "https://github.com/WumboLabs/evaluations/blob/6b0705c087632de9c343f1afbe486de94c95cc3b/models/ministral-3-3b-reasoning-2512/events/ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06/website-publication.json",
+            "label": "Structured evidence (JSON)",
+            "event": "Mistral Ministral 3 3B Reasoning 2512: Model/Core and Advanced Reasoning",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA"
           }
         ]
       },
@@ -498,8 +524,18 @@
       },
       {
         "key": "citations",
-        "label": "Citation",
+        "label": "Citations",
         "links": [
+          {
+            "url": "#ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06-citation",
+            "label": "Cite this event",
+            "event": "Mistral Ministral 3 3B Reasoning 2512: Model/Core and Advanced Reasoning",
+            "date": "2026-12-06",
+            "gpu_labels": [
+              "RTX 5070"
+            ],
+            "configuration": "BF16: llama.cpp / RTX 5070 CUDA"
+          },
           {
             "url": "#ministral-3-3b-reasoning-2512-localmaxxing-2026-12-06-citation",
             "label": "Cite this event",
@@ -5822,7 +5858,7 @@
   "recent_evaluations": [
     "qwen3-4b-instruct-2507-rtx5070-cuda-batch11-2026-12-06",
     "openfrognano-4b-rtx5070-cuda-batch10-2026-12-06",
-    "lfm25-230m-rtx5070-cuda-logdrain-replacement"
+    "ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06"
   ],
   "events": [
     {
@@ -11118,6 +11154,52 @@
         }
       ],
       "result_url": "https://www.localmaxxing.com/en/models/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF?run=cmxcibuc300pjqm01kec9nbuj",
+      "workload": ""
+    },
+    {
+      "event_id": "ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06",
+      "slug": "eval-ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06",
+      "model_id": "ministral-3-3b-reasoning-2512",
+      "model": "Mistral Ministral 3 3B Reasoning 2512",
+      "event_type": "welp-recharacterization",
+      "event_type_label": "WELP evaluation",
+      "event_kicker": "HUMAN_ACCEPTED: exact RTX 5070 CUDA deployment",
+      "event_title": "Mistral Ministral 3 3B Reasoning 2512: Model/Core and Advanced Reasoning",
+      "profile_id": "ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-not-configurable-2026-12-06",
+      "profile_name": "BF16: llama.cpp / RTX 5070 CUDA",
+      "date": "2026-12-06",
+      "publication_state": "published",
+      "catalog_gpu": "RTX 5070",
+      "catalog_sections": [
+        "Model/Core",
+        "Reasoning"
+      ],
+      "event_date": "2026-12-06",
+      "status": "NOT_ASSIGNED",
+      "evidence_maturity": "CURRENT_WELP",
+      "shared_event_id": null,
+      "related_model_ids": null,
+      "hardware": "NVIDIA GeForce RTX 5070",
+      "headline": "Finalized configuration-specific WELP sections with original negative and limited outcomes retained. No composite model score, public release or operational activation is implied.",
+      "evidence_url": "https://github.com/WumboLabs/evaluations/blob/6b0705c087632de9c343f1afbe486de94c95cc3b/models/ministral-3-3b-reasoning-2512/events/ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06/REPORT.md",
+      "evidence_state": "published",
+      "model_url": "/evaluations/ministral-3-3b-reasoning-2512/",
+      "report_page": null,
+      "public_evidence": true,
+      "is_localmaxxing": false,
+      "gpu_labels": [
+        "RTX 5070"
+      ],
+      "published_date": "2026-12-08",
+      "structured_url": "https://github.com/WumboLabs/evaluations/blob/6b0705c087632de9c343f1afbe486de94c95cc3b/models/ministral-3-3b-reasoning-2512/events/ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06/website-publication.json",
+      "long_report_url": "",
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/mistralai/Ministral-3-3B-Reasoning-2512-GGUF/blob/b432f0a2c144af8a1937b06e2ea7f75ebb4d0b31/Ministral-3-3B-Reasoning-2512-BF16.gguf",
+          "label": "Official BF16 text GGUF"
+        }
+      ],
+      "result_url": "",
       "workload": ""
     }
   ]

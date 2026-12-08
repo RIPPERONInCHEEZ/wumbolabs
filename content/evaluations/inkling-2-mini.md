@@ -513,7 +513,7 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 0.2, top_k 20, top_p 0.95.
 - Reasoning arm: ON.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/05627514a65b0f8b4114e72a10abac09a818d93d/models/inkling-2-mini/profiles/inkling-2-mini-q2-rtx5070-cuda-on-2026-12-06/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/4aaabdfed8fc8a2a15a7857c614615eef9e15e5f/models/inkling-2-mini/profiles/inkling-2-mini-q2-rtx5070-cuda-on-2026-12-06/profile.json)
 
 Events on this configuration:
 
@@ -530,7 +530,7 @@ Events on this configuration:
 - Deployment topology (as recorded): Native SM120a CUDA; native high reasoning effort 0.9; Flash Attention on; compact f16 sliding-window KV; one slot; 16,384 configured context; no speculative decoding. Not a serving recommendation. Dedicated code-v1 performance only, greedy sampling and cache disabled.
 - Artifact (as recorded): ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF; revision f0da1097633dd7c2f5733e4077cff861be122245; GGUF GSQ-RCO Q2_K_XL; 9792516224 bytes; SHA-256 df264db473adf61660f1968726646a73599e295e882d6a120f675363bd8179e0
 - Runtime (as recorded): llama.cpp (CUDA) b13024-2ed8d0971bdc7b488dd58d21fd6ce1a0dc2b5737.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/05627514a65b0f8b4114e72a10abac09a818d93d/models/inkling-2-mini/profiles/inkling-2-mini-q2-rtx5070-cuda-localmaxxing-2026-12-06/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/4aaabdfed8fc8a2a15a7857c614615eef9e15e5f/models/inkling-2-mini/profiles/inkling-2-mini-q2-rtx5070-cuda-localmaxxing-2026-12-06/profile.json)
 
 Events on this configuration:
 
@@ -546,7 +546,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/05627514a65b0f8b4114e72a10abac09a818d93d/models/inkling-2-mini)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/4aaabdfed8fc8a2a15a7857c614615eef9e15e5f/models/inkling-2-mini)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-12-06 Advanced Long Context + Model/Core</summary>

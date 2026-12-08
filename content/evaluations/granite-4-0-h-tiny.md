@@ -486,7 +486,7 @@ Expand a configuration to see its settings and related events.
 - Sampling (as recorded): min_p 0.0, presence_penalty 0.0, repeat_penalty 1.0, seed 42, temperature 0.2, top_k 20, top_p 0.95.
 - Reasoning arm: NOT_CONFIGURABLE.
 - Configured capacity: 16,384 tokens.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/05627514a65b0f8b4114e72a10abac09a818d93d/models/granite-4.0-h-tiny/profiles/granite-4.0-h-tiny-rtx5070-cuda-batch11-not-configurable-2026-12-06/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/4aaabdfed8fc8a2a15a7857c614615eef9e15e5f/models/granite-4.0-h-tiny/profiles/granite-4.0-h-tiny-rtx5070-cuda-batch11-not-configurable-2026-12-06/profile.json)
 
 Events on this configuration:
 
@@ -503,7 +503,7 @@ Events on this configuration:
 - Deployment topology (as recorded): 16,384 configured context, single slot, f16 KV, Flash Attention off, no speculation. Ordinary native instruction checkpoint, no supported reasoning selector (NOT_CONFIGURABLE). Dedicated code-v1 speed test; greedy and cache disabled.
 - Artifact (as recorded): ibm-granite/granite-4.0-h-tiny-GGUF; revision 240a43d5efe7bdcfa4205b0019bb95e4cc6e5315; granite-4.0-h-tiny-Q8_0.gguf; 7390331744 bytes; SHA-256 6d89e0698c7e88ebe26efcf59aa22786bf36b729705edbd76c6b118c8df9b297
 - Runtime (as recorded): llama.cpp (CUDA) b12556-50518b64c6f2191a116d2760042f106c4b3387d7.
-- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/05627514a65b0f8b4114e72a10abac09a818d93d/models/granite-4.0-h-tiny/profiles/granite-4.0-h-tiny-rtx5070-cuda-batch11-localmaxxing-2026-12-06/profile.json)
+- [Profile Metadata](https://github.com/WumboLabs/evaluations/blob/4aaabdfed8fc8a2a15a7857c614615eef9e15e5f/models/granite-4.0-h-tiny/profiles/granite-4.0-h-tiny-rtx5070-cuda-batch11-localmaxxing-2026-12-06/profile.json)
 
 Events on this configuration:
 
@@ -519,7 +519,7 @@ Events on this configuration:
 
 Acceptance records, source pins and provenance for the results above.
 
-[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/05627514a65b0f8b4114e72a10abac09a818d93d/models/granite-4.0-h-tiny)
+[Model evidence tree (GitHub)](https://github.com/WumboLabs/evaluations/tree/4aaabdfed8fc8a2a15a7857c614615eef9e15e5f/models/granite-4.0-h-tiny)
 
 <details class="lab-findings-provenance">
 <summary>Event provenance: 2026-12-06 Model/Core</summary>

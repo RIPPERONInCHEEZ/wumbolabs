@@ -721,6 +721,16 @@
       "resolved_commit": "cd1e41a92b75aef4a664f98cb5397bf90f63826e",
       "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/cd1e41a92b75aef4a664f98cb5397bf90f63826e/models/qwen3-4b-instruct-2507/events/qwen3-4b-instruct-2507-rtx5070-cuda-batch11-2026-12-06/website-publication.json",
       "kind": "repository-cache"
+    },
+    "eval-ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06": {
+      "file": "data/generated/evaluations-exports/ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06.json",
+      "sha256": "52ec9ce92e47c9275dda43163bd35b62cdccf0983893feca46fc990b343b3672",
+      "repo": "WumboLabs/evaluations",
+      "ref": "6b0705c087632de9c343f1afbe486de94c95cc3b",
+      "path": "models/ministral-3-3b-reasoning-2512/events/ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06/website-publication.json",
+      "resolved_commit": "6b0705c087632de9c343f1afbe486de94c95cc3b",
+      "url": "https://raw.githubusercontent.com/WumboLabs/evaluations/6b0705c087632de9c343f1afbe486de94c95cc3b/models/ministral-3-3b-reasoning-2512/events/ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06/website-publication.json",
+      "kind": "repository-cache"
     }
   },
   "latest_represented_campaigns": [
@@ -851,6 +861,10 @@
     {
       "slug": "eval-minicpm5-15b-a25b-rtx5070-cuda-batch09-2026-12-05",
       "campaign": "minicpm5-15b-a25b-rtx5070-cuda-batch09-2026-12-05"
+    },
+    {
+      "slug": "eval-ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06",
+      "campaign": "ministral-3-3b-reasoning-2512-rtx5070-cuda-batch11-2026-12-06"
     },
     {
       "slug": "eval-muse-glimmer-30b-r9700-hip-high-2026-11-17",
@@ -1015,5 +1029,5 @@
   ],
   "pending_public_evidence": [],
   "models": 62,
-  "model_events": 128
+  "model_events": 129
 }
