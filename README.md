@@ -79,8 +79,11 @@ Markdown, frozen source exports, or the registry pin.
 
 ## Brand assets
 
-Winterglass color roles live in `static/css/style.css`. Status colors remain
-independent from brand emphasis; evaluation classification text is authoritative.
+WumboLabs Standard is the year-round palette: graphite #181A1D, off-white
+#E6E8EA, and signal orange #FF6423. Use orange for the logo and primary
+controls, not to encode findings. Readable warm accents and the site surface
+colors live in `static/css/style.css`. Status colors stay independent of brand
+emphasis; evaluation classification text is authoritative.
 
 `static/img/brand/` contains the three approved, unchanged PNG masters and their
 locally cropped/resized derivatives. `mark.png` serves the compact header/footer;
@@ -134,7 +137,7 @@ revisions and records the limits of the guidance. These are WumboLabs workflows,
 not copies of upstream toolkits: they require no installer, scripts, accounts,
 network services or additional publication gate.
 
-Keep the Winterglass tokens, branding, research routes, Zola templates, and
+Keep the WumboLabs Standard tokens, branding, research routes, Zola templates, and
 native interactions. Charts keep their original semantics, exact values and
 scope; a figure must cite its source and work without JavaScript or remote assets.
 Routine evaluation publication continues through the shared renderer and existing
