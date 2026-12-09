@@ -18,9 +18,9 @@
   <meta name="description" content="{{ meta_description }}">
 
   <meta name="theme-color" content="#181219">
-  <link rel="icon" type="image/png" sizes="32x32" href="/img/brand/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/img/brand/favicon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/img/brand/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path='img/brand/favicon-32.png', cachebust=true) }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ get_url(path='img/brand/favicon-192.png', cachebust=true) }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ get_url(path='img/brand/apple-touch-icon.png', cachebust=true) }}">
   {% if config.generate_feeds %}
     <link rel="alternate" type="application/atom+xml" title="WumboLabs Research" href="/atom.xml">
   {% endif %}
@@ -38,16 +38,16 @@
   <meta property="og:title" content="{{ meta_title }}">
   <meta property="og:description" content="{{ meta_description }}">
   {% if current_url %}<meta property="og:url" content="{{ current_url }}">{% endif %}
-  <meta property="og:image" content="{{ config.base_url }}/img/brand/og-card.png">
+  <meta property="og:image" content="{{ get_url(path='img/brand/og-card.png', cachebust=true) }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="WumboLabs logo: orange upward chevron flanked by gray and cream chevrons beside the WumboLabs wordmark on a dark plum background">
+  <meta property="og:image:alt" content="WumboLabs logo: orange upward chevron flanked by frost-white chevrons beside the WumboLabs wordmark on a charcoal background">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ meta_title }}">
   <meta name="twitter:description" content="{{ meta_description }}">
-  <meta name="twitter:image" content="{{ config.base_url }}/img/brand/og-card.png">
-  <meta name="twitter:image:alt" content="WumboLabs logo: orange upward chevron flanked by gray and cream chevrons beside the WumboLabs wordmark on a dark plum background">
+  <meta name="twitter:image" content="{{ get_url(path='img/brand/og-card.png', cachebust=true) }}">
+  <meta name="twitter:image:alt" content="WumboLabs logo: orange upward chevron flanked by frost-white chevrons beside the WumboLabs wordmark on a charcoal background">
 
   <link rel="stylesheet" href="{{ get_url(path='css/style.css', cachebust=true) }}">
 </head>
@@ -56,7 +56,7 @@
   <header class="site-header">
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" href="/" aria-label="WumboLabs home">
-        <img class="brand-mark" src="/img/brand/mark.png" alt="" width="33" height="33" aria-hidden="true">
+        <img class="brand-mark" src="{{ get_url(path='img/brand/mark.png', cachebust=true) | replace(from=config.base_url, to='') }}" alt="" width="33" height="33" aria-hidden="true">
         <span>WumboLabs</span>
       </a>
       <div class="nav-links">
@@ -77,7 +77,7 @@
     <div class="container footer-grid">
       <div>
         <p class="footer-brand">
-          <img class="footer-mark" src="/img/brand/mark.png" alt="" width="24" height="24" aria-hidden="true">
+          <img class="footer-mark" src="{{ get_url(path='img/brand/mark.png', cachebust=true) | replace(from=config.base_url, to='') }}" alt="" width="24" height="24" aria-hidden="true">
           <strong>WumboLabs</strong>
           <span class="version">{{ config.extra.site_version }}</span>
         </p>
