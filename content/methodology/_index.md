@@ -8,9 +8,11 @@ back_label = "Back to Home"
 back_url = "/"
 +++
 
-WELP is the WumboLabs model-evaluation framework. The [v1.4.0 source release](https://github.com/WumboLabs/welp/releases/tag/v1.4.0) includes the source, fixtures, tests, CLI instructions and [scientific specification](https://github.com/WumboLabs/welp/blob/v1.4.0/SPEC.md). [v1.0.0](https://github.com/WumboLabs/welp/tree/v1.0.0) remains the original scientifically accepted release.
+WELP is a reproducible, deployment-scoped diagnostic evaluation framework. The [WELP v1.5.0 source release](https://github.com/WumboLabs/welp/releases/tag/v1.5.0) includes the source, fixtures, tests, CLI instructions and [scientific specification](https://github.com/WumboLabs/welp/blob/v1.5.0/SPEC.md). WELP v1.5.0 is the software version; `model-baseline/3` is the default methodology for new ordinary Core campaigns. Operators can still select `model-baseline/2` explicitly. Existing campaigns keep their recorded methodology, fixture and implementation, including when resumed or reconstructed. [v1.0.0](https://github.com/WumboLabs/welp/tree/v1.0.0) remains the original scientifically accepted release.
 
-Version 1.4.0 adds a [publication policy](https://github.com/WumboLabs/welp/blob/v1.4.0/docs/publication.md) for valid, finalized unscorable mandatory Model/Core outcomes. Canonical evidence and explicit owner acknowledgment are required. Unscorable outcomes remain applicable but receive no definitive score or capability credit and are not counted as failures. Missing, invalid and unresolved evidence still blocks publication. Earlier terminal non-dispatch and partial-performance handling are unchanged. The original scientific methods, scores and execution versions are preserved.
+Core `/3` retains 59 capability tasks and two separate performance workloads. Three deterministic response contracts changed: **Q02** requires an exact ordered JSON object; **Q04** checks whether the model reports the source-grounded quantity rather than echoing an incorrect premise; **Q06** checks the exact response pattern and the correct gas name. These checks measure performance on the specified tasks, not general abilities independent of prompts or formats.
+
+Ordinary `/3` evaluation requires scoped operator authorization and native runtime admission. Eligible `/3` results can use the [existing scientific acceptance and publication process](https://github.com/WumboLabs/welp/blob/v1.5.0/docs/publication.md): verified original evidence, exact manifest-bound acceptance, public-safe filtering and separate owner publication authorization. The rules for valid, finalized unscorable mandatory Core results and accepted partial performance still apply; missing, invalid and unresolved mandatory evidence still blocks publication. Release qualification does not publish individual results or revise historical records.
 
 ## Eight independent sections
 
@@ -27,7 +29,7 @@ Version 1.4.0 adds a [publication policy](https://github.com/WumboLabs/welp/blob
 
 ## Baseline first; advancement from evidence
 
-Every model begins with the same Model/Core baseline. Capability evidence guides advanced-section selection under fixed methodology and workload budgets. Deferral, unsupported interfaces and explicit exploratory runs remain visible; they are not silently treated as ordinary advancement. Agentic readiness and results are independent of Model findings. Reasoning configurations and materially different deployment profiles are reported separately, never averaged.
+In ordinary evaluations, a model starts with the standardized Model/Core baseline for the selected methodology. Capability evidence guides advanced-section selection under fixed methodology and workload budgets. Deferral, unsupported interfaces and explicit exploratory runs remain visible; they are not silently treated as ordinary advancement. Agentic readiness and results are independent of Model findings. Reasoning configurations and materially different deployment profiles are reported separately, never averaged.
 
 {{ welp_workflow() }}
 
@@ -42,6 +44,8 @@ HelicopterBench v2 (`helicopterbench/2`) reports objective raw points and a norm
 ## Attribution and comparison limits
 
 The framework separates model-quality findings from serving performance. Results belong to the measured model artifact and quantization, reasoning profile, runtime/backend, context, sampler, budgets, GPU and supplied host conditions. Hardware metadata is not independent machine attestation. Missing measurements remain unknown. Memory samples taken at the start and end of a run do not establish peak usage. Results describe the tasks tested, not how a model will perform on every task.
+
+The fixed Core inventory is not a comprehensive measure of model capability or reliability. General construct validity, robustness to prompt and format changes, reviewer calibration, benchmark contamination, behavioral uncertainty and practical predictive validity remain open. Use each result as a diagnostic of its measured deployment, not as evidence of practical viability outside those conditions.
 
 There is no universal overall score, no averaged Model/Agentic verdict and no cross-model leaderboard. Runtime comparisons distinguish matched runtime conditions from broader deployment-stack differences.
 
