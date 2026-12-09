@@ -79,7 +79,7 @@ Markdown, frozen source exports, or the registry pin.
 
 ## Brand assets
 
-Furnace Plum color roles live in `static/css/style.css`. Status colors remain
+Winterglass color roles live in `static/css/style.css`. Status colors remain
 independent from brand emphasis; evaluation classification text is authoritative.
 
 `static/img/brand/` contains the three approved, unchanged PNG masters and their
@@ -134,7 +134,7 @@ revisions and records the limits of the guidance. These are WumboLabs workflows,
 not copies of upstream toolkits: they require no installer, scripts, accounts,
 network services or additional publication gate.
 
-Keep the Furnace Plum tokens, branding, research routes, Zola templates, and
+Keep the Winterglass tokens, branding, research routes, Zola templates, and
 native interactions. Charts keep their original semantics, exact values and
 scope; a figure must cite its source and work without JavaScript or remote assets.
 Routine evaluation publication continues through the shared renderer and existing
