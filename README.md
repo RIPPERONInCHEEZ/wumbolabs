@@ -88,7 +88,7 @@ emphasis; evaluation classification text is authoritative.
 `static/img/brand/` contains the three approved, unchanged PNG masters and their
 locally cropped/resized derivatives. `mark.png` serves the compact header/footer;
 `favicon-32.png`, `favicon-192.png`, and `apple-touch-icon.png` use the mark alone.
-`og-card.png` is the 1200×630 horizontal-lockup social image. The stacked master
+`share-card-standard.png` is the 1200×630 link preview for Open Graph and X. Its SVG source is in `docs/brand/`. The older `og-card.png` stays available for existing shares. The stacked master
 is retained without adding redundant page branding. Metadata lives in
 `templates/base.html`; the canonical release value remains
 `zola.toml` → `[extra].site_version`.
